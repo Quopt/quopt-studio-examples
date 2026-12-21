@@ -1,0 +1,641 @@
+{
+ "_copyright": "Copyright (C) 2026 Quopt IT Services B.V. SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-Quopt-Commercial. Dual licensed: AGPL-3.0 or a commercial licence, see LICENSING.md. Embedded data keeps its own licence, named in each data entry (licence, attribution).",
+ "fields": [
+  {
+   "id": "statistics",
+   "title": "Statistics and probability"
+  },
+  {
+   "id": "physics",
+   "title": "Physics"
+  },
+  {
+   "id": "engineering",
+   "title": "Engineering and control"
+  },
+  {
+   "id": "chemistry",
+   "title": "Chemistry"
+  },
+  {
+   "id": "biology",
+   "title": "Biology and ecology"
+  },
+  {
+   "id": "medicine",
+   "title": "Medicine and epidemiology"
+  },
+  {
+   "id": "economics",
+   "title": "Economics"
+  },
+  {
+   "id": "finance",
+   "title": "Finance"
+  },
+  {
+   "id": "business",
+   "title": "Business and management"
+  },
+  {
+   "id": "operations",
+   "title": "Operations and logistics"
+  },
+  {
+   "id": "social",
+   "title": "Social and political science"
+  },
+  {
+   "id": "psychology",
+   "title": "Psychology and education"
+  },
+  {
+   "id": "earth",
+   "title": "Earth, climate and environment"
+  },
+  {
+   "id": "demography",
+   "title": "Demography"
+  },
+  {
+   "id": "datascience",
+   "title": "Data science and machine learning"
+  },
+  {
+   "id": "showcase",
+   "title": "Showcase: chart types and step families"
+  }
+ ],
+ "models": [
+  {
+   "file": "models/anscombe.qs",
+   "title": "Anscombe's quartet",
+   "field": "statistics"
+  },
+  {
+   "file": "models/statistics/berkeley-admissions.qs",
+   "title": "Berkeley admissions 1973: Simpson's paradox",
+   "field": "statistics"
+  },
+  {
+   "file": "models/statistics/darwin-maize.qs",
+   "title": "Darwin's maize: crossed against self-fertilised plants",
+   "field": "statistics"
+  },
+  {
+   "file": "models/statistics/horse-kicks.qs",
+   "title": "Deaths by horse kicks in the Prussian army",
+   "field": "statistics"
+  },
+  {
+   "file": "models/statistics/monte-carlo-pi.qs",
+   "title": "Estimating π by throwing darts",
+   "field": "statistics"
+  },
+  {
+   "file": "models/statistics/galton-board.qs",
+   "title": "Galton's bean machine",
+   "field": "statistics"
+  },
+  {
+   "file": "models/statistics/mendel-peas.qs",
+   "title": "Mendel's peas: the 3 : 1 ratio",
+   "field": "statistics"
+  },
+  {
+   "file": "models/statistics/student-sleep.qs",
+   "title": "Student's sleep data: the first t-test",
+   "field": "statistics"
+  },
+  {
+   "file": "models/statistics/birthday-problem.qs",
+   "title": "The birthday problem",
+   "field": "statistics"
+  },
+  {
+   "file": "models/statistics/central-limit.qs",
+   "title": "The central limit theorem",
+   "field": "statistics"
+  },
+  {
+   "file": "models/statistics/lady-tasting-tea.qs",
+   "title": "The lady tasting tea",
+   "field": "statistics"
+  },
+  {
+   "file": "models/statistics/monty-hall.qs",
+   "title": "The Monty Hall problem",
+   "field": "statistics"
+  },
+  {
+   "file": "models/bathtub_sd.qs",
+   "title": "Bathtub: when is it full?",
+   "field": "physics"
+  },
+  {
+   "file": "models/physics/newton-cooling.qs",
+   "title": "Cooling coffee: Newton's law of cooling",
+   "field": "physics"
+  },
+  {
+   "file": "models/physics/spring-damper.qs",
+   "title": "Mass on a spring: oscillation and damping",
+   "field": "physics"
+  },
+  {
+   "file": "models/physics/pendulum.qs",
+   "title": "Pendulum: small angles and large swings",
+   "field": "physics"
+  },
+  {
+   "file": "models/physics/planet-orbit.qs",
+   "title": "Planet in orbit: Newton's gravity and Kepler's laws",
+   "field": "physics"
+  },
+  {
+   "file": "models/physics/projectile-drag.qs",
+   "title": "Projectile: a throw with and without air",
+   "field": "physics"
+  },
+  {
+   "file": "models/physics/radioactive-decay.qs",
+   "title": "Radioactive decay: half-life and a decay chain",
+   "field": "physics"
+  },
+  {
+   "file": "models/physics/rocket.qs",
+   "title": "Rocket: the rocket equation",
+   "field": "physics"
+  },
+  {
+   "file": "models/physics/falling-skydiver.qs",
+   "title": "Skydiver: falling with air resistance",
+   "field": "physics"
+  },
+  {
+   "file": "models/engineering/challenger-o-rings.qs",
+   "title": "Challenger: O-ring damage and launch temperature",
+   "field": "engineering"
+  },
+  {
+   "file": "models/engineering/cruise-control.qs",
+   "title": "Cruise control: PI feedback on a hill",
+   "field": "engineering"
+  },
+  {
+   "file": "models/engineering/rc-circuit.qs",
+   "title": "RC circuit: charging a capacitor",
+   "field": "engineering"
+  },
+  {
+   "file": "models/engineering/stress-strength.qs",
+   "title": "Structural reliability: load against strength",
+   "field": "engineering"
+  },
+  {
+   "file": "models/engineering/thermostat.qs",
+   "title": "Thermostat: on-off and proportional control",
+   "field": "engineering"
+  },
+  {
+   "file": "models/chemistry/chemical-equilibrium.qs",
+   "title": "Chemical equilibrium and Le Chatelier",
+   "field": "chemistry"
+  },
+  {
+   "file": "models/chemistry/consecutive-reactions.qs",
+   "title": "Consecutive reactions: when to stop the reactor",
+   "field": "chemistry"
+  },
+  {
+   "file": "models/chemistry/enzyme-kinetics.qs",
+   "title": "Enzyme kinetics: Michaelis–Menten",
+   "field": "chemistry"
+  },
+  {
+   "file": "models/chemistry/brusselator.qs",
+   "title": "Oscillating reaction: the Brusselator",
+   "field": "chemistry"
+  },
+  {
+   "file": "models/chemistry/reaction-order.qs",
+   "title": "Reaction kinetics: first and second order",
+   "field": "chemistry"
+  },
+  {
+   "file": "models/biology/competition.qs",
+   "title": "Competition: two species, one niche",
+   "field": "biology"
+  },
+  {
+   "file": "models/biology/fishery.qs",
+   "title": "Fishery: sustainable yield and collapse",
+   "field": "biology"
+  },
+  {
+   "file": "models/biology/genetic-drift.qs",
+   "title": "Genetic drift in a small population",
+   "field": "biology"
+  },
+  {
+   "file": "models/biology/island-biogeography.qs",
+   "title": "Island biogeography: how many species?",
+   "field": "biology"
+  },
+  {
+   "file": "models/biology/kaibab-deer.qs",
+   "title": "Kaibab deer: overshoot and collapse",
+   "field": "biology"
+  },
+  {
+   "file": "models/biology/natural-selection.qs",
+   "title": "Natural selection: the peppered moth",
+   "field": "biology"
+  },
+  {
+   "file": "models/penguins.qs",
+   "title": "Palmer penguins",
+   "field": "biology"
+  },
+  {
+   "file": "models/biology/logistic-growth.qs",
+   "title": "Population growth: exponential and logistic",
+   "field": "biology"
+  },
+  {
+   "file": "models/rabbits_foxes_sd.qs",
+   "title": "Rabbits and foxes",
+   "field": "biology"
+  },
+  {
+   "file": "models/biology/spruce-budworm.qs",
+   "title": "Spruce budworm: a sudden outbreak",
+   "field": "biology"
+  },
+  {
+   "file": "models/medicine/drug-dosing.qs",
+   "title": "Drug dosing: half-life and steady state",
+   "field": "medicine"
+  },
+  {
+   "file": "models/epidemic_sd.qs",
+   "title": "Epidemic with a behavioural response (system dynamics)",
+   "field": "medicine"
+  },
+  {
+   "file": "models/medicine/glucose-insulin.qs",
+   "title": "Glucose and insulin: the minimal model",
+   "field": "medicine"
+  },
+  {
+   "file": "models/medicine/health-markov.qs",
+   "title": "Health states over a lifetime: a Markov cohort",
+   "field": "medicine"
+  },
+  {
+   "file": "models/medicine/snow-cholera.qs",
+   "title": "John Snow's Grand Experiment: cholera and drinking water",
+   "field": "medicine"
+  },
+  {
+   "file": "models/medicine/screening-test.qs",
+   "title": "Screening test: why a positive result is often wrong",
+   "field": "medicine"
+  },
+  {
+   "file": "models/medicine/sir-epidemic.qs",
+   "title": "SIR epidemic: Kermack and McKendrick",
+   "field": "medicine"
+  },
+  {
+   "file": "models/medicine/vaccination.qs",
+   "title": "Vaccination and herd immunity",
+   "field": "medicine"
+  },
+  {
+   "file": "models/economics/cobweb-market.qs",
+   "title": "Cobweb market: price cycles in farming",
+   "field": "economics"
+  },
+  {
+   "file": "models/economics/goodwin-cycle.qs",
+   "title": "Goodwin's growth cycle: wages and employment",
+   "field": "economics"
+  },
+  {
+   "file": "models/economics/multiplier-accelerator.qs",
+   "title": "Multiplier and accelerator: Samuelson's business cycle",
+   "field": "economics"
+  },
+  {
+   "file": "models/rich_and_poor.qs",
+   "title": "Rich and poor in the Netherlands",
+   "field": "economics"
+  },
+  {
+   "file": "models/economics/solow-growth.qs",
+   "title": "Solow growth model: saving, capital and the steady state",
+   "field": "economics"
+  },
+  {
+   "file": "models/euro_and_irish_prices.qs",
+   "title": "The euro's dollar rate and Irish inflation",
+   "field": "economics"
+  },
+  {
+   "file": "models/labour_market.qs",
+   "title": "The labour market as a Markov chain",
+   "field": "economics"
+  },
+  {
+   "file": "models/unemployment_sdmx.qs",
+   "title": "Unemployment: Eurostat, OECD, ILO and CBS compared",
+   "field": "economics"
+  },
+  {
+   "file": "models/finance/binomial-option.qs",
+   "title": "Binomial tree: a share price and an option",
+   "field": "finance"
+  },
+  {
+   "file": "models/finance/compound-interest.qs",
+   "title": "Compound interest and inflation",
+   "field": "finance"
+  },
+  {
+   "file": "models/finance/mortgage.qs",
+   "title": "Mortgage: annuity or linear repayment",
+   "field": "finance"
+  },
+  {
+   "file": "models/finance/retirement-savings.qs",
+   "title": "Retirement savings under uncertain returns",
+   "field": "finance"
+  },
+  {
+   "file": "models/business/bass-diffusion.qs",
+   "title": "Bass diffusion: how a new product spreads",
+   "field": "business"
+  },
+  {
+   "file": "models/business/beer-game.qs",
+   "title": "Beer game: the bullwhip effect",
+   "field": "business"
+  },
+  {
+   "file": "models/business/customer-lifetime.qs",
+   "title": "Customer lifetime: a Markov chain of loyalty",
+   "field": "business"
+  },
+  {
+   "file": "models/business/newsvendor.qs",
+   "title": "Newsvendor: how much to order",
+   "field": "business"
+  },
+  {
+   "file": "models/business/product-mix.qs",
+   "title": "Product mix: linear programming",
+   "field": "business"
+  },
+  {
+   "file": "models/business/project-risk.qs",
+   "title": "Project risk: will we finish on time?",
+   "field": "business"
+  },
+  {
+   "file": "models/business/staff-rostering.qs",
+   "title": "Staff rostering: five days on, two off",
+   "field": "business"
+  },
+  {
+   "file": "models/business/transport-problem.qs",
+   "title": "Transportation problem: shipping at lowest cost",
+   "field": "business"
+  },
+  {
+   "file": "models/operations/call-centre.qs",
+   "title": "Call centre: how many agents?",
+   "field": "operations"
+  },
+  {
+   "file": "models/operations/inventory-policy.qs",
+   "title": "Inventory: reorder point and order-up-to level",
+   "field": "operations"
+  },
+  {
+   "file": "models/operations/machine-repair.qs",
+   "title": "Machine repair: how many mechanics?",
+   "field": "operations"
+  },
+  {
+   "file": "models/operations/pooled-queues.qs",
+   "title": "One queue or several: the pooling effect",
+   "field": "operations"
+  },
+  {
+   "file": "models/operations/production-line.qs",
+   "title": "Production line: the bottleneck",
+   "field": "operations"
+  },
+  {
+   "file": "models/supermarket_des.qs",
+   "title": "Supermarket checkout on Saturday",
+   "field": "operations"
+  },
+  {
+   "file": "models/clinic_des.qs",
+   "title": "Walk-in clinic, one day (discrete events)",
+   "field": "operations"
+  },
+  {
+   "file": "models/social/arms-race.qs",
+   "title": "Richardson's arms race",
+   "field": "social"
+  },
+  {
+   "file": "models/social/rumour-network.qs",
+   "title": "Rumours on a small-world network",
+   "field": "social"
+  },
+  {
+   "file": "models/social/schelling-segregation.qs",
+   "title": "Schelling's segregation model",
+   "field": "social"
+  },
+  {
+   "file": "models/social/voter-model.qs",
+   "title": "Voter model: how opinions take over",
+   "field": "social"
+  },
+  {
+   "file": "models/psychology/rasch-test.qs",
+   "title": "A school test with item response theory",
+   "field": "psychology"
+  },
+  {
+   "file": "models/psychology/ebbinghaus-forgetting.qs",
+   "title": "Ebbinghaus's forgetting curve (1885)",
+   "field": "psychology"
+  },
+  {
+   "file": "models/psychology/questionnaire-reliability.qs",
+   "title": "Questionnaire: is the scale reliable?",
+   "field": "psychology"
+  },
+  {
+   "file": "models/psychology/signal-detection.qs",
+   "title": "Signal detection: sensitivity and the criterion",
+   "field": "psychology"
+  },
+  {
+   "file": "models/psychology/spaced-repetition.qs",
+   "title": "Spaced repetition: when to review",
+   "field": "psychology"
+  },
+  {
+   "file": "models/psychology/student-flow.qs",
+   "title": "Student flow through secondary school",
+   "field": "psychology"
+  },
+  {
+   "file": "models/earth/daisyworld.qs",
+   "title": "Daisyworld: life that regulates its planet",
+   "field": "earth"
+  },
+  {
+   "file": "models/earth/energy-balance.qs",
+   "title": "Earth's energy balance and the greenhouse effect",
+   "field": "earth"
+  },
+  {
+   "file": "models/earth/global-temperature.qs",
+   "title": "Global temperature since 1880 (NASA GISTEMP)",
+   "field": "earth"
+  },
+  {
+   "file": "models/earth/lake-phosphorus.qs",
+   "title": "Lake eutrophication: a tipping point",
+   "field": "earth"
+  },
+  {
+   "file": "models/earth/hubbert-peak.qs",
+   "title": "Peak oil: Hubbert's curve",
+   "field": "earth"
+  },
+  {
+   "file": "models/earth/carbon-cycle.qs",
+   "title": "The carbon cycle: where do our emissions go?",
+   "field": "earth"
+  },
+  {
+   "file": "models/earth/mauna-loa-co2.qs",
+   "title": "The Keeling curve: CO₂ at Mauna Loa",
+   "field": "earth"
+  },
+  {
+   "file": "models/world3_sd.qs",
+   "title": "World3 on the generic stock-and-flow step",
+   "field": "earth"
+  },
+  {
+   "file": "models/world3.qs",
+   "title": "World3: the Limits to Growth model (1974), standard run",
+   "field": "earth"
+  },
+  {
+   "file": "models/demography/life-table.qs",
+   "title": "A life table from Gompertz's law of mortality",
+   "field": "demography"
+  },
+  {
+   "file": "models/demography/malthus.qs",
+   "title": "Malthus: population against food",
+   "field": "demography"
+  },
+  {
+   "file": "models/nordic_population.qs",
+   "title": "Norway and Sweden: population from two statistical offices",
+   "field": "demography"
+  },
+  {
+   "file": "models/demography/population-projection.qs",
+   "title": "Population projection: an ageing country",
+   "field": "demography"
+  },
+  {
+   "file": "models/demography/demographic-transition.qs",
+   "title": "The demographic transition",
+   "field": "demography"
+  },
+  {
+   "file": "models/datascience/breast-cancer-diagnosis.qs",
+   "title": "Breast cancer diagnosis from cell images",
+   "field": "datascience"
+  },
+  {
+   "file": "models/excel_in_out.qs",
+   "title": "Excel in, Excel out: income per province",
+   "field": "datascience"
+  },
+  {
+   "file": "models/datascience/iris-flowers.qs",
+   "title": "Fisher's iris flowers: clusters and components",
+   "field": "datascience"
+  },
+  {
+   "file": "models/datascience/wine-cultivars.qs",
+   "title": "Wines of three cultivars: training a classifier",
+   "field": "datascience"
+  },
+  {
+   "file": "models/showcase/chart-showcase.qs",
+   "title": "Chart showcase: every chart type",
+   "field": "showcase"
+  },
+  {
+   "file": "models/showcase/data-wrangling.qs",
+   "title": "Data steps: from a messy export to a tidy table",
+   "field": "showcase"
+  },
+  {
+   "file": "models/showcase/harmonisation.qs",
+   "title": "Harmonisation steps: make two sources comparable",
+   "field": "showcase"
+  },
+  {
+   "file": "models/showcase/machine-learning.qs",
+   "title": "Machine learning steps: predict who leaves, and why",
+   "field": "showcase"
+  },
+  {
+   "file": "models/showcase/networks-and-planning.qs",
+   "title": "Network, distance and planning steps: deliver from where, and how much?",
+   "field": "showcase"
+  },
+  {
+   "file": "models/showcase/psychometrics.qs",
+   "title": "Psychometric steps: from item answers to a fair score",
+   "field": "showcase"
+  },
+  {
+   "file": "models/showcase/simulation-steps.qs",
+   "title": "Simulation steps: what drives growth, and how sure are we?",
+   "field": "showcase"
+  },
+  {
+   "file": "models/showcase/statistics-steps.qs",
+   "title": "Statistics steps: describe, check, test and model",
+   "field": "showcase"
+  },
+  {
+   "file": "models/showcase/text-answers.qs",
+   "title": "Text steps: what do people write in an open question?",
+   "field": "showcase"
+  },
+  {
+   "file": "models/showcase/time-series-forecast.qs",
+   "title": "Time series steps: trend, season and an honest forecast",
+   "field": "showcase"
+  }
+ ]
+}

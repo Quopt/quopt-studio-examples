@@ -1,0 +1,47 @@
+# Licensing
+
+Copyright (C) 2026 Quopt IT Services B.V. (KvK 58401032), the Netherlands.
+
+This repository contains **Quopt Studio**, a browser workspace for building, running and explaining models and analyses: model files (`.qs`), pipelines of modules, data references, scenarios, notebooks and a local AI assistant.
+
+Quopt Studio is **dual licensed**. You may choose one of these two options.
+
+## Option 1: GNU Affero General Public License, version 3
+
+You may use, study, change and share this repository under the terms of the GNU Affero General Public License, version 3 (AGPL-3.0). The full text is in the [LICENSE](LICENSE) file.
+
+In short, and without replacing the licence text:
+- you may use Quopt Studio for any purpose, also commercially;
+- if you distribute Quopt Studio, or a modified version of it, you must make the complete source code available under the AGPL-3.0;
+- if you let users interact with a modified version of Quopt Studio **over a network** (for example as a web service or SaaS), you must offer those users the complete source code of your modified version under the AGPL-3.0;
+- Quopt Studio comes without any warranty.
+
+SPDX identifier: `AGPL-3.0-only`
+
+## Option 2: Commercial licence
+
+If the AGPL-3.0 does not fit your situation, a commercial licence from Quopt IT Services B.V. is available. Examples:
+- you want to combine Quopt Studio with proprietary software without publishing your source code;
+- you offer Quopt Studio as a service and do not want to share your modifications;
+- your organisation does not allow AGPL software;
+- you need warranties, support or indemnification.
+
+Contact: **sales@quopt.com**
+
+SPDX identifier: `LicenseRef-Quopt-Commercial`
+
+## Which files are covered
+
+Files that contain a header with `SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-Quopt-Commercial`, and all other files written by Quopt IT Services B.V., are covered by this dual licence. That includes the module definitions and the example model files in this repository.
+
+**Your own model files and data are yours.** A `.qs` file you make with Quopt Studio, and the data in it, are not covered by this licence just because Quopt Studio made or opened them.
+
+**Third-party data** keeps its own licence. It is not relicensed by Quopt. Each model names the source, attribution and licence of its data in its data entries (for example CBS, Eurostat and OECD tables under CC BY 4.0). `cbs_income_provinces_2023.xlsx` is CBS StatLine table 86161NED (CC BY 4.0, source: Statistics Netherlands), used by `excel_in_out.qs`. The software parts are listed in THIRD_PARTY_NOTICES.md of the app (github.com/Quopt/quopt-studio).
+
+## Contributions
+
+Contributions are welcome. To keep dual licensing possible, every contributor signs the [Contributor License Agreement](CLA.md). See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Trademarks
+
+This licence does not grant any rights to the names "Quopt" or "Quopt Studio", or to related logos, except as needed to describe the origin of the software.
