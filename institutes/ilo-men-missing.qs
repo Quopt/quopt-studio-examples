@@ -7,7 +7,7 @@
  "field": "institutes",
  "description": "Three questions to ILOSTAT about men: how many men in the prime of life neither work nor look for work, how that changed since 1990, and where young men are out of work and school more often than young women. On the world map, over time and per country.",
  "assistant": {
-  "main_result": "more_men.data"
+  "main_result": "more_young.data"
  },
  "data": {
   "prime": {
@@ -38,24 +38,27 @@
    }
   },
   "history": {
-   "title": "Labour force participation of men aged 25 to 54 since 1990, ILO modelled estimates",
+   "title": "Labour force participation at 25 to 54 by sex since 1990, ILO modelled estimates",
    "sdmx": {
     "provider": "ILO",
     "flow": "DF_EAP_2WAP_SEX_AGE_RT",
-    "key": "X01+USA+ITA+JPN+NLD+TUR+ZAF.A..SEX_M.AGE_AGGREGATE_Y25-54",
+    "key": "X01+USA+ITA+JPN+NLD+TUR+ZAF.A..SEX_F+SEX_M.AGE_AGGREGATE_Y25-54",
     "start": "1990",
-    "end": "2025"
+    "end": "2025",
+    "keep": [
+     "sex"
+    ]
    },
-   "source": "https://sdmx.ilo.org/rest/data/ILO,DF_EAP_2WAP_SEX_AGE_RT,1.0/X01+USA+ITA+JPN+NLD+TUR+ZAF.A..SEX_M.AGE_AGGREGATE_Y25-54?startPeriod=1990&endPeriod=2025#sdmx-csv",
+   "source": "https://sdmx.ilo.org/rest/data/ILO,DF_EAP_2WAP_SEX_AGE_RT,1.0/X01+USA+ITA+JPN+NLD+TUR+ZAF.A..SEX_F+SEX_M.AGE_AGGREGATE_Y25-54?startPeriod=1990&endPeriod=2025#sdmx-csv",
    "read_only": true,
    "licence": "CC BY 4.0",
    "attribution": "Source: ILOSTAT",
-   "description": "Share of men aged 25 to 54 in the labour force since 1990: the world and six countries.",
+   "description": "Share of the population aged 25 to 54 in the labour force since 1990, women and men: the world and six countries.",
    "definition": {
     "measure": "Labour force participation rate",
     "unit": "% of the population",
     "age": "25-54",
-    "sex": "men",
+    "sex": "women, men",
     "method": "ILO modelled estimates",
     "frequency": "annual",
     "coverage": "world"
@@ -1156,29 +1159,55 @@
     }
    },
    {
-    "id": "men_out",
-    "module": "data.compute",
-    "version": "1.0.0",
-    "title": "Men outside the labour force",
-    "inputs": {
-     "data": "named.data"
-    },
-    "params": {
-     "name": "men_out",
-     "expr": "round(100 - men, 1)"
-    }
-   },
-   {
     "id": "women_out",
     "module": "data.compute",
     "version": "1.0.0",
     "title": "Women outside the labour force",
     "inputs": {
-     "data": "men_out.data"
+     "data": "named.data"
     },
     "params": {
      "name": "women_out",
      "expr": "round(100 - women, 3)"
+    }
+   },
+   {
+    "id": "men_out",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Men outside the labour force",
+    "inputs": {
+     "data": "women_out.data"
+    },
+    "params": {
+     "name": "men_out",
+     "expr": "round(100 - men, 3)"
+    }
+   },
+   {
+    "id": "out",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "This example looks at men",
+    "inputs": {
+     "data": "men_out.data"
+    },
+    "params": {
+     "name": "out",
+     "expr": "men_out"
+    }
+   },
+   {
+    "id": "more",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Men minus women",
+    "inputs": {
+     "data": "out.data"
+    },
+    "params": {
+     "name": "more",
+     "expr": "round(2 * out - women_out - men_out, 3)"
     }
    },
    {
@@ -1187,11 +1216,11 @@
     "version": "1.0.0",
     "title": "Map of the world",
     "inputs": {
-     "data": "women_out.data"
+     "data": "more.data"
     },
     "params": {
      "region": "ref_area",
-     "value": "men_out",
+     "value": "out",
      "level": "country",
      "area": "world",
      "classes": "quantiles",
@@ -1205,10 +1234,10 @@
     "version": "1.0.0",
     "title": "Highest shares",
     "inputs": {
-     "data": "women_out.data"
+     "data": "more.data"
     },
     "params": {
-     "order_by": "men_out",
+     "order_by": "out",
      "n": 12,
      "largest": true
     }
@@ -1224,33 +1253,87 @@
     "params": {
      "x": "country",
      "primary": [
-      "men_out"
+      "out"
      ],
      "type": "bar",
      "title": "Men aged 25–54 who neither work nor look for work, %: the twelve highest, 2025"
     }
    },
    {
+    "id": "apart",
+    "module": "data.top_n",
+    "version": "1.0.0",
+    "title": "Women and men compared",
+    "inputs": {
+     "data": "more.data"
+    },
+    "params": {
+     "order_by": "more",
+     "n": 8,
+     "largest": true
+    }
+   },
+   {
+    "id": "c_apart",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Women and men compared",
+    "inputs": {
+     "data": "apart.data"
+    },
+    "params": {
+     "x": "country",
+     "primary": [
+      "women_out",
+      "men_out"
+     ],
+     "type": "column",
+     "title": "Women and men aged 25–54 outside the labour force, %: the eight countries where men come closest to women or pass them, 2025"
+    }
+   },
+   {
     "id": "history",
     "module": "io.sdmx_source",
     "version": "1.0.0",
-    "title": "Men since 1990",
+    "title": "Since 1990",
     "params": {
      "data": "history",
-     "value": "rate"
+     "value": "rate",
+     "keep": [
+      "sex"
+     ]
+    }
+   },
+   {
+    "id": "history_sex",
+    "module": "data.filter",
+    "version": "1.0.1",
+    "title": "Only men",
+    "inputs": {
+     "data": "history.data"
+    },
+    "params": {
+     "where": [
+      {
+       "column": "sex",
+       "op": "==",
+       "value": "SEX_M"
+      }
+     ],
+     "columns": []
     }
    },
    {
     "id": "history_out",
     "module": "data.compute",
     "version": "1.0.0",
-    "title": "Men outside the labour force",
+    "title": "Outside the labour force",
     "inputs": {
-     "data": "history.data"
+     "data": "history_sex.data"
     },
     "params": {
-     "name": "men_out",
-     "expr": "round(100 - rate, 1)"
+     "name": "out",
+     "expr": "round(100 - rate, 3)"
     }
    },
    {
@@ -1309,7 +1392,7 @@
       "year"
      ],
      "key": "country",
-     "values": "men_out",
+     "values": "out",
      "fn": "first"
     }
    },
@@ -1414,7 +1497,7 @@
     "version": "1.0.0",
     "title": "Both tables",
     "inputs": {
-     "left": "women_out.data",
+     "left": "more.data",
      "right": "neet_clear.data"
     },
     "params": {
@@ -1425,16 +1508,29 @@
     }
    },
    {
-    "id": "more_men",
+    "id": "young_out",
     "module": "data.compute",
     "version": "1.0.0",
-    "title": "Young men minus young women",
+    "title": "Young men out of work and school",
     "inputs": {
      "data": "both.data"
     },
     "params": {
-     "name": "more_men",
-     "expr": "round(neet_men - neet_women, 1)"
+     "name": "young_out",
+     "expr": "neet_men"
+    }
+   },
+   {
+    "id": "more_young",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Young men minus young women",
+    "inputs": {
+     "data": "young_out.data"
+    },
+    "params": {
+     "name": "more_young",
+     "expr": "round(2 * young_out - neet_women - neet_men, 3)"
     }
    },
    {
@@ -1443,10 +1539,10 @@
     "version": "1.0.0",
     "title": "More young men than women",
     "inputs": {
-     "data": "more_men.data"
+     "data": "more_young.data"
     },
     "params": {
-     "order_by": "more_men",
+     "order_by": "more_young",
      "n": 12,
      "largest": true
     }
@@ -1462,10 +1558,10 @@
     "params": {
      "x": "country",
      "primary": [
-      "more_men"
+      "more_young"
      ],
      "type": "bar",
-     "title": "Young men out of work and school more often than young women, difference in points, 2025"
+     "title": "Young men out of work and school more often than young women, difference in points: the twelve largest, 2025"
     }
    },
    {
@@ -1474,12 +1570,12 @@
     "version": "1.0.0",
     "title": "Does it start young?",
     "inputs": {
-     "data": "more_men.data"
+     "data": "more_young.data"
     },
     "params": {
-     "x": "neet_men",
+     "x": "young_out",
      "primary": [
-      "men_out"
+      "out"
      ],
      "type": "scatter",
      "title": "Young men out of work and school (%, across) and men aged 25–54 outside the labour force (%, up), 2025"
@@ -1491,12 +1587,12 @@
     "version": "1.0.0",
     "title": "How strong is the relation?",
     "inputs": {
-     "data": "more_men.data"
+     "data": "more_young.data"
     },
     "params": {
-     "dependent": "men_out",
+     "dependent": "out",
      "predictors": [
-      "neet_men"
+      "young_out"
      ]
     }
    },
@@ -1523,13 +1619,18 @@
        "caption": "Men aged 25–54 who neither work nor look for work, %: the twelve highest, 2025"
       },
       {
+       "step": "c_apart",
+       "width": 1,
+       "caption": "Women and men aged 25–54 outside the labour force, %: the eight countries where men come closest to women or pass them, 2025"
+      },
+      {
        "step": "c_young",
        "width": 1,
-       "caption": "Young men out of work and school more often than young women, difference in points, 2025"
+       "caption": "Young men out of work and school more often than young women, difference in points: the twelve largest, 2025"
       },
       {
        "step": "c_scatter",
-       "width": 2,
+       "width": 1,
        "caption": "Young men out of work and school (%, across) and men aged 25–54 outside the labour force (%, up), 2025"
       }
      ],
@@ -1541,8 +1642,8 @@
  },
  "analyses": [],
  "provenance": {
-  "notes": "This example looks at people aged 25 to 54 on purpose. School is over and retirement has not begun, so nearly every man works or looks for work, and that makes the exceptions stand out. Worldwide 4.6% of these men were outside the labour force in 1990 and 7.7% in 2025. Among women it is 35.2%, so women are missing far more often; the companion example, ILO: where are women missing from the labour market?, is about them. But among men the share grew in about two thirds of the countries: in the United States from 6.6% to 10.6%, in Italy from 6.0% to 10.5%, in South Africa from 10.5% to 18.3%. In Japan and the Netherlands it rose less, to 4.7% and 7.1%.\n\nThe unemployed are not in these figures: they look for work, so they are part of the labour force. The table does not tell why the others do not look. They may be ill or disabled, studying or caring for someone, or they may have given up after a long search. For the United States, Alan Krueger showed that poor health and pain play a large part.\n\nAmong the young, women are more often without work and school in most countries. In 38 of the 175 countries it is the other way round, among them Barbados, Lithuania, Austria, South Korea, Switzerland and France. Where many young men are without work and school, more men aged 25 to 54 are outside the labour force too. That is a relation between countries, not proof that the one causes the other.\n\nThe figures are the ILO's modelled estimates: where a country has no recent survey, a model fills the gap. Take care with the extremes. São Tomé and Príncipe stands at 68.5%, far from every other country, and was already near 58% in 1990: look at the source behind such a figure before you quote it.\n\nReferences: ILOSTAT, Labour force participation rate by sex and age, ILO modelled estimates (EAP_2WAP_SEX_AGE_RT); ILOSTAT, Share of youth not in employment, education or training by sex, ILO modelled estimates (EIP_2EET_SEX_RT); ILOSTAT (2019). Men are dropping out of the workforce – here's where the numbers are highest. https://ilostat.ilo.org/blog/men-are-dropping-out-of-the-workforce-heres-where-the-numbers-are-highest/; Krueger, A. B. (2017). Where have all the workers gone? An inquiry into the decline of the U.S. labor force participation rate. Brookings Papers on Economic Activity, 2017(2), 1–87. https://doi.org/10.1353/eca.2017.0012\n\nData: Read live from ILOSTAT when the model runs; nothing is stored in the model file. Tables, codes and licences checked on 2026-12-22. Both tables: CC BY 4.0, source ILOSTAT. Map: Natural Earth (public domain).",
-  "theory": "This example looks at people aged 25 to 54 on purpose. School is over and retirement has not begun, so nearly every man works or looks for work, and that makes the exceptions stand out. Worldwide 4.6% of these men were outside the labour force in 1990 and 7.7% in 2025. Among women it is 35.2%, so women are missing far more often; the companion example, ILO: where are women missing from the labour market?, is about them. But among men the share grew in about two thirds of the countries: in the United States from 6.6% to 10.6%, in Italy from 6.0% to 10.5%, in South Africa from 10.5% to 18.3%. In Japan and the Netherlands it rose less, to 4.7% and 7.1%.\n\nThe unemployed are not in these figures: they look for work, so they are part of the labour force. The table does not tell why the others do not look. They may be ill or disabled, studying or caring for someone, or they may have given up after a long search. For the United States, Alan Krueger showed that poor health and pain play a large part.\n\nAmong the young, women are more often without work and school in most countries. In 38 of the 175 countries it is the other way round, among them Barbados, Lithuania, Austria, South Korea, Switzerland and France. Where many young men are without work and school, more men aged 25 to 54 are outside the labour force too. That is a relation between countries, not proof that the one causes the other.\n\nThe figures are the ILO's modelled estimates: where a country has no recent survey, a model fills the gap. Take care with the extremes. São Tomé and Príncipe stands at 68.5%, far from every other country, and was already near 58% in 1990: look at the source behind such a figure before you quote it.",
+  "notes": "This example looks at people aged 25 to 54 on purpose. School is over and retirement has not begun, so nearly every man works or looks for work, and that makes the exceptions stand out. Worldwide 4.6% of these men were outside the labour force in 1990 and 7.7% in 2025. Among women it is 35.2%, so women are missing far more often; the companion example, ILO: where are women missing from the labour market?, asks the same questions about them, with the same steps. But among men the share grew in about two thirds of the countries: in the United States from 6.6% to 10.6%, in Italy from 6.0% to 10.5%, in South Africa from 10.5% to 18.3%. In Japan and the Netherlands it rose less, to 4.7% and 7.1%.\n\nThe unemployed are not in these figures: they look for work, so they are part of the labour force. The table does not tell why the others do not look. They may be ill or disabled, studying or caring for someone, or they may have given up after a long search. For the United States, Alan Krueger showed that poor health and pain play a large part.\n\nAmong the young, women are more often without work and school in most countries. In 38 of the 175 countries it is the other way round, among them Barbados, Lithuania, Austria, South Korea, Switzerland and France. Where many young men are without work and school, more men aged 25 to 54 are outside the labour force too. That is a relation between countries, not proof that the one causes the other.\n\nThe figures are the ILO's modelled estimates: where a country has no recent survey, a model fills the gap from comparable countries. They are fit to compare, less so to judge a single country in a single year. Take care with the extremes. São Tomé and Príncipe stands at 68.5%, far from every other country, and was already near 58% in 1990: look at the source behind such a figure before you quote it.\n\nReferences: ILOSTAT, Labour force participation rate by sex and age, ILO modelled estimates (EAP_2WAP_SEX_AGE_RT); ILOSTAT, Share of youth not in employment, education or training by sex, ILO modelled estimates (EIP_2EET_SEX_RT); ILOSTAT (2019). Men are dropping out of the workforce – here's where the numbers are highest. https://ilostat.ilo.org/blog/men-are-dropping-out-of-the-workforce-heres-where-the-numbers-are-highest/; Krueger, A. B. (2017). Where have all the workers gone? An inquiry into the decline of the U.S. labor force participation rate. Brookings Papers on Economic Activity, 2017(2), 1–87. https://doi.org/10.1353/eca.2017.0012\n\nData: Read live from ILOSTAT when the model runs; nothing is stored in the model file. Tables, codes and licences checked on 2026-12-22. The three tables: CC BY 4.0, source ILOSTAT. Map: Natural Earth (public domain).",
+  "theory": "This example looks at people aged 25 to 54 on purpose. School is over and retirement has not begun, so nearly every man works or looks for work, and that makes the exceptions stand out. Worldwide 4.6% of these men were outside the labour force in 1990 and 7.7% in 2025. Among women it is 35.2%, so women are missing far more often; the companion example, ILO: where are women missing from the labour market?, asks the same questions about them, with the same steps. But among men the share grew in about two thirds of the countries: in the United States from 6.6% to 10.6%, in Italy from 6.0% to 10.5%, in South Africa from 10.5% to 18.3%. In Japan and the Netherlands it rose less, to 4.7% and 7.1%.\n\nThe unemployed are not in these figures: they look for work, so they are part of the labour force. The table does not tell why the others do not look. They may be ill or disabled, studying or caring for someone, or they may have given up after a long search. For the United States, Alan Krueger showed that poor health and pain play a large part.\n\nAmong the young, women are more often without work and school in most countries. In 38 of the 175 countries it is the other way round, among them Barbados, Lithuania, Austria, South Korea, Switzerland and France. Where many young men are without work and school, more men aged 25 to 54 are outside the labour force too. That is a relation between countries, not proof that the one causes the other.\n\nThe figures are the ILO's modelled estimates: where a country has no recent survey, a model fills the gap from comparable countries. They are fit to compare, less so to judge a single country in a single year. Take care with the extremes. São Tomé and Príncipe stands at 68.5%, far from every other country, and was already near 58% in 1990: look at the source behind such a figure before you quote it.",
   "references": [
    "ILOSTAT, Labour force participation rate by sex and age, ILO modelled estimates (EAP_2WAP_SEX_AGE_RT)",
    "ILOSTAT, Share of youth not in employment, education or training by sex, ILO modelled estimates (EIP_2EET_SEX_RT)",
@@ -1551,10 +1652,10 @@
   ],
   "exercises": [
    "Leave out São Tomé and Príncipe with a filter before the regression: how much does the relation change, and why?",
-   "Map women_out instead of men_out: which regions stand out for both women and men?",
+   "Map women_out instead of out: which regions stand out for both women and men?",
    "The line of the world jumps in 2020. What happened, and in which countries did men come back?"
   ],
-  "data": "Read live from ILOSTAT when the model runs; nothing is stored in the model file. Tables, codes and licences checked on 2026-12-22. Both tables: CC BY 4.0, source ILOSTAT. Map: Natural Earth (public domain)."
+  "data": "Read live from ILOSTAT when the model runs; nothing is stored in the model file. Tables, codes and licences checked on 2026-12-22. The three tables: CC BY 4.0, source ILOSTAT. Map: Natural Earth (public domain)."
  },
  "notebook": {
   "cells": [],
@@ -1572,7 +1673,7 @@
     },
     {
      "title": "The theory",
-     "text": "This example looks at people aged 25 to 54 on purpose. School is over and retirement has not begun, so nearly every man works or looks for work, and that makes the exceptions stand out. Worldwide 4.6% of these men were outside the labour force in 1990 and 7.7% in 2025. Among women it is 35.2%, so women are missing far more often; the companion example, ILO: where are women missing from the labour market?, is about them. But among men the share grew in about two thirds of the countries: in the United States from 6.6% to 10.6%, in Italy from 6.0% to 10.5%, in South Africa from 10.5% to 18.3%. In Japan and the Netherlands it rose less, to 4.7% and 7.1%.",
+     "text": "This example looks at people aged 25 to 54 on purpose. School is over and retirement has not begun, so nearly every man works or looks for work, and that makes the exceptions stand out. Worldwide 4.6% of these men were outside the labour force in 1990 and 7.7% in 2025. Among women it is 35.2%, so women are missing far more often; the companion example, ILO: where are women missing from the labour market?, asks the same questions about them, with the same steps. But among men the share grew in about two thirds of the countries: in the United States from 6.6% to 10.6%, in Italy from 6.0% to 10.5%, in South Africa from 10.5% to 18.3%. In Japan and the Netherlands it rose less, to 4.7% and 7.1%.",
      "action": "goto",
      "goto": "#pipeline"
     },
@@ -1599,7 +1700,7 @@
     },
     {
      "title": "Your turn",
-     "text": "Try these:\n\n1. Leave out São Tomé and Príncipe with a filter before the regression: how much does the relation change, and why?\n2. Map women_out instead of men_out: which regions stand out for both women and men?\n3. The line of the world jumps in 2020. What happened, and in which countries did men come back?"
+     "text": "Try these:\n\n1. Leave out São Tomé and Príncipe with a filter before the regression: how much does the relation change, and why?\n2. Map women_out instead of out: which regions stand out for both women and men?\n3. The line of the world jumps in 2020. What happened, and in which countries did men come back?"
     }
    ]
   }
