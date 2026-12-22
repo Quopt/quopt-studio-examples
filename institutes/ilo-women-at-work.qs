@@ -17,7 +17,10 @@
     "flow": "DF_EAP_2WAP_SEX_AGE_RT",
     "key": ".A..SEX_F+SEX_M.AGE_YTHADULT_YGE15",
     "start": "2025",
-    "end": "2025"
+    "end": "2025",
+    "keep": [
+     "sex"
+    ]
    },
    "source": "https://sdmx.ilo.org/rest/data/ILO,DF_EAP_2WAP_SEX_AGE_RT,1.0/.A..SEX_F+SEX_M.AGE_YTHADULT_YGE15?startPeriod=2025&endPeriod=2025#sdmx-csv",
    "read_only": true,
@@ -41,7 +44,10 @@
     "flow": "DF_EIP_2EET_SEX_RT",
     "key": ".A..SEX_F+SEX_M",
     "start": "2025",
-    "end": "2025"
+    "end": "2025",
+    "keep": [
+     "sex"
+    ]
    },
    "source": "https://sdmx.ilo.org/rest/data/ILO,DF_EIP_2EET_SEX_RT,1.0/.A..SEX_F+SEX_M?startPeriod=2025&endPeriod=2025#sdmx-csv",
    "read_only": true,

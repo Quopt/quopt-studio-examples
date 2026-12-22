@@ -16,7 +16,10 @@
     "provider": "ABS",
     "flow": "ERP_COB",
     "key": "TOT.3.TOT+1101+7103+2102+6101+1201+5204+5105+9225+7105+7107+5203+3104+7106.AUS.A",
-    "start": "1996"
+    "start": "1996",
+    "keep": [
+     "country_birth"
+    ]
    },
    "source": "https://data.api.abs.gov.au/rest/data/ABS,ERP_COB/TOT.3.TOT+1101+7103+2102+6101+1201+5204+5105+9225+7105+7107+5203+3104+7106.AUS.A?startPeriod=1996#sdmx-csv",
    "read_only": true,
@@ -38,7 +41,10 @@
     "provider": "ABS",
     "flow": "NOM_CY",
     "key": "1+2+3.TOT.3.AUS.A",
-    "start": "2004"
+    "start": "2004",
+    "keep": [
+     "measure"
+    ]
    },
    "source": "https://data.api.abs.gov.au/rest/data/ABS,NOM_CY/1+2+3.TOT.3.AUS.A?startPeriod=2004#sdmx-csv",
    "read_only": true,

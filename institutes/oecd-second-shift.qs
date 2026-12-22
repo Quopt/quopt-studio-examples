@@ -12,11 +12,6 @@
  "data": {
   "time": {
    "title": "Paid work, unpaid work and leisure by sex, OECD (time use)",
-   "sdmx": {
-    "provider": "OECD",
-    "flow": "OECD.WISE.INE,DSD_TIME_USE@DF_TIME_USE,1.0",
-    "key": ".PAW+UPW+LEI.F+M"
-   },
    "source": "https://sdmx.oecd.org/public/rest/data/OECD.WISE.INE,DSD_TIME_USE@DF_TIME_USE,1.0/.PAW+UPW+LEI.F+M#sdmx-csv",
    "read_only": true,
    "licence": "CC BY 4.0",

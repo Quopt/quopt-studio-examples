@@ -16,7 +16,10 @@
     "provider": "ESTAT",
     "flow": "yth_demo_030",
     "key": "A.AVG.T+F+M.",
-    "start": "2005"
+    "start": "2005",
+    "keep": [
+     "sex"
+    ]
    },
    "source": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/yth_demo_030/A.AVG.T+F+M.?format=SDMX-CSV&startPeriod=2005#sdmx-csv",
    "read_only": true,
