@@ -667,6 +667,11 @@
    "field": "institutes"
   },
   {
+   "file": "models/institutes/ilo-men-missing.qs",
+   "title": "ILO: where are men missing from the labour market?",
+   "field": "institutes"
+  },
+  {
    "file": "models/institutes/ilo-women-at-work.qs",
    "title": "ILO: where are women missing from the labour market?",
    "field": "institutes"
