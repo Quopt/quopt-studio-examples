@@ -64,6 +64,10 @@
   {
    "id": "showcase",
    "title": "Showcase: chart types and step families"
+  },
+  {
+   "id": "institutes",
+   "title": "Showcase: statistical institutes and their data"
   }
  ],
  "models": [
@@ -636,6 +640,66 @@
    "file": "models/showcase/time-series-forecast.qs",
    "title": "Time series steps: trend, season and an honest forecast",
    "field": "showcase"
+  },
+  {
+   "file": "models/institutes/abs-born-overseas.qs",
+   "title": "Australia: a nation of newcomers",
+   "field": "institutes"
+  },
+  {
+   "file": "models/institutes/cbs-home-in-incomes.qs",
+   "title": "CBS: how many years of income does a home cost?",
+   "field": "institutes"
+  },
+  {
+   "file": "models/institutes/dst-denmark-since-1901.qs",
+   "title": "Denmark since 1901: a century of family life",
+   "field": "institutes"
+  },
+  {
+   "file": "models/institutes/ecb-price-of-money.qs",
+   "title": "ECB: what does the interest rate do to a home buyer?",
+   "field": "institutes"
+  },
+  {
+   "file": "models/institutes/eurostat-leaving-home.qs",
+   "title": "Eurostat: when do young Europeans leave home?",
+   "field": "institutes"
+  },
+  {
+   "file": "models/institutes/ilo-women-at-work.qs",
+   "title": "ILO: where are women missing from the labour market?",
+   "field": "institutes"
+  },
+  {
+   "file": "models/institutes/cso-ireland-famine.qs",
+   "title": "Ireland: the country that lost half its people",
+   "field": "institutes"
+  },
+  {
+   "file": "models/institutes/ssb-norway-electric.qs",
+   "title": "Norway: how fast can a country go electric?",
+   "field": "institutes"
+  },
+  {
+   "file": "models/institutes/oecd-second-shift.qs",
+   "title": "OECD: who does the second shift?",
+   "field": "institutes"
+  },
+  {
+   "file": "models/institutes/owid-fewer-children-die.qs",
+   "title": "Our World in Data: fewer children die, and fewer are born",
+   "field": "institutes"
+  },
+  {
+   "file": "models/institutes/scb-sweden-women-ahead.qs",
+   "title": "Sweden: when women overtook men at university",
+   "field": "institutes"
+  },
+  {
+   "file": "models/institutes/worldbank-wealth-health.qs",
+   "title": "World Bank: can money buy years of life?",
+   "field": "institutes"
   }
  ]
 }
