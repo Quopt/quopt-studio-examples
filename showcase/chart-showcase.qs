@@ -2125,7 +2125,8 @@
       "west"
      ],
      "type": "line",
-     "title": "line: one small chart per column"
+     "title": "line: one small chart per column",
+     "chart_size": "medium"
     }
    },
    {
@@ -2148,7 +2149,8 @@
      "y2": [
       "visitors"
      ],
-     "title": "lines: all regions in one chart, visitors on a second axis (y2)"
+     "title": "lines: all regions in one chart, visitors on a second axis (y2)",
+     "chart_size": "medium"
     }
    },
    {
@@ -2165,7 +2167,8 @@
       "north"
      ],
      "type": "area",
-     "title": "area: the amount under the line"
+     "title": "area: the amount under the line",
+     "chart_size": "medium"
     }
    },
    {
@@ -2184,7 +2187,8 @@
       "west"
      ],
      "type": "stacked_area",
-     "title": "stacked_area: the regions add up to the total"
+     "title": "stacked_area: the regions add up to the total",
+     "chart_size": "medium"
     }
    },
    {
@@ -2210,7 +2214,8 @@
       "stock"
      ],
      "type": "step",
-     "title": "step: a level that jumps (a delivery comes in)"
+     "title": "step: a level that jumps (a delivery comes in)",
+     "chart_size": "medium"
     }
    },
    {
@@ -2238,7 +2243,8 @@
       "west"
      ],
      "type": "column",
-     "title": "column: upright bars side by side"
+     "title": "column: upright bars side by side",
+     "chart_size": "medium"
     }
    },
    {
@@ -2257,7 +2263,8 @@
       "west"
      ],
      "type": "bar",
-     "title": "bar: lying bars, easy to read with long labels"
+     "title": "bar: lying bars, easy to read with long labels",
+     "chart_size": "medium"
     }
    },
    {
@@ -2276,7 +2283,8 @@
       "west"
      ],
      "type": "stacked_bar",
-     "title": "stacked_bar: parts of each quarter's total"
+     "title": "stacked_bar: parts of each quarter's total",
+     "chart_size": "medium"
     }
    },
    {
@@ -2302,7 +2310,8 @@
      "y2": [
       "margin_pct"
      ],
-     "title": "combo: sales as bars, the margin as a line on a second axis"
+     "title": "combo: sales as bars, the margin as a line on a second axis",
+     "chart_size": "medium"
     }
    },
    {
@@ -2330,7 +2339,8 @@
      "type": "floating_bar",
      "low": "low",
      "high": "high",
-     "title": "floating_bar: from the lowest to the highest value"
+     "title": "floating_bar: from the lowest to the highest value",
+     "chart_size": "medium"
     }
    },
    {
@@ -2358,7 +2368,8 @@
      "type": "band",
      "low": "low",
      "high": "high",
-     "title": "band: the mean with the range from low to high"
+     "title": "band: the mean with the range from low to high",
+     "chart_size": "medium"
     }
    },
    {
@@ -2384,7 +2395,8 @@
       "life_expectancy"
      ],
      "type": "scatter",
-     "title": "scatter: income against life expectancy"
+     "title": "scatter: income against life expectancy",
+     "chart_size": "medium"
     }
    },
    {
@@ -2402,7 +2414,8 @@
      ],
      "type": "bubble",
      "size": "population",
-     "title": "bubble: the same, with the population as the size of each dot"
+     "title": "bubble: the same, with the population as the size of each dot",
+     "chart_size": "medium"
     }
    },
    {
@@ -2440,7 +2453,8 @@
       "fertility"
      ],
      "type": "heatmap",
-     "title": "heatmap: the correlation matrix in colour"
+     "title": "heatmap: the correlation matrix in colour",
+     "chart_size": "medium"
     }
    },
    {
@@ -2467,7 +2481,8 @@
       "team_b"
      ],
      "type": "radar",
-     "title": "radar: a profile on several axes"
+     "title": "radar: a profile on several axes",
+     "chart_size": "medium"
     }
    },
    {
@@ -2493,7 +2508,8 @@
       "share"
      ],
      "type": "pie",
-     "title": "pie: parts of a whole"
+     "title": "pie: parts of a whole",
+     "chart_size": "medium"
     }
    },
    {
@@ -2510,7 +2526,8 @@
       "share"
      ],
      "type": "doughnut",
-     "title": "doughnut: parts of a whole with room for the total"
+     "title": "doughnut: parts of a whole with room for the total",
+     "chart_size": "medium"
     }
    },
    {
@@ -2527,7 +2544,8 @@
       "share"
      ],
      "type": "polar",
-     "title": "polar: parts as slices of equal angle, the value as the radius"
+     "title": "polar: parts as slices of equal angle, the value as the radius",
+     "chart_size": "medium"
     }
    },
    {
@@ -2554,7 +2572,8 @@
       "women"
      ],
      "type": "pyramid",
-     "title": "pyramid: men and women back to back"
+     "title": "pyramid: men and women back to back",
+     "chart_size": "medium"
     }
    },
    {
@@ -2581,7 +2600,8 @@
      ],
      "type": "waterfall",
      "total": true,
-     "title": "waterfall: how the steps add up to the result"
+     "title": "waterfall: how the steps add up to the result",
+     "chart_size": "medium"
     }
    },
    {
@@ -2668,7 +2688,8 @@
       "balance_p50"
      ],
      "type": "band",
-     "title": "band from a Monte Carlo run: the median with the 5–95 % range"
+     "title": "band from a Monte Carlo run: the median with the 5–95 % range",
+     "chart_size": "medium"
     }
    },
    {
@@ -2713,7 +2734,8 @@
      "area": "europe",
      "classes": "natural_breaks",
      "n_classes": 6,
-     "title": "map, Europe: share of renewable energy in energy use, 2023 (%)"
+     "title": "map, Europe: share of renewable energy in energy use, 2023 (%)",
+     "chart_size": "medium"
     }
    },
    {
@@ -2740,7 +2762,8 @@
      "area": "world",
      "classes": "quantiles",
      "n_classes": 7,
-     "title": "map, world: life expectancy at birth, 2022 (years)"
+     "title": "map, world: life expectancy at birth, 2022 (years)",
+     "chart_size": "medium"
     }
    }
   ]
