@@ -11599,54 +11599,24 @@
   "data": "Stored in the model file, retrieved on 2026-12-24; not read live. All tables: CC BY 4.0, source CBS. The table of extra migrants is derived; its description says how."
  },
  "notebook": {
-  "cells": [
-   {
-    "n": 1,
-    "kind": "text",
-    "at": "",
-    "title": "The story",
-    "text": "Think of the Netherlands as a village of one hundred people, with a baker, a bus driver and a nurse. In 2027, 55 of them have paid work. In 2050 it is 51, while the number of people aged 75 and older goes from 10 to 15. Everyone still wants bread, a bus and care. Without other choices 5.5% more hours of work are needed in 2050 to stay at the level of 2027. One hour longer a week brings that down to 2.4%, closing half the gap in paid work to 3.1%, and a little of everything to 2.0%. With 10,000 more migrants a year it is 5.1%, with 10,000 fewer 6.0%. Press Run model to see it. This is a calculation example with CBS figures, not a forecast and not policy advice."
-   }
-  ],
+  "cells": [],
   "tour": {
    "title": "CBS: who does the work in 2050?: a short tour",
    "steps": [
     {
      "title": "A village of one hundred people",
-     "text": "Think of the Netherlands as a village of one hundred people. There is a baker, a bus driver and a nurse. In 2027, 55 of the hundred have paid work. Together they do the work for everyone: also for the children, the sick and the old."
+     "text": "The notebook of this model reads as a story. The figures in it come from the calculation, not from a typed text.",
+     "action": "goto",
+     "goto": "#output"
     },
     {
      "title": "Run it",
-     "text": "Press Run. All figures are stored in the model, so it works without a connection to the CBS.",
+     "text": "Run the model: the figures and charts of the story appear. All data are stored in the model, so it works without a connection to the CBS.",
      "action": "run"
     },
     {
-     "title": "The village gets older",
-     "text": "In 2050, 15 of the hundred people are 75 or older; in 2027 it was 10. The number with paid work goes from 55 to 51. See the chart In a village of 100 people in the notebook.",
-     "action": "goto",
-     "goto": "#output"
-    },
-    {
-     "title": "Less work per person",
-     "text": "Divide all hours of paid work by all inhabitants. In 2027 that is 17.5 hours a week, in 2050 16.6. To keep the bread, the bus and the care of 2027, 5.5% more hours are needed.",
-     "action": "goto",
-     "goto": "#output"
-    },
-    {
-     "title": "What if we choose differently?",
-     "text": "Extra hours still needed in 2050 if nothing changes: 5.5%.\n\nIf everyone works one hour longer: 2.4%. If half the gap in paid work closes: 3.1%. With a little of everything: 2.0%.\n\nWith 10,000 more migrants a year: 5.1%. With 10,000 fewer: 6.0%.\n\nThe charts compare the base with the first three; the table below them has all five.",
-     "action": "goto",
-     "goto": "#output"
-    },
-    {
      "title": "How is this calculated?",
-     "text": "People × the part with paid work × hours a week, per sex, age and country of birth, added up and divided by all inhabitants. Every step of the pipeline does one part of it.",
-     "action": "goto",
-     "goto": "#pipeline"
-    },
-    {
-     "title": "All on one page",
-     "text": "Open the last step of the pipeline, All on one page: the charts together, for the base.",
+     "text": "People × the part with paid work × hours a week, per sex, age and country of birth, added up and divided by all inhabitants. Every step of the pipeline does one part of it. The pipeline is left out for a reader; choose Full view at the top to see it in the menu.",
      "action": "goto",
      "goto": "#pipeline"
     },
@@ -11659,6 +11629,60 @@
      "text": "Try these:\n\n1. Open the table Your choices on the Data page and look at a scenario. Which single choice comes closest to 0% extra work needed in 2050?\n2. How many hours longer must everyone work to need nothing extra in 2050? Make a variant and try.\n3. Which age group grows most between 2027 and 2050, and what does that mean for the baker, the bus driver and the nurse?"
     }
    ]
-  }
+  },
+  "view": {
+   "open": true,
+   "hide": [
+    "pipeline",
+    "run"
+   ]
+  },
+  "story": [
+   {
+    "type": "text",
+    "text": "# Who does the work in 2050?\n\nSomeone has to bake the bread, drive the bus and dress the wound. Think of the Netherlands as a village of one hundred people. In 2027, {{village.with_paid_work | year = 2027 | decimals 0}} of them have paid work. In 2050 it is {{village.with_paid_work | year = 2050 | decimals 0}}, while the number of people aged 75 and older goes from {{village.aged_75_and_older | year = 2027 | decimals 0}} to {{village.aged_75_and_older | year = 2050 | decimals 0}}."
+   },
+   {
+    "type": "chart",
+    "step": "c_village"
+   },
+   {
+    "type": "text",
+    "text": "## Less work for each of us\n\nEveryone in the village uses the work of others. So divide all hours of paid work by all inhabitants. In 2027 that is {{result.hours_per_inhabitant | year = 2027 | decimals 1}} hours a week, in 2050 {{result.hours_per_inhabitant | year = 2050 | decimals 1}}. To have as much work done for each inhabitant as in 2027, **{{result.extra_work_needed_pct | year = 2050 | decimals 1 | unit %}} more hours** are needed in 2050."
+   },
+   {
+    "type": "chart",
+    "step": "c_hours"
+   },
+   {
+    "type": "text",
+    "text": "## What if we choose differently?\n\nWithout other choices, {{result.extra_work_needed_pct | year = 2050 | decimals 1 | unit %}} extra work is needed in 2050. This is what is still needed with one other choice:\n\n- everyone who works, works one hour a week longer: {{result.extra_work_needed_pct | year = 2050 | scenario one_hour_longer | decimals 1 | unit %}}\n- half the gap in paid work closes for people born abroad: {{result.extra_work_needed_pct | year = 2050 | scenario half_the_gap_closed | decimals 1 | unit %}}\n- a little of everything: {{result.extra_work_needed_pct | year = 2050 | scenario a_little_of_everything | decimals 1 | unit %}}\n- 10,000 more migrants a year: {{result.extra_work_needed_pct | year = 2050 | scenario more_migrants | decimals 1 | unit %}}\n- 10,000 fewer migrants a year: {{result.extra_work_needed_pct | year = 2050 | scenario fewer_migrants | decimals 1 | unit %}}\n\nOne knob is rarely enough."
+   },
+   {
+    "type": "chart",
+    "step": "c_needed",
+    "scenarios": true
+   },
+   {
+    "type": "text",
+    "text": "## The village gets older\n\nThe group of 75 and older grows most. Below is the population of 2050, men and women by age."
+   },
+   {
+    "type": "chart",
+    "step": "c_pyramid"
+   },
+   {
+    "type": "text",
+    "text": "## Who has paid work now\n\nNot everyone of the same age has paid work equally often. It differs with the country of birth, mostly after the age of 25."
+   },
+   {
+    "type": "chart",
+    "step": "c_work"
+   },
+   {
+    "type": "text",
+    "text": "## The best mix is a choice, not a sum\n\nThe calculation shows what a choice does to the hours of work. It does not say what is a good life, a fair share or a reasonable working week. That is for people to decide.\n\n## About the figures\n\nThe number of people comes from the population forecast of the CBS; who works, and how long, are figures of 2025 that stay the same unless you choose otherwise. The figures were retrieved on 2026-12-24 and are stored in this model. A choice starts at nothing in 2027 and grows in a straight line to its full size in 2050. The demand for work can change too, for example because older people need more care or machines take over work; that is left out. This is a calculation example with CBS figures. It is not a forecast, not policy advice and not a publication of the CBS."
+   }
+  ]
  }
 }
