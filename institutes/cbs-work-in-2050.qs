@@ -62,7 +62,7 @@
   },
   "population": {
    "title": "People aged 15 to 75 by sex, age and country of birth, 2027-2050, CBS (86474NED)",
-   "description": "Forecast on 1 January, in thousands. Europe is without the Netherlands. Single ages added up to groups; 15-25 is 15 up to and including 24. Retrieved from the CBS on 2026-12-24 and stored in this model.",
+   "description": "Forecast on 1 January, in thousands. Europe is without the Netherlands. Single ages added up to groups; 15-25 is 15 up to and including 24. Stored in this model.",
    "attribution": "Source: CBS",
    "licence": "CC BY 4.0",
    "embedded": {
@@ -2508,7 +2508,7 @@
       "women",
       "25-35",
       "outside Europe",
-      182.7
+      182.6
      ],
      [
       2036,
@@ -2564,7 +2564,7 @@
       "women",
       "55-65",
       "Europe",
-      88.7
+      88.6
      ],
      [
       2036,
@@ -2949,7 +2949,7 @@
       "men",
       "55-65",
       "outside Europe",
-      171.9
+      172.0
      ],
      [
       2038,
@@ -4573,7 +4573,7 @@
       "women",
       "55-65",
       "Netherlands",
-      776.1
+      776.2
      ],
      [
       2044,
@@ -4972,7 +4972,7 @@
       "men",
       "65-75",
       "Netherlands",
-      754.1
+      754.2
      ],
      [
       2046,
@@ -5805,7 +5805,7 @@
       "women",
       "35-45",
       "outside Europe",
-      241.1
+      241.0
      ],
      [
       2049,
@@ -6130,11 +6130,428 @@
     "method": "CBS population forecast 2026",
     "frequency": "annual",
     "coverage": "the Netherlands, ages 15 to 75"
+   },
+   "retrieved": "2026-12-24",
+   "refresh": {
+    "data": {
+     "forecast": {
+      "title": "CBS 86474NED, population forecast",
+      "cbs": {
+       "table": "86474NED",
+       "filter": {
+        "Geslacht": [
+         "3000",
+         "4000"
+        ],
+        "Geboorteland": [
+         "A051735",
+         "A051736"
+        ],
+        "Herkomstland": [
+         "T001040",
+         "H007933",
+         "H008859"
+        ],
+        "Perioden": [
+         "2027JJ00",
+         "2028JJ00",
+         "2029JJ00",
+         "2030JJ00",
+         "2031JJ00",
+         "2032JJ00",
+         "2033JJ00",
+         "2034JJ00",
+         "2035JJ00",
+         "2036JJ00",
+         "2037JJ00",
+         "2038JJ00",
+         "2039JJ00",
+         "2040JJ00",
+         "2041JJ00",
+         "2042JJ00",
+         "2043JJ00",
+         "2044JJ00",
+         "2045JJ00",
+         "2046JJ00",
+         "2047JJ00",
+         "2048JJ00",
+         "2049JJ00",
+         "2050JJ00"
+        ]
+       }
+      },
+      "source": "https://datasets.cbs.nl/odata/v1/CBS/86474NED/Observations?$filter=(Geslacht%20eq%20'3000'%20or%20Geslacht%20eq%20'4000')%20and%20(Geboorteland%20eq%20'A051735'%20or%20Geboorteland%20eq%20'A051736')%20and%20(Herkomstland%20eq%20'T001040'%20or%20Herkomstland%20eq%20'H007933'%20or%20Herkomstland%20eq%20'H008859')%20and%20(Perioden%20eq%20'2027JJ00'%20or%20Perioden%20eq%20'2028JJ00'%20or%20Perioden%20eq%20'2029JJ00'%20or%20Perioden%20eq%20'2030JJ00'%20or%20Perioden%20eq%20'2031JJ00'%20or%20Perioden%20eq%20'2032JJ00'%20or%20Perioden%20eq%20'2033JJ00'%20or%20Perioden%20eq%20'2034JJ00'%20or%20Perioden%20eq%20'2035JJ00'%20or%20Perioden%20eq%20'2036JJ00'%20or%20Perioden%20eq%20'2037JJ00'%20or%20Perioden%20eq%20'2038JJ00'%20or%20Perioden%20eq%20'2039JJ00'%20or%20Perioden%20eq%20'2040JJ00'%20or%20Perioden%20eq%20'2041JJ00'%20or%20Perioden%20eq%20'2042JJ00'%20or%20Perioden%20eq%20'2043JJ00'%20or%20Perioden%20eq%20'2044JJ00'%20or%20Perioden%20eq%20'2045JJ00'%20or%20Perioden%20eq%20'2046JJ00'%20or%20Perioden%20eq%20'2047JJ00'%20or%20Perioden%20eq%20'2048JJ00'%20or%20Perioden%20eq%20'2049JJ00'%20or%20Perioden%20eq%20'2050JJ00')#cbs-odata",
+      "read_only": true,
+      "licence": "CC BY 4.0",
+      "attribution": "Source: CBS"
+     },
+     "years": {
+      "title": "The years of this model",
+      "embedded": {
+       "columns": [
+        "Perioden",
+        "year"
+       ],
+       "rows": [
+        [
+         "2027JJ00",
+         2027
+        ],
+        [
+         "2028JJ00",
+         2028
+        ],
+        [
+         "2029JJ00",
+         2029
+        ],
+        [
+         "2030JJ00",
+         2030
+        ],
+        [
+         "2031JJ00",
+         2031
+        ],
+        [
+         "2032JJ00",
+         2032
+        ],
+        [
+         "2033JJ00",
+         2033
+        ],
+        [
+         "2034JJ00",
+         2034
+        ],
+        [
+         "2035JJ00",
+         2035
+        ],
+        [
+         "2036JJ00",
+         2036
+        ],
+        [
+         "2037JJ00",
+         2037
+        ],
+        [
+         "2038JJ00",
+         2038
+        ],
+        [
+         "2039JJ00",
+         2039
+        ],
+        [
+         "2040JJ00",
+         2040
+        ],
+        [
+         "2041JJ00",
+         2041
+        ],
+        [
+         "2042JJ00",
+         2042
+        ],
+        [
+         "2043JJ00",
+         2043
+        ],
+        [
+         "2044JJ00",
+         2044
+        ],
+        [
+         "2045JJ00",
+         2045
+        ],
+        [
+         "2046JJ00",
+         2046
+        ],
+        [
+         "2047JJ00",
+         2047
+        ],
+        [
+         "2048JJ00",
+         2048
+        ],
+        [
+         "2049JJ00",
+         2049
+        ],
+        [
+         "2050JJ00",
+         2050
+        ]
+       ]
+      }
+     },
+     "born": {
+      "title": "The origins of this model",
+      "embedded": {
+       "columns": [
+        "born",
+        "from_",
+        "origin"
+       ],
+       "rows": [
+        [
+         "A051735",
+         "T001040",
+         "Netherlands"
+        ],
+        [
+         "A051736",
+         "H007933",
+         "Europe"
+        ],
+        [
+         "A051736",
+         "H008859",
+         "outside Europe"
+        ]
+       ]
+      }
+     }
+    },
+    "steps": [
+     {
+      "id": "figures",
+      "module": "io.csv_source",
+      "version": "1.0.1",
+      "title": "The figures of the CBS",
+      "params": {
+       "data": "forecast"
+      }
+     },
+     {
+      "id": "all_years",
+      "module": "io.embedded_source",
+      "version": "1.0.0",
+      "params": {
+       "data": "years"
+      },
+      "title": "The years"
+     },
+     {
+      "id": "origins",
+      "module": "io.embedded_source",
+      "version": "1.0.0",
+      "params": {
+       "data": "born"
+      },
+      "title": "The origins"
+     },
+     {
+      "id": "with_year",
+      "module": "data.join",
+      "version": "1.0.0",
+      "title": "The year",
+      "inputs": {
+       "left": "figures.data",
+       "right": "all_years.data"
+      },
+      "params": {
+       "how": "inner",
+       "on": [
+        "Perioden"
+       ]
+      }
+     },
+     {
+      "id": "with_origin",
+      "module": "data.join",
+      "version": "1.0.0",
+      "title": "Country of birth",
+      "inputs": {
+       "left": "with_year.data",
+       "right": "origins.data"
+      },
+      "params": {
+       "how": "inner",
+       "left_on": [
+        "Geboorteland",
+        "Herkomstland"
+       ],
+       "right_on": [
+        "born",
+        "from_"
+       ]
+      }
+     },
+     {
+      "id": "sexes",
+      "module": "data.recode",
+      "version": "1.0.0",
+      "title": "Men and women",
+      "inputs": {
+       "data": "with_origin.data"
+      },
+      "params": {
+       "column": "Geslacht",
+       "into": "sex",
+       "mapping": [
+        {
+         "from": 3000,
+         "to": "men"
+        },
+        {
+         "from": 4000,
+         "to": "women"
+        }
+       ],
+       "ranges": [],
+       "else": "missing"
+      }
+     },
+     {
+      "id": "age_groups",
+      "module": "data.recode",
+      "version": "1.0.0",
+      "title": "Single ages to groups",
+      "inputs": {
+       "data": "sexes.data"
+      },
+      "params": {
+       "column": "Leeftijd",
+       "into": "age",
+       "mapping": [],
+       "ranges": [
+        {
+         "min": 11500,
+         "max": 12500,
+         "to": "15-25"
+        },
+        {
+         "min": 12500,
+         "max": 13500,
+         "to": "25-35"
+        },
+        {
+         "min": 13500,
+         "max": 14500,
+         "to": "35-45"
+        },
+        {
+         "min": 14500,
+         "max": 15500,
+         "to": "45-55"
+        },
+        {
+         "min": 15500,
+         "max": 16500,
+         "to": "55-65"
+        },
+        {
+         "min": 16500,
+         "max": 17500,
+         "to": "65-75"
+        }
+       ],
+       "else": "missing"
+      }
+     },
+     {
+      "id": "known",
+      "module": "data.filter",
+      "version": "1.0.1",
+      "title": "Only these ages",
+      "inputs": {
+       "data": "age_groups.data"
+      },
+      "params": {
+       "where": [
+        {
+         "column": "age",
+         "op": "not_missing"
+        }
+       ],
+       "columns": []
+      }
+     },
+     {
+      "id": "added_up",
+      "module": "stats.aggregate",
+      "version": "1.0.0",
+      "title": "Added up",
+      "inputs": {
+       "data": "known.data"
+      },
+      "params": {
+       "group_by": [
+        "year",
+        "sex",
+        "age",
+        "origin"
+       ],
+       "aggregates": [
+        {
+         "fn": "sum",
+         "column": "Value",
+         "name": "total"
+        }
+       ]
+      }
+     },
+     {
+      "id": "thousands",
+      "module": "data.compute",
+      "version": "1.0.0",
+      "title": "In thousands",
+      "inputs": {
+       "data": "added_up.data"
+      },
+      "params": {
+       "name": "people",
+       "expr": "round(total / 1000, 1)"
+      }
+     },
+     {
+      "id": "table",
+      "module": "data.select",
+      "version": "1.0.0",
+      "title": "The table",
+      "inputs": {
+       "data": "thousands.data"
+      },
+      "params": {
+       "others": "drop",
+       "columns": [
+        {
+         "column": "year",
+         "rename": ""
+        },
+        {
+         "column": "sex",
+         "rename": ""
+        },
+        {
+         "column": "age",
+         "rename": ""
+        },
+        {
+         "column": "origin",
+         "rename": ""
+        },
+        {
+         "column": "people",
+         "rename": ""
+        }
+       ]
+      }
+     }
+    ]
    }
   },
   "inhabitants": {
    "title": "All inhabitants, 2027-2050, CBS (86474NED)",
-   "description": "Forecast on 1 January, in thousands. Retrieved from the CBS on 2026-12-24 and stored in this model.",
+   "description": "Forecast on 1 January, in thousands. Stored in this model.",
    "attribution": "Source: CBS",
    "licence": "CC BY 4.0",
    "embedded": {
@@ -6213,7 +6630,7 @@
      ],
      [
       2044,
-      19276.3
+      19276.4
      ],
      [
       2045,
@@ -6247,11 +6664,244 @@
     "method": "CBS population forecast 2026",
     "frequency": "annual",
     "coverage": "the Netherlands"
+   },
+   "retrieved": "2026-12-24",
+   "refresh": {
+    "data": {
+     "forecast": {
+      "title": "CBS 86474NED, all inhabitants",
+      "cbs": {
+       "table": "86474NED",
+       "filter": {
+        "Geslacht": [
+         "T001038"
+        ],
+        "Geboorteland": [
+         "T001638"
+        ],
+        "Herkomstland": [
+         "T001040"
+        ],
+        "Leeftijd": [
+         "10000"
+        ],
+        "Perioden": [
+         "2027JJ00",
+         "2028JJ00",
+         "2029JJ00",
+         "2030JJ00",
+         "2031JJ00",
+         "2032JJ00",
+         "2033JJ00",
+         "2034JJ00",
+         "2035JJ00",
+         "2036JJ00",
+         "2037JJ00",
+         "2038JJ00",
+         "2039JJ00",
+         "2040JJ00",
+         "2041JJ00",
+         "2042JJ00",
+         "2043JJ00",
+         "2044JJ00",
+         "2045JJ00",
+         "2046JJ00",
+         "2047JJ00",
+         "2048JJ00",
+         "2049JJ00",
+         "2050JJ00"
+        ]
+       }
+      },
+      "source": "https://datasets.cbs.nl/odata/v1/CBS/86474NED/Observations?$filter=Geslacht%20eq%20'T001038'%20and%20Geboorteland%20eq%20'T001638'%20and%20Herkomstland%20eq%20'T001040'%20and%20Leeftijd%20eq%20'10000'%20and%20(Perioden%20eq%20'2027JJ00'%20or%20Perioden%20eq%20'2028JJ00'%20or%20Perioden%20eq%20'2029JJ00'%20or%20Perioden%20eq%20'2030JJ00'%20or%20Perioden%20eq%20'2031JJ00'%20or%20Perioden%20eq%20'2032JJ00'%20or%20Perioden%20eq%20'2033JJ00'%20or%20Perioden%20eq%20'2034JJ00'%20or%20Perioden%20eq%20'2035JJ00'%20or%20Perioden%20eq%20'2036JJ00'%20or%20Perioden%20eq%20'2037JJ00'%20or%20Perioden%20eq%20'2038JJ00'%20or%20Perioden%20eq%20'2039JJ00'%20or%20Perioden%20eq%20'2040JJ00'%20or%20Perioden%20eq%20'2041JJ00'%20or%20Perioden%20eq%20'2042JJ00'%20or%20Perioden%20eq%20'2043JJ00'%20or%20Perioden%20eq%20'2044JJ00'%20or%20Perioden%20eq%20'2045JJ00'%20or%20Perioden%20eq%20'2046JJ00'%20or%20Perioden%20eq%20'2047JJ00'%20or%20Perioden%20eq%20'2048JJ00'%20or%20Perioden%20eq%20'2049JJ00'%20or%20Perioden%20eq%20'2050JJ00')#cbs-odata",
+      "read_only": true,
+      "licence": "CC BY 4.0",
+      "attribution": "Source: CBS"
+     },
+     "years": {
+      "title": "The years of this model",
+      "embedded": {
+       "columns": [
+        "Perioden",
+        "year"
+       ],
+       "rows": [
+        [
+         "2027JJ00",
+         2027
+        ],
+        [
+         "2028JJ00",
+         2028
+        ],
+        [
+         "2029JJ00",
+         2029
+        ],
+        [
+         "2030JJ00",
+         2030
+        ],
+        [
+         "2031JJ00",
+         2031
+        ],
+        [
+         "2032JJ00",
+         2032
+        ],
+        [
+         "2033JJ00",
+         2033
+        ],
+        [
+         "2034JJ00",
+         2034
+        ],
+        [
+         "2035JJ00",
+         2035
+        ],
+        [
+         "2036JJ00",
+         2036
+        ],
+        [
+         "2037JJ00",
+         2037
+        ],
+        [
+         "2038JJ00",
+         2038
+        ],
+        [
+         "2039JJ00",
+         2039
+        ],
+        [
+         "2040JJ00",
+         2040
+        ],
+        [
+         "2041JJ00",
+         2041
+        ],
+        [
+         "2042JJ00",
+         2042
+        ],
+        [
+         "2043JJ00",
+         2043
+        ],
+        [
+         "2044JJ00",
+         2044
+        ],
+        [
+         "2045JJ00",
+         2045
+        ],
+        [
+         "2046JJ00",
+         2046
+        ],
+        [
+         "2047JJ00",
+         2047
+        ],
+        [
+         "2048JJ00",
+         2048
+        ],
+        [
+         "2049JJ00",
+         2049
+        ],
+        [
+         "2050JJ00",
+         2050
+        ]
+       ]
+      }
+     }
+    },
+    "steps": [
+     {
+      "id": "figures",
+      "module": "io.csv_source",
+      "version": "1.0.1",
+      "title": "The figures of the CBS",
+      "params": {
+       "data": "forecast"
+      }
+     },
+     {
+      "id": "all_years",
+      "module": "io.embedded_source",
+      "version": "1.0.0",
+      "params": {
+       "data": "years"
+      },
+      "title": "The years"
+     },
+     {
+      "id": "with_year",
+      "module": "data.join",
+      "version": "1.0.0",
+      "title": "The year",
+      "inputs": {
+       "left": "figures.data",
+       "right": "all_years.data"
+      },
+      "params": {
+       "how": "inner",
+       "on": [
+        "Perioden"
+       ]
+      }
+     },
+     {
+      "id": "thousands",
+      "module": "data.compute",
+      "version": "1.0.0",
+      "title": "In thousands",
+      "inputs": {
+       "data": "with_year.data"
+      },
+      "params": {
+       "name": "inhabitants",
+       "expr": "round(Value / 1000, 1)"
+      }
+     },
+     {
+      "id": "table",
+      "module": "data.select",
+      "version": "1.0.0",
+      "title": "The table",
+      "inputs": {
+       "data": "thousands.data"
+      },
+      "params": {
+       "others": "drop",
+       "columns": [
+        {
+         "column": "year",
+         "rename": ""
+        },
+        {
+         "column": "inhabitants",
+         "rename": ""
+        }
+       ]
+      }
+     }
+    ]
    }
   },
   "ages": {
    "title": "All inhabitants by sex and age, 2027-2050, CBS (86474NED)",
-   "description": "Forecast on 1 January, in thousands. Single ages added up to groups. Retrieved from the CBS on 2026-12-24 and stored in this model.",
+   "description": "Forecast on 1 January, in thousands. Single ages added up to groups. Stored in this model.",
    "attribution": "Source: CBS",
    "licence": "CC BY 4.0",
    "embedded": {
@@ -7064,7 +7714,7 @@
       2035,
       "men",
       "55-65",
-      1073.3
+      1073.4
      ],
      [
       2035,
@@ -8574,11 +9224,378 @@
     "method": "CBS population forecast 2026",
     "frequency": "annual",
     "coverage": "the Netherlands"
+   },
+   "retrieved": "2026-12-24",
+   "refresh": {
+    "data": {
+     "forecast": {
+      "title": "CBS 86474NED, population forecast",
+      "cbs": {
+       "table": "86474NED",
+       "filter": {
+        "Geslacht": [
+         "3000",
+         "4000"
+        ],
+        "Geboorteland": [
+         "T001638"
+        ],
+        "Herkomstland": [
+         "T001040"
+        ],
+        "Perioden": [
+         "2027JJ00",
+         "2028JJ00",
+         "2029JJ00",
+         "2030JJ00",
+         "2031JJ00",
+         "2032JJ00",
+         "2033JJ00",
+         "2034JJ00",
+         "2035JJ00",
+         "2036JJ00",
+         "2037JJ00",
+         "2038JJ00",
+         "2039JJ00",
+         "2040JJ00",
+         "2041JJ00",
+         "2042JJ00",
+         "2043JJ00",
+         "2044JJ00",
+         "2045JJ00",
+         "2046JJ00",
+         "2047JJ00",
+         "2048JJ00",
+         "2049JJ00",
+         "2050JJ00"
+        ]
+       }
+      },
+      "source": "https://datasets.cbs.nl/odata/v1/CBS/86474NED/Observations?$filter=(Geslacht%20eq%20'3000'%20or%20Geslacht%20eq%20'4000')%20and%20Geboorteland%20eq%20'T001638'%20and%20Herkomstland%20eq%20'T001040'%20and%20(Perioden%20eq%20'2027JJ00'%20or%20Perioden%20eq%20'2028JJ00'%20or%20Perioden%20eq%20'2029JJ00'%20or%20Perioden%20eq%20'2030JJ00'%20or%20Perioden%20eq%20'2031JJ00'%20or%20Perioden%20eq%20'2032JJ00'%20or%20Perioden%20eq%20'2033JJ00'%20or%20Perioden%20eq%20'2034JJ00'%20or%20Perioden%20eq%20'2035JJ00'%20or%20Perioden%20eq%20'2036JJ00'%20or%20Perioden%20eq%20'2037JJ00'%20or%20Perioden%20eq%20'2038JJ00'%20or%20Perioden%20eq%20'2039JJ00'%20or%20Perioden%20eq%20'2040JJ00'%20or%20Perioden%20eq%20'2041JJ00'%20or%20Perioden%20eq%20'2042JJ00'%20or%20Perioden%20eq%20'2043JJ00'%20or%20Perioden%20eq%20'2044JJ00'%20or%20Perioden%20eq%20'2045JJ00'%20or%20Perioden%20eq%20'2046JJ00'%20or%20Perioden%20eq%20'2047JJ00'%20or%20Perioden%20eq%20'2048JJ00'%20or%20Perioden%20eq%20'2049JJ00'%20or%20Perioden%20eq%20'2050JJ00')#cbs-odata",
+      "read_only": true,
+      "licence": "CC BY 4.0",
+      "attribution": "Source: CBS"
+     },
+     "years": {
+      "title": "The years of this model",
+      "embedded": {
+       "columns": [
+        "Perioden",
+        "year"
+       ],
+       "rows": [
+        [
+         "2027JJ00",
+         2027
+        ],
+        [
+         "2028JJ00",
+         2028
+        ],
+        [
+         "2029JJ00",
+         2029
+        ],
+        [
+         "2030JJ00",
+         2030
+        ],
+        [
+         "2031JJ00",
+         2031
+        ],
+        [
+         "2032JJ00",
+         2032
+        ],
+        [
+         "2033JJ00",
+         2033
+        ],
+        [
+         "2034JJ00",
+         2034
+        ],
+        [
+         "2035JJ00",
+         2035
+        ],
+        [
+         "2036JJ00",
+         2036
+        ],
+        [
+         "2037JJ00",
+         2037
+        ],
+        [
+         "2038JJ00",
+         2038
+        ],
+        [
+         "2039JJ00",
+         2039
+        ],
+        [
+         "2040JJ00",
+         2040
+        ],
+        [
+         "2041JJ00",
+         2041
+        ],
+        [
+         "2042JJ00",
+         2042
+        ],
+        [
+         "2043JJ00",
+         2043
+        ],
+        [
+         "2044JJ00",
+         2044
+        ],
+        [
+         "2045JJ00",
+         2045
+        ],
+        [
+         "2046JJ00",
+         2046
+        ],
+        [
+         "2047JJ00",
+         2047
+        ],
+        [
+         "2048JJ00",
+         2048
+        ],
+        [
+         "2049JJ00",
+         2049
+        ],
+        [
+         "2050JJ00",
+         2050
+        ]
+       ]
+      }
+     }
+    },
+    "steps": [
+     {
+      "id": "figures",
+      "module": "io.csv_source",
+      "version": "1.0.1",
+      "title": "The figures of the CBS",
+      "params": {
+       "data": "forecast"
+      }
+     },
+     {
+      "id": "all_years",
+      "module": "io.embedded_source",
+      "version": "1.0.0",
+      "params": {
+       "data": "years"
+      },
+      "title": "The years"
+     },
+     {
+      "id": "with_year",
+      "module": "data.join",
+      "version": "1.0.0",
+      "title": "The year",
+      "inputs": {
+       "left": "figures.data",
+       "right": "all_years.data"
+      },
+      "params": {
+       "how": "inner",
+       "on": [
+        "Perioden"
+       ]
+      }
+     },
+     {
+      "id": "sexes",
+      "module": "data.recode",
+      "version": "1.0.0",
+      "title": "Men and women",
+      "inputs": {
+       "data": "with_year.data"
+      },
+      "params": {
+       "column": "Geslacht",
+       "into": "sex",
+       "mapping": [
+        {
+         "from": 3000,
+         "to": "men"
+        },
+        {
+         "from": 4000,
+         "to": "women"
+        }
+       ],
+       "ranges": [],
+       "else": "missing"
+      }
+     },
+     {
+      "id": "age_groups",
+      "module": "data.recode",
+      "version": "1.0.0",
+      "title": "Single ages to groups",
+      "inputs": {
+       "data": "sexes.data"
+      },
+      "params": {
+       "column": "Leeftijd",
+       "into": "age",
+       "mapping": [],
+       "ranges": [
+        {
+         "min": 10010,
+         "max": 11500,
+         "to": "0-15"
+        },
+        {
+         "min": 11500,
+         "max": 12500,
+         "to": "15-25"
+        },
+        {
+         "min": 12500,
+         "max": 13500,
+         "to": "25-35"
+        },
+        {
+         "min": 13500,
+         "max": 14500,
+         "to": "35-45"
+        },
+        {
+         "min": 14500,
+         "max": 15500,
+         "to": "45-55"
+        },
+        {
+         "min": 15500,
+         "max": 16500,
+         "to": "55-65"
+        },
+        {
+         "min": 16500,
+         "max": 17500,
+         "to": "65-75"
+        },
+        {
+         "min": 17500,
+         "max": 19801,
+         "to": "75+"
+        },
+        {
+         "min": 22100,
+         "max": 22101,
+         "to": "75+"
+        }
+       ],
+       "else": "missing"
+      }
+     },
+     {
+      "id": "known",
+      "module": "data.filter",
+      "version": "1.0.1",
+      "title": "Only these ages",
+      "inputs": {
+       "data": "age_groups.data"
+      },
+      "params": {
+       "where": [
+        {
+         "column": "age",
+         "op": "not_missing"
+        }
+       ],
+       "columns": []
+      }
+     },
+     {
+      "id": "added_up",
+      "module": "stats.aggregate",
+      "version": "1.0.0",
+      "title": "Added up",
+      "inputs": {
+       "data": "known.data"
+      },
+      "params": {
+       "group_by": [
+        "year",
+        "sex",
+        "age"
+       ],
+       "aggregates": [
+        {
+         "fn": "sum",
+         "column": "Value",
+         "name": "total"
+        }
+       ]
+      }
+     },
+     {
+      "id": "thousands",
+      "module": "data.compute",
+      "version": "1.0.0",
+      "title": "In thousands",
+      "inputs": {
+       "data": "added_up.data"
+      },
+      "params": {
+       "name": "people",
+       "expr": "round(total / 1000, 1)"
+      }
+     },
+     {
+      "id": "table",
+      "module": "data.select",
+      "version": "1.0.0",
+      "title": "The table",
+      "inputs": {
+       "data": "thousands.data"
+      },
+      "params": {
+       "others": "drop",
+       "columns": [
+        {
+         "column": "year",
+         "rename": ""
+        },
+        {
+         "column": "sex",
+         "rename": ""
+        },
+        {
+         "column": "age",
+         "rename": ""
+        },
+        {
+         "column": "people",
+         "rename": ""
+        }
+       ]
+      }
+     }
+    ]
    }
   },
   "participation": {
    "title": "People with paid work by sex, age and country of birth, 2025, CBS (85455NED)",
-   "description": "Net labour participation, year figure: of every 100 people, how many have paid work. Retrieved from the CBS on 2026-12-24 and stored in this model.",
+   "description": "Net labour participation, year figure: of every 100 people, how many have paid work. Stored in this model.",
    "attribution": "Source: CBS",
    "licence": "CC BY 4.0",
    "embedded": {
@@ -8813,11 +9830,222 @@
     "method": "Labour force survey (Enquete beroepsbevolking)",
     "frequency": "annual",
     "coverage": "the Netherlands, 2025"
+   },
+   "retrieved": "2026-12-24",
+   "refresh": {
+    "data": {
+     "work": {
+      "title": "CBS 85455NED, who has paid work",
+      "cbs": {
+       "table": "85455NED",
+       "filter": {
+        "Geslacht": [
+         "3000",
+         "4000"
+        ],
+        "GeboortelandOuders": [
+         "A051735",
+         "A051736"
+        ],
+        "Herkomstland": [
+         "T001040",
+         "H007933",
+         "H008859"
+        ],
+        "Leeftijd": [
+         "53050",
+         "53500",
+         "53700",
+         "53800",
+         "53900",
+         "53925"
+        ],
+        "Startkwalificatie": [
+         "T001068"
+        ],
+        "Perioden": [
+         "2025JJ00"
+        ]
+       },
+       "measures": [
+        "M001796"
+       ]
+      },
+      "source": "https://datasets.cbs.nl/odata/v1/CBS/85455NED/Observations?$filter=(Geslacht%20eq%20'3000'%20or%20Geslacht%20eq%20'4000')%20and%20(GeboortelandOuders%20eq%20'A051735'%20or%20GeboortelandOuders%20eq%20'A051736')%20and%20(Herkomstland%20eq%20'T001040'%20or%20Herkomstland%20eq%20'H007933'%20or%20Herkomstland%20eq%20'H008859')%20and%20(Leeftijd%20eq%20'53050'%20or%20Leeftijd%20eq%20'53500'%20or%20Leeftijd%20eq%20'53700'%20or%20Leeftijd%20eq%20'53800'%20or%20Leeftijd%20eq%20'53900'%20or%20Leeftijd%20eq%20'53925')%20and%20Startkwalificatie%20eq%20'T001068'%20and%20Perioden%20eq%20'2025JJ00'%20and%20Measure%20eq%20'M001796'#cbs-odata",
+      "read_only": true,
+      "licence": "CC BY 4.0",
+      "attribution": "Source: CBS"
+     },
+     "born": {
+      "title": "The origins of this model",
+      "embedded": {
+       "columns": [
+        "born",
+        "from_",
+        "origin"
+       ],
+       "rows": [
+        [
+         "A051735",
+         "T001040",
+         "Netherlands"
+        ],
+        [
+         "A051736",
+         "H007933",
+         "Europe"
+        ],
+        [
+         "A051736",
+         "H008859",
+         "outside Europe"
+        ]
+       ]
+      }
+     }
+    },
+    "steps": [
+     {
+      "id": "figures",
+      "module": "io.csv_source",
+      "version": "1.0.1",
+      "title": "The figures of the CBS",
+      "params": {
+       "data": "work"
+      }
+     },
+     {
+      "id": "origins",
+      "module": "io.embedded_source",
+      "version": "1.0.0",
+      "params": {
+       "data": "born"
+      },
+      "title": "The origins"
+     },
+     {
+      "id": "with_origin",
+      "module": "data.join",
+      "version": "1.0.0",
+      "title": "Country of birth",
+      "inputs": {
+       "left": "figures.data",
+       "right": "origins.data"
+      },
+      "params": {
+       "how": "inner",
+       "left_on": [
+        "GeboortelandOuders",
+        "Herkomstland"
+       ],
+       "right_on": [
+        "born",
+        "from_"
+       ]
+      }
+     },
+     {
+      "id": "sexes",
+      "module": "data.recode",
+      "version": "1.0.0",
+      "title": "Men and women",
+      "inputs": {
+       "data": "with_origin.data"
+      },
+      "params": {
+       "column": "Geslacht",
+       "into": "sex",
+       "mapping": [
+        {
+         "from": 3000,
+         "to": "men"
+        },
+        {
+         "from": 4000,
+         "to": "women"
+        }
+       ],
+       "ranges": [],
+       "else": "missing"
+      }
+     },
+     {
+      "id": "age_groups",
+      "module": "data.recode",
+      "version": "1.0.0",
+      "title": "Ages",
+      "inputs": {
+       "data": "sexes.data"
+      },
+      "params": {
+       "column": "Leeftijd",
+       "into": "age",
+       "mapping": [
+        {
+         "from": 53050,
+         "to": "15-25"
+        },
+        {
+         "from": 53500,
+         "to": "25-35"
+        },
+        {
+         "from": 53700,
+         "to": "35-45"
+        },
+        {
+         "from": 53800,
+         "to": "45-55"
+        },
+        {
+         "from": 53900,
+         "to": "55-65"
+        },
+        {
+         "from": 53925,
+         "to": "65-75"
+        }
+       ],
+       "ranges": [],
+       "else": "missing"
+      }
+     },
+     {
+      "id": "table",
+      "module": "data.select",
+      "version": "1.0.0",
+      "title": "The table",
+      "inputs": {
+       "data": "age_groups.data"
+      },
+      "params": {
+       "others": "drop",
+       "columns": [
+        {
+         "column": "sex",
+         "rename": ""
+        },
+        {
+         "column": "age",
+         "rename": ""
+        },
+        {
+         "column": "origin",
+         "rename": ""
+        },
+        {
+         "column": "Value",
+         "rename": "participation"
+        }
+       ]
+      }
+     }
+    ]
    }
   },
   "working_week": {
    "title": "Working week by sex and age, 2025, CBS (85275NED)",
-   "description": "Average working hours per week of people with paid work, year figure. Retrieved from the CBS on 2026-12-24 and stored in this model.",
+   "description": "Average working hours per week of people with paid work, year figure. Stored in this model.",
    "attribution": "Source: CBS",
    "licence": "CC BY 4.0",
    "embedded": {
@@ -8895,11 +10123,149 @@
     "method": "Labour force survey (Enquete beroepsbevolking)",
     "frequency": "annual",
     "coverage": "the Netherlands, 2025"
+   },
+   "retrieved": "2026-12-24",
+   "refresh": {
+    "data": {
+     "hours": {
+      "title": "CBS 85275NED, working week",
+      "cbs": {
+       "table": "85275NED",
+       "filter": {
+        "Geslacht": [
+         "3000",
+         "4000"
+        ],
+        "Persoonskenmerken": [
+         "53050",
+         "53500",
+         "53700",
+         "53800",
+         "53900",
+         "53925"
+        ],
+        "Perioden": [
+         "2025JJ00"
+        ]
+       },
+       "measures": [
+        "M001978"
+       ]
+      },
+      "source": "https://datasets.cbs.nl/odata/v1/CBS/85275NED/Observations?$filter=(Geslacht%20eq%20'3000'%20or%20Geslacht%20eq%20'4000')%20and%20(Persoonskenmerken%20eq%20'53050'%20or%20Persoonskenmerken%20eq%20'53500'%20or%20Persoonskenmerken%20eq%20'53700'%20or%20Persoonskenmerken%20eq%20'53800'%20or%20Persoonskenmerken%20eq%20'53900'%20or%20Persoonskenmerken%20eq%20'53925')%20and%20Perioden%20eq%20'2025JJ00'%20and%20Measure%20eq%20'M001978'#cbs-odata",
+      "read_only": true,
+      "licence": "CC BY 4.0",
+      "attribution": "Source: CBS"
+     }
+    },
+    "steps": [
+     {
+      "id": "figures",
+      "module": "io.csv_source",
+      "version": "1.0.1",
+      "title": "The figures of the CBS",
+      "params": {
+       "data": "hours"
+      }
+     },
+     {
+      "id": "sexes",
+      "module": "data.recode",
+      "version": "1.0.0",
+      "title": "Men and women",
+      "inputs": {
+       "data": "figures.data"
+      },
+      "params": {
+       "column": "Geslacht",
+       "into": "sex",
+       "mapping": [
+        {
+         "from": 3000,
+         "to": "men"
+        },
+        {
+         "from": 4000,
+         "to": "women"
+        }
+       ],
+       "ranges": [],
+       "else": "missing"
+      }
+     },
+     {
+      "id": "age_groups",
+      "module": "data.recode",
+      "version": "1.0.0",
+      "title": "Ages",
+      "inputs": {
+       "data": "sexes.data"
+      },
+      "params": {
+       "column": "Persoonskenmerken",
+       "into": "age",
+       "mapping": [
+        {
+         "from": 53050,
+         "to": "15-25"
+        },
+        {
+         "from": 53500,
+         "to": "25-35"
+        },
+        {
+         "from": 53700,
+         "to": "35-45"
+        },
+        {
+         "from": 53800,
+         "to": "45-55"
+        },
+        {
+         "from": 53900,
+         "to": "55-65"
+        },
+        {
+         "from": 53925,
+         "to": "65-75"
+        }
+       ],
+       "ranges": [],
+       "else": "missing"
+      }
+     },
+     {
+      "id": "table",
+      "module": "data.select",
+      "version": "1.0.0",
+      "title": "The table",
+      "inputs": {
+       "data": "age_groups.data"
+      },
+      "params": {
+       "others": "drop",
+       "columns": [
+        {
+         "column": "sex",
+         "rename": ""
+        },
+        {
+         "column": "age",
+         "rename": ""
+        },
+        {
+         "column": "Value",
+         "rename": "week_hours"
+        }
+       ]
+      }
+     }
+    ]
    }
   },
   "extra_people": {
    "title": "Where 10,000 extra migrants a year end up, 2027-2050, derived from CBS (86476NED)",
-   "description": "In thousands. Derived, not a published table: 10,000 people arrive each year from 2027, spread over sex and age as the immigrants of 2035 in the CBS forecast, and everyone gets a year older each year. The row of a year counts the arrivals of the years before it. Retrieved from the CBS on 2026-12-24 and stored in this model.",
+   "description": "In thousands. Derived, not a published table: 10,000 people arrive each year from 2027, spread over sex and age as the immigrants of 2035 in the CBS forecast, and everyone gets a year older each year. The row of a year counts the arrivals of the years before it. Stored in this model.",
    "attribution": "Source: CBS",
    "licence": "CC BY 4.0",
    "embedded": {
@@ -10646,7 +12012,8 @@
     "method": "Derived from the CBS forecast of immigration by age in 2035",
     "frequency": "annual",
     "coverage": "ages 15 to 75"
-   }
+   },
+   "retrieved": "2026-12-24"
   }
  },
  "variants": {
@@ -11862,7 +13229,7 @@
  },
  "analyses": [],
  "provenance": {
-  "notes": "Everyone in the village uses the work of others: bread, a bus, care. So look at the hours of paid work per inhabitant. In 2027 that is 17.5 hours a week. If people of each age keep working as they did in 2025, it is 16.6 in 2050. To get back to the level of 2027, 5.5% more hours are needed.\n\nThe calculation has four parts. How many people are there of each sex, age and country of birth? Which part of them has paid work? How many hours a week do they work? Divide all those hours by all inhabitants. The number of people comes from the CBS population forecast; paid work and hours are the figures of 2025 and stay the same, unless you choose otherwise.\n\nThe choices are in one small table. Each starts at nothing in 2027 and grows in a straight line to its full size in 2050.\n\nWhat it leaves out. The demand for work can change too: more older people may need more care, and machines may take over work. The same working week is used for people of every country of birth, because the table used has no average by origin. For extra migrants, children, deaths and later departure are left out, and the ages at arrival are those of the forecast for 2035. This is a calculation example made with CBS figures. It is not a publication of the CBS.\n\nReferences: CBS, table 86474NED, Prognose bevolking; geslacht, leeftijd, herkomstland, 2027-2070 (published 16 December 2026); CBS, table 85455NED, Arbeidsdeelname; leeftijd en herkomst; CBS, table 85275NED, Werkzame beroepsbevolking; arbeidsduur; CBS, table 86476NED, Prognose immigratie en emigratie; leeftijd, 2026-2070\n\nData: Stored in the model file, retrieved on 2026-12-24; not read live. All tables: CC BY 4.0, source CBS. The table of extra migrants is derived; its description says how.",
+  "notes": "Everyone in the village uses the work of others: bread, a bus, care. So look at the hours of paid work per inhabitant. In 2027 that is 17.5 hours a week. If people of each age keep working as they did in 2025, it is 16.6 in 2050. To get back to the level of 2027, 5.5% more hours are needed.\n\nThe calculation has four parts. How many people are there of each sex, age and country of birth? Which part of them has paid work? How many hours a week do they work? Divide all those hours by all inhabitants. The number of people comes from the CBS population forecast; paid work and hours are the figures of 2025 and stay the same, unless you choose otherwise.\n\nThe choices are in one small table. Each starts at nothing in 2027 and grows in a straight line to its full size in 2050.\n\nWhat it leaves out. The demand for work can change too: more older people may need more care, and machines may take over work. The same working week is used for people of every country of birth, because the table used has no average by origin. For extra migrants, children, deaths and later departure are left out, and the ages at arrival are those of the forecast for 2035. This is a calculation example made with CBS figures. It is not a publication of the CBS.\n\nReferences: CBS, table 86474NED, Prognose bevolking; geslacht, leeftijd, herkomstland, 2027-2070 (published 16 December 2026); CBS, table 85455NED, Arbeidsdeelname; leeftijd en herkomst; CBS, table 85275NED, Werkzame beroepsbevolking; arbeidsduur; CBS, table 86476NED, Prognose immigratie en emigratie; leeftijd, 2026-2070\n\nData: Stored in the model file, not read live; the Data page says when each table was retrieved, and a maker can refresh it there. All tables: CC BY 4.0, source CBS. The table of extra migrants is derived; its description says how, and it cannot be refreshed.",
   "theory": "Everyone in the village uses the work of others: bread, a bus, care. So look at the hours of paid work per inhabitant. In 2027 that is 17.5 hours a week. If people of each age keep working as they did in 2025, it is 16.6 in 2050. To get back to the level of 2027, 5.5% more hours are needed.\n\nThe calculation has four parts. How many people are there of each sex, age and country of birth? Which part of them has paid work? How many hours a week do they work? Divide all those hours by all inhabitants. The number of people comes from the CBS population forecast; paid work and hours are the figures of 2025 and stay the same, unless you choose otherwise.\n\nThe choices are in one small table. Each starts at nothing in 2027 and grows in a straight line to its full size in 2050.\n\nWhat it leaves out. The demand for work can change too: more older people may need more care, and machines may take over work. The same working week is used for people of every country of birth, because the table used has no average by origin. For extra migrants, children, deaths and later departure are left out, and the ages at arrival are those of the forecast for 2035. This is a calculation example made with CBS figures. It is not a publication of the CBS.",
   "references": [
    "CBS, table 86474NED, Prognose bevolking; geslacht, leeftijd, herkomstland, 2027-2070 (published 16 December 2026)",
@@ -11875,7 +13242,7 @@
    "How many hours longer must everyone work to need nothing extra in 2050? Make a variant and try.",
    "Which age group grows most between 2027 and 2050, and what does that mean for the baker, the bus driver and the nurse?"
   ],
-  "data": "Stored in the model file, retrieved on 2026-12-24; not read live. All tables: CC BY 4.0, source CBS. The table of extra migrants is derived; its description says how."
+  "data": "Stored in the model file, not read live; the Data page says when each table was retrieved, and a maker can refresh it there. All tables: CC BY 4.0, source CBS. The table of extra migrants is derived; its description says how, and it cannot be refreshed."
  },
  "notebook": {
   "cells": [],
@@ -12005,7 +13372,7 @@
    },
    {
     "type": "text",
-    "text": "## The best mix is a choice, not a sum\n\nThe calculation shows what a choice does to the hours of work. It does not say what is a good life, a fair share or a reasonable working week. That is for people to decide.\n\n## About the figures\n\nThe number of people comes from the population forecast of the CBS; who works, and how long, are figures of 2025 that stay the same unless you choose otherwise. The figures were retrieved on 2026-12-24 and are stored in this model. A choice starts at nothing in 2027 and grows in a straight line to its full size in 2050. The demand for work can change too, for example because older people need more care or machines take over work; that is left out. This is a calculation example with CBS figures. It is not a forecast, not policy advice and not a publication of the CBS."
+    "text": "## The best mix is a choice, not a sum\n\nThe calculation shows what a choice does to the hours of work. It does not say what is a good life, a fair share or a reasonable working week. That is for people to decide.\n\n## About the figures\n\nThe number of people comes from the population forecast of the CBS; who works, and how long, are figures of 2025 that stay the same unless you choose otherwise. The figures are stored in this model; the Data page says when they were retrieved. A choice starts at nothing in 2027 and grows in a straight line to its full size in 2050. The demand for work can change too, for example because older people need more care or machines take over work; that is left out. This is a calculation example with CBS figures. It is not a forecast, not policy advice and not a publication of the CBS."
    }
   ],
   "questions": [
