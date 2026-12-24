@@ -652,6 +652,11 @@
    "field": "institutes"
   },
   {
+   "file": "models/institutes/cbs-work-in-2050.qs",
+   "title": "CBS: who does the work in 2050?",
+   "field": "institutes"
+  },
+  {
    "file": "models/institutes/dst-denmark-since-1901.qs",
    "title": "Denmark since 1901: a century of family life",
    "field": "institutes"
