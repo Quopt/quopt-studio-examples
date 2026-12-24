@@ -11531,7 +11531,7 @@
     }
    },
    {
-    "id": "village",
+    "id": "village_old",
     "module": "data.compute",
     "version": "1.0.0",
     "title": "Of 100 people, 75 and older",
@@ -11541,6 +11541,67 @@
     "params": {
      "name": "aged_75_and_older",
      "expr": "100 * aged_75 / everyone"
+    }
+   },
+   {
+    "id": "village",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Of 100 people, the others",
+    "inputs": {
+     "data": "village_old.data"
+    },
+    "params": {
+     "name": "everyone_else",
+     "expr": "100 - with_paid_work - aged_75_and_older"
+    }
+   },
+   {
+    "id": "c_people",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "One hundred people",
+    "inputs": {
+     "data": "village.data"
+    },
+    "params": {
+     "x": "year",
+     "primary": [
+      "with_paid_work",
+      "everyone_else",
+      "aged_75_and_older"
+     ],
+     "type": "pictogram",
+     "moment": "year",
+     "names": [
+      {
+       "column": "with_paid_work",
+       "name": "Has paid work"
+      },
+      {
+       "column": "aged_75_and_older",
+       "name": "Aged 75 and older"
+      },
+      {
+       "column": "everyone_else",
+       "name": "Everyone else"
+      }
+     ],
+     "colours": [
+      {
+       "name": "with_paid_work",
+       "colour": "blue"
+      },
+      {
+       "name": "everyone_else",
+       "colour": "grey"
+      },
+      {
+       "name": "aged_75_and_older",
+       "colour": "purple"
+      }
+     ],
+     "title": "The village of one hundred people"
     }
    },
    {
@@ -11566,6 +11627,16 @@
       {
        "column": "aged_75_and_older",
        "name": "Aged 75 and older"
+      }
+     ],
+     "colours": [
+      {
+       "name": "with_paid_work",
+       "colour": "blue"
+      },
+      {
+       "name": "aged_75_and_older",
+       "colour": "purple"
       }
      ],
      "title": "In a village of 100 people"
@@ -11625,26 +11696,17 @@
       "2050"
      ],
      "type": "column",
-     "title": "Inhabitants by age, thousands, 2027 and 2050 (CBS forecast)"
-    }
-   },
-   {
-    "id": "in_2050",
-    "module": "data.filter",
-    "version": "1.0.1",
-    "title": "Everyone in 2050",
-    "inputs": {
-     "data": "ages.data"
-    },
-    "params": {
-     "where": [
+     "colours": [
       {
-       "column": "year",
-       "op": "==",
-       "value": 2050
+       "name": "2027",
+       "colour": "grey"
+      },
+      {
+       "name": "2050",
+       "colour": "blue"
       }
      ],
-     "columns": []
+     "title": "Inhabitants by age, thousands, 2027 and 2050 (CBS forecast)"
     }
    },
    {
@@ -11653,10 +11715,11 @@
     "version": "1.0.0",
     "title": "Men next to women",
     "inputs": {
-     "data": "in_2050.data"
+     "data": "ages.data"
     },
     "params": {
      "rows": [
+      "year",
       "age"
      ],
      "key": "sex",
@@ -11668,7 +11731,7 @@
     "id": "c_pyramid",
     "module": "viz.chart",
     "version": "1.0.0",
-    "title": "Pyramid of 2050",
+    "title": "Pyramid",
     "inputs": {
      "data": "sexes.data"
     },
@@ -11679,7 +11742,23 @@
       "women"
      ],
      "type": "pyramid",
-     "title": "Men and women by age in 2050, thousands (CBS forecast)"
+     "moment": "year",
+     "outline": "first",
+     "colours": [
+      {
+       "name": "men",
+       "colour": "blue"
+      },
+      {
+       "name": "women",
+       "colour": "teal"
+      },
+      {
+       "name": "75+",
+       "colour": "purple"
+      }
+     ],
+     "title": "Men and women by age, thousands (CBS forecast)"
     }
    },
    {
@@ -11715,6 +11794,20 @@
       "outside Europe"
      ],
      "type": "column",
+     "colours": [
+      {
+       "name": "Netherlands",
+       "colour": "blue"
+      },
+      {
+       "name": "Europe",
+       "colour": "teal"
+      },
+      {
+       "name": "outside Europe",
+       "colour": "green"
+      }
+     ],
      "title": "Who has paid work now, %, by age and country of birth (2025, average of men and women)"
     }
    },
@@ -11725,6 +11818,11 @@
     "title": "All on one page",
     "params": {
      "items": [
+      {
+       "step": "c_people",
+       "width": 1,
+       "caption": "The village of one hundred people"
+      },
       {
        "step": "c_village",
        "width": 1,
@@ -11748,7 +11846,7 @@
       {
        "step": "c_pyramid",
        "width": 1,
-       "caption": "Men and women by age in 2050, thousands (CBS forecast)"
+       "caption": "Men and women by age, thousands (CBS forecast)"
       },
       {
        "step": "c_work",
@@ -11825,6 +11923,14 @@
     "text": "# Who does the work in 2050?\n\nSomeone has to bake the bread, drive the bus and dress the wound. Think of the Netherlands as a village of one hundred people. In 2027, {{village.with_paid_work | year = 2027 | decimals 0}} of them have paid work. In 2050 it is {{village.with_paid_work | year = 2050 | decimals 0}}, while the number of people aged 75 and older goes from {{village.aged_75_and_older | year = 2027 | decimals 0}} to {{village.aged_75_and_older | year = 2050 | decimals 0}}."
    },
    {
+    "type": "text",
+    "text": "In {{village.year | year = chosen}}, **{{village.with_paid_work | year = chosen | decimals 0}}** of the hundred have paid work and **{{village.aged_75_and_older | year = chosen | decimals 0}}** are 75 or older. Choose a year with the bar at the top, or let the years go by."
+   },
+   {
+    "type": "chart",
+    "step": "c_people"
+   },
+   {
     "type": "chart",
     "step": "c_village"
    },
@@ -11857,7 +11963,7 @@
    },
    {
     "type": "text",
-    "text": "## The village gets older\n\nThe group of 75 and older grows most. Below is the population of 2050, men and women by age."
+    "text": "## The village gets older\n\nThe group of 75 and older grows most. Below are men and women by age in the chosen year, with those of 75 and older in purple. The outline is the village of 2027.\n\nIn {{village.year | year = chosen}} there are {{old_year.aged_75 | year = chosen | thousands | decimals 0}} thousand people of 75 and older, in 2027 {{old_year.aged_75 | year = 2027 | thousands | decimals 0}} thousand."
    },
    {
     "type": "chart",
@@ -12001,6 +12107,12 @@
     "unit": "thousand a year",
     "note": "This many people more, or fewer, arrive each year than in the forecast. In 2050 there are {{result.everyone | year = 2050 | choices | thousands | decimals 0}} thousand inhabitants; the forecast says {{result.everyone | year = 2050 | thousands | decimals 0}} thousand."
    }
-  ]
+  ],
+  "time": {
+   "step": "village",
+   "column": "year",
+   "label": "Year",
+   "start": 2027
+  }
  }
 }
