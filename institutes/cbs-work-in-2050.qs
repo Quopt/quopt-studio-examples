@@ -11616,9 +11616,9 @@
     },
     {
      "title": "How is this calculated?",
-     "text": "People × the part with paid work × hours a week, per sex, age and country of birth, added up and divided by all inhabitants. Every step of the pipeline does one part of it. The pipeline is left out for a reader; choose Full view at the top to see it in the menu.",
+     "text": "People × the part with paid work × hours a week, per sex, age and country of birth, added up and divided by all inhabitants. Every step of the pipeline does one part of it. The button How is this calculated? in the story shows them all.",
      "action": "goto",
-     "goto": "#pipeline"
+     "goto": "#output"
     },
     {
      "title": "What this leaves out",
@@ -11632,6 +11632,7 @@
   },
   "view": {
    "open": true,
+   "calculate": true,
    "hide": [
     "pipeline",
     "run"
@@ -11681,7 +11682,51 @@
    },
    {
     "type": "text",
+    "text": "## Questions you may have"
+   },
+   {
+    "type": "questions"
+   },
+   {
+    "type": "calculation",
+    "notes": {
+     "choices": "What you choose. In the model as it opens every choice is nothing.",
+     "population": "How many people there are per year, sex, age and country of birth, in the forecast of the CBS.",
+     "participation": "How many of every hundred people have paid work, in 2025.",
+     "working_week": "How many hours a week people with paid work work on average, in 2025.",
+     "gap": "How much more often people born in the Netherlands have paid work than others of the same sex and age. If others have it more often, the gap counts as nothing.",
+     "phase": "A choice grows in a straight line: nothing in 2027, half of it halfway, all of it in 2050.",
+     "people_now": "The people of the forecast, plus the extra migrants you chose.",
+     "work_pct": "The part of the people with paid work: that of 2025, plus what you chose.",
+     "workers": "People times the part with paid work.",
+     "hours": "People with paid work times their working week.",
+     "per_year": "All groups added up per year.",
+     "per_person": "All hours of work divided by all inhabitants, also children and older people.",
+     "result": "How much more work is needed to have as many hours for each inhabitant as in 2027: {{result.extra_work_needed_pct | year = 2050 | decimals 1 | unit %}} in 2050.",
+     "village": "The same figures for a village of one hundred people."
+    }
+   },
+   {
+    "type": "text",
     "text": "## The best mix is a choice, not a sum\n\nThe calculation shows what a choice does to the hours of work. It does not say what is a good life, a fair share or a reasonable working week. That is for people to decide.\n\n## About the figures\n\nThe number of people comes from the population forecast of the CBS; who works, and how long, are figures of 2025 that stay the same unless you choose otherwise. The figures were retrieved on 2026-12-24 and are stored in this model. A choice starts at nothing in 2027 and grows in a straight line to its full size in 2050. The demand for work can change too, for example because older people need more care or machines take over work; that is left out. This is a calculation example with CBS figures. It is not a forecast, not policy advice and not a publication of the CBS."
+   }
+  ],
+  "questions": [
+   {
+    "question": "What does extra work needed mean?",
+    "answer": "In 2027 there are {{result.hours_per_inhabitant | year = 2027 | decimals 1}} hours of paid work a week for each inhabitant. In 2050 there are {{result.hours_per_inhabitant | year = 2050 | decimals 1}}. To get back to the level of 2027, all hours together must be {{result.extra_work_needed_pct | year = 2050 | decimals 1 | unit %}} higher."
+   },
+   {
+    "question": "Why is there less work per inhabitant in 2050?",
+    "answer": "Because the village gets older. The number of people aged 75 and older goes from {{village.aged_75_and_older | year = 2027 | decimals 0}} to {{village.aged_75_and_older | year = 2050 | decimals 0}} of every hundred, and few of them have paid work. The part with paid work in each age group stays as it was in 2025 in this calculation."
+   },
+   {
+    "question": "Does more migration solve it?",
+    "answer": "Not by itself. With 10,000 more migrants a year, {{result.extra_work_needed_pct | year = 2050 | scenario more_migrants | decimals 1 | unit %}} is still needed in 2050; without them it is {{result.extra_work_needed_pct | year = 2050 | decimals 1 | unit %}}. New people work, and they also use the work of others."
+   },
+   {
+    "question": "Is this a forecast?",
+    "answer": "No. The number of people comes from a forecast of the CBS. The rest is a calculation: what if who works, and how long, stays as it was in 2025, apart from your choices."
    }
   ]
  }
