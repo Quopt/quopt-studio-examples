@@ -11281,6 +11281,187 @@
     }
    },
    {
+    "id": "then",
+    "module": "data.filter",
+    "version": "1.0.1",
+    "title": "Paid work in 2050",
+    "inputs": {
+     "data": "work_pct.data"
+    },
+    "params": {
+     "where": [
+      {
+       "column": "year",
+       "op": "==",
+       "value": 2050
+      }
+     ],
+     "columns": [
+      "sex",
+      "age",
+      "origin",
+      "with_work_pct"
+     ]
+    }
+   },
+   {
+    "id": "now",
+    "module": "data.filter",
+    "version": "1.0.1",
+    "title": "The people of 2027",
+    "inputs": {
+     "data": "hours.data"
+    },
+    "params": {
+     "where": [
+      {
+       "column": "year",
+       "op": "==",
+       "value": 2027
+      }
+     ],
+     "columns": [
+      "sex",
+      "age",
+      "origin",
+      "people",
+      "participation",
+      "gap",
+      "week_hours",
+      "longer_week",
+      "workers"
+     ]
+    }
+   },
+   {
+    "id": "now_then",
+    "module": "data.join",
+    "version": "1.0.0",
+    "title": "Now and with your choices",
+    "inputs": {
+     "left": "now.data",
+     "right": "then.data"
+    },
+    "params": {
+     "how": "inner",
+     "on": [
+      "sex",
+      "age",
+      "origin"
+     ]
+    }
+   },
+   {
+    "id": "like_nl",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Without the gap",
+    "inputs": {
+     "data": "now_then.data"
+    },
+    "params": {
+     "name": "like_nl",
+     "expr": "participation + gap"
+    }
+   },
+   {
+    "id": "by_origin",
+    "module": "stats.aggregate",
+    "version": "1.0.0",
+    "title": "Paid work by country of birth, %",
+    "inputs": {
+     "data": "like_nl.data"
+    },
+    "params": {
+     "group_by": [
+      "origin"
+     ],
+     "weight": "people",
+     "aggregates": [
+      {
+       "fn": "mean",
+       "column": "participation",
+       "name": "now"
+      },
+      {
+       "fn": "mean",
+       "column": "with_work_pct",
+       "name": "chosen"
+      },
+      {
+       "fn": "mean",
+       "column": "like_nl",
+       "name": "no_gap"
+      }
+     ]
+    }
+   },
+   {
+    "id": "by_age",
+    "module": "stats.aggregate",
+    "version": "1.0.0",
+    "title": "Paid work by age, %",
+    "inputs": {
+     "data": "like_nl.data"
+    },
+    "params": {
+     "group_by": [
+      "age"
+     ],
+     "weight": "people",
+     "aggregates": [
+      {
+       "fn": "mean",
+       "column": "participation",
+       "name": "now"
+      },
+      {
+       "fn": "mean",
+       "column": "with_work_pct",
+       "name": "chosen"
+      }
+     ]
+    }
+   },
+   {
+    "id": "week",
+    "module": "stats.aggregate",
+    "version": "1.0.0",
+    "title": "Average working week, hours",
+    "inputs": {
+     "data": "like_nl.data"
+    },
+    "params": {
+     "group_by": [],
+     "weight": "workers",
+     "aggregates": [
+      {
+       "fn": "mean",
+       "column": "week_hours",
+       "name": "now"
+      },
+      {
+       "fn": "mean",
+       "column": "longer_week",
+       "name": "longer"
+      }
+     ]
+    }
+   },
+   {
+    "id": "week_then",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Average working week, with your choice",
+    "inputs": {
+     "data": "week.data"
+    },
+    "params": {
+     "name": "chosen",
+     "expr": "max(0, now + longer)"
+    }
+   },
+   {
     "id": "old",
     "module": "data.filter",
     "version": "1.0.1",
@@ -11657,12 +11838,22 @@
    },
    {
     "type": "text",
-    "text": "## What if we choose differently?\n\nWithout other choices, {{result.extra_work_needed_pct | year = 2050 | decimals 1 | unit %}} extra work is needed in 2050. This is what is still needed with one other choice:\n\n- everyone who works, works one hour a week longer: {{result.extra_work_needed_pct | year = 2050 | scenario one_hour_longer | decimals 1 | unit %}}\n- half the gap in paid work closes for people born abroad: {{result.extra_work_needed_pct | year = 2050 | scenario half_the_gap_closed | decimals 1 | unit %}}\n- a little of everything: {{result.extra_work_needed_pct | year = 2050 | scenario a_little_of_everything | decimals 1 | unit %}}\n- 10,000 more migrants a year: {{result.extra_work_needed_pct | year = 2050 | scenario more_migrants | decimals 1 | unit %}}\n- 10,000 fewer migrants a year: {{result.extra_work_needed_pct | year = 2050 | scenario fewer_migrants | decimals 1 | unit %}}\n\nOne knob is rarely enough."
+    "text": "## Now it is your turn\n\nWithout other choices, {{result.extra_work_needed_pct | year = 2050 | decimals 1 | unit %}} extra work is needed in 2050. What would you change? Each choice starts at nothing in 2027 and grows to its full size in 2050."
+   },
+   {
+    "type": "sliders"
+   },
+   {
+    "type": "text",
+    "text": "With your choices there are {{result.hours_per_inhabitant | year = 2050 | choices | decimals 1}} hours of work for each inhabitant a week in 2050. To stay at the level of 2027, **{{result.extra_work_needed_pct | year = 2050 | choices | decimals 1 | unit %}} extra work** is still needed; without your choices it is {{result.extra_work_needed_pct | year = 2050 | decimals 1 | unit %}}. Below zero there is more work than in 2027."
    },
    {
     "type": "chart",
-    "step": "c_needed",
-    "scenarios": true
+    "step": "c_needed"
+   },
+   {
+    "type": "text",
+    "text": "### One knob is rarely enough\n\nThis is what is still needed in 2050 with one choice at a time:\n\n- everyone who works, works one hour a week longer: {{result.extra_work_needed_pct | year = 2050 | scenario one_hour_longer | decimals 1 | unit %}}\n- half the gap in paid work closes for people born abroad: {{result.extra_work_needed_pct | year = 2050 | scenario half_the_gap_closed | decimals 1 | unit %}}\n- a little of everything: {{result.extra_work_needed_pct | year = 2050 | scenario a_little_of_everything | decimals 1 | unit %}}\n- 10,000 more migrants a year: {{result.extra_work_needed_pct | year = 2050 | scenario more_migrants | decimals 1 | unit %}}\n- 10,000 fewer migrants a year: {{result.extra_work_needed_pct | year = 2050 | scenario fewer_migrants | decimals 1 | unit %}}"
    },
    {
     "type": "text",
@@ -11727,6 +11918,88 @@
    {
     "question": "Is this a forecast?",
     "answer": "No. The number of people comes from a forecast of the CBS. The rest is a calculation: what if who works, and how long, stays as it was in 2025, apart from your choices."
+   }
+  ],
+  "sliders": [
+   {
+    "id": "longer_week",
+    "label": "Working week",
+    "cell": {
+     "data": "choices",
+     "row": {
+      "name": "longer_week"
+     },
+     "column": "value"
+    },
+    "min": -2,
+    "max": 4,
+    "step": 0.5,
+    "unit": "hours",
+    "note": "The average working week goes from {{week_then.now | decimals 1}} to {{week_then.chosen | choices | decimals 1}} hours."
+   },
+   {
+    "id": "older_workers",
+    "label": "People aged 65 to 75 at work",
+    "cell": {
+     "data": "choices",
+     "row": {
+      "name": "older_workers"
+     },
+     "column": "value"
+    },
+    "min": -10,
+    "max": 30,
+    "step": 1,
+    "unit": "points",
+    "note": "Of all people aged 65 to 75, {{by_age.now | age = 65-75 | decimals 1 | unit %}} have paid work now; with your choice {{by_age.chosen | age = 65-75 | choices | decimals 1 | unit %}}."
+   },
+   {
+    "id": "gap_europe",
+    "label": "Gap closed for people born elsewhere in Europe",
+    "cell": {
+     "data": "choices",
+     "row": {
+      "name": "gap_europe"
+     },
+     "column": "value"
+    },
+    "min": 0,
+    "max": 100,
+    "step": 5,
+    "unit": "%",
+    "note": "Of them, {{by_origin.now | origin = Europe | decimals 1 | unit %}} have paid work now; with your choice {{by_origin.chosen | origin = Europe | choices | decimals 1 | unit %}}. Without any gap it is {{by_origin.no_gap | origin = Europe | decimals 1 | unit %}}."
+   },
+   {
+    "id": "gap_outside_europe",
+    "label": "Gap closed for people born outside Europe",
+    "cell": {
+     "data": "choices",
+     "row": {
+      "name": "gap_outside_europe"
+     },
+     "column": "value"
+    },
+    "min": 0,
+    "max": 100,
+    "step": 5,
+    "unit": "%",
+    "note": "Of them, {{by_origin.now | origin = outside Europe | decimals 1 | unit %}} have paid work now; with your choice {{by_origin.chosen | origin = outside Europe | choices | decimals 1 | unit %}}. Without any gap it is {{by_origin.no_gap | origin = outside Europe | decimals 1 | unit %}}."
+   },
+   {
+    "id": "migration",
+    "label": "Extra migration",
+    "cell": {
+     "data": "choices",
+     "row": {
+      "name": "migration"
+     },
+     "column": "value"
+    },
+    "min": -30,
+    "max": 30,
+    "step": 1,
+    "unit": "thousand a year",
+    "note": "This many people more, or fewer, arrive each year than in the forecast. In 2050 there are {{result.everyone | year = 2050 | choices | thousands | decimals 0}} thousand inhabitants; the forecast says {{result.everyone | year = 2050 | thousands | decimals 0}} thousand."
    }
   ]
  }
