@@ -13311,14 +13311,15 @@
    },
    {
     "type": "text",
-    "text": "## Now it is your turn\n\nWithout other choices, {{result.extra_work_needed_pct | year = 2050 | decimals 1 | unit %}} extra work is needed in 2050. What would you change? Each choice starts at nothing in 2027 and grows to its full size in 2050."
+    "text": "## Now it is your turn\n\nMove a slider and see what it does to the work there is for each inhabitant. Every slider starts at the figures of the CBS. The effect of a choice builds up: nothing in 2027, the most in 2050. Figures in orange are with your choices, all other figures are without them."
    },
    {
-    "type": "sliders"
+    "type": "sliders",
+    "text": "**Work for each inhabitant in 2050:** {{result.hours_per_inhabitant | year = 2050 | decimals 1}} hours a week, with your choices **{{result.hours_per_inhabitant | year = 2050 | choices | decimals 1}}**\n\n**Extra work needed to stay at the level of 2027:** {{result.extra_work_needed_pct | year = 2050 | decimals 1 | unit %}}, with your choices **{{result.extra_work_needed_pct | year = 2050 | choices | decimals 1 | unit %}}**"
    },
    {
     "type": "text",
-    "text": "With your choices there are {{result.hours_per_inhabitant | year = 2050 | choices | decimals 1}} hours of work for each inhabitant a week in 2050. To stay at the level of 2027, **{{result.extra_work_needed_pct | year = 2050 | choices | decimals 1 | unit %}} extra work** is still needed; without your choices it is {{result.extra_work_needed_pct | year = 2050 | decimals 1 | unit %}}. Below zero there is more work than in 2027."
+    "text": "The chart shows the extra work needed in every year. Below zero there is more work for each inhabitant than in 2027."
    },
    {
     "type": "chart",
@@ -13396,7 +13397,7 @@
   "sliders": [
    {
     "id": "longer_week",
-    "label": "Working week",
+    "label": "Work more or fewer hours a week",
     "cell": {
      "data": "choices",
      "row": {
@@ -13408,11 +13409,13 @@
     "max": 4,
     "step": 0.5,
     "unit": "hours",
-    "note": "The average working week goes from {{week_then.now | decimals 1}} to {{week_then.chosen | choices | decimals 1}} hours."
+    "note": "By 2050 everyone with paid work works this many hours a week more, or fewer. The average is now {{week_then.now | decimals 1}} hours a week.",
+    "note_moved": "With your choice it becomes {{week_then.chosen | choices | decimals 1}} hours.",
+    "start_text": "as now"
    },
    {
     "id": "older_workers",
-    "label": "People aged 65 to 75 at work",
+    "label": "More people aged 65 to 75 at work",
     "cell": {
      "data": "choices",
      "row": {
@@ -13423,12 +13426,14 @@
     "min": -10,
     "max": 30,
     "step": 1,
-    "unit": "points",
-    "note": "Of all people aged 65 to 75, {{by_age.now | age = 65-75 | decimals 1 | unit %}} have paid work now; with your choice {{by_age.chosen | age = 65-75 | choices | decimals 1 | unit %}}."
+    "unit": "of every 100",
+    "note": "Of every 100 people aged 65 to 75, about {{by_age.now | age = 65-75 | decimals 0}} have paid work now. The slider sets how many more by 2050; below zero is fewer.",
+    "note_moved": "With your choice it becomes about {{by_age.chosen | age = 65-75 | choices | decimals 0}} of every 100.",
+    "start_text": "as now"
    },
    {
     "id": "gap_europe",
-    "label": "Gap closed for people born elsewhere in Europe",
+    "label": "Close the gap in paid work: people born elsewhere in Europe",
     "cell": {
      "data": "choices",
      "row": {
@@ -13440,11 +13445,14 @@
     "max": 100,
     "step": 5,
     "unit": "%",
-    "note": "Of them, {{by_origin.now | origin = Europe | decimals 1 | unit %}} have paid work now; with your choice {{by_origin.chosen | origin = Europe | choices | decimals 1 | unit %}}. Without any gap it is {{by_origin.no_gap | origin = Europe | decimals 1 | unit %}}."
+    "note": "People born elsewhere in Europe have paid work less often than people of the same age and sex born in the Netherlands: {{by_origin.now | origin = Europe | decimals 1 | unit %}} against {{by_origin.no_gap | origin = Europe | decimals 1 | unit %}}. The slider sets how much of this difference goes away by 2050.",
+    "note_moved": "With your choice it becomes {{by_origin.chosen | origin = Europe | choices | decimals 1 | unit %}}.",
+    "min_text": "the difference stays",
+    "max_text": "the difference is gone"
    },
    {
     "id": "gap_outside_europe",
-    "label": "Gap closed for people born outside Europe",
+    "label": "Close the gap in paid work: people born outside Europe",
     "cell": {
      "data": "choices",
      "row": {
@@ -13456,11 +13464,14 @@
     "max": 100,
     "step": 5,
     "unit": "%",
-    "note": "Of them, {{by_origin.now | origin = outside Europe | decimals 1 | unit %}} have paid work now; with your choice {{by_origin.chosen | origin = outside Europe | choices | decimals 1 | unit %}}. Without any gap it is {{by_origin.no_gap | origin = outside Europe | decimals 1 | unit %}}."
+    "note": "People born outside Europe have paid work less often than people of the same age and sex born in the Netherlands: {{by_origin.now | origin = outside Europe | decimals 1 | unit %}} against {{by_origin.no_gap | origin = outside Europe | decimals 1 | unit %}}. The slider sets how much of this difference goes away by 2050.",
+    "note_moved": "With your choice it becomes {{by_origin.chosen | origin = outside Europe | choices | decimals 1 | unit %}}.",
+    "min_text": "the difference stays",
+    "max_text": "the difference is gone"
    },
    {
     "id": "migration",
-    "label": "Extra migration",
+    "label": "More or fewer migrants a year",
     "cell": {
      "data": "choices",
      "row": {
@@ -13472,7 +13483,9 @@
     "max": 30,
     "step": 1,
     "unit": "thousand a year",
-    "note": "This many people more, or fewer, arrive each year than in the forecast. In 2050 there are {{result.everyone | year = 2050 | choices | thousands | decimals 0}} thousand inhabitants; the forecast says {{result.everyone | year = 2050 | thousands | decimals 0}} thousand."
+    "note": "Every year from 2027 this many people more, or fewer, arrive than the CBS expects. In its forecast there are {{result.everyone | year = 2050 | thousands | decimals 0}} thousand inhabitants in 2050.",
+    "note_moved": "With your choice there are {{result.everyone | year = 2050 | choices | thousands | decimals 0}} thousand.",
+    "start_text": "CBS forecast"
    }
   ],
   "time": {
