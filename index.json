@@ -74,642 +74,898 @@
   {
    "file": "models/anscombe.qs",
    "title": "Anscombe's quartet",
-   "field": "statistics"
+   "field": "statistics",
+   "kind": "analysis",
+   "about": "Four small data sets with the same mean, spread and correlation that look completely different once you draw them."
   },
   {
    "file": "models/statistics/berkeley-admissions.qs",
    "title": "Berkeley admissions 1973: Simpson's paradox",
-   "field": "statistics"
+   "field": "statistics",
+   "kind": "analysis",
+   "about": "In 1973 the University of California, Berkeley admitted 45 % of male and 30 % of female applicants to its six largest departments."
   },
   {
    "file": "models/statistics/darwin-maize.qs",
    "title": "Darwin's maize: crossed against self-fertilised plants",
-   "field": "statistics"
+   "field": "statistics",
+   "kind": "analysis",
+   "about": "Darwin grew 15 pairs of maize plants in the same pots, one cross-fertilised and one self-fertilised, and measured their heights."
   },
   {
    "file": "models/statistics/horse-kicks.qs",
    "title": "Deaths by horse kicks in the Prussian army",
-   "field": "statistics"
+   "field": "statistics",
+   "kind": "analysis",
+   "about": "Bortkiewicz counted soldiers killed by a horse kick in 10 Prussian army corps over 20 years: 200 corps-years."
   },
   {
    "file": "models/statistics/monte-carlo-pi.qs",
    "title": "Estimating π by throwing darts",
-   "field": "statistics"
+   "field": "statistics",
+   "kind": "simulation",
+   "about": "Throw random darts at a square with a quarter circle inside."
   },
   {
    "file": "models/statistics/galton-board.qs",
    "title": "Galton's bean machine",
-   "field": "statistics"
+   "field": "statistics",
+   "kind": "simulation",
+   "about": "Balls fall through twelve rows of pins and bounce left or right at each pin with equal chance."
   },
   {
    "file": "models/statistics/mendel-peas.qs",
    "title": "Mendel's peas: the 3 : 1 ratio",
-   "field": "statistics"
+   "field": "statistics",
+   "kind": "analysis",
+   "about": "Mendel crossed pea plants and counted the second generation for seven traits: about three dominant to one recessive every time."
   },
   {
    "file": "models/statistics/student-sleep.qs",
    "title": "Student's sleep data: the first t-test",
-   "field": "statistics"
+   "field": "statistics",
+   "kind": "analysis",
+   "about": "Ten patients took two sleeping drugs on different nights; the extra hours of sleep were recorded."
   },
   {
    "file": "models/statistics/birthday-problem.qs",
    "title": "The birthday problem",
-   "field": "statistics"
+   "field": "statistics",
+   "kind": "simulation",
+   "about": "How many people must be in a room before two of them probably share a birthday?"
   },
   {
    "file": "models/statistics/central-limit.qs",
    "title": "The central limit theorem",
-   "field": "statistics"
+   "field": "statistics",
+   "kind": "simulation",
+   "about": "Add twelve random numbers between 0 and 1. Each one is flat, uniform, but their sum is close to a bell curve."
   },
   {
    "file": "models/statistics/lady-tasting-tea.qs",
    "title": "The lady tasting tea",
-   "field": "statistics"
+   "field": "statistics",
+   "kind": "analysis",
+   "about": "A lady claimed she could taste whether the milk or the tea was poured first."
   },
   {
    "file": "models/statistics/monty-hall.qs",
    "title": "The Monty Hall problem",
-   "field": "statistics"
+   "field": "statistics",
+   "kind": "simulation",
+   "about": "A car is behind one of three doors. You pick one, the host opens another door with a goat, and offers you to switch."
   },
   {
    "file": "models/bathtub_sd.qs",
    "title": "Bathtub: when is it full?",
-   "field": "physics"
+   "field": "physics",
+   "kind": "simulation",
+   "about": "Water runs in at a fixed rate and drains faster as the bath fills. At what level does it settle?"
   },
   {
    "file": "models/physics/newton-cooling.qs",
    "title": "Cooling coffee: Newton's law of cooling",
-   "field": "physics"
+   "field": "physics",
+   "kind": "simulation",
+   "about": "A cup of coffee cools towards room temperature, fast at first and then ever slower."
   },
   {
    "file": "models/physics/spring-damper.qs",
    "title": "Mass on a spring: oscillation and damping",
-   "field": "physics"
+   "field": "physics",
+   "kind": "simulation",
+   "about": "A mass on a spring bounces up and down, and a damper makes the swing die out."
   },
   {
    "file": "models/physics/pendulum.qs",
    "title": "Pendulum: small angles and large swings",
-   "field": "physics"
+   "field": "physics",
+   "kind": "simulation",
+   "about": "Two pendulums side by side: the exact one and the small-angle approximation that textbooks use."
   },
   {
    "file": "models/physics/planet-orbit.qs",
    "title": "Planet in orbit: Newton's gravity and Kepler's laws",
-   "field": "physics"
+   "field": "physics",
+   "kind": "simulation",
+   "about": "The Earth circles the Sun under Newton's law of gravity."
   },
   {
    "file": "models/physics/projectile-drag.qs",
    "title": "Projectile: a throw with and without air",
-   "field": "physics"
+   "field": "physics",
+   "kind": "simulation",
+   "about": "A ball is launched at 50 m/s and 45°. Without air it flies a symmetric parabola; with air resistance it falls shorter and steeper."
   },
   {
    "file": "models/physics/radioactive-decay.qs",
    "title": "Radioactive decay: half-life and a decay chain",
-   "field": "physics"
+   "field": "physics",
+   "kind": "simulation",
+   "about": "A radioactive parent decays into a daughter that decays in turn."
   },
   {
    "file": "models/physics/rocket.qs",
    "title": "Rocket: the rocket equation",
-   "field": "physics"
+   "field": "physics",
+   "kind": "simulation",
+   "about": "A rocket burns fuel and gets lighter, so the same thrust accelerates it ever faster."
   },
   {
    "file": "models/physics/falling-skydiver.qs",
    "title": "Skydiver: falling with air resistance",
-   "field": "physics"
+   "field": "physics",
+   "kind": "simulation",
+   "about": "A skydiver jumps from a plane. Gravity pulls, air resistance grows with the square of the speed, and the speed levels off at the terminal velocity."
   },
   {
    "file": "models/engineering/challenger-o-rings.qs",
    "title": "Challenger: O-ring damage and launch temperature",
-   "field": "engineering"
+   "field": "engineering",
+   "kind": "analysis",
+   "about": "Before the Challenger launch of 28 January 1986, at about 31 °F, engineers debated whether cold made the O-ring seals fail."
   },
   {
    "file": "models/engineering/cruise-control.qs",
    "title": "Cruise control: PI feedback on a hill",
-   "field": "engineering"
+   "field": "engineering",
+   "kind": "simulation",
+   "about": "A car keeps 25 m/s on cruise control and meets a hill after 20 seconds."
   },
   {
    "file": "models/engineering/rc-circuit.qs",
    "title": "RC circuit: charging a capacitor",
-   "field": "engineering"
+   "field": "engineering",
+   "kind": "simulation",
+   "about": "A battery charges a capacitor through a resistor; after five seconds the switch opens and the capacitor discharges."
   },
   {
    "file": "models/engineering/stress-strength.qs",
    "title": "Structural reliability: load against strength",
-   "field": "engineering"
+   "field": "engineering",
+   "kind": "simulation",
+   "about": "A beam fails when the load exceeds its strength."
   },
   {
    "file": "models/engineering/thermostat.qs",
    "title": "Thermostat: on-off and proportional control",
-   "field": "engineering"
+   "field": "engineering",
+   "kind": "simulation",
+   "about": "A house loses heat to the cold outside and a heater keeps it warm."
   },
   {
    "file": "models/chemistry/chemical-equilibrium.qs",
    "title": "Chemical equilibrium and Le Chatelier",
-   "field": "chemistry"
+   "field": "chemistry",
+   "kind": "simulation",
+   "about": "A reaction A ⇌ B runs both ways until the forward and backward rates are equal."
   },
   {
    "file": "models/chemistry/consecutive-reactions.qs",
    "title": "Consecutive reactions: when to stop the reactor",
-   "field": "chemistry"
+   "field": "chemistry",
+   "kind": "simulation",
+   "about": "A reacts to the wanted product B, which reacts further to the unwanted C."
   },
   {
    "file": "models/chemistry/enzyme-kinetics.qs",
    "title": "Enzyme kinetics: Michaelis–Menten",
-   "field": "chemistry"
+   "field": "chemistry",
+   "kind": "simulation",
+   "about": "An enzyme binds its substrate, forms a complex and releases the product."
   },
   {
    "file": "models/chemistry/brusselator.qs",
    "title": "Oscillating reaction: the Brusselator",
-   "field": "chemistry"
+   "field": "chemistry",
+   "kind": "simulation",
+   "about": "Some reactions do not settle but oscillate, as the Belousov–Zhabotinsky reaction does in the lab."
   },
   {
    "file": "models/chemistry/reaction-order.qs",
    "title": "Reaction kinetics: first and second order",
-   "field": "chemistry"
+   "field": "chemistry",
+   "kind": "simulation",
+   "about": "The same starting concentration reacts away by a first-order and a second-order rate law."
   },
   {
    "file": "models/biology/competition.qs",
    "title": "Competition: two species, one niche",
-   "field": "biology"
+   "field": "biology",
+   "kind": "simulation",
+   "about": "Two species compete for the same food. Depending on how strongly each hinders the other, one wins and the other dies out, or both live on together."
   },
   {
    "file": "models/biology/fishery.qs",
    "title": "Fishery: sustainable yield and collapse",
-   "field": "biology"
+   "field": "biology",
+   "kind": "simulation",
+   "about": "A fish stock grows logistically and a fleet fishes it with a given effort."
   },
   {
    "file": "models/biology/genetic-drift.qs",
    "title": "Genetic drift in a small population",
-   "field": "biology"
+   "field": "biology",
+   "kind": "simulation",
+   "about": "In a population of ten plants, chance alone decides which gene copies are passed on."
   },
   {
    "file": "models/biology/island-biogeography.qs",
    "title": "Island biogeography: how many species?",
-   "field": "biology"
+   "field": "biology",
+   "kind": "simulation",
+   "about": "New species reach an island from the mainland and species on the island die out."
   },
   {
    "file": "models/biology/kaibab-deer.qs",
    "title": "Kaibab deer: overshoot and collapse",
-   "field": "biology"
+   "field": "biology",
+   "kind": "simulation",
+   "about": "When the predators on the Kaibab plateau were hunted away after 1907, the deer multiplied, ate the plateau bare and then starved."
   },
   {
    "file": "models/biology/natural-selection.qs",
    "title": "Natural selection: the peppered moth",
-   "field": "biology"
+   "field": "biology",
+   "kind": "simulation",
+   "about": "In industrial England the dark form of the peppered moth went from rare to common in fifty years, because birds found the light moths on sooty trees."
   },
   {
    "file": "models/penguins.qs",
    "title": "Palmer penguins",
-   "field": "biology"
+   "field": "biology",
+   "kind": "analysis",
+   "about": "Three penguin species, measured: counts, group means, tests, a regression and Simpson’s paradox."
   },
   {
    "file": "models/biology/logistic-growth.qs",
    "title": "Population growth: exponential and logistic",
-   "field": "biology"
+   "field": "biology",
+   "kind": "simulation",
+   "about": "Two populations start with ten individuals. One grows without limit, the other runs into the carrying capacity of its environment and levels off in an S-curve."
   },
   {
    "file": "models/rabbits_foxes_sd.qs",
    "title": "Rabbits and foxes",
-   "field": "biology"
+   "field": "biology",
+   "kind": "simulation",
+   "about": "Rabbits grow, foxes eat them, foxes starve without them. The two populations go up and down in cycles."
   },
   {
    "file": "models/biology/spruce-budworm.qs",
    "title": "Spruce budworm: a sudden outbreak",
-   "field": "biology"
+   "field": "biology",
+   "kind": "simulation",
+   "about": "Budworm larvae live at low numbers in a young forest, kept down by birds."
   },
   {
    "file": "models/medicine/drug-dosing.qs",
    "title": "Drug dosing: half-life and steady state",
-   "field": "medicine"
+   "field": "medicine",
+   "kind": "simulation",
+   "about": "A patient takes a tablet every eight hours. The drug level in the blood rises with each dose and falls between doses until it saws between a steady low and high."
   },
   {
    "file": "models/epidemic_sd.qs",
    "title": "Epidemic with a behavioural response (system dynamics)",
-   "field": "medicine"
+   "field": "medicine",
+   "kind": "simulation",
+   "about": "An epidemic in which people become more careful as more of them fall ill."
   },
   {
    "file": "models/medicine/glucose-insulin.qs",
    "title": "Glucose and insulin: the minimal model",
-   "field": "medicine"
+   "field": "medicine",
+   "kind": "simulation",
+   "about": "After a glucose injection the blood sugar falls back as insulin acts."
   },
   {
    "file": "models/medicine/health-markov.qs",
    "title": "Health states over a lifetime: a Markov cohort",
-   "field": "medicine"
+   "field": "medicine",
+   "kind": "simulation",
+   "about": "A cohort of 1,000 healthy 60-year-olds moves each year between healthy, ill and dead."
   },
   {
    "file": "models/medicine/snow-cholera.qs",
    "title": "John Snow's Grand Experiment: cholera and drinking water",
-   "field": "medicine"
+   "field": "medicine",
+   "kind": "analysis",
+   "about": "In 1854 two water companies supplied the same London streets: one drew water from the Thames below the sewage outlets, the other upstream."
   },
   {
    "file": "models/medicine/screening-test.qs",
    "title": "Screening test: why a positive result is often wrong",
-   "field": "medicine"
+   "field": "medicine",
+   "kind": "simulation",
+   "about": "A good test (95 % sensitive, 95 % specific) screens 100,000 people for a disease that 1 in 100 has."
   },
   {
    "file": "models/medicine/sir-epidemic.qs",
    "title": "SIR epidemic: Kermack and McKendrick",
-   "field": "medicine"
+   "field": "medicine",
+   "kind": "simulation",
+   "about": "The classic epidemic model: susceptible people become infected, infected people recover."
   },
   {
    "file": "models/medicine/vaccination.qs",
    "title": "Vaccination and herd immunity",
-   "field": "medicine"
+   "field": "medicine",
+   "kind": "simulation",
+   "about": "A measles-like infection spreads through a town where part of the children are vaccinated at birth."
   },
   {
    "file": "models/economics/cobweb-market.qs",
    "title": "Cobweb market: price cycles in farming",
-   "field": "economics"
+   "field": "economics",
+   "kind": "simulation",
+   "about": "Farmers decide how much to plant on last year's price."
   },
   {
    "file": "models/economics/goodwin-cycle.qs",
    "title": "Goodwin's growth cycle: wages and employment",
-   "field": "economics"
+   "field": "economics",
+   "kind": "simulation",
+   "about": "When employment is high, workers win higher wages, profits fall, investment slows and unemployment rises; then wages fall back and the cycle starts again."
   },
   {
    "file": "models/economics/multiplier-accelerator.qs",
    "title": "Multiplier and accelerator: Samuelson's business cycle",
-   "field": "economics"
+   "field": "economics",
+   "kind": "simulation",
+   "about": "Government spending rises once. Consumers spend part of every extra euro (the multiplier) and firms invest when consumption grows (the accelerator)."
   },
   {
    "file": "models/rich_and_poor.qs",
    "title": "Rich and poor in the Netherlands",
-   "field": "economics"
+   "field": "economics",
+   "kind": "analysis",
+   "about": "Mean household income per province, richest first. Is income spread differently in Amsterdam than in Groningen?"
   },
   {
    "file": "models/economics/solow-growth.qs",
    "title": "Solow growth model: saving, capital and the steady state",
-   "field": "economics"
+   "field": "economics",
+   "kind": "simulation",
+   "about": "An economy saves part of its output and builds capital, which wears out and is spread over a growing workforce."
   },
   {
    "file": "models/euro_and_irish_prices.qs",
    "title": "The euro's dollar rate and Irish inflation",
-   "field": "economics"
+   "field": "economics",
+   "kind": "live",
+   "about": "The dollar rate of the ECB next to the consumer prices of Statistics Ireland."
   },
   {
    "file": "models/labour_market.qs",
    "title": "The labour market as a Markov chain",
-   "field": "economics"
+   "field": "economics",
+   "kind": "simulation",
+   "about": "People move between three states every month. The long-run unemployment rate follows from those flows alone."
   },
   {
    "file": "models/unemployment_sdmx.qs",
    "title": "Unemployment: Eurostat, OECD, ILO and CBS compared",
-   "field": "economics"
+   "field": "economics",
+   "kind": "live",
+   "about": "The same unemployment rate from four sources, and why the figures differ."
   },
   {
    "file": "models/finance/binomial-option.qs",
    "title": "Binomial tree: a share price and an option",
-   "field": "finance"
+   "field": "finance",
+   "kind": "simulation",
+   "about": "A share of €100 moves up 10 % or down 9.1 % every month."
   },
   {
    "file": "models/finance/compound-interest.qs",
    "title": "Compound interest and inflation",
-   "field": "finance"
+   "field": "finance",
+   "kind": "simulation",
+   "about": "Two savers each put €100 a month aside for 40 years."
   },
   {
    "file": "models/finance/mortgage.qs",
    "title": "Mortgage: annuity or linear repayment",
-   "field": "finance"
+   "field": "finance",
+   "kind": "simulation",
+   "about": "Two €300,000 mortgages over 30 years at 4 %: an annuity with a fixed monthly payment, and a linear loan that repays the same amount every month."
   },
   {
    "file": "models/finance/retirement-savings.qs",
    "title": "Retirement savings under uncertain returns",
-   "field": "finance"
+   "field": "finance",
+   "kind": "simulation",
+   "about": "Someone saves €300 a month for 35 years. The average return is uncertain, so the Monte Carlo step runs the plan 300 times with different returns and shows the range of outcomes."
   },
   {
    "file": "models/business/bass-diffusion.qs",
    "title": "Bass diffusion: how a new product spreads",
-   "field": "business"
+   "field": "business",
+   "kind": "simulation",
+   "about": "A new product reaches a market of a million people."
   },
   {
    "file": "models/business/beer-game.qs",
    "title": "Beer game: the bullwhip effect",
-   "field": "business"
+   "field": "business",
+   "kind": "simulation",
+   "about": "Four firms pass orders up a beer supply chain."
   },
   {
    "file": "models/business/customer-lifetime.qs",
    "title": "Customer lifetime: a Markov chain of loyalty",
-   "field": "business"
+   "field": "business",
+   "kind": "simulation",
+   "about": "New customers become loyal, drift to at risk, come back or leave for good."
   },
   {
    "file": "models/business/newsvendor.qs",
    "title": "Newsvendor: how much to order",
-   "field": "business"
+   "field": "business",
+   "kind": "simulation",
+   "about": "A bakery bakes bread every morning for an uncertain demand."
   },
   {
    "file": "models/business/product-mix.qs",
    "title": "Product mix: linear programming",
-   "field": "business"
+   "field": "business",
+   "kind": "analysis",
+   "about": "A glass factory makes doors and windows in three plants with limited hours."
   },
   {
    "file": "models/business/project-risk.qs",
    "title": "Project risk: will we finish on time?",
-   "field": "business"
+   "field": "business",
+   "kind": "simulation",
+   "about": "A software project has five tasks on two paths."
   },
   {
    "file": "models/business/staff-rostering.qs",
    "title": "Staff rostering: five days on, two off",
-   "field": "business"
+   "field": "business",
+   "kind": "analysis",
+   "about": "A hospital ward needs a different number of nurses each day."
   },
   {
    "file": "models/business/transport-problem.qs",
    "title": "Transportation problem: shipping at lowest cost",
-   "field": "business"
+   "field": "business",
+   "kind": "analysis",
+   "about": "Three warehouses supply four cities. Each route has its own cost per pallet."
   },
   {
    "file": "models/operations/call-centre.qs",
    "title": "Call centre: how many agents?",
-   "field": "operations"
+   "field": "operations",
+   "kind": "simulation",
+   "about": "Calls arrive about every 30 seconds and take four minutes on average."
   },
   {
    "file": "models/operations/inventory-policy.qs",
    "title": "Inventory: reorder point and order-up-to level",
-   "field": "operations"
+   "field": "operations",
+   "kind": "simulation",
+   "about": "A shop sells about 20 units a day with random demand and reorders from a supplier who delivers in 3 days."
   },
   {
    "file": "models/operations/machine-repair.qs",
    "title": "Machine repair: how many mechanics?",
-   "field": "operations"
+   "field": "operations",
+   "kind": "simulation",
+   "about": "Ten machines run, break down now and then, and wait for one of two mechanics."
   },
   {
    "file": "models/operations/pooled-queues.qs",
    "title": "One queue or several: the pooling effect",
-   "field": "operations"
+   "field": "operations",
+   "kind": "simulation",
+   "about": "One line for two counters, or a line for each? The same customers, served in two ways."
   },
   {
    "file": "models/operations/production-line.qs",
    "title": "Production line: the bottleneck",
-   "field": "operations"
+   "field": "operations",
+   "kind": "simulation",
+   "about": "Parts go through cutting, welding and painting."
   },
   {
    "file": "models/supermarket_des.qs",
    "title": "Supermarket checkout on Saturday",
-   "field": "operations"
+   "field": "operations",
+   "kind": "simulation",
+   "about": "How many tills keep the wait short when customers arrive at random?"
   },
   {
    "file": "models/clinic_des.qs",
    "title": "Walk-in clinic, one day (discrete events)",
-   "field": "operations"
+   "field": "operations",
+   "kind": "simulation",
+   "about": "Patients arrive, wait and are treated. Where does the queue build up during the day?"
   },
   {
    "file": "models/social/arms-race.qs",
    "title": "Richardson's arms race",
-   "field": "social"
+   "field": "social",
+   "kind": "simulation",
+   "about": "Two countries arm because the other arms, and disarm because arms are costly."
   },
   {
    "file": "models/social/rumour-network.qs",
    "title": "Rumours on a small-world network",
-   "field": "social"
+   "field": "social",
+   "kind": "simulation",
+   "about": "A rumour starts with one person in a network of 1,000 people who each know a few others."
   },
   {
    "file": "models/social/schelling-segregation.qs",
    "title": "Schelling's segregation model",
-   "field": "social"
+   "field": "social",
+   "kind": "simulation",
+   "about": "Two groups live on a grid. Each person is content as long as at least a third of the neighbours are of their own group, and moves otherwise."
   },
   {
    "file": "models/social/voter-model.qs",
    "title": "Voter model: how opinions take over",
-   "field": "social"
+   "field": "social",
+   "kind": "simulation",
+   "about": "People on a grid hold one of two opinions and now and then copy a random neighbour."
   },
   {
    "file": "models/psychology/rasch-test.qs",
    "title": "A school test with item response theory",
-   "field": "psychology"
+   "field": "psychology",
+   "kind": "analysis",
+   "about": "500 students answer 10 test questions, right or wrong."
   },
   {
    "file": "models/psychology/ebbinghaus-forgetting.qs",
    "title": "Ebbinghaus's forgetting curve (1885)",
-   "field": "psychology"
+   "field": "psychology",
+   "kind": "analysis",
+   "about": "Ebbinghaus learned lists of nonsense syllables and measured how much effort he saved when relearning them after 20 minutes up to 31 days."
   },
   {
    "file": "models/psychology/questionnaire-reliability.qs",
    "title": "Questionnaire: is the scale reliable?",
-   "field": "psychology"
+   "field": "psychology",
+   "kind": "analysis",
+   "about": "300 pupils answer six statements about maths on a 1–5 scale."
   },
   {
    "file": "models/psychology/signal-detection.qs",
    "title": "Signal detection: sensitivity and the criterion",
-   "field": "psychology"
+   "field": "psychology",
+   "kind": "simulation",
+   "about": "A radiologist looks for tumours on scans. Moving the decision criterion trades misses for false alarms; only a better eye or a better scanner (higher d′) improves both."
   },
   {
    "file": "models/psychology/spaced-repetition.qs",
    "title": "Spaced repetition: when to review",
-   "field": "psychology"
+   "field": "psychology",
+   "kind": "simulation",
+   "about": "A student learns 100 words and reviews them on day 1, 3, 7 and 14, or crams them all on day 1."
   },
   {
    "file": "models/psychology/student-flow.qs",
    "title": "Student flow through secondary school",
-   "field": "psychology"
+   "field": "psychology",
+   "kind": "simulation",
+   "about": "1,000 pupils enter year 1 of a five-year school."
   },
   {
    "file": "models/earth/daisyworld.qs",
    "title": "Daisyworld: life that regulates its planet",
-   "field": "earth"
+   "field": "earth",
+   "kind": "simulation",
+   "about": "A planet is covered by black and white daisies."
   },
   {
    "file": "models/earth/energy-balance.qs",
    "title": "Earth's energy balance and the greenhouse effect",
-   "field": "earth"
+   "field": "earth",
+   "kind": "simulation",
+   "about": "The Earth warms until the heat it radiates to space equals the sunlight it absorbs."
   },
   {
    "file": "models/earth/global-temperature.qs",
    "title": "Global temperature since 1880 (NASA GISTEMP)",
-   "field": "earth"
+   "field": "earth",
+   "kind": "analysis",
+   "about": "NASA's GISS surface temperature analysis combines thousands of weather stations and sea-surface measurements into a global mean."
   },
   {
    "file": "models/earth/lake-phosphorus.qs",
    "title": "Lake eutrophication: a tipping point",
-   "field": "earth"
+   "field": "earth",
+   "kind": "simulation",
+   "about": "Farmland around a lake leaks phosphorus. Past a threshold the lake flips from clear to green and murky, and cutting the inflow back to the old level does not bring it back."
   },
   {
    "file": "models/earth/hubbert-peak.qs",
    "title": "Peak oil: Hubbert's curve",
-   "field": "earth"
+   "field": "earth",
+   "kind": "simulation",
+   "about": "Oil is discovered, then produced. Because the resource is finite, production rises, peaks and declines in a bell curve that follows the discoveries with a lag."
   },
   {
    "file": "models/earth/carbon-cycle.qs",
    "title": "The carbon cycle: where do our emissions go?",
-   "field": "earth"
+   "field": "earth",
+   "kind": "simulation",
+   "about": "Fossil carbon is emitted into the atmosphere and spreads into the ocean and the land biosphere."
   },
   {
    "file": "models/earth/mauna-loa-co2.qs",
    "title": "The Keeling curve: CO₂ at Mauna Loa",
-   "field": "earth"
+   "field": "earth",
+   "kind": "analysis",
+   "about": "Since 1958 the CO₂ concentration of the air has been measured on Mauna Loa, Hawaii, far from local sources."
   },
   {
    "file": "models/world3_sd.qs",
    "title": "World3 on the generic stock-and-flow step",
-   "field": "earth"
+   "field": "earth",
+   "kind": "simulation",
+   "about": "World3 (Meadows et al., 1974) written as an equations table for sim.system_dynamics."
   },
   {
    "file": "models/world3.qs",
    "title": "World3: the Limits to Growth model (1974), standard run",
-   "field": "earth"
+   "field": "earth",
+   "kind": "simulation",
+   "about": "The model behind The Limits to Growth: population, capital, food, pollution and resources."
   },
   {
    "file": "models/demography/life-table.qs",
    "title": "A life table from Gompertz's law of mortality",
-   "field": "demography"
+   "field": "demography",
+   "kind": "simulation",
+   "about": "Follow 100,000 newborns as they age. The death rate rises exponentially with age, as Gompertz found in 1825."
   },
   {
    "file": "models/demography/malthus.qs",
    "title": "Malthus: population against food",
-   "field": "demography"
+   "field": "demography",
+   "kind": "simulation",
+   "about": "Population grows geometrically, food only arithmetically, said Malthus in 1798."
   },
   {
    "file": "models/nordic_population.qs",
    "title": "Norway and Sweden: population from two statistical offices",
-   "field": "demography"
+   "field": "demography",
+   "kind": "live",
+   "about": "The population of two countries, read from Statistics Norway and Statistics Sweden."
   },
   {
    "file": "models/demography/population-projection.qs",
    "title": "Population projection: an ageing country",
-   "field": "demography"
+   "field": "demography",
+   "kind": "simulation",
+   "about": "A stylised Western European country with large baby-boom cohorts and fertility of 1.6 children per woman."
   },
   {
    "file": "models/demography/demographic-transition.qs",
    "title": "The demographic transition",
-   "field": "demography"
+   "field": "demography",
+   "kind": "simulation",
+   "about": "First death rates fall, thanks to food, hygiene and medicine; birth rates fall a few decades later, as children survive and families choose to have fewer."
   },
   {
    "file": "models/datascience/breast-cancer-diagnosis.qs",
    "title": "Breast cancer diagnosis from cell images",
-   "field": "datascience"
+   "field": "datascience",
+   "kind": "analysis",
+   "about": "For 569 breast masses, features of the cell nuclei were measured on digitised images of a fine-needle aspirate."
   },
   {
    "file": "models/excel_in_out.qs",
    "title": "Excel in, Excel out: income per province",
-   "field": "datascience"
+   "field": "datascience",
+   "kind": "analysis",
+   "about": "Read a workbook with incomes per province, sort it, and get an Excel file and a bar chart back."
   },
   {
    "file": "models/datascience/iris-flowers.qs",
    "title": "Fisher's iris flowers: clusters and components",
-   "field": "datascience"
+   "field": "datascience",
+   "kind": "analysis",
+   "about": "150 iris flowers of three species, four measurements each: the most used data set in statistics and machine learning."
   },
   {
    "file": "models/datascience/wine-cultivars.qs",
    "title": "Wines of three cultivars: training a classifier",
-   "field": "datascience"
+   "field": "datascience",
+   "kind": "analysis",
+   "about": "Chemical analysis of 178 wines from three grape cultivars grown in the same region of Italy."
   },
   {
    "file": "models/showcase/chart-showcase.qs",
    "title": "Chart showcase: every chart type",
-   "field": "showcase"
+   "field": "showcase",
+   "kind": "simulation",
+   "about": "Every chart type of the Chart step, each with data that suits it."
   },
   {
    "file": "models/showcase/data-wrangling.qs",
    "title": "Data steps: from a messy export to a tidy table",
-   "field": "showcase"
+   "field": "showcase",
+   "kind": "analysis",
+   "about": "An export of 60 orders with untidy names, amounts written with a decimal comma, missing quantities and region codes."
   },
   {
    "file": "models/showcase/harmonisation.qs",
    "title": "Harmonisation steps: make two sources comparable",
-   "field": "showcase"
+   "field": "showcase",
+   "kind": "analysis",
+   "about": "Two sources that cannot be compared as they are, brought to the same units, frequency and base period."
   },
   {
    "file": "models/showcase/machine-learning.qs",
    "title": "Machine learning steps: predict who leaves, and why",
-   "field": "showcase"
+   "field": "showcase",
+   "kind": "analysis",
+   "about": "400 customers of a phone company with their tenure, calls to the help desk, monthly bill and contract."
   },
   {
    "file": "models/showcase/networks-and-planning.qs",
    "title": "Network, distance and planning steps: deliver from where, and how much?",
-   "field": "showcase"
+   "field": "showcase",
+   "kind": "analysis",
+   "about": "A wholesaler with three depots supplies twelve shops in the Netherlands."
   },
   {
    "file": "models/showcase/psychometrics.qs",
    "title": "Psychometric steps: from item answers to a fair score",
-   "field": "showcase"
+   "field": "showcase",
+   "kind": "analysis",
+   "about": "500 people answered 12 right-or-wrong items of a reasoning test."
   },
   {
    "file": "models/showcase/simulation-steps.qs",
    "title": "Simulation steps: what drives growth, and how sure are we?",
-   "field": "showcase"
+   "field": "showcase",
+   "kind": "simulation",
+   "about": "A subscription firm grows by marketing and referrals and loses customers by churn."
   },
   {
    "file": "models/showcase/statistics-steps.qs",
    "title": "Statistics steps: describe, check, test and model",
-   "field": "showcase"
+   "field": "showcase",
+   "kind": "analysis",
+   "about": "120 students taught in three ways (lectures, a flipped classroom, projects) with their study hours, their earlier grade and their exam score."
   },
   {
    "file": "models/showcase/text-answers.qs",
    "title": "Text steps: what do people write in an open question?",
-   "field": "showcase"
+   "field": "showcase",
+   "kind": "analysis",
+   "about": "180 open answers to the question “What would make your daily trip better?”, from people who mostly travel by train, car or bike."
   },
   {
    "file": "models/showcase/time-series-forecast.qs",
    "title": "Time series steps: trend, season and an honest forecast",
-   "field": "showcase"
+   "field": "showcase",
+   "kind": "analysis",
+   "about": "Eight years of monthly passengers on a ferry line: a rising trend with a summer peak."
   },
   {
    "file": "models/institutes/abs-born-overseas.qs",
    "title": "Australia: a nation of newcomers",
-   "field": "institutes"
+   "field": "institutes",
+   "kind": "live",
+   "about": "Two tables of the Australian Bureau of Statistics: the population by country of birth since 1996, and the people who arrive and leave each year."
   },
   {
    "file": "models/institutes/cbs-home-in-incomes.qs",
    "title": "CBS: how many years of income does a home cost?",
-   "field": "institutes"
+   "field": "institutes",
+   "kind": "live",
+   "about": "Two CBS tables, one question: the average selling price of an existing home against the median disposable income of a household."
   },
   {
    "file": "models/institutes/cbs-work-in-2050.qs",
    "title": "CBS: who does the work in 2050?",
-   "field": "institutes"
+   "field": "institutes",
+   "kind": "analysis",
+   "about": "The Netherlands as a village of one hundred people: fewer work and more are old. What would help?"
   },
   {
    "file": "models/institutes/dst-denmark-since-1901.qs",
    "title": "Denmark since 1901: a century of family life",
-   "field": "institutes"
+   "field": "institutes",
+   "kind": "live",
+   "about": "Statistics Denmark keeps one table with births, deaths, marriages, divorces and migration for every year since 1901."
   },
   {
    "file": "models/institutes/ecb-price-of-money.qs",
    "title": "ECB: what does the interest rate do to a home buyer?",
-   "field": "institutes"
+   "field": "institutes",
+   "kind": "live",
+   "about": "Three tables of the European Central Bank: the deposit rate it sets itself, the mortgage rate households pay, and inflation."
   },
   {
    "file": "models/institutes/eurostat-leaving-home.qs",
    "title": "Eurostat: when do young Europeans leave home?",
-   "field": "institutes"
+   "field": "institutes",
+   "kind": "live",
+   "about": "Two Eurostat tables: the average age at which young people leave their parents' home, and youth unemployment."
   },
   {
    "file": "models/institutes/ilo-men-missing.qs",
    "title": "ILO: where are men missing from the labour market?",
-   "field": "institutes"
+   "field": "institutes",
+   "kind": "live",
+   "about": "How many men in the prime of life neither work nor look for work, per country and since 1990."
   },
   {
    "file": "models/institutes/ilo-women-at-work.qs",
    "title": "ILO: where are women missing from the labour market?",
-   "field": "institutes"
+   "field": "institutes",
+   "kind": "live",
+   "about": "How many women in the prime of life neither work nor look for work, per country and since 1990."
   },
   {
    "file": "models/institutes/cso-ireland-famine.qs",
    "title": "Ireland: the country that lost half its people",
-   "field": "institutes"
+   "field": "institutes",
+   "kind": "live",
+   "about": "Two tables of the Central Statistics Office: every census since 1841 for each county, and births, deaths and migration since 1951."
   },
   {
    "file": "models/institutes/ssb-norway-electric.qs",
    "title": "Norway: how fast can a country go electric?",
-   "field": "institutes"
+   "field": "institutes",
+   "kind": "live",
+   "about": "Two tables of Statistics Norway: every new car since 1995 and all cars on the road, by fuel."
   },
   {
    "file": "models/institutes/oecd-second-shift.qs",
    "title": "OECD: who does the second shift?",
-   "field": "institutes"
+   "field": "institutes",
+   "kind": "live",
+   "about": "Two OECD tables: how women and men spend their day, and the gap between their wages."
   },
   {
    "file": "models/institutes/owid-fewer-children-die.qs",
    "title": "Our World in Data: fewer children die, and fewer are born",
-   "field": "institutes"
+   "field": "institutes",
+   "kind": "live",
+   "about": "Two series of Our World in Data since 1950: how many children die before their fifth birthday, and how many children a woman has."
   },
   {
    "file": "models/institutes/scb-sweden-women-ahead.qs",
    "title": "Sweden: when women overtook men at university",
-   "field": "institutes"
+   "field": "institutes",
+   "kind": "live",
+   "about": "Two tables of Statistics Sweden: the education of 35-year-olds since 1985, and the age at which parents have their first child."
   },
   {
    "file": "models/institutes/worldbank-wealth-health.qs",
    "title": "World Bank: can money buy years of life?",
-   "field": "institutes"
+   "field": "institutes",
+   "kind": "live",
+   "about": "Three World Bank indicators for every country: income per person, life expectancy and population."
   }
  ]
 }
