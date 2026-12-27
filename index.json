@@ -464,13 +464,6 @@
    "about": "People move between three states every month. The long-run unemployment rate follows from those flows alone."
   },
   {
-   "file": "models/unemployment_sdmx.qs",
-   "title": "Unemployment: Eurostat, OECD, ILO and CBS compared",
-   "field": "economics",
-   "kind": "live",
-   "about": "The same unemployment rate from four sources, and why the figures differ."
-  },
-  {
    "file": "models/finance/binomial-option.qs",
    "title": "Binomial tree: a share price and an option",
    "field": "finance",
@@ -870,13 +863,6 @@
    "about": "Eight years of monthly passengers on a ferry line: a rising trend with a summer peak."
   },
   {
-   "file": "models/institutes/abs-born-overseas.qs",
-   "title": "Australia: a nation of newcomers",
-   "field": "institutes",
-   "kind": "live",
-   "about": "Two tables of the Australian Bureau of Statistics: the population by country of birth since 1996, and the people who arrive and leave each year."
-  },
-  {
    "file": "models/institutes/cbs-home-in-incomes.qs",
    "title": "CBS: how many years of income does a home cost?",
    "field": "institutes",
@@ -891,13 +877,6 @@
    "about": "The Netherlands as a village of one hundred people: fewer work and more are old. What would help?"
   },
   {
-   "file": "models/institutes/dst-denmark-since-1901.qs",
-   "title": "Denmark since 1901: a century of family life",
-   "field": "institutes",
-   "kind": "live",
-   "about": "Statistics Denmark keeps one table with births, deaths, marriages, divorces and migration for every year since 1901."
-  },
-  {
    "file": "models/institutes/ecb-price-of-money.qs",
    "title": "ECB: what does the interest rate do to a home buyer?",
    "field": "institutes",
@@ -910,20 +889,6 @@
    "field": "institutes",
    "kind": "live",
    "about": "Two Eurostat tables: the average age at which young people leave their parents' home, and youth unemployment."
-  },
-  {
-   "file": "models/institutes/ilo-men-missing.qs",
-   "title": "ILO: where are men missing from the labour market?",
-   "field": "institutes",
-   "kind": "live",
-   "about": "How many men in the prime of life neither work nor look for work, per country and since 1990."
-  },
-  {
-   "file": "models/institutes/ilo-women-at-work.qs",
-   "title": "ILO: where are women missing from the labour market?",
-   "field": "institutes",
-   "kind": "live",
-   "about": "How many women in the prime of life neither work nor look for work, per country and since 1990."
   },
   {
    "file": "models/institutes/cso-ireland-famine.qs",
