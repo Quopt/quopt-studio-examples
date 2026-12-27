@@ -881,7 +881,7 @@
    "title": "CBS: how many years of income does a home cost?",
    "field": "institutes",
    "kind": "live",
-   "about": "Two CBS tables, one question: the average selling price of an existing home against the median disposable income of a household."
+   "about": "One question, answered with CBS figures: the average selling price of an existing home against the median disposable income of a household."
   },
   {
    "file": "models/institutes/cbs-work-in-2050.qs",
