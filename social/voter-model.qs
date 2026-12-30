@@ -10,6 +10,8 @@
   "agents": {
    "title": "Agents",
    "description": "How many agents start in each state.",
+   "licence": "CC0-1.0",
+   "attribution": "Quopt Studio example (made-up numbers)",
    "embedded": {
     "columns": [
      "state",
@@ -30,6 +32,8 @@
   "rules": {
    "title": "Rules",
    "description": "The chance per step to change state; with a contact state, per neighbour in that state.",
+   "licence": "CC0-1.0",
+   "attribution": "Quopt Studio example (made-up numbers)",
    "embedded": {
     "columns": [
      "from",

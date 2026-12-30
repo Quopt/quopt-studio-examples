@@ -10,6 +10,8 @@
   "index": {
    "title": "Index per quarter",
    "description": "A volume index, 2015 = 100, not seasonally adjusted.",
+   "licence": "CC0-1.0",
+   "attribution": "Quopt Studio example (made-up numbers)",
    "embedded": {
     "columns": [
      "quarter",
@@ -182,6 +184,8 @@
   "sales": {
    "title": "Sales per month",
    "description": "Sales in thousands of euro per month.",
+   "licence": "CC0-1.0",
+   "attribution": "Quopt Studio example (made-up numbers)",
    "embedded": {
     "columns": [
      "month",

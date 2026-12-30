@@ -10,6 +10,8 @@
   "nodes": {
    "title": "Shop and supplier",
    "description": "The shop orders up to 140 when stock falls below 75; the supplier always has stock.",
+   "licence": "CC0-1.0",
+   "attribution": "Quopt Studio example (made-up numbers)",
    "embedded": {
     "columns": [
      "node",
@@ -48,6 +50,8 @@
   "links": {
    "title": "Delivery",
    "description": "Delivery takes 3 days.",
+   "licence": "CC0-1.0",
+   "attribution": "Quopt Studio example (made-up numbers)",
    "embedded": {
     "columns": [
      "from",

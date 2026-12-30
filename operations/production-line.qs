@@ -10,6 +10,8 @@
   "sources": {
    "title": "Arrivals",
    "description": "Where the entities come from: the time between two arrivals.",
+   "licence": "CC0-1.0",
+   "attribution": "Quopt Studio example (made-up numbers)",
    "embedded": {
     "columns": [
      "process",
@@ -32,6 +34,8 @@
   "resources": {
    "title": "Resources",
    "description": "Staff, machines and desks with their capacity.",
+   "licence": "CC0-1.0",
+   "attribution": "Quopt Studio example (made-up numbers)",
    "embedded": {
     "columns": [
      "name",
@@ -60,6 +64,8 @@
   "processes": {
    "title": "Processes",
    "description": "The script every entity follows, one row per step.",
+   "licence": "CC0-1.0",
+   "attribution": "Quopt Studio example (made-up numbers)",
    "embedded": {
     "columns": [
      "process",

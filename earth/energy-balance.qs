@@ -13,6 +13,8 @@
   "equations": {
    "title": "Equations",
    "description": "One row per variable of the stock-and-flow model.",
+   "licence": "LicenseRef-Facts",
+   "attribution": "Arrhenius, S. (1896). On the influence of carbonic acid in the air upon the temperature of the ground. Philosophical Magazine, 41, 237–276",
    "embedded": {
     "columns": [
      "name",
@@ -119,6 +121,8 @@
   },
   "constants": {
    "title": "Constants",
+   "licence": "CC0-1.0",
+   "attribution": "Quopt Studio example (illustrative values)",
    "embedded": {
     "columns": [
      "name",
@@ -161,6 +165,8 @@
   },
   "tables": {
    "title": "Graphical functions",
+   "licence": "CC0-1.0",
+   "attribution": "Quopt Studio example (illustrative values)",
    "embedded": {
     "columns": [
      "table",

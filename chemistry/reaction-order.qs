@@ -13,6 +13,8 @@
   "equations": {
    "title": "Equations",
    "description": "One row per variable of the stock-and-flow model.",
+   "licence": "LicenseRef-Facts",
+   "attribution": "Atkins, P., de Paula, J., & Keeler, J. (2018). Physical Chemistry (11th ed.), ch. 17 (chemical kinetics). Oxford University Press",
    "embedded": {
     "columns": [
      "name",
@@ -97,6 +99,8 @@
   },
   "constants": {
    "title": "Constants",
+   "licence": "CC0-1.0",
+   "attribution": "Quopt Studio example (illustrative values)",
    "embedded": {
     "columns": [
      "name",
@@ -124,6 +128,8 @@
   },
   "tables": {
    "title": "Graphical functions",
+   "licence": "CC0-1.0",
+   "attribution": "Quopt Studio example (illustrative values)",
    "embedded": {
     "columns": [
      "table",

@@ -13,6 +13,8 @@
   "equations": {
    "title": "Equations",
    "description": "One row per variable of the stock-and-flow model.",
+   "licence": "LicenseRef-Facts",
+   "attribution": "Schaefer, M. B. (1954). Some aspects of the dynamics of populations important to the management of commercial marine fisheries. Bulletin of the Inter-American Tropical Tuna Commission, 1(2), 27–56",
    "embedded": {
     "columns": [
      "name",
@@ -97,6 +99,8 @@
   },
   "constants": {
    "title": "Constants",
+   "licence": "CC0-1.0",
+   "attribution": "Quopt Studio example (illustrative values)",
    "embedded": {
     "columns": [
      "name",
@@ -129,6 +133,8 @@
   },
   "tables": {
    "title": "Graphical functions",
+   "licence": "CC0-1.0",
+   "attribution": "Quopt Studio example (illustrative values)",
    "embedded": {
     "columns": [
      "table",

@@ -10,6 +10,8 @@
   "customers": {
    "title": "Customers",
    "description": "Whether the customer left within a year (yes or no), with what was known before.",
+   "licence": "CC0-1.0",
+   "attribution": "Quopt Studio example (made-up numbers)",
    "embedded": {
     "columns": [
      "customer",

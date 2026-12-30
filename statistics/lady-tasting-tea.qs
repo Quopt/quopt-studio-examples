@@ -10,6 +10,8 @@
   "cups": {
    "title": "Eight cups",
    "description": "The eight cups in random order, what was poured first, and the lady's guess (the perfect result of Fisher's story).",
+   "licence": "LicenseRef-Facts",
+   "attribution": "Fisher, R. A. (1935). The Design of Experiments, ch. 2",
    "embedded": {
     "columns": [
      "cup",

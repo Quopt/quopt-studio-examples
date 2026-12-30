@@ -10,6 +10,8 @@
   "answers": {
    "title": "Open answers",
    "description": "Answers to “What would make your daily trip better?”, by the main way of travel.",
+   "licence": "CC0-1.0",
+   "attribution": "Quopt Studio example (made-up numbers)",
    "embedded": {
     "columns": [
      "respondent",

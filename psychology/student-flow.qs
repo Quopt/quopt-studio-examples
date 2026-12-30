@@ -10,6 +10,8 @@
   "transitions": {
    "title": "Yearly flows",
    "description": "Promotion and dropout per year; the rest repeats the year. Illustrative rates.",
+   "licence": "CC0-1.0",
+   "attribution": "Quopt Studio example (made-up numbers)",
    "embedded": {
     "columns": [
      "from",
@@ -73,6 +75,8 @@
   "start": {
    "title": "Start",
    "description": "1,000 pupils enter year 1.",
+   "licence": "CC0-1.0",
+   "attribution": "Quopt Studio example (made-up numbers)",
    "embedded": {
     "columns": [
      "state",

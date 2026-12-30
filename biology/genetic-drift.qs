@@ -10,6 +10,8 @@
   "transitions": {
    "title": "Wright–Fisher transitions",
    "description": "The chance to go from i to j copies of allele A among 20 gene copies in one generation: binomial(20, i/20). What does not move stays.",
+   "licence": "CC0-1.0",
+   "attribution": "Quopt Studio example (computed, no observed data)",
    "embedded": {
     "columns": [
      "from",
@@ -1733,6 +1735,8 @@
   "start": {
    "title": "Start",
    "description": "Half the copies are allele A at the start.",
+   "licence": "CC0-1.0",
+   "attribution": "Quopt Studio example (computed, no observed data)",
    "embedded": {
     "columns": [
      "state",

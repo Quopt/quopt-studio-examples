@@ -10,6 +10,8 @@
   "monthly": {
    "title": "Sales per month by region",
    "description": "Sales in thousands of euro per region; visitors in thousands (another unit, so on a second axis).",
+   "licence": "CC0-1.0",
+   "attribution": "Quopt Studio example (made-up numbers)",
    "embedded": {
     "columns": [
      "month",
@@ -109,6 +111,8 @@
   "stock": {
    "title": "Stock level per week",
    "description": "Units in stock: 6 go out each week, and 40 come in when the stock falls below 12.",
+   "licence": "CC0-1.0",
+   "attribution": "Quopt Studio example (made-up numbers)",
    "embedded": {
     "columns": [
      "week",
@@ -225,6 +229,8 @@
   "quarters": {
    "title": "Sales per quarter by region",
    "description": "Sales in thousands of euro; the margin in percent.",
+   "licence": "CC0-1.0",
+   "attribution": "Quopt Studio example (made-up numbers)",
    "embedded": {
     "columns": [
      "quarter",
@@ -268,6 +274,8 @@
   "climate": {
    "title": "Temperature per month",
    "description": "Mean daily lowest, highest and mean temperature in °C, for a temperate climate.",
+   "licence": "CC0-1.0",
+   "attribution": "Quopt Studio example (made-up numbers)",
    "embedded": {
     "columns": [
      "month",
@@ -354,6 +362,8 @@
   "climate_num": {
    "title": "Temperature per numbered month",
    "description": "The same temperatures with the months as numbers 1–12, for a band.",
+   "licence": "CC0-1.0",
+   "attribution": "Quopt Studio example (made-up numbers)",
    "embedded": {
     "columns": [
      "month",
@@ -440,6 +450,8 @@
   "countries": {
    "title": "Countries",
    "description": "Ten invented countries: income per head in dollars, life expectancy in years, population in millions, children per woman.",
+   "licence": "CC0-1.0",
+   "attribution": "Quopt Studio example (made-up numbers)",
    "embedded": {
     "columns": [
      "country",
@@ -525,6 +537,8 @@
   "skills": {
    "title": "Skill scores",
    "description": "Scores from 0 to 10.",
+   "licence": "CC0-1.0",
+   "attribution": "Quopt Studio example (made-up numbers)",
    "embedded": {
     "columns": [
      "skill",
@@ -568,6 +582,8 @@
   "energy": {
    "title": "Electricity by source",
    "description": "Share of the electricity produced, in percent.",
+   "licence": "CC0-1.0",
+   "attribution": "Quopt Studio example (made-up numbers)",
    "embedded": {
     "columns": [
      "source",
@@ -612,6 +628,8 @@
   "pyramid": {
    "title": "Population by age and sex",
    "description": "Percent of the population per ten-year age group.",
+   "licence": "CC0-1.0",
+   "attribution": "Quopt Studio example (made-up numbers)",
    "embedded": {
     "columns": [
      "age",
@@ -675,6 +693,8 @@
   "bridge": {
    "title": "From revenue to profit",
    "description": "Thousands of euro: revenue, costs (negative) and a subsidy.",
+   "licence": "CC0-1.0",
+   "attribution": "Quopt Studio example (made-up numbers)",
    "embedded": {
     "columns": [
      "item",
@@ -715,6 +735,8 @@
   "equations": {
    "title": "Equations",
    "description": "A savings account: deposits and a yearly return.",
+   "licence": "CC0-1.0",
+   "attribution": "Quopt Studio example (made-up numbers)",
    "embedded": {
     "columns": [
      "name",
@@ -766,6 +788,8 @@
   },
   "constants": {
    "title": "Constants",
+   "licence": "CC0-1.0",
+   "attribution": "Quopt Studio example (made-up numbers)",
    "embedded": {
     "columns": [
      "name",
@@ -788,6 +812,8 @@
   },
   "tables": {
    "title": "Graphical functions",
+   "licence": "CC0-1.0",
+   "attribution": "Quopt Studio example (made-up numbers)",
    "embedded": {
     "columns": [
      "table",

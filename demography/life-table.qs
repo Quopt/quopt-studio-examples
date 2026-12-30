@@ -13,6 +13,8 @@
   "equations": {
    "title": "Equations",
    "description": "One row per variable of the stock-and-flow model.",
+   "licence": "LicenseRef-Facts",
+   "attribution": "Gompertz, B. (1825). On the nature of the function expressive of the law of human mortality. Philosophical Transactions of the Royal Society, 115, 513–583",
    "embedded": {
     "columns": [
      "name",
@@ -108,6 +110,8 @@
   },
   "constants": {
    "title": "Constants",
+   "licence": "CC0-1.0",
+   "attribution": "Quopt Studio example (illustrative values)",
    "embedded": {
     "columns": [
      "name",
@@ -135,6 +139,8 @@
   },
   "tables": {
    "title": "Graphical functions",
+   "licence": "CC0-1.0",
+   "attribution": "Quopt Studio example (illustrative values)",
    "embedded": {
     "columns": [
      "table",

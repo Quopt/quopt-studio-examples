@@ -13,6 +13,8 @@
   "equations": {
    "title": "Equations",
    "description": "One row per variable of the stock-and-flow model.",
+   "licence": "LicenseRef-Facts",
+   "attribution": "Horowitz, P., & Hill, W. (2015). The Art of Electronics (3rd ed.), ch. 1.4. Cambridge University Press",
    "embedded": {
     "columns": [
      "name",
@@ -86,6 +88,8 @@
   },
   "constants": {
    "title": "Constants",
+   "licence": "CC0-1.0",
+   "attribution": "Quopt Studio example (illustrative values)",
    "embedded": {
     "columns": [
      "name",
@@ -118,6 +122,8 @@
   },
   "tables": {
    "title": "Graphical functions",
+   "licence": "CC0-1.0",
+   "attribution": "Quopt Studio example (illustrative values)",
    "embedded": {
     "columns": [
      "table",

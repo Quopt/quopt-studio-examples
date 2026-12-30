@@ -134,6 +134,8 @@
   },
   "labels": {
    "title": "Chart titles",
+   "licence": "CC0-1.0",
+   "attribution": "Quopt Studio example (chart titles)",
    "embedded": {
     "columns": [
      "name",

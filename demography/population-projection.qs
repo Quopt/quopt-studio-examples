@@ -10,6 +10,8 @@
   "population": {
    "title": "Starting population",
    "description": "Stylised population in thousands per year of age, with a baby-boom bulge at ages 50–64.",
+   "licence": "CC0-1.0",
+   "attribution": "Quopt Studio example (made-up numbers)",
    "embedded": {
     "columns": [
      "age",
@@ -1033,6 +1035,8 @@
   "mortality": {
    "title": "Mortality",
    "description": "Chance of dying within the year, Gompertz–Makeham shaped; women 15 % lower.",
+   "licence": "CC0-1.0",
+   "attribution": "Quopt Studio example (made-up numbers)",
    "embedded": {
     "columns": [
      "age",
@@ -2056,6 +2060,8 @@
   "fertility": {
    "title": "Fertility",
    "description": "Children per woman per year by age; sums to 1.6, peak at 31.",
+   "licence": "CC0-1.0",
+   "attribution": "Quopt Studio example (made-up numbers)",
    "embedded": {
     "columns": [
      "age",
@@ -2208,6 +2214,8 @@
   "migration": {
    "title": "Net migration",
    "description": "Net migration in thousands per year of age, mostly young adults.",
+   "licence": "CC0-1.0",
+   "attribution": "Quopt Studio example (made-up numbers)",
    "embedded": {
     "columns": [
      "age",

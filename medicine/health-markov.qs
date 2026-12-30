@@ -10,6 +10,8 @@
   "transitions": {
    "title": "Yearly transitions",
    "description": "Chance per year to move between states; what does not move stays. Illustrative values.",
+   "licence": "CC0-1.0",
+   "attribution": "Quopt Studio example (made-up numbers)",
    "embedded": {
     "columns": [
      "from",
@@ -43,6 +45,8 @@
   "start": {
    "title": "Start",
    "description": "1,000 healthy 60-year-olds.",
+   "licence": "CC0-1.0",
+   "attribution": "Quopt Studio example (made-up numbers)",
    "embedded": {
     "columns": [
      "state",

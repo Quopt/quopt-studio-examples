@@ -39,6 +39,8 @@
   "equations": {
    "title": "World3 equations",
    "description": "One row per World3 variable (ADR-0024), written from world3_model.py by python/tools/world3_equations.py.",
+   "licence": "LicenseRef-Facts",
+   "attribution": "Meadows et al., The Limits to Growth (1972); Dynamics of Growth in a Finite World (1974)",
    "embedded": {
     "columns": [
      "name",
@@ -1433,6 +1435,8 @@
   "constants": {
    "title": "World3 constants",
    "description": "The 64 constants of World3 plus the policy year, the health services year and the first year.",
+   "licence": "LicenseRef-Facts",
+   "attribution": "Meadows et al., The Limits to Growth (1972); Dynamics of Growth in a Finite World (1974)",
    "embedded": {
     "columns": [
      "name",
@@ -1781,6 +1785,8 @@
   "tables": {
    "title": "World3 lookup tables",
    "description": "The 46 graphical functions of World3 (DYNAMO TABHL: linear, holding the end values).",
+   "licence": "LicenseRef-Facts",
+   "attribution": "Meadows et al., The Limits to Growth (1972); Dynamics of Growth in a Finite World (1974)",
    "embedded": {
     "columns": [
      "table",

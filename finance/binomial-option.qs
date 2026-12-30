@@ -10,6 +10,8 @@
   "transitions": {
    "title": "Up-moves",
    "description": "Each month the number of up-moves rises by one with the risk-neutral probability; otherwise the price went down. Illustrative values: u = 1.1, d = 1/1.1, monthly rate 0.5 %, so q = (1.005 − 1/1.1)/(1.1 − 1/1.1) ≈ 0.502.",
+   "licence": "CC0-1.0",
+   "attribution": "Quopt Studio example (computed, no observed data)",
    "embedded": {
     "columns": [
      "from",
@@ -83,6 +85,8 @@
   "start": {
    "title": "Start",
    "description": "No up-moves yet.",
+   "licence": "CC0-1.0",
+   "attribution": "Quopt Studio example (computed, no observed data)",
    "embedded": {
     "columns": [
      "state",

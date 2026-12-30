@@ -10,6 +10,8 @@
   "answers": {
    "title": "Questionnaire answers",
    "description": "Synthetic answers (1 = disagree, 5 = agree) of 300 pupils; maths_anxious is worded the other way round, likes_puzzles measures the trait weakly.",
+   "licence": "CC0-1.0",
+   "attribution": "Quopt Studio example (made-up numbers)",
    "embedded": {
     "columns": [
      "pupil",

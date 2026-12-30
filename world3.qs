@@ -26,6 +26,8 @@
       "title": "World3 constants",
       "description": "The 64 constants of the published model. Those marked 'after pyear' act only after the policy year.",
       "read_only": true,
+      "licence": "LicenseRef-Facts",
+      "attribution": "Meadows et al., The Limits to Growth (1972); Dynamics of Growth in a Finite World (1974)",
       "embedded": {
         "columns": [
           "name",
@@ -490,6 +492,8 @@
       "title": "World3 variables",
       "description": "Readable title and sector of each of the 147 variables; the chart step uses them as chart titles.",
       "read_only": true,
+      "licence": "LicenseRef-Facts",
+      "attribution": "Meadows et al., The Limits to Growth (1972); Dynamics of Growth in a Finite World (1974)",
       "embedded": {
         "columns": [
           "name",
@@ -1239,6 +1243,8 @@
       "title": "World3 lookup tables",
       "description": "The 46 lookup tables, one row per point. Between points the model interpolates linearly; outside the table it keeps the end value.",
       "read_only": true,
+      "licence": "LicenseRef-Facts",
+      "attribution": "Meadows et al., The Limits to Growth (1972); Dynamics of Growth in a Finite World (1974)",
       "embedded": {
         "columns": [
           "table",

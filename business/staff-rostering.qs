@@ -10,6 +10,8 @@
   "variables": {
    "title": "Start days",
    "description": "One variable per start day.",
+   "licence": "LicenseRef-Facts",
+   "attribution": "Winston, Operations Research, the post office problem",
    "embedded": {
     "columns": [
      "name",

@@ -11,6 +11,8 @@
   "sources": {
    "title": "Arrivals",
    "description": "Where patients come from (ADR-0034): the time between two arrivals.",
+   "licence": "CC0-1.0",
+   "attribution": "Quopt Studio example (made-up numbers)",
    "embedded": {
     "columns": [
      "process",
@@ -33,6 +35,8 @@
   "resources": {
    "title": "Resources",
    "description": "Staff and desks with their capacity.",
+   "licence": "CC0-1.0",
+   "attribution": "Quopt Studio example (made-up numbers)",
    "embedded": {
     "columns": [
      "name",
@@ -61,6 +65,8 @@
   "processes": {
    "title": "Patient route",
    "description": "The script every patient follows, one row per step.",
+   "licence": "CC0-1.0",
+   "attribution": "Quopt Studio example (made-up numbers)",
    "embedded": {
     "columns": [
      "process",

@@ -10,6 +10,8 @@
   "answers": {
    "title": "Test answers",
    "description": "Synthetic answers (1 = right) of 500 students to 10 questions, drawn from a Rasch model with difficulties −2 to 2; question 8 is 0.8 logit harder for group B.",
+   "licence": "CC0-1.0",
+   "attribution": "Quopt Studio example (made-up numbers)",
    "embedded": {
     "columns": [
      "student",

@@ -13,6 +13,8 @@
   "equations": {
    "title": "Equations",
    "description": "One row per variable of the stock-and-flow model.",
+   "licence": "LicenseRef-Facts",
+   "attribution": "Green, D. M., & Swets, J. A. (1966). Signal Detection Theory and Psychophysics. Wiley",
    "embedded": {
     "columns": [
      "name",
@@ -97,6 +99,8 @@
   },
   "constants": {
    "title": "Constants",
+   "licence": "CC0-1.0",
+   "attribution": "Quopt Studio example (illustrative values)",
    "embedded": {
     "columns": [
      "name",
@@ -114,6 +118,8 @@
   },
   "tables": {
    "title": "Graphical functions",
+   "licence": "CC0-1.0",
+   "attribution": "Quopt Studio example (computed: the normal distribution)",
    "embedded": {
     "columns": [
      "table",

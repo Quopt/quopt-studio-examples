@@ -8,6 +8,8 @@
     "equations": {
       "title": "Equations",
       "description": "One row per variable of the stock-and-flow model (ADR-0024).",
+      "licence": "CC0-1.0",
+      "attribution": "Quopt Studio example (made-up numbers)",
       "embedded": {
         "columns": [
           "name",
@@ -70,6 +72,8 @@
     },
     "constants": {
       "title": "Constants",
+      "licence": "CC0-1.0",
+      "attribution": "Quopt Studio example (made-up numbers)",
       "embedded": {
         "columns": [
           "name",
@@ -97,6 +101,8 @@
     },
     "tables": {
       "title": "Graphical functions",
+      "licence": "CC0-1.0",
+      "attribution": "Quopt Studio example (made-up numbers)",
       "embedded": {
         "columns": [
           "table",

@@ -10,6 +10,8 @@
   "variables": {
    "title": "Routes",
    "description": "One variable per route with its cost per pallet; illustrative costs.",
+   "licence": "CC0-1.0",
+   "attribution": "Quopt Studio example (made-up numbers)",
    "embedded": {
     "columns": [
      "name",
@@ -96,6 +98,8 @@
   "constraints": {
    "title": "Supply and demand",
    "description": "Each warehouse ships at most its stock; each city gets at least what it needs.",
+   "licence": "CC0-1.0",
+   "attribution": "Quopt Studio example (made-up numbers)",
    "embedded": {
     "columns": [
      "name",

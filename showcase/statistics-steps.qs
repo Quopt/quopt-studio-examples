@@ -10,6 +10,8 @@
   "students": {
    "title": "Students",
    "description": "Exam and earlier grade on a scale of 1 to 10; study hours per week.",
+   "licence": "CC0-1.0",
+   "attribution": "Quopt Studio example (made-up numbers)",
    "embedded": {
     "columns": [
      "student",

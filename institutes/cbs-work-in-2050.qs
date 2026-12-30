@@ -13,6 +13,8 @@
   "choices": {
    "title": "Your choices",
    "description": "What changes between 2027 and 2050. All zero: nothing changes. The scenarios are variants of this table.",
+   "licence": "CC0-1.0",
+   "attribution": "Quopt Studio example (your own choices)",
    "embedded": {
     "columns": [
      "name",

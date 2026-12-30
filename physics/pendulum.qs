@@ -13,6 +13,8 @@
   "equations": {
    "title": "Equations",
    "description": "One row per variable of the stock-and-flow model.",
+   "licence": "LicenseRef-Facts",
+   "attribution": "Galilei, G. (1638). Discorsi e dimostrazioni matematiche intorno a due nuove scienze. Leiden",
    "embedded": {
     "columns": [
      "name",
@@ -141,6 +143,8 @@
   },
   "constants": {
    "title": "Constants",
+   "licence": "CC0-1.0",
+   "attribution": "Quopt Studio example (illustrative values)",
    "embedded": {
     "columns": [
      "name",
@@ -168,6 +172,8 @@
   },
   "tables": {
    "title": "Graphical functions",
+   "licence": "CC0-1.0",
+   "attribution": "Quopt Studio example (computed: the sine)",
    "embedded": {
     "columns": [
      "table",

@@ -10,6 +10,8 @@
   "transitions": {
    "title": "Bounces",
    "description": "After each row a ball has made one more right bounce with chance 1/2; else the count stays.",
+   "licence": "CC0-1.0",
+   "attribution": "Quopt Studio example (computed, no observed data)",
    "embedded": {
     "columns": [
      "from",
@@ -83,6 +85,8 @@
   "start": {
    "title": "Start",
    "description": "4,096 balls start at the top.",
+   "licence": "CC0-1.0",
+   "attribution": "Quopt Studio example (computed, no observed data)",
    "embedded": {
     "columns": [
      "state",

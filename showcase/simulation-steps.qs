@@ -10,6 +10,8 @@
   "equations": {
    "title": "Equations",
    "description": "Customers grow by marketing and referral, and leave by churn.",
+   "licence": "CC0-1.0",
+   "attribution": "Quopt Studio example (made-up numbers)",
    "embedded": {
     "columns": [
      "name",
@@ -72,6 +74,8 @@
   },
   "constants": {
    "title": "Constants",
+   "licence": "CC0-1.0",
+   "attribution": "Quopt Studio example (made-up numbers)",
    "embedded": {
     "columns": [
      "name",
@@ -109,6 +113,8 @@
   },
   "tables": {
    "title": "Graphical functions",
+   "licence": "CC0-1.0",
+   "attribution": "Quopt Studio example (made-up numbers)",
    "embedded": {
     "columns": [
      "table",
@@ -121,6 +127,8 @@
   "plans": {
    "title": "Moves between plans per month",
    "description": "The share of customers in a plan that move to another plan in a month.",
+   "licence": "CC0-1.0",
+   "attribution": "Quopt Studio example (made-up numbers)",
    "embedded": {
     "columns": [
      "from",

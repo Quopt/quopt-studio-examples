@@ -10,6 +10,8 @@
   "passengers": {
    "title": "Passengers per month",
    "description": "Thousands of passengers per month.",
+   "licence": "CC0-1.0",
+   "attribution": "Quopt Studio example (made-up numbers)",
    "embedded": {
     "columns": [
      "month",

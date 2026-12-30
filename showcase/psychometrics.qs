@@ -10,6 +10,8 @@
   "answers": {
    "title": "Answers",
    "description": "1 = right, 0 = wrong. Item q07 is made 1.2 harder for group B at the same ability (DIF).",
+   "licence": "CC0-1.0",
+   "attribution": "Quopt Studio example (made-up numbers)",
    "embedded": {
     "columns": [
      "person",

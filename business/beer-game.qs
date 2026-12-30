@@ -10,6 +10,8 @@
   "nodes": {
    "title": "Firms",
    "description": "The four firms of the chain, each starting with 12 cases in stock; costs per case per week as in the board game.",
+   "licence": "LicenseRef-Facts",
+   "attribution": "The beer game (MIT); Sterman, J. D. (1989), Management Science 35(3): 321–339",
    "embedded": {
     "columns": [
      "node",
@@ -68,6 +70,8 @@
   "links": {
    "title": "Who supplies whom",
    "description": "Each firm ships to the next with a delay of 2 weeks.",
+   "licence": "LicenseRef-Facts",
+   "attribution": "The beer game (MIT); Sterman, J. D. (1989), Management Science 35(3): 321–339",
    "embedded": {
     "columns": [
      "from",
@@ -96,6 +100,8 @@
   "demand": {
    "title": "Customer demand",
    "description": "Cases per week at the retailer: 4, then 8 from week 5.",
+   "licence": "LicenseRef-Facts",
+   "attribution": "The beer game (MIT); Sterman, J. D. (1989), Management Science 35(3): 321–339",
    "embedded": {
     "columns": [
      "node",

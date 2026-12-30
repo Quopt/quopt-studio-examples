@@ -10,6 +10,8 @@
   "orders": {
    "title": "Order export",
    "description": "As it comes out of an old system: names with extra spaces and odd capitals, amounts as text with a decimal comma, empty quantities.",
+   "licence": "CC0-1.0",
+   "attribution": "Quopt Studio example (made-up numbers)",
    "embedded": {
     "columns": [
      "order",
@@ -506,6 +508,8 @@
   "regions": {
    "title": "Regions",
    "description": "The lookup table of region codes.",
+   "licence": "CC0-1.0",
+   "attribution": "Quopt Studio example (made-up numbers)",
    "embedded": {
     "columns": [
      "region_code",

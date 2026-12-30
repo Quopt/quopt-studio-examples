@@ -10,6 +10,8 @@
   "depots": {
    "title": "Depots",
    "description": "Longitude and latitude of the three depots (city centres).",
+   "licence": "LicenseRef-Facts",
+   "attribution": "Locations of Dutch city centres (geographic facts)",
    "embedded": {
     "columns": [
      "depot",
@@ -38,6 +40,8 @@
   "shops": {
    "title": "Shops",
    "description": "Longitude and latitude of the twelve shops (city centres).",
+   "licence": "LicenseRef-Facts",
+   "attribution": "Locations of Dutch city centres (geographic facts)",
    "embedded": {
     "columns": [
      "shop",
@@ -111,6 +115,8 @@
   "roads": {
    "title": "Roads",
    "description": "Main road connections with an approximate length in km.",
+   "licence": "LicenseRef-Facts",
+   "attribution": "Dutch main roads, lengths rounded (geographic facts)",
    "embedded": {
     "columns": [
      "from",
@@ -219,6 +225,8 @@
   "variables": {
    "title": "What each depot ships",
    "description": "The cost per pallet and the most each depot can ship per week.",
+   "licence": "CC0-1.0",
+   "attribution": "Quopt Studio example (made-up numbers)",
    "embedded": {
     "columns": [
      "name",
@@ -259,6 +267,8 @@
   "constraints": {
    "title": "Rules",
    "description": "1500 pallets a week in all; the north and the south need a minimum from their own depot.",
+   "licence": "CC0-1.0",
+   "attribution": "Quopt Studio example (made-up numbers)",
    "embedded": {
     "columns": [
      "name",

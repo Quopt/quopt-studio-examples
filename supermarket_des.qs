@@ -10,6 +10,8 @@
   "data": {
     "sources": {
       "title": "Arrivals",
+      "licence": "CC0-1.0",
+      "attribution": "Quopt Studio example (made-up numbers)",
       "embedded": {
         "columns": [
           "process",
@@ -31,6 +33,8 @@
     },
     "resources": {
       "title": "Tills",
+      "licence": "CC0-1.0",
+      "attribution": "Quopt Studio example (made-up numbers)",
       "embedded": {
         "columns": [
           "name",
@@ -48,6 +52,8 @@
     },
     "processes": {
       "title": "What a customer does",
+      "licence": "CC0-1.0",
+      "attribution": "Quopt Studio example (made-up numbers)",
       "embedded": {
         "columns": [
           "process",
