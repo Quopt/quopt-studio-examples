@@ -13,7 +13,8 @@
   "threats": {
    "title": "Threats",
    "description": "The eleven tricks: what happens, how it shows without a check, how many tries, how much per try and what it is worth.",
-   "license": "CC0-1.0",
+   "licence": "CC0 1.0",
+   "attribution": "Quopt, made up for this example",
    "embedded": {
     "columns": [
      "threat",
@@ -262,7 +263,8 @@
   "checks": {
    "title": "Checks",
    "description": "The check for each trick: how far it looks back, from which size it makes a case, and how many honest customers it sees.",
-   "license": "CC0-1.0",
+   "licence": "CC0 1.0",
+   "attribution": "Quopt, made up for this example",
    "embedded": {
     "columns": [
      "threat",
@@ -439,7 +441,8 @@
   "teams": {
    "title": "Teams",
    "description": "The three lines of defence: people, hours and wages.",
-   "license": "CC0-1.0",
+   "licence": "CC0 1.0",
+   "attribution": "Quopt, made up for this example; wages after the US Bureau of Labor Statistics, via O*NET OnLine",
    "embedded": {
     "columns": [
      "name",
@@ -488,7 +491,8 @@
   "settings": {
    "title": "Settings",
    "description": "What you can change: how strict, how fast, with or without a cap.",
-   "license": "CC0-1.0",
+   "licence": "CC0 1.0",
+   "attribution": "Quopt, made up for this example; the price of a check after a wage of the US Bureau of Labor Statistics, via O*NET OnLine",
    "embedded": {
     "columns": [
      "name",
@@ -557,7 +561,8 @@
   "tasks": {
    "title": "Recurring work",
    "description": "What the second and third line do every week, month or quarter.",
-   "license": "CC0-1.0",
+   "licence": "CC0 1.0",
+   "attribution": "Quopt, made up for this example",
    "embedded": {
     "columns": [
      "line",
@@ -638,7 +643,8 @@
   "places": {
    "title": "States",
    "description": "More cases arise where more people live: inhabitants in millions, 2020.",
-   "license": "CC0-1.0",
+   "licence": "Public domain (US government)",
+   "attribution": "US Census Bureau, 2020",
    "embedded": {
     "columns": [
      "region",

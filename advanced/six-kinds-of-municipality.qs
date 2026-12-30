@@ -76,6 +76,8 @@
   "my_municipalities": {
    "title": "Whose lookalike are you looking for?",
    "description": "One row per municipality. Fill in another name, exactly as Statistics Netherlands (CBS) writes it, for example 's-Gravenhage for The Hague, and run the model again.",
+   "licence": "CC0 1.0",
+   "attribution": "Quopt, made up for this example",
    "embedded": {
     "columns": [
      "nr",
