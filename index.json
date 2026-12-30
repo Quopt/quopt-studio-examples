@@ -98,6 +98,27 @@
    "about": "A fictional phone company, day by day: fraud grows on a map of the states, cards move over three boards, and new tricks appear when a check works. For educational use only."
   },
   {
+   "file": "models/advanced/sea-level-majuro.qs",
+   "title": "How much of Majuro stays dry in a storm when the sea is higher?",
+   "field": "advanced",
+   "kind": "simulation",
+   "about": "An atoll in the Pacific, two metres above the sea, during one high tide with a storm swell. Raise the sea and watch the water in 3D. For educational use only."
+  },
+  {
+   "file": "models/advanced/dike-breach-rotterdam.qs",
+   "title": "What if the dike on the Hollandse IJssel breaks near Rotterdam?",
+   "field": "advanced",
+   "kind": "simulation",
+   "about": "The lowest land in the Netherlands lies behind this dike. Choose the storm, the size of the gap and how fast it is closed, and watch the polder fill in 3D. For educational use only."
+  },
+  {
+   "file": "models/advanced/flash-flood-geul.qs",
+   "title": "Can the Geul valley swallow a cloudburst?",
+   "field": "advanced",
+   "kind": "simulation",
+   "about": "Two days of rain on a hilly valley in Limburg and Belgium, as in July 2021. Follow the flood wave to Valkenburg and zoom in on its streets, in 3D. For educational use only."
+  },
+  {
    "file": "models/anscombe.qs",
    "title": "Anscombe's quartet",
    "field": "statistics",

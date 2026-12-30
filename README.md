@@ -7,4 +7,6 @@ The models are dual licensed like Quopt Studio (see LICENSE and LICENSING.md). D
 
 The larger models in `advanced/` were made with AI and are for educational purposes only: do not base decisions on them. The noise and municipality models read public data live (RIVM, public domain; CBS and Eurostat, CC BY 4.0).
 
+The three water models (`sea-level-majuro.qs`, `dike-breach-rotterdam.qs`, `flash-flood-geul.qs`) are fictional scenarios. They hold a landscape made from public data: USGS (public domain), AHN and BAG (CC0), and Beeldmateriaal Nederland, CBS and Service public de Wallonie (CC BY 4.0, changed). Each model lists all its sources with links.
+
 For AI agents that make `.qs` files: see [quopt-studio-agent-kit](https://github.com/Quopt/quopt-studio-agent-kit).
