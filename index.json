@@ -2,6 +2,11 @@
  "_copyright": "Copyright (C) 2026 Quopt IT Services B.V. SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-Quopt-Commercial. Dual licensed: AGPL-3.0 or a commercial licence, see LICENSING.md. Embedded data keeps its own licence, named in each data entry (licence, attribution).",
  "fields": [
   {
+   "id": "advanced",
+   "title": "Advanced examples",
+   "about": "These examples were made with AI. They are for educational purposes only: do not base decisions on them."
+  },
+  {
    "id": "statistics",
    "title": "Statistics and probability"
   },
@@ -71,6 +76,27 @@
   }
  ],
  "models": [
+  {
+   "file": "models/advanced/six-kinds-of-municipality.qs",
+   "title": "Six kinds of Dutch municipality: which ones look alike?",
+   "field": "advanced",
+   "kind": "live",
+   "about": "All Dutch municipalities sorted into six types on nine public figures, with a map, the lookalike of each one in another province, and a check with a second method."
+  },
+  {
+   "file": "models/advanced/noise-map-with-residents.qs",
+   "title": "Noise map of the Netherlands, with the people who live there",
+   "field": "advanced",
+   "kind": "live",
+   "about": "Noise, air quality, nitrogen and heat stress on one map of the Netherlands. Move the map, and the figures about age, income and education follow."
+  },
+  {
+   "file": "models/advanced/telecom-fraud.qs",
+   "title": "Fraud that keeps changing",
+   "field": "advanced",
+   "kind": "simulation",
+   "about": "A fictional phone company, day by day: fraud grows on a map of the states, cards move over three boards, and new tricks appear when a check works. For educational use only."
+  },
   {
    "file": "models/anscombe.qs",
    "title": "Anscombe's quartet",

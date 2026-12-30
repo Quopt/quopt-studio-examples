@@ -5,4 +5,6 @@ Example model files (.qs) for Quopt Studio, served from the Quopt Studio website
 
 The models are dual licensed like Quopt Studio (see LICENSE and LICENSING.md). Data embedded in a model keeps its own licence, named in its data entry (for example CBS and OECD data: CC BY 4.0).
 
+The larger models in `advanced/` were made with AI and are for educational purposes only: do not base decisions on them. The noise and municipality models read public data live (RIVM, public domain; CBS and Eurostat, CC BY 4.0).
+
 For AI agents that make `.qs` files: see [quopt-studio-agent-kit](https://github.com/Quopt/quopt-studio-agent-kit).
