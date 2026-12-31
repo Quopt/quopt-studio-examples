@@ -340,7 +340,7 @@
     "id": "c_loop_all",
     "module": "data.stack",
     "version": "1.0.0",
-    "title": "The way and the large dot",
+    "title": "Chart only: the way and the large dot",
     "inputs": {
      "data": "c_loop_small.data",
      "data2": "c_loop_dot.data"
@@ -351,7 +351,7 @@
     "id": "c_loop_const",
     "module": "data.join",
     "version": "1.0.0",
-    "title": "With the constants",
+    "title": "Chart only: the way and the large dot, with the constants",
     "inputs": {
      "left": "c_loop_all.data",
      "right": "k_row.data"

@@ -381,7 +381,7 @@
     "id": "c_orbit_all",
     "module": "data.stack",
     "version": "1.0.0",
-    "title": "The way and the large dot",
+    "title": "Chart only: the way and the large dot",
     "inputs": {
      "data": "c_orbit_small.data",
      "data2": "c_orbit_dy.data"
@@ -392,7 +392,7 @@
     "id": "c_orbit_const",
     "module": "data.join",
     "version": "1.0.0",
-    "title": "With the constants",
+    "title": "Chart only: the way and the large dot, with the constants",
     "inputs": {
      "left": "c_orbit_all.data",
      "right": "k_row.data"

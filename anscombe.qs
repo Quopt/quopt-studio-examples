@@ -778,7 +778,7 @@
     "id": "your_points",
     "module": "data.compute",
     "version": "1.0.0",
-    "title": "Large dots for your points",
+    "title": "Chart only: large dots for your points",
     "inputs": {
      "data": "yours.data"
     },
@@ -920,7 +920,7 @@
     "id": "your_line_grid",
     "module": "data.join",
     "version": "1.0.0",
-    "title": "Each line at each place, your points",
+    "title": "Chart only: each line at each place, your points",
     "inputs": {
      "left": "grid.data",
      "right": "your_line.data"
@@ -933,7 +933,7 @@
     "id": "your_line_y",
     "module": "data.compute",
     "version": "1.0.0",
-    "title": "Height of the line",
+    "title": "Chart only: height of the line, with your points",
     "inputs": {
      "data": "your_line_grid.data"
     },
@@ -946,7 +946,7 @@
     "id": "your_line_only",
     "module": "data.select",
     "version": "1.0.0",
-    "title": "Only what the chart needs",
+    "title": "Chart only: only the line, with your points",
     "inputs": {
      "data": "your_line_y.data"
     },
@@ -972,7 +972,7 @@
     "id": "your_both",
     "module": "data.stack",
     "version": "1.0.0",
-    "title": "Points and lines together",
+    "title": "Chart only: points and lines together, with your points",
     "inputs": {
      "data": "your_points.data",
      "data2": "your_line_only.data"
@@ -983,7 +983,7 @@
     "id": "your_picture",
     "module": "data.compute",
     "version": "1.0.0",
-    "title": "The year of publication, for the title",
+    "title": "Chart only: the year for the title, with your points",
     "inputs": {
      "data": "your_both.data"
     },
@@ -996,7 +996,7 @@
     "id": "p_your_iv",
     "module": "data.filter",
     "version": "1.0.1",
-    "title": "Only set IV",
+    "title": "Chart only: points and line of set IV, with your points",
     "inputs": {
      "data": "your_picture.data"
     },
@@ -1042,7 +1042,7 @@
     "id": "p_your_iii",
     "module": "data.filter",
     "version": "1.0.1",
-    "title": "Only set III",
+    "title": "Chart only: points and line of set III, with your points",
     "inputs": {
      "data": "your_picture.data"
     },
@@ -1088,7 +1088,7 @@
     "id": "p_your_i",
     "module": "data.filter",
     "version": "1.0.1",
-    "title": "Only set I",
+    "title": "Chart only: points and line of set I, with your points",
     "inputs": {
      "data": "your_picture.data"
     },
@@ -1134,7 +1134,7 @@
     "id": "points",
     "module": "data.compute",
     "version": "1.0.0",
-    "title": "Large dots for the four sets",
+    "title": "Chart only: large dots for all four",
     "inputs": {
      "data": "src.data"
     },
@@ -1427,7 +1427,7 @@
     "id": "line_grid",
     "module": "data.join",
     "version": "1.0.0",
-    "title": "Each line at each place, the four sets",
+    "title": "Chart only: each line at each place, all four",
     "inputs": {
      "left": "grid.data",
      "right": "lines.data"
@@ -1440,7 +1440,7 @@
     "id": "line_y",
     "module": "data.compute",
     "version": "1.0.0",
-    "title": "Height of the line",
+    "title": "Chart only: height of the line, all four",
     "inputs": {
      "data": "line_grid.data"
     },
@@ -1453,7 +1453,7 @@
     "id": "line_only",
     "module": "data.select",
     "version": "1.0.0",
-    "title": "Only what the chart needs",
+    "title": "Chart only: only the lines of all four",
     "inputs": {
      "data": "line_y.data"
     },
@@ -1479,7 +1479,7 @@
     "id": "both",
     "module": "data.stack",
     "version": "1.0.0",
-    "title": "Points and lines together",
+    "title": "Chart only: points and lines together, all four",
     "inputs": {
      "data": "points.data",
      "data2": "line_only.data"
@@ -1519,7 +1519,7 @@
     "id": "left_year",
     "module": "data.compute",
     "version": "1.0.0",
-    "title": "The year of publication, for the title",
+    "title": "Chart only: the year for the title, with the distances",
     "inputs": {
      "data": "left_over.data"
     },
@@ -1532,7 +1532,7 @@
     "id": "p_left_ii",
     "module": "data.filter",
     "version": "1.0.1",
-    "title": "Only set II",
+    "title": "Chart only: set II with the distance to the line",
     "inputs": {
      "data": "left_year.data"
     },
@@ -1578,7 +1578,7 @@
     "id": "p_left_i",
     "module": "data.filter",
     "version": "1.0.1",
-    "title": "Only set I",
+    "title": "Chart only: set I with the distance to the line",
     "inputs": {
      "data": "left_year.data"
     },
@@ -1624,7 +1624,7 @@
     "id": "picture",
     "module": "data.compute",
     "version": "1.0.0",
-    "title": "The year of publication, for the title",
+    "title": "Chart only: the year for the title, all four",
     "inputs": {
      "data": "both.data"
     },
@@ -1637,7 +1637,7 @@
     "id": "p_iv",
     "module": "data.filter",
     "version": "1.0.1",
-    "title": "Only set IV",
+    "title": "Chart only: points and line of set IV",
     "inputs": {
      "data": "picture.data"
     },
@@ -1683,7 +1683,7 @@
     "id": "p_iii",
     "module": "data.filter",
     "version": "1.0.1",
-    "title": "Only set III",
+    "title": "Chart only: points and line of set III",
     "inputs": {
      "data": "picture.data"
     },
@@ -1729,7 +1729,7 @@
     "id": "p_ii",
     "module": "data.filter",
     "version": "1.0.1",
-    "title": "Only set II",
+    "title": "Chart only: points and line of set II",
     "inputs": {
      "data": "picture.data"
     },
@@ -1775,7 +1775,7 @@
     "id": "p_i",
     "module": "data.filter",
     "version": "1.0.1",
-    "title": "Only set I",
+    "title": "Chart only: points and line of set I",
     "inputs": {
      "data": "picture.data"
     },
