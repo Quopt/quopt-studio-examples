@@ -5,7 +5,7 @@
  "title": "Our World in Data: fewer children die, and fewer are born",
  "version": 1,
  "field": "institutes",
- "description": "Two series of Our World in Data since 1950: how many children die before their fifth birthday, and how many children a woman has. In country after country both fall: the demographic transition.",
+ "description": "Two series of Our World in Data since 1950: how many children die before their fifth birthday, and how many children a woman has. In country after country both fall: the demographic transition. This example was made with AI. It is for educational purposes only.",
  "assistant": {
   "main_result": "both.data"
  },
@@ -45,6 +45,58 @@
     "frequency": "annual",
     "coverage": "world"
    }
+  },
+  "choices": {
+   "title": "Your choices",
+   "description": "A village.",
+   "embedded": {
+    "columns": [
+     "name",
+     "value"
+    ],
+    "rows": [
+     [
+      "dying",
+      20
+     ],
+     [
+      "children",
+      6
+     ]
+    ]
+   }
+  },
+  "gen": {
+   "title": "Generations",
+   "description": "The values of generation along the curve. One row per value.",
+   "embedded": {
+    "columns": [
+     "generation"
+    ],
+    "rows": [
+     [
+      0
+     ],
+     [
+      1
+     ],
+     [
+      2
+     ],
+     [
+      3
+     ],
+     [
+      4
+     ],
+     [
+      5
+     ],
+     [
+      6
+     ]
+    ]
+   }
   }
  },
  "variants": {},
@@ -54,6 +106,165 @@
   "id": "owid-fewer-children-die",
   "title": "Our World in Data: fewer children die, and fewer are born",
   "steps": [
+   {
+    "id": "gen",
+    "module": "io.embedded_source",
+    "version": "1.0.0",
+    "title": "Generations",
+    "params": {
+     "data": "gen"
+    }
+   },
+   {
+    "id": "choices",
+    "module": "io.embedded_source",
+    "version": "1.0.0",
+    "title": "Your choices",
+    "params": {
+     "data": "choices"
+    }
+   },
+   {
+    "id": "choice_row",
+    "module": "data.pivot",
+    "version": "1.0.0",
+    "title": "Your choices, in one row",
+    "inputs": {
+     "data": "choices.data"
+    },
+    "params": {
+     "rows": [],
+     "key": "name",
+     "values": "value",
+     "fn": "first"
+    }
+   },
+   {
+    "id": "gen_k",
+    "module": "data.join",
+    "version": "1.0.0",
+    "title": "Generations, with the constants",
+    "inputs": {
+     "left": "gen.data",
+     "right": "choice_row.data"
+    },
+    "params": {
+     "how": "cross"
+    }
+   },
+   {
+    "id": "line_g",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "People per generation",
+    "inputs": {
+     "data": "gen_k.data"
+    },
+    "params": {
+     "name": "people",
+     "expr": "100 * (children * (1 - dying / 100) / 2) ** generation"
+    }
+   },
+   {
+    "id": "c_gen",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "People",
+    "inputs": {
+     "data": "line_g.data"
+    },
+    "params": {
+     "x": "generation",
+     "primary": [
+      "people"
+     ],
+     "type": "line",
+     "names": [
+      {
+       "column": "people",
+       "name": "People"
+      }
+     ],
+     "colours": [
+      {
+       "name": "people",
+       "colour": "green"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Your village: 100 people, and their descendants by generation"
+    }
+   },
+   {
+    "id": "g4",
+    "module": "data.filter",
+    "version": "1.0.1",
+    "title": "After four generations",
+    "inputs": {
+     "data": "line_g.data"
+    },
+    "params": {
+     "where": [
+      {
+       "column": "generation",
+       "op": "==",
+       "value": 4
+      }
+     ]
+    }
+   },
+   {
+    "id": "own_1",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Your village",
+    "inputs": {
+     "data": "choice_row.data"
+    },
+    "params": {
+     "name": "alive",
+     "expr": "children * (1 - dying / 100)"
+    }
+   },
+   {
+    "id": "own_2",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Your village",
+    "inputs": {
+     "data": "own_1.data"
+    },
+    "params": {
+     "name": "factor",
+     "expr": "alive / 2"
+    }
+   },
+   {
+    "id": "own_3",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Your village",
+    "inputs": {
+     "data": "own_2.data"
+    },
+    "params": {
+     "name": "needed",
+     "expr": "2 / (1 - dying / 100)"
+    }
+   },
+   {
+    "id": "own",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Your village",
+    "inputs": {
+     "data": "own_3.data"
+    },
+    "params": {
+     "name": "mourning",
+     "expr": "1 - (1 - dying / 100) ** children"
+    }
+   },
    {
     "id": "deaths",
     "module": "io.csv_source",
@@ -157,6 +368,81 @@
        "column": "year"
       }
      ]
+    }
+   },
+   {
+    "id": "c_die",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Children who die",
+    "inputs": {
+     "data": "deaths_sorted.data"
+    },
+    "params": {
+     "x": "year",
+     "primary": [
+      "Nigeria",
+      "India",
+      "Brazil",
+      "South Korea",
+      "United States",
+      "Sweden"
+     ],
+     "type": "lines",
+     "names": [
+      {
+       "column": "Nigeria",
+       "name": "Nigeria"
+      },
+      {
+       "column": "India",
+       "name": "India"
+      },
+      {
+       "column": "Brazil",
+       "name": "Brazil"
+      },
+      {
+       "column": "South Korea",
+       "name": "South Korea"
+      },
+      {
+       "column": "United States",
+       "name": "United States"
+      },
+      {
+       "column": "Sweden",
+       "name": "Sweden"
+      }
+     ],
+     "colours": [
+      {
+       "name": "Nigeria",
+       "colour": "blue"
+      },
+      {
+       "name": "India",
+       "colour": "orange"
+      },
+      {
+       "name": "Brazil",
+       "colour": "green"
+      },
+      {
+       "name": "South Korea",
+       "colour": "purple"
+      },
+      {
+       "name": "United States",
+       "colour": "pink"
+      },
+      {
+       "name": "Sweden",
+       "colour": "teal"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Children who die before the age of five, %"
     }
    },
    {
@@ -291,6 +577,112 @@
     }
    },
    {
+    "id": "c_get",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Children per woman",
+    "inputs": {
+     "data": "births_sorted.data"
+    },
+    "params": {
+     "x": "year",
+     "primary": [
+      "Nigeria",
+      "India",
+      "Brazil",
+      "South Korea",
+      "United States",
+      "Sweden"
+     ],
+     "type": "lines",
+     "names": [
+      {
+       "column": "Nigeria",
+       "name": "Nigeria"
+      },
+      {
+       "column": "India",
+       "name": "India"
+      },
+      {
+       "column": "Brazil",
+       "name": "Brazil"
+      },
+      {
+       "column": "South Korea",
+       "name": "South Korea"
+      },
+      {
+       "column": "United States",
+       "name": "United States"
+      },
+      {
+       "column": "Sweden",
+       "name": "Sweden"
+      }
+     ],
+     "colours": [
+      {
+       "name": "Nigeria",
+       "colour": "blue"
+      },
+      {
+       "name": "India",
+       "colour": "orange"
+      },
+      {
+       "name": "Brazil",
+       "colour": "green"
+      },
+      {
+       "name": "South Korea",
+       "colour": "purple"
+      },
+      {
+       "name": "United States",
+       "colour": "pink"
+      },
+      {
+       "name": "Sweden",
+       "colour": "teal"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Children per woman"
+    }
+   },
+   {
+    "id": "b50",
+    "module": "data.filter",
+    "version": "1.0.1",
+    "title": "In 1950",
+    "inputs": {
+     "data": "births_sorted.data"
+    },
+    "params": {
+     "where": [
+      {
+       "column": "year",
+       "op": "==",
+       "value": 1950
+      }
+     ]
+    }
+   },
+   {
+    "id": "k50",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "South Korea",
+    "inputs": {
+     "data": "b50.data"
+    },
+    "params": {
+     "name": "births",
+     "expr": "`South Korea`"
+    }
+   },
+   {
     "id": "c_births",
     "module": "viz.chart",
     "version": "1.0.0",
@@ -355,6 +747,104 @@
     }
    },
    {
+    "id": "c_dots",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Children per woman",
+    "inputs": {
+     "data": "both.data"
+    },
+    "params": {
+     "x": "child_mortality_rate",
+     "primary": [
+      "children_per_woman"
+     ],
+     "type": "scatter",
+     "names": [
+      {
+       "column": "children_per_woman",
+       "name": "Children per woman"
+      }
+     ],
+     "colours": [
+      {
+       "name": "children_per_woman",
+       "colour": "purple"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Each dot is a country: children who die before five in %, and children per woman"
+    }
+   },
+   {
+    "id": "map_b",
+    "module": "viz.map",
+    "version": "1.0.0",
+    "title": "Children per woman",
+    "inputs": {
+     "data": "both.data"
+    },
+    "params": {
+     "region": "ref_area",
+     "value": "children_per_woman",
+     "level": "country",
+     "area": "world",
+     "classes": "natural_breaks",
+     "n_classes": 6,
+     "chart_size": "medium",
+     "title": "Children per woman, 2023"
+    }
+   },
+   {
+    "id": "few_1",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Below 2.1 children",
+    "inputs": {
+     "data": "both.data"
+    },
+    "params": {
+     "name": "low",
+     "expr": "1 if children_per_woman < 2.1 else 0"
+    }
+   },
+   {
+    "id": "few_2",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Every country",
+    "inputs": {
+     "data": "few_1.data"
+    },
+    "params": {
+     "name": "one",
+     "expr": "1 + 0 * low"
+    }
+   },
+   {
+    "id": "few",
+    "module": "stats.aggregate",
+    "version": "1.0.0",
+    "title": "Countries",
+    "inputs": {
+     "data": "few_2.data"
+    },
+    "params": {
+     "aggregates": [
+      {
+       "fn": "sum",
+       "column": "low",
+       "name": "low"
+      },
+      {
+       "fn": "sum",
+       "column": "one",
+       "name": "countries"
+      }
+     ]
+    }
+   },
+   {
     "id": "map",
     "module": "viz.map",
     "version": "1.0.0",
@@ -401,6 +891,24 @@
      "dependent": "children_per_woman",
      "predictors": [
       "child_mortality_rate"
+     ]
+    }
+   },
+   {
+    "id": "r2",
+    "module": "data.filter",
+    "version": "1.0.1",
+    "title": "How much is explained",
+    "inputs": {
+     "data": "relation.fit"
+    },
+    "params": {
+     "where": [
+      {
+       "column": "statistic",
+       "op": "==",
+       "value": "R²"
+      }
      ]
     }
    },
@@ -456,6 +964,134 @@
  },
  "notebook": {
   "cells": [],
+  "view": {
+   "open": true
+  },
+  "sliders": [
+   {
+    "id": "dying",
+    "label": "Children who die before five",
+    "cell": {
+     "data": "choices",
+     "row": {
+      "name": "dying"
+     },
+     "column": "value"
+    },
+    "min": 0,
+    "max": 45,
+    "step": 0.5,
+    "unit": "%",
+    "note": "Start value 20: about India in 1975."
+   },
+   {
+    "id": "children",
+    "label": "Children per woman",
+    "cell": {
+     "data": "choices",
+     "row": {
+      "name": "children"
+     },
+     "column": "value"
+    },
+    "min": 0.5,
+    "max": 8,
+    "step": 0.1,
+    "unit": "",
+    "note": "Start value 6."
+   }
+  ],
+  "story": [
+   {
+    "type": "text",
+    "text": "# Fewer children die, and then?\n\n*This example was made with AI. It is for educational purposes only.*\n\nSouth Korea, 1950. One in three children does not reach the age of five, and women have {{k50.births | decimals 0 | thousands}} children on average. Now fewer than 1 in 300 die, and women have fewer than one child. All over the world the two lines go down together. If more children live, does the world not get fuller and fuller?\n\n**What you learn here:** what the demographic transition is, and why a country can grow fast just when it has fewer children."
+   },
+   {
+    "type": "chart",
+    "step": "c_die"
+   },
+   {
+    "type": "chart",
+    "step": "c_get"
+   },
+   {
+    "type": "text",
+    "text": "First the deaths fall, then the births. Sweden had most of it behind it in 1950. South Korea did in thirty years what took Sweden more than a century. Nigeria is still in the middle."
+   },
+   {
+    "type": "text",
+    "text": "## How the model works\n\nDemographers see four stages everywhere. This is called the **demographic transition**:\n\n1. Many children are born and many die. The population hardly grows.\n2. Clean water, food and vaccines come. Fewer children die, but parents still have as many. **Now it grows fast.**\n3. Parents see that their children live, girls go to school, and there is contraception. Births fall.\n4. Few are born and few die. Growth stops.\n\nWhat counts for growth is how many children **grow up**:\n\n**growing up = children per woman × (1 − share that dies)**\n\nWith two that grow up, a generation replaces itself."
+   },
+   {
+    "type": "text",
+    "text": "## Your own village\n\nPredict first, then move the sliders.\n\n1. Stage 1: 45% die and women have 4 children. What happens to the village?\n2. Stage 2: bring the deaths down to 5% and leave the births. How many people are there after four generations?\n3. Stage 4: what must the number of children be to keep the village the same size?\n4. South Korea now: 0.3% and 0.8. How many of the 100 are left after four generations?"
+   },
+   {
+    "type": "sliders",
+    "text": "**Children who grow up, per woman:** {{own.alive | decimals 1 | thousands}}, with your choices **{{own.alive | choices | decimals 1 | thousands}}**\n\n**Every generation is:** {{own.factor | decimals 2 | thousands}} times as large, with your choices **{{own.factor | choices | decimals 2 | thousands}} times as large**\n\n**100 people become, after four generations:** {{g4.people | decimals 0 | thousands}}, with your choices **{{g4.people | choices | decimals 0 | thousands}}**\n\n**Chance that a mother loses at least one child:** {{own.mourning | percent | decimals 0 | thousands}}, with your choices **{{own.mourning | choices | percent | decimals 0 | thousands}}**"
+   },
+   {
+    "type": "chart",
+    "step": "c_gen"
+   },
+   {
+    "type": "text",
+    "text": "## What you have seen\n\nThe fast growth comes from the gap **between** the two changes. As long as many children die, parents have many. Saving children therefore does not lead to a full world. After one or two generations it leads to smaller families."
+   },
+   {
+    "type": "chart",
+    "step": "c_dots"
+   },
+   {
+    "type": "text",
+    "text": "Every dot is a country now. The same pattern as over time. The line explains {{r2.value | percent | decimals 0 | thousands}} of the differences."
+   },
+   {
+    "type": "chart",
+    "step": "map_b"
+   },
+   {
+    "type": "text",
+    "text": "In {{few.low | decimals 0 | thousands}} of the {{few.countries | decimals 0 | thousands}} countries and territories women have fewer than 2.1 children. There the population will shrink in the long run, without migration."
+   },
+   {
+    "type": "text",
+    "text": "## Questions\n\nThink of your own answer first. Then open the question."
+   },
+   {
+    "type": "questions"
+   },
+   {
+    "type": "text",
+    "text": "## Work it out yourself\n\n1. **By hand:** 5 children per woman, 20% die. How many grow up? *(4.)* How many times as large does a generation become? *(Twice.)*\n2. **By hand:** 100 people double every generation. How many after four generations? *(1,600.)*\n3. **Look it up:** how many brothers and sisters did your great-grandparents have? How many of them grew up?"
+   },
+   {
+    "type": "calculation",
+    "notes": {}
+   },
+   {
+    "type": "text",
+    "text": "## What this model leaves out\n\nIn the village only children under five die, and everybody else grows old. We count generations, not years, and nobody moves. Part of the figures from before 1980 are estimates."
+   },
+   {
+    "type": "text",
+    "text": "## Read more\n\n**The source**\n\n- Our World in Data, child mortality and fertility, based on United Nations, World Population Prospects (2024), CC BY 4.0.\n\n**The theory**\n\n- Our World in Data, [Demographic transition](https://ourworldindata.org/demographic-transition). Why fast growth is temporary.\n- Our World in Data, [The global decline of the fertility rate](https://ourworldindata.org/global-decline-fertility-rate).\n\n**Going further**\n\n- Our World in Data, [One in three Dutch children died before the age of five](https://ourworldindata.org/data-insights/less-than-200-years-ago-one-in-three-dutch-children-died-before-the-age-of-five). Less than 200 years ago.\n- The example 'Travel through a century of families': one country, year by year."
+   }
+  ],
+  "questions": [
+   {
+    "question": "Why 2.1 and not 2?",
+    "answer": "A few children do not become adults, and slightly more boys than girls are born. Together that makes 2.1."
+   },
+   {
+    "question": "Why does a country go on growing when births have fallen?",
+    "answer": "Because there are many young people from earlier who still have to have children. That is called momentum. It takes about sixty years."
+   },
+   {
+    "question": "Does this prove that fewer deaths lead to fewer births?",
+    "answer": "Not by itself. Schooling, money and contraception come at the same time. But almost nowhere did births fall for long without fewer children dying."
+   }
+  ],
   "tour": {
    "title": "Our World in Data: fewer children die, and fewer are born: a short tour",
    "steps": [

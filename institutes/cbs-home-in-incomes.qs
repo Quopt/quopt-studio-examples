@@ -5,7 +5,7 @@
  "title": "CBS: how many years of income does a home cost?",
  "version": 1,
  "field": "institutes",
- "description": "One question, answered with CBS figures: the average selling price of an existing home against the median disposable income of a household. Per municipality on the map, per province over time, and the dearest and cheapest places to buy measured in years of income.",
+ "description": "One question, answered with CBS figures: the average selling price of an existing home against the median disposable income of a household. Per municipality on the map, per province over time, and the dearest and cheapest places to buy measured in years of income. This example was made with AI. It is for educational purposes only.",
  "assistant": {
   "main_result": "ratio.data"
  },
@@ -113,6 +113,138 @@
     "frequency": "annual",
     "coverage": "the Netherlands"
    }
+  },
+  "choices": {
+   "title": "Your choices",
+   "description": "Your income and your house.",
+   "embedded": {
+    "columns": [
+     "name",
+     "value"
+    ],
+    "rows": [
+     [
+      "income",
+      48.7
+     ],
+     [
+      "price",
+      451
+     ],
+     [
+      "own",
+      50
+     ],
+     [
+      "rate",
+      3.7
+     ]
+    ]
+   }
+  },
+  "rates": {
+   "title": "Interest rates",
+   "description": "The values of rate_x along the curve. One row per value.",
+   "embedded": {
+    "columns": [
+     "rate_x"
+    ],
+    "rows": [
+     [
+      0.5
+     ],
+     [
+      0.75
+     ],
+     [
+      1.0
+     ],
+     [
+      1.25
+     ],
+     [
+      1.5
+     ],
+     [
+      1.75
+     ],
+     [
+      2.0
+     ],
+     [
+      2.25
+     ],
+     [
+      2.5
+     ],
+     [
+      2.75
+     ],
+     [
+      3.0
+     ],
+     [
+      3.25
+     ],
+     [
+      3.5
+     ],
+     [
+      3.75
+     ],
+     [
+      4.0
+     ],
+     [
+      4.25
+     ],
+     [
+      4.5
+     ],
+     [
+      4.75
+     ],
+     [
+      5.0
+     ],
+     [
+      5.25
+     ],
+     [
+      5.5
+     ],
+     [
+      5.75
+     ],
+     [
+      6.0
+     ],
+     [
+      6.25
+     ],
+     [
+      6.5
+     ],
+     [
+      6.75
+     ],
+     [
+      7.0
+     ],
+     [
+      7.25
+     ],
+     [
+      7.5
+     ],
+     [
+      7.75
+     ],
+     [
+      8.0
+     ]
+    ]
+   }
   }
  },
  "variants": {},
@@ -122,6 +254,173 @@
   "id": "cbs-home-in-incomes",
   "title": "CBS: how many years of income does a home cost?",
   "steps": [
+   {
+    "id": "rates",
+    "module": "io.embedded_source",
+    "version": "1.0.0",
+    "title": "Interest rates",
+    "params": {
+     "data": "rates"
+    }
+   },
+   {
+    "id": "choices",
+    "module": "io.embedded_source",
+    "version": "1.0.0",
+    "title": "Your choices",
+    "params": {
+     "data": "choices"
+    }
+   },
+   {
+    "id": "choice_row",
+    "module": "data.pivot",
+    "version": "1.0.0",
+    "title": "Your choices, in one row",
+    "inputs": {
+     "data": "choices.data"
+    },
+    "params": {
+     "rows": [],
+     "key": "name",
+     "values": "value",
+     "fn": "first"
+    }
+   },
+   {
+    "id": "rates_k",
+    "module": "data.join",
+    "version": "1.0.0",
+    "title": "Interest rates, with the constants",
+    "inputs": {
+     "left": "rates.data",
+     "right": "choice_row.data"
+    },
+    "params": {
+     "how": "cross"
+    }
+   },
+   {
+    "id": "curve_1",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Monthly payment by interest rate",
+    "inputs": {
+     "data": "rates_k.data"
+    },
+    "params": {
+     "name": "loan",
+     "expr": "max(price - own, 0) * 1000"
+    }
+   },
+   {
+    "id": "curve",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Monthly payment by interest rate",
+    "inputs": {
+     "data": "curve_1.data"
+    },
+    "params": {
+     "name": "pay",
+     "expr": "loan * (rate_x / 1200) / (1 - (1 + rate_x / 1200) ** (0 - 360))"
+    }
+   },
+   {
+    "id": "c_pay",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Euros per month",
+    "inputs": {
+     "data": "curve.data"
+    },
+    "params": {
+     "x": "rate_x",
+     "primary": [
+      "pay"
+     ],
+     "type": "line",
+     "names": [
+      {
+       "column": "pay",
+       "name": "Euros per month"
+      }
+     ],
+     "colours": [
+      {
+       "name": "pay",
+       "colour": "blue"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "What your loan costs per month, by the interest rate in %"
+    }
+   },
+   {
+    "id": "own_h_1",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Your house",
+    "inputs": {
+     "data": "choice_row.data"
+    },
+    "params": {
+     "name": "loan",
+     "expr": "max(price - own, 0) * 1000"
+    }
+   },
+   {
+    "id": "own_h_2",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Your house",
+    "inputs": {
+     "data": "own_h_1.data"
+    },
+    "params": {
+     "name": "monthly",
+     "expr": "loan * (rate / 1200) / (1 - (1 + rate / 1200) ** (0 - 360))"
+    }
+   },
+   {
+    "id": "own_h_3",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Your house",
+    "inputs": {
+     "data": "own_h_2.data"
+    },
+    "params": {
+     "name": "years",
+     "expr": "price / income"
+    }
+   },
+   {
+    "id": "own_h_4",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Your house",
+    "inputs": {
+     "data": "own_h_3.data"
+    },
+    "params": {
+     "name": "part",
+     "expr": "monthly * 12 / (income * 1000)"
+    }
+   },
+   {
+    "id": "own_h",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Your house",
+    "inputs": {
+     "data": "own_h_4.data"
+    },
+    "params": {
+     "name": "left",
+     "expr": "income * 1000 / 12 - monthly"
+    }
+   },
    {
     "id": "income",
     "module": "io.csv_source",
@@ -258,6 +557,61 @@
     }
    },
    {
+    "id": "map_m",
+    "module": "viz.map",
+    "version": "1.0.0",
+    "title": "Years of income for a house",
+    "inputs": {
+     "data": "gm.data"
+    },
+    "params": {
+     "region": "code",
+     "value": "years_of_income",
+     "level": "municipality",
+     "year": "2025",
+     "classes": "quantiles",
+     "n_classes": 7,
+     "chart_size": "medium",
+     "title": "Years of income for an average house, 2024"
+    }
+   },
+   {
+    "id": "urk",
+    "module": "data.filter",
+    "version": "1.0.1",
+    "title": "Urk",
+    "inputs": {
+     "data": "gm.data"
+    },
+    "params": {
+     "where": [
+      {
+       "column": "code",
+       "op": "==",
+       "value": "GM0184"
+      }
+     ]
+    }
+   },
+   {
+    "id": "lar",
+    "module": "data.filter",
+    "version": "1.0.1",
+    "title": "Laren",
+    "inputs": {
+     "data": "gm.data"
+    },
+    "params": {
+     "where": [
+      {
+       "column": "code",
+       "op": "==",
+       "value": "GM0417"
+      }
+     ]
+    }
+   },
+   {
     "id": "map",
     "module": "viz.map",
     "version": "1.0.0",
@@ -290,6 +644,36 @@
     }
    },
    {
+    "id": "c_high",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Years of income",
+    "inputs": {
+     "data": "top.data"
+    },
+    "params": {
+     "x": "region",
+     "primary": [
+      "years_of_income"
+     ],
+     "type": "bar",
+     "names": [
+      {
+       "column": "years_of_income",
+       "name": "Years of income"
+      }
+     ],
+     "colours": [
+      {
+       "name": "years_of_income",
+       "colour": "orange"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "The ten most expensive municipalities, in years of income"
+    }
+   },
+   {
     "id": "c_top",
     "module": "viz.chart",
     "version": "1.0.0",
@@ -318,6 +702,36 @@
      "order_by": "years_of_income",
      "n": 10,
      "largest": false
+    }
+   },
+   {
+    "id": "c_cheap",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Years of income",
+    "inputs": {
+     "data": "low.data"
+    },
+    "params": {
+     "x": "region",
+     "primary": [
+      "years_of_income"
+     ],
+     "type": "bar",
+     "names": [
+      {
+       "column": "years_of_income",
+       "name": "Years of income"
+      }
+     ],
+     "colours": [
+      {
+       "name": "years_of_income",
+       "colour": "teal"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "The ten cheapest municipalities, in years of income"
     }
    },
    {
@@ -381,6 +795,72 @@
     }
    },
    {
+    "id": "c_years",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Years of income",
+    "inputs": {
+     "data": "wide.data"
+    },
+    "params": {
+     "x": "year",
+     "primary": [
+      "Noord-Holland (PV)",
+      "Utrecht (PV)",
+      "Nederland",
+      "Groningen (PV)",
+      "Zeeland (PV)"
+     ],
+     "type": "lines",
+     "names": [
+      {
+       "column": "Noord-Holland (PV)",
+       "name": "Noord-Holland"
+      },
+      {
+       "column": "Utrecht (PV)",
+       "name": "Utrecht"
+      },
+      {
+       "column": "Nederland",
+       "name": "Netherlands"
+      },
+      {
+       "column": "Groningen (PV)",
+       "name": "Groningen"
+      },
+      {
+       "column": "Zeeland (PV)",
+       "name": "Zeeland"
+      }
+     ],
+     "colours": [
+      {
+       "name": "Noord-Holland (PV)",
+       "colour": "orange"
+      },
+      {
+       "name": "Utrecht (PV)",
+       "colour": "purple"
+      },
+      {
+       "name": "Nederland",
+       "colour": "blue"
+      },
+      {
+       "name": "Groningen (PV)",
+       "colour": "green"
+      },
+      {
+       "name": "Zeeland (PV)",
+       "colour": "teal"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Years of income for an average house"
+    }
+   },
+   {
     "id": "c_time",
     "module": "viz.chart",
     "version": "1.0.0",
@@ -419,6 +899,37 @@
       }
      ],
      "columns": []
+    }
+   },
+   {
+    "id": "nl13",
+    "module": "data.filter",
+    "version": "1.0.1",
+    "title": "In 2013",
+    "inputs": {
+     "data": "nl.data"
+    },
+    "params": {
+     "where": [
+      {
+       "column": "year",
+       "op": "==",
+       "value": 2013
+      }
+     ]
+    }
+   },
+   {
+    "id": "nl_last",
+    "module": "data.top_n",
+    "version": "1.0.0",
+    "title": "The last year",
+    "inputs": {
+     "data": "nl.data"
+    },
+    "params": {
+     "order_by": "year",
+     "n": 1
     }
    },
    {
@@ -505,6 +1016,58 @@
     }
    },
    {
+    "id": "c_two",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Prices and income",
+    "inputs": {
+     "data": "nl_both.data"
+    },
+    "params": {
+     "x": "year",
+     "primary": [
+      "house_price_index",
+      "household_income"
+     ],
+     "type": "lines",
+     "names": [
+      {
+       "column": "house_price_index",
+       "name": "House prices"
+      },
+      {
+       "column": "household_income",
+       "name": "Income"
+      }
+     ],
+     "colours": [
+      {
+       "name": "house_price_index",
+       "colour": "orange"
+      },
+      {
+       "name": "household_income",
+       "colour": "blue"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "House prices and income, 2013 = 100"
+    }
+   },
+   {
+    "id": "nl_i",
+    "module": "data.top_n",
+    "version": "1.0.0",
+    "title": "The last year",
+    "inputs": {
+     "data": "nl_both.data"
+    },
+    "params": {
+     "order_by": "year",
+     "n": 1
+    }
+   },
+   {
     "id": "c_index",
     "module": "viz.chart",
     "version": "1.0.0",
@@ -579,6 +1142,170 @@
  },
  "notebook": {
   "cells": [],
+  "view": {
+   "open": true
+  },
+  "sliders": [
+   {
+    "id": "income",
+    "label": "Your household has to spend per year",
+    "cell": {
+     "data": "choices",
+     "row": {
+      "name": "income"
+     },
+     "column": "value"
+    },
+    "min": 20,
+    "max": 150,
+    "step": 0.1,
+    "unit": "thousand euros",
+    "note": "Start value 48.7: the middle in 2024."
+   },
+   {
+    "id": "price",
+    "label": "Price of the house",
+    "cell": {
+     "data": "choices",
+     "row": {
+      "name": "price"
+     },
+     "column": "value"
+    },
+    "min": 150,
+    "max": 1200,
+    "step": 1,
+    "unit": "thousand euros",
+    "note": "Start value 451: the average in 2024."
+   },
+   {
+    "id": "own",
+    "label": "Your own money",
+    "cell": {
+     "data": "choices",
+     "row": {
+      "name": "own"
+     },
+     "column": "value"
+    },
+    "min": 0,
+    "max": 500,
+    "step": 5,
+    "unit": "thousand euros",
+    "note": "Start value 50."
+   },
+   {
+    "id": "rate",
+    "label": "Interest rate",
+    "cell": {
+     "data": "choices",
+     "row": {
+      "name": "rate"
+     },
+     "column": "value"
+    },
+    "min": 0.5,
+    "max": 8,
+    "step": 0.1,
+    "unit": "%",
+    "note": "Start value 3.7."
+   }
+  ],
+  "story": [
+   {
+    "type": "text",
+    "text": "# How many years do you work for a house?\n\n*This example was made with AI. It is for educational purposes only.*\n\nIn Laren a house costs {{lar.years_of_income | decimals 0 | thousands}} years of income, on Urk {{urk.years_of_income | decimals 0 | thousands}}. For the Netherlands as a whole it is {{nl_last.years_of_income | decimals 1 | thousands}} years: all the money that a household in the middle has to spend. Can you still buy a house?\n\n**What you learn here:** why a price alone says little, and what income, savings and interest do to what you can afford."
+   },
+   {
+    "type": "chart",
+    "step": "map_m"
+   },
+   {
+    "type": "text",
+    "text": "Dark is expensive for the people who live there. The edges of the country are the cheapest."
+   },
+   {
+    "type": "chart",
+    "step": "c_years"
+   },
+   {
+    "type": "text",
+    "text": "In 2013, after the crisis, a house cost {{nl13.years_of_income | decimals 1 | thousands}} years. After that it went up fast."
+   },
+   {
+    "type": "chart",
+    "step": "c_two"
+   },
+   {
+    "type": "text",
+    "text": "Since 2013 incomes have risen by about half. House prices have doubled: from 100 to {{nl_i.house_price_index | decimals 0 | thousands}}."
+   },
+   {
+    "type": "text",
+    "text": "## How the model works\n\n**Years of income = average price ÷ disposable income in the middle**\n\n- **Disposable** is what remains after tax.\n- **In the middle** is the *median*: half of the households have more, half have less. An average would not work here. In Laren a few very rich people pull it up so far that houses there would seem cheap.\n- Student households are left out.\n\nThe chart with prices and incomes uses the **price index**. It follows the same houses. The average price would mix that with *which* houses happen to be sold.\n\nYour own calculation below is a loan over 30 years with a fixed amount per month:\n\n**payment = loan × r ÷ (1 − (1 + r)⁻³⁶⁰)**, where r is the interest per month."
+   },
+   {
+    "type": "text",
+    "text": "## Buy a house\n\nPredict first, then move the sliders.\n\n1. A rule of thumb says: do not spend more than a third of your income on the loan. Can the household in the middle buy the average house?\n2. The interest rate falls to 1.5%, almost as low as in 2021. How much more expensive may the house be for the same monthly payment?\n3. You have 30 thousand a year to spend and no savings. Which house can you afford? Where in the country do you find it?"
+   },
+   {
+    "type": "sliders",
+    "text": "**The house costs:** {{own_h.years | decimals 1 | thousands}} years of income, with your choices **{{own_h.years | choices | decimals 1 | thousands}} years of income**\n\n**Your loan costs:** {{own_h.monthly | decimals 0 | thousands}} euros a month, with your choices **{{own_h.monthly | choices | decimals 0 | thousands}} euros a month**\n\n**Share of your income:** {{own_h.part | percent | decimals 0 | thousands}}, with your choices **{{own_h.part | choices | percent | decimals 0 | thousands}}**\n\n**Left over for everything else:** {{own_h.left | decimals 0 | thousands}} euros a month, with your choices **{{own_h.left | choices | decimals 0 | thousands}} euros a month**"
+   },
+   {
+    "type": "chart",
+    "step": "c_pay"
+   },
+   {
+    "type": "text",
+    "text": "## What you have seen\n\nWhen interest is low you can borrow more, and so can everybody else who bids. That drove prices up. The number of years of income does not show this. That is why you need both: the years, and the monthly payment."
+   },
+   {
+    "type": "chart",
+    "step": "c_high"
+   },
+   {
+    "type": "chart",
+    "step": "c_cheap"
+   },
+   {
+    "type": "text",
+    "text": "## Questions\n\nThink of your own answer first. Then open the question."
+   },
+   {
+    "type": "questions"
+   },
+   {
+    "type": "text",
+    "text": "## Work it out yourself\n\n1. **By hand:** a house of 360 thousand and an income of 40 thousand. How many years? *(9.)*\n2. **By hand:** prices rose by 107% and incomes by 51%. How much more expensive has a house become, in years of income? *(2.07 ÷ 1.51 = 1.37: 37%.)*\n3. **Look it up:** what does a house in your street cost? How many years of the average income is that?"
+   },
+   {
+    "type": "calculation",
+    "notes": {}
+   },
+   {
+    "type": "text",
+    "text": "## What this model leaves out\n\nCosts of buying, maintenance and tax are left out, and so is the tax advantage on mortgage interest. In a small village a few expensive sales can change the average a lot."
+   },
+   {
+    "type": "text",
+    "text": "## Read more\n\n**The source**\n\n- Statistics Netherlands (CBS), tables 83625NED (prices), 86161NED (income) and 85773NED (price index), CC BY 4.0.\n\n**The theory**\n\n- OECD, [Housing prices](https://www.oecd.org/en/data/indicators/housing-prices.html). The same ratio for other countries.\n- De Nederlandsche Bank, [Analysis of borrowing capacity and house prices](https://www.dnb.nl/media/vcooj1t5/analyse-financieringsruimte-en-huizenprijzen.pdf). In Dutch.\n\n**Going further**\n\n- The example 'What does the central bank have to do with your house?': where the interest rate comes from."
+   }
+  ],
+  "questions": [
+   {
+    "question": "Do the people who live in Laren buy those houses?",
+    "answer": "Not always. The figure compares the price with the income of the people who live there now. Buyers may come from elsewhere."
+   },
+   {
+    "question": "Why did prices fall in 2023?",
+    "answer": "The interest rate rose from under 2% to about 4% in a year and a half. People could borrow less. A year later prices rose again, because incomes grew and there were too few houses."
+   },
+   {
+    "question": "Is renting cheaper?",
+    "answer": "You cannot see that here. With buying, part of the payment goes back into your own pocket: you pay off the loan. With renting you have no risk if prices fall."
+   }
+  ],
   "tour": {
    "title": "CBS: how many years of income does a home cost?: a short tour",
    "steps": [

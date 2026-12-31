@@ -5,7 +5,7 @@
  "title": "Sweden: when women overtook men at university",
  "version": 1,
  "field": "institutes",
- "description": "Two tables of Statistics Sweden: the education of 35-year-olds since 1985, and the age at which parents have their first child. Women passed men for good in 1998 and are far ahead today. Do they also have children later where more of them studied?",
+ "description": "Two tables of Statistics Sweden: the education of 35-year-olds since 1985, and the age at which parents have their first child. Women passed men for good in 1998 and are far ahead today. Do they also have children later where more of them studied? This example was made with AI. It is for educational purposes only.",
  "assistant": {
   "main_result": "result.data"
  },
@@ -132,6 +132,26 @@
     "frequency": "annual",
     "coverage": "Sweden, municipalities"
    }
+  },
+  "choices": {
+   "title": "Your choices",
+   "description": "A municipality of your own.",
+   "embedded": {
+    "columns": [
+     "name",
+     "value"
+    ],
+    "rows": [
+     [
+      "degree",
+      45
+     ],
+     [
+      "babies",
+      60
+     ]
+    ]
+   }
   }
  },
  "variants": {},
@@ -141,6 +161,30 @@
   "id": "scb-sweden-women-ahead",
   "title": "Sweden: when women overtook men at university",
   "steps": [
+   {
+    "id": "choices",
+    "module": "io.embedded_source",
+    "version": "1.0.0",
+    "title": "Your choices",
+    "params": {
+     "data": "choices"
+    }
+   },
+   {
+    "id": "choice_row",
+    "module": "data.pivot",
+    "version": "1.0.0",
+    "title": "Your choices, in one row",
+    "inputs": {
+     "data": "choices.data"
+    },
+    "params": {
+     "rows": [],
+     "key": "name",
+     "values": "value",
+     "fn": "first"
+    }
+   },
    {
     "id": "study",
     "module": "io.csv_source",
@@ -272,6 +316,101 @@
     }
    },
    {
+    "id": "c_uni",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Study",
+    "inputs": {
+     "data": "study_named.data"
+    },
+    "params": {
+     "x": "year",
+     "primary": [
+      "women",
+      "men"
+     ],
+     "type": "lines",
+     "names": [
+      {
+       "column": "women",
+       "name": "Women"
+      },
+      {
+       "column": "men",
+       "name": "Men"
+      }
+     ],
+     "colours": [
+      {
+       "name": "women",
+       "colour": "purple"
+      },
+      {
+       "name": "men",
+       "colour": "teal"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "35-year-olds with three years or more of university, %"
+    }
+   },
+   {
+    "id": "gap_y",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "The difference",
+    "inputs": {
+     "data": "study_named.data"
+    },
+    "params": {
+     "name": "ahead",
+     "expr": "women - men"
+    }
+   },
+   {
+    "id": "c_ahead",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Points",
+    "inputs": {
+     "data": "gap_y.data"
+    },
+    "params": {
+     "x": "year",
+     "primary": [
+      "ahead"
+     ],
+     "type": "line",
+     "names": [
+      {
+       "column": "ahead",
+       "name": "Points"
+      }
+     ],
+     "colours": [
+      {
+       "name": "ahead",
+       "colour": "purple"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "How far women are ahead of men, points"
+    }
+   },
+   {
+    "id": "study_l",
+    "module": "data.top_n",
+    "version": "1.0.0",
+    "title": "The last year",
+    "inputs": {
+     "data": "study_named.data"
+    },
+    "params": {
+     "order_by": "year",
+     "n": 1
+    }
+   },
+   {
     "id": "c_study",
     "module": "viz.chart",
     "version": "1.0.0",
@@ -364,6 +503,72 @@
        "rename": ""
       }
      ]
+    }
+   },
+   {
+    "id": "c_age",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "First child",
+    "inputs": {
+     "data": "first_named.data"
+    },
+    "params": {
+     "x": "year",
+     "primary": [
+      "mothers",
+      "fathers"
+     ],
+     "type": "lines",
+     "names": [
+      {
+       "column": "mothers",
+       "name": "Mothers"
+      },
+      {
+       "column": "fathers",
+       "name": "Fathers"
+      }
+     ],
+     "colours": [
+      {
+       "name": "mothers",
+       "colour": "purple"
+      },
+      {
+       "name": "fathers",
+       "colour": "teal"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Average age at the first child"
+    }
+   },
+   {
+    "id": "first_l",
+    "module": "data.top_n",
+    "version": "1.0.0",
+    "title": "The last year",
+    "inputs": {
+     "data": "first_named.data"
+    },
+    "params": {
+     "order_by": "year",
+     "n": 1
+    }
+   },
+   {
+    "id": "first_1",
+    "module": "data.top_n",
+    "version": "1.0.0",
+    "title": "In 2000",
+    "inputs": {
+     "data": "first_named.data"
+    },
+    "params": {
+     "order_by": "year",
+     "n": 1,
+     "largest": false
     }
    },
    {
@@ -576,6 +781,62 @@
     }
    },
    {
+    "id": "c_bub",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Municipalities",
+    "inputs": {
+     "data": "result.data"
+    },
+    "params": {
+     "x": "women_with_degree",
+     "primary": [
+      "age_at_first_child"
+     ],
+     "type": "bubble",
+     "size": "women_35_39",
+     "names": [
+      {
+       "column": "age_at_first_child",
+       "name": "Age at the first child"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Each circle is a municipality: women with a degree in %, and age at the first child"
+    }
+   },
+   {
+    "id": "sthlm",
+    "module": "data.filter",
+    "version": "1.0.1",
+    "title": "Stockholm",
+    "inputs": {
+     "data": "result.data"
+    },
+    "params": {
+     "where": [
+      {
+       "column": "municipality",
+       "op": "==",
+       "value": "Stockholm"
+      }
+     ]
+    }
+   },
+   {
+    "id": "top_1",
+    "module": "data.top_n",
+    "version": "1.0.0",
+    "title": "The highest",
+    "inputs": {
+     "data": "result.data"
+    },
+    "params": {
+     "order_by": "women_with_degree",
+     "n": 1
+    }
+   },
+   {
     "id": "c_scatter",
     "module": "viz.chart",
     "version": "1.0.0",
@@ -609,6 +870,150 @@
     }
    },
    {
+    "id": "co",
+    "module": "data.pivot",
+    "version": "1.0.0",
+    "title": "The best line in one row",
+    "inputs": {
+     "data": "relation.coefficients"
+    },
+    "params": {
+     "rows": [],
+     "key": "term",
+     "values": "coefficient",
+     "fn": "first"
+    }
+   },
+   {
+    "id": "co_a",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Start of the line",
+    "inputs": {
+     "data": "co.data"
+    },
+    "params": {
+     "name": "base",
+     "expr": "`(constant)`"
+    }
+   },
+   {
+    "id": "co_n",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Slope of the line",
+    "inputs": {
+     "data": "co_a.data"
+    },
+    "params": {
+     "name": "per_point",
+     "expr": "women_with_degree"
+    }
+   },
+   {
+    "id": "co_s",
+    "module": "data.select",
+    "version": "1.0.0",
+    "title": "The line",
+    "inputs": {
+     "data": "co_n.data"
+    },
+    "params": {
+     "others": "drop",
+     "columns": [
+      {
+       "column": "base"
+      },
+      {
+       "column": "per_point"
+      }
+     ]
+    }
+   },
+   {
+    "id": "own_j",
+    "module": "data.join",
+    "version": "1.0.0",
+    "title": "With the line",
+    "inputs": {
+     "left": "choice_row.data",
+     "right": "co_s.data"
+    },
+    "params": {
+     "how": "cross"
+    }
+   },
+   {
+    "id": "own_1",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Your municipality",
+    "inputs": {
+     "data": "own_j.data"
+    },
+    "params": {
+     "name": "age",
+     "expr": "base + per_point * degree"
+    }
+   },
+   {
+    "id": "own_2",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Your municipality",
+    "inputs": {
+     "data": "own_1.data"
+    },
+    "params": {
+     "name": "margin",
+     "expr": "1.96 * 5 / sqrt(babies)"
+    }
+   },
+   {
+    "id": "own_3",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Your municipality",
+    "inputs": {
+     "data": "own_2.data"
+    },
+    "params": {
+     "name": "low",
+     "expr": "age - margin"
+    }
+   },
+   {
+    "id": "own",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Your municipality",
+    "inputs": {
+     "data": "own_3.data"
+    },
+    "params": {
+     "name": "high",
+     "expr": "age + margin"
+    }
+   },
+   {
+    "id": "r2",
+    "module": "data.filter",
+    "version": "1.0.1",
+    "title": "How much is explained",
+    "inputs": {
+     "data": "relation.fit"
+    },
+    "params": {
+     "where": [
+      {
+       "column": "statistic",
+       "op": "==",
+       "value": "R²"
+      }
+     ]
+    }
+   },
+   {
     "id": "top",
     "module": "data.top_n",
     "version": "1.0.0",
@@ -620,6 +1025,36 @@
      "order_by": "women_with_degree",
      "n": 12,
      "largest": true
+    }
+   },
+   {
+    "id": "c_best",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "%",
+    "inputs": {
+     "data": "top.data"
+    },
+    "params": {
+     "x": "municipality",
+     "primary": [
+      "women_with_degree"
+     ],
+     "type": "bar",
+     "names": [
+      {
+       "column": "women_with_degree",
+       "name": "%"
+      }
+     ],
+     "colours": [
+      {
+       "name": "women_with_degree",
+       "colour": "purple"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Women aged 35–39 with a university degree: the twelve highest, %"
     }
    },
    {
@@ -691,6 +1126,130 @@
  },
  "notebook": {
   "cells": [],
+  "view": {
+   "open": true
+  },
+  "sliders": [
+   {
+    "id": "degree",
+    "label": "Women with a degree",
+    "cell": {
+     "data": "choices",
+     "row": {
+      "name": "degree"
+     },
+     "column": "value"
+    },
+    "min": 10,
+    "max": 80,
+    "step": 1,
+    "unit": "%",
+    "note": "Start value 45: about the average of Sweden."
+   },
+   {
+    "id": "babies",
+    "label": "First children born in a year",
+    "cell": {
+     "data": "choices",
+     "row": {
+      "name": "babies"
+     },
+     "column": "value"
+    },
+    "min": 10,
+    "max": 2000,
+    "step": 10,
+    "unit": "",
+    "note": "Start value 60: a small town."
+   }
+  ],
+  "story": [
+   {
+    "type": "text",
+    "text": "# When women overtook men\n\n*This example was made with AI. It is for educational purposes only.*\n\nIn 1985 the men of 35 in Sweden had studied a little more often than the women. Now it is {{study_l.women | decimals 0 | thousands}}% of the women against {{study_l.men | decimals 0 | thousands}}% of the men. In one generation the picture turned around. Does that also change when children come?\n\n**What you learn here:** how to follow a change over time, what a strong relation between places looks like, and why small places give wild figures."
+   },
+   {
+    "type": "chart",
+    "step": "c_uni"
+   },
+   {
+    "type": "text",
+    "text": "Until the mid-nineties the lines run close together. In 1998 women pass men for good, and then the gap opens."
+   },
+   {
+    "type": "chart",
+    "step": "c_age"
+   },
+   {
+    "type": "text",
+    "text": "Meanwhile the age at the first child rises too: for mothers from {{first_1.mothers | decimals 1 | thousands}} in 2000 to {{first_l.mothers | decimals 1 | thousands}} now."
+   },
+   {
+    "type": "text",
+    "text": "## How the model works\n\n**Study.** The table counts everybody of 35. Of them the step takes the share that studied for three years or more. Thirty-five is a good age for this, because nearly everyone has finished by then.\n\n**Place.** For about 200 municipalities both figures are known: how many women have a degree, and how old they are at the first child. Each municipality becomes a circle, larger if more people live there. The best straight line is:\n\n**age = {{co_s.base | decimals 1 | thousands}} + {{co_s.per_point | decimals 2 | thousands}} × share with a degree**\n\nThat line explains {{r2.value | percent | decimals 0 | thousands}} of the differences. For figures about people that is a lot."
+   },
+   {
+    "type": "text",
+    "text": "## A municipality of your own\n\nPredict first, then move the sliders.\n\n1. Take a village where 20% have a degree, and a suburb with 70%. How many years apart are the ages?\n2. Make the municipality small: 10 first children a year. How far can its figure be off by chance?\n3. A newspaper writes: 'In village X mothers suddenly became two years younger!' What do you ask first?"
+   },
+   {
+    "type": "sliders",
+    "text": "**Age at the first child, by the line:** {{own.age | decimals 1 | thousands}} years, with your choices **{{own.age | choices | decimals 1 | thousands}} years**\n\n**By chance alone it can lie between:** {{own.low | decimals 1 | thousands}} and {{own.high | decimals 1 | thousands}}, with your choices **{{own.low | choices | decimals 1 | thousands}} and {{own.high | choices | decimals 1 | thousands}}**"
+   },
+   {
+    "type": "text",
+    "text": "## What you have seen\n\nTen points more women with a degree goes with an age about a year higher. And in a village with 10 births a year the average can jump three years up or down for no reason at all. So never trust one year of a small place."
+   },
+   {
+    "type": "chart",
+    "step": "c_bub"
+   },
+   {
+    "type": "chart",
+    "step": "c_best"
+   },
+   {
+    "type": "chart",
+    "step": "c_ahead"
+   },
+   {
+    "type": "text",
+    "text": "## Questions\n\nThink of your own answer first. Then open the question."
+   },
+   {
+    "type": "questions"
+   },
+   {
+    "type": "text",
+    "text": "## Work it out yourself\n\n1. **By hand:** 46 of 100 women and 29 of 100 men have a degree. How many women with a degree are there for every man with a degree? *(1.6.)*\n2. **By hand:** four times as many births. What happens to the margin? *(It halves.)*\n3. **Look it up:** who goes to university more often in your country, women or men? Since when?"
+   },
+   {
+    "type": "calculation",
+    "notes": {}
+   },
+   {
+    "type": "text",
+    "text": "## What this model leaves out\n\nOnly 'three years or more of university' counts. A shorter course or a craft is not in it. For the margin we take a spread of 5 years in the age at the first child."
+   },
+   {
+    "type": "text",
+    "text": "## Read more\n\n**The source**\n\n- Statistics Sweden (SCB), tables TAB3981 (education) and TAB4804 (age at the first child), CC0.\n\n**The theory**\n\n- Goldin, C., Katz, L. F., & Kuziemko, I. (2006). [The homecoming of American college women](https://www.nber.org/papers/w12139). *Journal of Economic Perspectives*, 20(4), 133–156. The same turn in America.\n- Diez, D., Çetinkaya-Rundel, M., & Barr, C. [OpenIntro Statistics](https://www.openintro.org/book/os/). A free textbook. Chapter 8: the straight line.\n\n**Going further**\n\n- The example 'Who does the second shift?': what happens at home.\n- Lesthaeghe, R. (2014). [The second demographic transition](https://pmc.ncbi.nlm.nih.gov/articles/PMC4280616). Why children come later."
+   }
+  ],
+  "questions": [
+   {
+    "question": "Do women have children later because they study?",
+    "answer": "It plays a part, but the figure does not prove it. The places with many highly educated women are also the places with expensive houses and big-city jobs. That can postpone children as well."
+   },
+   {
+    "question": "Why did women overtake men?",
+    "answer": "Girls get better marks at school almost everywhere. Once they could make their own career, those marks began to pay off. For many jobs in care and teaching you now need a university degree, and those are often chosen by women."
+   },
+   {
+    "question": "Do women now earn more?",
+    "answer": "No. In Sweden too men earn more on average. The subject of study, part-time work and the choice of job all play a part."
+   }
+  ],
   "tour": {
    "title": "Sweden: when women overtook men at university: a short tour",
    "steps": [

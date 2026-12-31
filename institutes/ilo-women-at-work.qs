@@ -5,7 +5,7 @@
  "title": "ILO: where are women missing from the labour market?",
  "version": 1,
  "field": "institutes",
- "description": "Three questions to ILOSTAT about women: how many women in the prime of life neither work nor look for work, how that changed since 1990, and where young women are out of work and school more often than young men. On the world map, over time and per country.",
+ "description": "Three questions to ILOSTAT about women: how many women in the prime of life neither work nor look for work, how that changed since 1990, and where young women are out of work and school more often than young men. On the world map, over time and per country. This example was made with AI. It is for educational purposes only.",
  "assistant": {
   "main_result": "more_young.data"
  },
@@ -90,6 +90,26 @@
     "frequency": "annual",
     "coverage": "world"
    }
+  },
+  "choices": {
+   "title": "Your choices",
+   "description": "A country of your own.",
+   "embedded": {
+    "columns": [
+     "name",
+     "value"
+    ],
+    "rows": [
+     [
+      "women_home",
+      35.2
+     ],
+     [
+      "men_home",
+      7.7
+     ]
+    ]
+   }
   }
  },
  "variants": {},
@@ -99,6 +119,69 @@
   "id": "ilo-women-at-work",
   "title": "ILO: where are women missing from the labour market?",
   "steps": [
+   {
+    "id": "choices",
+    "module": "io.embedded_source",
+    "version": "1.0.0",
+    "title": "Your choices",
+    "params": {
+     "data": "choices"
+    }
+   },
+   {
+    "id": "choice_row",
+    "module": "data.pivot",
+    "version": "1.0.0",
+    "title": "Your choices, in one row",
+    "inputs": {
+     "data": "choices.data"
+    },
+    "params": {
+     "rows": [],
+     "key": "name",
+     "values": "value",
+     "fn": "first"
+    }
+   },
+   {
+    "id": "own_1",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Your country",
+    "inputs": {
+     "data": "choice_row.data"
+    },
+    "params": {
+     "name": "force",
+     "expr": "200 - women_home - men_home"
+    }
+   },
+   {
+    "id": "own_2",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Your country",
+    "inputs": {
+     "data": "own_1.data"
+    },
+    "params": {
+     "name": "share_w",
+     "expr": "(100 - women_home) / force"
+    }
+   },
+   {
+    "id": "own",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Your country",
+    "inputs": {
+     "data": "own_2.data"
+    },
+    "params": {
+     "name": "growth",
+     "expr": "(200 - 2 * men_home) / force - 1"
+    }
+   },
    {
     "id": "prime",
     "module": "io.sdmx_source",
@@ -1211,6 +1294,87 @@
     }
    },
    {
+    "id": "map_o",
+    "module": "viz.map",
+    "version": "1.0.0",
+    "title": "Women who do not work or look for work",
+    "inputs": {
+     "data": "more.data"
+    },
+    "params": {
+     "region": "ref_area",
+     "value": "out",
+     "level": "country",
+     "area": "world",
+     "classes": "quantiles",
+     "n_classes": 7,
+     "chart_size": "medium",
+     "title": "Women aged 25–54 who do not work or look for work, %"
+    }
+   },
+   {
+    "id": "rank_j",
+    "module": "data.join",
+    "version": "1.0.0",
+    "title": "With your choices",
+    "inputs": {
+     "left": "more.data",
+     "right": "choice_row.data"
+    },
+    "params": {
+     "how": "cross"
+    }
+   },
+   {
+    "id": "rank_n_1",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Is the share higher there?",
+    "inputs": {
+     "data": "rank_j.data"
+    },
+    "params": {
+     "name": "higher",
+     "expr": "1 if out > women_home else 0"
+    }
+   },
+   {
+    "id": "rank_n",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Is the share higher there?",
+    "inputs": {
+     "data": "rank_n_1.data"
+    },
+    "params": {
+     "name": "one",
+     "expr": "1 + 0 * out"
+    }
+   },
+   {
+    "id": "rank",
+    "module": "stats.aggregate",
+    "version": "1.0.0",
+    "title": "Countries",
+    "inputs": {
+     "data": "rank_n.data"
+    },
+    "params": {
+     "aggregates": [
+      {
+       "fn": "sum",
+       "column": "higher",
+       "name": "higher"
+      },
+      {
+       "fn": "sum",
+       "column": "one",
+       "name": "countries"
+      }
+     ]
+    }
+   },
+   {
     "id": "map",
     "module": "viz.map",
     "version": "1.0.0",
@@ -1243,6 +1407,36 @@
     }
    },
    {
+    "id": "c_high",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "%",
+    "inputs": {
+     "data": "most.data"
+    },
+    "params": {
+     "x": "country",
+     "primary": [
+      "out"
+     ],
+     "type": "bar",
+     "names": [
+      {
+       "column": "out",
+       "name": "%"
+      }
+     ],
+     "colours": [
+      {
+       "name": "out",
+       "colour": "orange"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Women who do not work or look for work: the twelve highest, %"
+    }
+   },
+   {
     "id": "c_most",
     "module": "viz.chart",
     "version": "1.0.0",
@@ -1271,6 +1465,45 @@
      "order_by": "more",
      "n": 8,
      "largest": true
+    }
+   },
+   {
+    "id": "c_both",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Women and men",
+    "inputs": {
+     "data": "apart.data"
+    },
+    "params": {
+     "x": "country",
+     "primary": [
+      "women_out",
+      "men_out"
+     ],
+     "type": "bar",
+     "names": [
+      {
+       "column": "women_out",
+       "name": "Women"
+      },
+      {
+       "column": "men_out",
+       "name": "Men"
+      }
+     ],
+     "colours": [
+      {
+       "name": "women_out",
+       "colour": "purple"
+      },
+      {
+       "name": "men_out",
+       "colour": "teal"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Women and men who do not work or look for work, %"
     }
    },
    {
@@ -1413,6 +1646,117 @@
     }
    },
    {
+    "id": "c_when",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Since 1990",
+    "inputs": {
+     "data": "history_sorted.data"
+    },
+    "params": {
+     "x": "year",
+     "primary": [
+      "World",
+      "United States",
+      "Italy",
+      "Japan",
+      "Netherlands",
+      "Türkiye",
+      "South Africa"
+     ],
+     "type": "lines",
+     "names": [
+      {
+       "column": "World",
+       "name": "World"
+      },
+      {
+       "column": "United States",
+       "name": "United States"
+      },
+      {
+       "column": "Italy",
+       "name": "Italy"
+      },
+      {
+       "column": "Japan",
+       "name": "Japan"
+      },
+      {
+       "column": "Netherlands",
+       "name": "Netherlands"
+      },
+      {
+       "column": "Türkiye",
+       "name": "Türkiye"
+      },
+      {
+       "column": "South Africa",
+       "name": "South Africa"
+      }
+     ],
+     "colours": [
+      {
+       "name": "World",
+       "colour": "blue"
+      },
+      {
+       "name": "United States",
+       "colour": "orange"
+      },
+      {
+       "name": "Italy",
+       "colour": "green"
+      },
+      {
+       "name": "Japan",
+       "colour": "purple"
+      },
+      {
+       "name": "Netherlands",
+       "colour": "pink"
+      },
+      {
+       "name": "Türkiye",
+       "colour": "teal"
+      },
+      {
+       "name": "South Africa",
+       "colour": "brown"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Women aged 25–54 who do not work or look for work, %"
+    }
+   },
+   {
+    "id": "h_last",
+    "module": "data.top_n",
+    "version": "1.0.0",
+    "title": "The last year",
+    "inputs": {
+     "data": "history_sorted.data"
+    },
+    "params": {
+     "order_by": "year",
+     "n": 1
+    }
+   },
+   {
+    "id": "h_first",
+    "module": "data.top_n",
+    "version": "1.0.0",
+    "title": "In 1990",
+    "inputs": {
+     "data": "history_sorted.data"
+    },
+    "params": {
+     "order_by": "year",
+     "n": 1,
+     "largest": false
+    }
+   },
+   {
     "id": "c_time",
     "module": "viz.chart",
     "version": "1.0.0",
@@ -1534,6 +1878,36 @@
     }
    },
    {
+    "id": "c_dots",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Aged 25–54, %",
+    "inputs": {
+     "data": "more_young.data"
+    },
+    "params": {
+     "x": "young_out",
+     "primary": [
+      "out"
+     ],
+     "type": "scatter",
+     "names": [
+      {
+       "column": "out",
+       "name": "Aged 25–54, %"
+      }
+     ],
+     "colours": [
+      {
+       "name": "out",
+       "colour": "purple"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Each dot is a country: young women without work or school, and women aged 25–54 outside the labour force, %"
+    }
+   },
+   {
     "id": "young",
     "module": "data.top_n",
     "version": "1.0.0",
@@ -1593,6 +1967,24 @@
      "dependent": "out",
      "predictors": [
       "young_out"
+     ]
+    }
+   },
+   {
+    "id": "r2",
+    "module": "data.filter",
+    "version": "1.0.1",
+    "title": "How much is explained",
+    "inputs": {
+     "data": "relation.fit"
+    },
+    "params": {
+     "where": [
+      {
+       "column": "statistic",
+       "op": "==",
+       "value": "R²"
+      }
      ]
     }
    },
@@ -1658,6 +2050,138 @@
  },
  "notebook": {
   "cells": [],
+  "view": {
+   "open": true
+  },
+  "sliders": [
+   {
+    "id": "women_home",
+    "label": "Women outside the labour force",
+    "cell": {
+     "data": "choices",
+     "row": {
+      "name": "women_home"
+     },
+     "column": "value"
+    },
+    "min": 0,
+    "max": 95,
+    "step": 0.1,
+    "unit": "%",
+    "note": "Start value 35.2: the world."
+   },
+   {
+    "id": "men_home",
+    "label": "Men outside the labour force",
+    "cell": {
+     "data": "choices",
+     "row": {
+      "name": "men_home"
+     },
+     "column": "value"
+    },
+    "min": 0,
+    "max": 50,
+    "step": 0.1,
+    "unit": "%",
+    "note": "Start value 7.7: the world."
+   }
+  ],
+  "story": [
+   {
+    "type": "text",
+    "text": "# Half of the talent stays at home\n\n*This example was made with AI. It is for educational purposes only.*\n\nWorldwide {{h_last.World | decimals 0 | thousands}} in 100 women between 25 and 54 have no paid work and are not looking for it. In the Netherlands it was {{h_first.Netherlands | decimals 0 | thousands}} in 1990 and it is {{h_last.Netherlands | decimals 0 | thousands}} now. Elsewhere hardly anything has changed. What does a country miss?\n\n**What you learn here:** what the labour force is, why poor and rich countries can look alike, and how large the hidden reserve is."
+   },
+   {
+    "type": "chart",
+    "step": "map_o"
+   },
+   {
+    "type": "text",
+    "text": "Dark means: many women are outside the labour force. Look at the belt from Morocco to India. And see how light many very poor countries in Africa are."
+   },
+   {
+    "type": "chart",
+    "step": "c_when"
+   },
+   {
+    "type": "text",
+    "text": "The Netherlands and Japan changed completely in thirty years. The world as a whole hardly moved."
+   },
+   {
+    "type": "text",
+    "text": "## How the model works\n\nEvery adult belongs to one of three groups: those who **work**, those who **look for work**, and those who do **neither**. The first two are the *labour force*. This example is about the third group.\n\n**Why are poor countries light on the map?** On a farm everybody has to work, women too. With factories far from home many women stop. With schooling, offices and childcare they come back. High, low, and high again: Claudia Goldin called it the **U-shape**. She won the Nobel Prize in economics in 2023 for her research into women's work.\n\nWatch out: housework and care are not counted. Whoever is 'outside the labour force' may be working from early to late."
+   },
+   {
+    "type": "text",
+    "text": "## A country of your own\n\nPredict first, then move the sliders.\n\n1. What if women take part as often as men? How much larger does the labour force become?\n2. Make your own country (look it up in the chart or on the map). How many countries have a higher share of women outside?\n3. All women start working tomorrow. Who then looks after the children and the elderly?"
+   },
+   {
+    "type": "sliders",
+    "text": "**Women in the labour force:** {{own.share_w | percent | decimals 0 | thousands}}, with your choices **{{own.share_w | choices | percent | decimals 0 | thousands}}**\n\n**If women took part as often as men, the labour force would grow by:** {{own.growth | percent | decimals 0 | thousands}}, with your choices **{{own.growth | choices | percent | decimals 0 | thousands}}**\n\n**Countries where more women are outside:** {{rank.higher | decimals 0 | thousands}} of {{rank.countries | decimals 0 | thousands}}, with your choices **{{rank.higher | choices | decimals 0 | thousands}} of {{rank.countries | decimals 0 | thousands}}**"
+   },
+   {
+    "type": "text",
+    "text": "## What you have seen\n\nWith the figures of the world the labour force would become some 18% larger. That is why economists speak of a hidden reserve. But the hours do not come from nowhere: somebody has to do the work at home, or be paid for it."
+   },
+   {
+    "type": "chart",
+    "step": "c_high"
+   },
+   {
+    "type": "chart",
+    "step": "c_both"
+   },
+   {
+    "type": "text",
+    "text": "The eight countries with the largest difference between women and men."
+   },
+   {
+    "type": "chart",
+    "step": "c_dots"
+   },
+   {
+    "type": "text",
+    "text": "Where many young women have no work or school, more women aged 25 to 54 are outside too. The line through the dots explains {{r2.value | percent | decimals 0 | thousands}} of the differences."
+   },
+   {
+    "type": "text",
+    "text": "## Questions\n\nThink of your own answer first. Then open the question."
+   },
+   {
+    "type": "questions"
+   },
+   {
+    "type": "text",
+    "text": "## Work it out yourself\n\n1. **By hand:** out of 100 women 60 take part, out of 100 men 90. What share of the labour force is female? *(60 ÷ 150 = 40%.)*\n2. **By hand:** by how much does the labour force grow if women also reach 90? *(180 ÷ 150: 20%.)*\n3. **Ask:** did your grandmother have a paid job after she had children? Count the answers in your class."
+   },
+   {
+    "type": "calculation",
+    "notes": {}
+   },
+   {
+    "type": "text",
+    "text": "## What this model leaves out\n\nWhere a country has no recent survey, the ILO estimates the figure with a model from countries that are similar. Good for comparing, less good for judging one country. If a figure is far away from all others, look at the source first."
+   },
+   {
+    "type": "text",
+    "text": "## Read more\n\n**The source**\n\n- ILOSTAT, participation by sex and age (EAP_2WAP_SEX_AGE_RT) and young people without work or school (EIP_2EET_SEX_RT), modelled estimates of the International Labour Organization, CC BY 4.0.\n\n**The theory**\n\n- Verick, S. [Female labor force participation and development](https://wol.iza.org/articles/female-labor-force-participation-and-development/long). *IZA World of Labor*. About the U-shape.\n- Goldin, C. (1995). The U-shaped female labor force function in economic development and economic history. In T. P. Schultz (Ed.), *Investment in Women's Human Capital*. University of Chicago Press.\n\n**Going further**\n\n- Our World in Data, [Women in the labour force](https://ourworldindata.org/grapher/female-labor-force-participation-rates). A line for every country.\n- The example 'The men who no longer look': the same questions about men."
+   }
+  ],
+  "questions": [
+   {
+    "question": "Do women in poor countries have it better, then?",
+    "answer": "No. They often have to work, on the land or in the market, without a contract and for little money. A high participation is not the same as a good job."
+   },
+   {
+    "question": "What made the difference in the Netherlands?",
+    "answer": "More girls went on to study, the law changed, childcare came, and above all: part-time work. Most Dutch women work part time, and these figures do not show that."
+   },
+   {
+    "question": "Is it a matter of choice?",
+    "answer": "Partly. In some countries women need permission, or it is not safe to travel. Elsewhere childcare costs more than the job pays. Figures do not show the reason."
+   }
+  ],
   "tour": {
    "title": "ILO: where are women missing from the labour market?: a short tour",
    "steps": [

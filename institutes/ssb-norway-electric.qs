@@ -5,7 +5,7 @@
  "title": "Norway: how fast can a country go electric?",
  "version": 1,
  "field": "institutes",
- "description": "Two tables of Statistics Norway: every new car since 1995 and all cars on the road, by fuel. New petrol and diesel cars have all but disappeared, but the cars on the road follow years later. And Oslo is far ahead of the north.",
+ "description": "Two tables of Statistics Norway: every new car since 1995 and all cars on the road, by fuel. New petrol and diesel cars have all but disappeared, but the cars on the road follow years later. And Oslo is far ahead of the north. This example was made with AI. It is for educational purposes only.",
  "assistant": {
   "main_result": "race.data"
  },
@@ -122,6 +122,145 @@
     "frequency": "annual, 31 December",
     "coverage": "Norway, counties"
    }
+  },
+  "choices": {
+   "title": "Your choices",
+   "description": "How it goes on.",
+   "embedded": {
+    "columns": [
+     "name",
+     "value"
+    ],
+    "rows": [
+     [
+      "new_share",
+      96
+     ],
+     [
+      "life",
+      15
+     ]
+    ]
+   }
+  },
+  "later": {
+   "title": "Years from now",
+   "description": "The values of year_x along the curve. One row per value.",
+   "embedded": {
+    "columns": [
+     "year_x"
+    ],
+    "rows": [
+     [
+      2025
+     ],
+     [
+      2026
+     ],
+     [
+      2027
+     ],
+     [
+      2028
+     ],
+     [
+      2029
+     ],
+     [
+      2030
+     ],
+     [
+      2031
+     ],
+     [
+      2032
+     ],
+     [
+      2033
+     ],
+     [
+      2034
+     ],
+     [
+      2035
+     ],
+     [
+      2036
+     ],
+     [
+      2037
+     ],
+     [
+      2038
+     ],
+     [
+      2039
+     ],
+     [
+      2040
+     ],
+     [
+      2041
+     ],
+     [
+      2042
+     ],
+     [
+      2043
+     ],
+     [
+      2044
+     ],
+     [
+      2045
+     ],
+     [
+      2046
+     ],
+     [
+      2047
+     ],
+     [
+      2048
+     ],
+     [
+      2049
+     ],
+     [
+      2050
+     ],
+     [
+      2051
+     ],
+     [
+      2052
+     ],
+     [
+      2053
+     ],
+     [
+      2054
+     ],
+     [
+      2055
+     ],
+     [
+      2056
+     ],
+     [
+      2057
+     ],
+     [
+      2058
+     ],
+     [
+      2059
+     ],
+     [
+      2060
+     ]
+    ]
+   }
   }
  },
  "variants": {},
@@ -131,6 +270,52 @@
   "id": "ssb-norway-electric",
   "title": "Norway: how fast can a country go electric?",
   "steps": [
+   {
+    "id": "later",
+    "module": "io.embedded_source",
+    "version": "1.0.0",
+    "title": "Years from now",
+    "params": {
+     "data": "later"
+    }
+   },
+   {
+    "id": "choices",
+    "module": "io.embedded_source",
+    "version": "1.0.0",
+    "title": "Your choices",
+    "params": {
+     "data": "choices"
+    }
+   },
+   {
+    "id": "choice_row",
+    "module": "data.pivot",
+    "version": "1.0.0",
+    "title": "Your choices, in one row",
+    "inputs": {
+     "data": "choices.data"
+    },
+    "params": {
+     "rows": [],
+     "key": "name",
+     "values": "value",
+     "fn": "first"
+    }
+   },
+   {
+    "id": "later_k",
+    "module": "data.join",
+    "version": "1.0.0",
+    "title": "Years from now, with the constants",
+    "inputs": {
+     "left": "later.data",
+     "right": "choice_row.data"
+    },
+    "params": {
+     "how": "cross"
+    }
+   },
    {
     "id": "new_cars",
     "module": "io.csv_source",
@@ -265,6 +450,54 @@
     "params": {
      "name": "petrol_diesel_pct",
      "expr": "round(100 * petrol_diesel / (electric + hybrid + petrol_diesel + other), 1)"
+    }
+   },
+   {
+    "id": "c_kind",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "New cars",
+    "inputs": {
+     "data": "n3.data"
+    },
+    "params": {
+     "x": "year",
+     "primary": [
+      "electric_pct",
+      "hybrid_pct",
+      "petrol_diesel_pct"
+     ],
+     "type": "stacked_bar",
+     "names": [
+      {
+       "column": "electric_pct",
+       "name": "Electric"
+      },
+      {
+       "column": "hybrid_pct",
+       "name": "Hybrid"
+      },
+      {
+       "column": "petrol_diesel_pct",
+       "name": "Petrol and diesel"
+      }
+     ],
+     "colours": [
+      {
+       "name": "electric_pct",
+       "colour": "green"
+      },
+      {
+       "name": "hybrid_pct",
+       "colour": "blue"
+      },
+      {
+       "name": "petrol_diesel_pct",
+       "colour": "grey"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "New cars by fuel, %"
     }
    },
    {
@@ -409,6 +642,188 @@
     }
    },
    {
+    "id": "c_two",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Electric",
+    "inputs": {
+     "data": "race.data"
+    },
+    "params": {
+     "x": "year",
+     "primary": [
+      "new_cars_pct",
+      "on_the_road_pct"
+     ],
+     "type": "lines",
+     "names": [
+      {
+       "column": "new_cars_pct",
+       "name": "New cars"
+      },
+      {
+       "column": "on_the_road_pct",
+       "name": "All cars"
+      }
+     ],
+     "colours": [
+      {
+       "name": "new_cars_pct",
+       "colour": "blue"
+      },
+      {
+       "name": "on_the_road_pct",
+       "colour": "orange"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Electric cars: % of new cars and % of all cars"
+    }
+   },
+   {
+    "id": "race_l",
+    "module": "data.top_n",
+    "version": "1.0.0",
+    "title": "The last year",
+    "inputs": {
+     "data": "race.data"
+    },
+    "params": {
+     "order_by": "year",
+     "n": 1
+    }
+   },
+   {
+    "id": "race_s",
+    "module": "data.select",
+    "version": "1.0.0",
+    "title": "Where it starts",
+    "inputs": {
+     "data": "race_l.data"
+    },
+    "params": {
+     "others": "drop",
+     "columns": [
+      {
+       "column": "on_the_road_pct",
+       "rename": "now_pct"
+      },
+      {
+       "column": "year",
+       "rename": "now_year"
+      }
+     ]
+    }
+   },
+   {
+    "id": "own_j",
+    "module": "data.join",
+    "version": "1.0.0",
+    "title": "From today",
+    "inputs": {
+     "left": "choice_row.data",
+     "right": "race_s.data"
+    },
+    "params": {
+     "how": "cross"
+    }
+   },
+   {
+    "id": "own_1",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "When",
+    "inputs": {
+     "data": "own_j.data"
+    },
+    "params": {
+     "name": "half",
+     "expr": "now_year + life * log((new_share - now_pct) / (new_share - 50))"
+    }
+   },
+   {
+    "id": "own_2",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "When",
+    "inputs": {
+     "data": "own_1.data"
+    },
+    "params": {
+     "name": "ten",
+     "expr": "new_share - (new_share - now_pct) * exp(0 - 10 / life)"
+    }
+   },
+   {
+    "id": "own",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "When",
+    "inputs": {
+     "data": "own_2.data"
+    },
+    "params": {
+     "name": "twenty",
+     "expr": "new_share - (new_share - now_pct) * exp(0 - 20 / life)"
+    }
+   },
+   {
+    "id": "future_j",
+    "module": "data.join",
+    "version": "1.0.0",
+    "title": "From today",
+    "inputs": {
+     "left": "later_k.data",
+     "right": "race_s.data"
+    },
+    "params": {
+     "how": "cross"
+    }
+   },
+   {
+    "id": "future",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Electric cars on the road",
+    "inputs": {
+     "data": "future_j.data"
+    },
+    "params": {
+     "name": "road",
+     "expr": "new_share - (new_share - now_pct) * exp(0 - max(year_x - now_year, 0) / life)"
+    }
+   },
+   {
+    "id": "c_road",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "All cars, % electric",
+    "inputs": {
+     "data": "future.data"
+    },
+    "params": {
+     "x": "year_x",
+     "primary": [
+      "road"
+     ],
+     "type": "line",
+     "names": [
+      {
+       "column": "road",
+       "name": "All cars, % electric"
+      }
+     ],
+     "colours": [
+      {
+       "name": "road",
+       "colour": "green"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Your future: electric cars, % of all cars"
+    }
+   },
+   {
     "id": "c_race",
     "module": "viz.chart",
     "version": "1.0.0",
@@ -546,6 +961,42 @@
     }
    },
    {
+    "id": "finn",
+    "module": "data.filter",
+    "version": "1.0.1",
+    "title": "Finnmark",
+    "inputs": {
+     "data": "counties_named.data"
+    },
+    "params": {
+     "where": [
+      {
+       "column": "county",
+       "op": "==",
+       "value": "Finnmark"
+      }
+     ]
+    }
+   },
+   {
+    "id": "oslo",
+    "module": "data.filter",
+    "version": "1.0.1",
+    "title": "Oslo",
+    "inputs": {
+     "data": "counties_named.data"
+    },
+    "params": {
+     "where": [
+      {
+       "column": "county",
+       "op": "==",
+       "value": "Oslo"
+      }
+     ]
+    }
+   },
+   {
     "id": "counties_sorted",
     "module": "data.top_n",
     "version": "1.0.0",
@@ -557,6 +1008,55 @@
      "order_by": "electric_pct",
      "n": 15,
      "largest": true
+    }
+   },
+   {
+    "id": "ct_n",
+    "module": "data.recode",
+    "version": "1.0.0",
+    "title": "Shorter names",
+    "inputs": {
+     "data": "counties_sorted.data"
+    },
+    "params": {
+     "column": "county",
+     "mapping": [
+      {
+       "from": "Møre og Romsdal",
+       "to": "Møre"
+      }
+     ],
+     "into": "place_name"
+    }
+   },
+   {
+    "id": "c_where",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "%",
+    "inputs": {
+     "data": "ct_n.data"
+    },
+    "params": {
+     "x": "place_name",
+     "primary": [
+      "electric_pct"
+     ],
+     "type": "bar",
+     "names": [
+      {
+       "column": "electric_pct",
+       "name": "%"
+      }
+     ],
+     "colours": [
+      {
+       "name": "electric_pct",
+       "colour": "green"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Electric cars per county, % of all cars"
     }
    },
    {
@@ -628,6 +1128,130 @@
  },
  "notebook": {
   "cells": [],
+  "view": {
+   "open": true
+  },
+  "sliders": [
+   {
+    "id": "new_share",
+    "label": "Electric, of all new cars",
+    "cell": {
+     "data": "choices",
+     "row": {
+      "name": "new_share"
+     },
+     "column": "value"
+    },
+    "min": 60,
+    "max": 100,
+    "step": 1,
+    "unit": "%",
+    "note": "Start value 96: as in 2025."
+   },
+   {
+    "id": "life",
+    "label": "How long a car lasts",
+    "cell": {
+     "data": "choices",
+     "row": {
+      "name": "life"
+     },
+     "column": "value"
+    },
+    "min": 5,
+    "max": 30,
+    "step": 1,
+    "unit": "years",
+    "note": "Start value 15."
+   }
+  ],
+  "story": [
+   {
+    "type": "text",
+    "text": "# From petrol to plug in fifteen years\n\n*This example was made with AI. It is for educational purposes only.*\n\nOf all new cars in Norway, {{race_l.new_cars_pct | decimals 0 | thousands}} in 100 are electric now. In 2010 there was hardly one. So is the air clean by now? Look at the street: of all cars that drive around, {{race_l.on_the_road_pct | decimals 0 | thousands}} in 100 are electric. Why is that so far behind?\n\n**What you learn here:** what an S-curve is, and why a change of what we **buy** takes so long to become a change of what we **have**."
+   },
+   {
+    "type": "chart",
+    "step": "c_two"
+   },
+   {
+    "type": "text",
+    "text": "Two curves. The blue one is what people buy. It begins slowly, shoots up and levels off: an **S-curve**. The orange one is what is on the road. It follows years later."
+   },
+   {
+    "type": "chart",
+    "step": "c_kind"
+   },
+   {
+    "type": "text",
+    "text": "Petrol and diesel went from everything to almost nothing."
+   },
+   {
+    "type": "text",
+    "text": "## How the model works\n\nNew cars are a **flow**, all cars together are a **stock**. A car lasts about 15 years. So each year about one fifteenth of all cars is replaced. Even if everybody buys electric from today, you will still see petrol cars for a long time.\n\nThe calculation: every year the gap between the two lines closes by one part in so many years:\n\n**next year = this year + (share of new cars − this year) ÷ lifetime**\n\n**Why Norway?** There was no purchase tax and no VAT on electric cars for many years, while a petrol car was taxed heavily. They paid less toll and could use the bus lane. And there is plenty of electricity from water."
+   },
+   {
+    "type": "text",
+    "text": "## How does it go on?\n\nPredict first, then move the sliders.\n\n1. When is half of all cars electric? And if a car lasts 25 years?\n2. The government pays people to hand in an old petrol car, so that a car lasts 10 years on average. How much sooner is half reached?\n3. Is it good for the environment to scrap a car early? What does the model not show?"
+   },
+   {
+    "type": "sliders",
+    "text": "**Half of all cars are electric in:** {{own.half | decimals 0}}, with your choices **{{own.half | choices | decimals 0}}**\n\n**After 10 years:** {{own.ten | decimals 0 | thousands}}%, with your choices **{{own.ten | choices | decimals 0 | thousands}}%**\n\n**After 20 years:** {{own.twenty | decimals 0 | thousands}}%, with your choices **{{own.twenty | choices | decimals 0 | thousands}}%**"
+   },
+   {
+    "type": "chart",
+    "step": "c_road"
+   },
+   {
+    "type": "text",
+    "text": "## What you have seen\n\nThe time things last decides the pace. Cars: 15 years. Boilers: 15 to 20. Houses: a hundred. That is why a goal for 2050 begins with what you buy today."
+   },
+   {
+    "type": "chart",
+    "step": "c_where"
+   },
+   {
+    "type": "text",
+    "text": "Within Norway too it goes at different speeds. In Oslo it is {{oslo.electric_pct | decimals 0 | thousands}}%, in Finnmark, in the far north, {{finn.electric_pct | decimals 0 | thousands}}%. There it is colder, further, and you pay no toll."
+   },
+   {
+    "type": "text",
+    "text": "## Questions\n\nThink of your own answer first. Then open the question."
+   },
+   {
+    "type": "questions"
+   },
+   {
+    "type": "text",
+    "text": "## Work it out yourself\n\n1. **By hand:** 30% is electric, new cars are 100% electric and a car lasts 14 years. What is it next year? *(30 + 70 ÷ 14 = 35%.)*\n2. **Count:** look at 50 cars in a car park. How many are electric? What does that say about your country?\n3. **Think:** which other things are being replaced along an S-curve? Think of phones or lamps."
+   },
+   {
+    "type": "calculation",
+    "notes": {}
+   },
+   {
+    "type": "text",
+    "text": "## What this model leaves out\n\nIn the model every car has the same chance of being replaced, new or old. In reality new cars stay and old ones go. The number of cars also grows. In the table of all cars, hybrids are under 'other fuels'."
+   },
+   {
+    "type": "text",
+    "text": "## Read more\n\n**The source**\n\n- Statistics Norway (SSB), tables 14020 (new vehicles) and 07849 (registered vehicles), CC BY 4.0.\n\n**The theory**\n\n- Rogers, E. M. (2003). *Diffusion of Innovations* (5th ed.). Free Press. The book about the S-curve.\n- Norwegian government, [Norway is electric](https://www.regjeringen.no/en/topics/transport-and-communications/veg/faktaartikler-vei-og-eget-transport/zero-emission-vehicles/id2677481/).\n\n**Going further**\n\n- Norwegian EV Association, [Norwegian EV policy](https://elbil.no/?p=488). All measures since 1990.\n- The example 'Why everyone suddenly has one': the S-curve as a model."
+   }
+  ],
+  "questions": [
+   {
+    "question": "Can every country do this?",
+    "answer": "Norway is rich, and it earns that money partly with oil and gas. It could afford to miss the tax. But electric cars have since become much cheaper, so other countries need less support."
+   },
+   {
+    "question": "Why does it go so slowly at first and then so fast?",
+    "answer": "First only enthusiasts buy. If there are more cars, more charging points come, the price falls and your neighbour has one. Then the majority joins in. The last group waits a long time."
+   },
+   {
+    "question": "Where do the old petrol cars go?",
+    "answer": "Partly to the scrapyard, partly to other countries. There they keep on driving. For the climate that is not progress."
+   }
+  ],
   "tour": {
    "title": "Norway: how fast can a country go electric?: a short tour",
    "steps": [

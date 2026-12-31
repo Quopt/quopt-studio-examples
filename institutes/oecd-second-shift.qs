@@ -5,7 +5,7 @@
  "title": "OECD: who does the second shift?",
  "version": 1,
  "field": "institutes",
- "description": "Two OECD tables: how women and men spend their day, and the gap between their wages. Everywhere women do more unpaid work at home than men: less than an hour a day more in Finland and Sweden, four hours in Türkiye and five in India. Does a larger second shift go with a larger pay gap?",
+ "description": "Two OECD tables: how women and men spend their day, and the gap between their wages. Everywhere women do more unpaid work at home than men: less than an hour a day more in Finland and Sweden, four hours in Türkiye and five in India. Does a larger second shift go with a larger pay gap? This example was made with AI. It is for educational purposes only.",
  "assistant": {
   "main_result": "rest.data"
  },
@@ -48,6 +48,34 @@
     "frequency": "annual",
     "coverage": "OECD countries and some partners"
    }
+  },
+  "choices": {
+   "title": "Your choices",
+   "description": "The day of a woman and a man, in minutes.",
+   "embedded": {
+    "columns": [
+     "name",
+     "value"
+    ],
+    "rows": [
+     [
+      "her_paid",
+      225
+     ],
+     [
+      "her_home",
+      260
+     ],
+     [
+      "his_paid",
+      320
+     ],
+     [
+      "his_home",
+      133
+     ]
+    ]
+   }
   }
  },
  "variants": {},
@@ -57,6 +85,202 @@
   "id": "oecd-second-shift",
   "title": "OECD: who does the second shift?",
   "steps": [
+   {
+    "id": "choices",
+    "module": "io.embedded_source",
+    "version": "1.0.0",
+    "title": "Your choices",
+    "params": {
+     "data": "choices"
+    }
+   },
+   {
+    "id": "choice_row",
+    "module": "data.pivot",
+    "version": "1.0.0",
+    "title": "Your choices, in one row",
+    "inputs": {
+     "data": "choices.data"
+    },
+    "params": {
+     "rows": [],
+     "key": "name",
+     "values": "value",
+     "fn": "first"
+    }
+   },
+   {
+    "id": "own_1",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Your couple",
+    "inputs": {
+     "data": "choice_row.data"
+    },
+    "params": {
+     "name": "her_day",
+     "expr": "(her_paid + her_home) / 60"
+    }
+   },
+   {
+    "id": "own_2",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Your couple",
+    "inputs": {
+     "data": "own_1.data"
+    },
+    "params": {
+     "name": "his_day",
+     "expr": "(his_paid + his_home) / 60"
+    }
+   },
+   {
+    "id": "own_3",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Your couple",
+    "inputs": {
+     "data": "own_2.data"
+    },
+    "params": {
+     "name": "her_free",
+     "expr": "(1440 - 685 - her_paid - her_home) / 60"
+    }
+   },
+   {
+    "id": "own_4",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Your couple",
+    "inputs": {
+     "data": "own_3.data"
+    },
+    "params": {
+     "name": "his_free",
+     "expr": "(1440 - 685 - his_paid - his_home) / 60"
+    }
+   },
+   {
+    "id": "own_5",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Your couple",
+    "inputs": {
+     "data": "own_4.data"
+    },
+    "params": {
+     "name": "extra",
+     "expr": "(her_home - his_home) / 60"
+    }
+   },
+   {
+    "id": "own_6",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Your couple",
+    "inputs": {
+     "data": "own_5.data"
+    },
+    "params": {
+     "name": "days",
+     "expr": "extra * 365 / 8"
+    }
+   },
+   {
+    "id": "own",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Your couple",
+    "inputs": {
+     "data": "own_6.data"
+    },
+    "params": {
+     "name": "share",
+     "expr": "her_home / max(her_home + his_home, 1)"
+    }
+   },
+   {
+    "id": "own_u",
+    "module": "data.unpivot",
+    "version": "1.0.0",
+    "title": "A row per part of the day",
+    "inputs": {
+     "data": "own.data"
+    },
+    "params": {
+     "keep": [],
+     "columns": [
+      "her_paid",
+      "her_home",
+      "his_paid",
+      "his_home"
+     ],
+     "key_name": "part",
+     "value_name": "minutes"
+    }
+   },
+   {
+    "id": "own_n",
+    "module": "data.recode",
+    "version": "1.0.0",
+    "title": "In plain words",
+    "inputs": {
+     "data": "own_u.data"
+    },
+    "params": {
+     "column": "part",
+     "mapping": [
+      {
+       "from": "her_paid",
+       "to": "She, paid"
+      },
+      {
+       "from": "her_home",
+       "to": "She, home"
+      },
+      {
+       "from": "his_paid",
+       "to": "He, paid"
+      },
+      {
+       "from": "his_home",
+       "to": "He, home"
+      }
+     ],
+     "into": "what"
+    }
+   },
+   {
+    "id": "c_day",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Minutes a day",
+    "inputs": {
+     "data": "own_n.data"
+    },
+    "params": {
+     "x": "what",
+     "primary": [
+      "minutes"
+     ],
+     "type": "column",
+     "names": [
+      {
+       "column": "minutes",
+       "name": "Minutes a day"
+      }
+     ],
+     "colours": [
+      {
+       "name": "minutes",
+       "colour": "purple"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Your couple: minutes a day"
+    }
+   },
    {
     "id": "time",
     "module": "io.csv_source",
@@ -376,6 +600,62 @@
     }
    },
    {
+    "id": "c_large",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Minutes a day",
+    "inputs": {
+     "data": "most.data"
+    },
+    "params": {
+     "x": "country",
+     "primary": [
+      "extra_unpaid"
+     ],
+     "type": "bar",
+     "names": [
+      {
+       "column": "extra_unpaid",
+       "name": "Minutes a day"
+      }
+     ],
+     "colours": [
+      {
+       "name": "extra_unpaid",
+       "colour": "orange"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Unpaid work: how many minutes a day more women do"
+    }
+   },
+   {
+    "id": "most_h",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "In hours",
+    "inputs": {
+     "data": "most.data"
+    },
+    "params": {
+     "name": "hours",
+     "expr": "extra_unpaid / 60"
+    }
+   },
+   {
+    "id": "big",
+    "module": "data.top_n",
+    "version": "1.0.0",
+    "title": "The largest gap",
+    "inputs": {
+     "data": "most_h.data"
+    },
+    "params": {
+     "order_by": "extra_unpaid",
+     "n": 1
+    }
+   },
+   {
     "id": "c_most",
     "module": "viz.chart",
     "version": "1.0.0",
@@ -403,6 +683,50 @@
     "params": {
      "order_by": "extra_unpaid",
      "n": 12,
+     "largest": false
+    }
+   },
+   {
+    "id": "c_small",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Minutes a day",
+    "inputs": {
+     "data": "least.data"
+    },
+    "params": {
+     "x": "country",
+     "primary": [
+      "extra_unpaid"
+     ],
+     "type": "bar",
+     "names": [
+      {
+       "column": "extra_unpaid",
+       "name": "Minutes a day"
+      }
+     ],
+     "colours": [
+      {
+       "name": "extra_unpaid",
+       "colour": "teal"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "The countries with the smallest difference, minutes a day"
+    }
+   },
+   {
+    "id": "small",
+    "module": "data.top_n",
+    "version": "1.0.0",
+    "title": "The smallest gap",
+    "inputs": {
+     "data": "least.data"
+    },
+    "params": {
+     "order_by": "extra_unpaid",
+     "n": 1,
      "largest": false
     }
    },
@@ -435,6 +759,36 @@
      "order_by": "extra_leisure_men",
      "n": 12,
      "largest": true
+    }
+   },
+   {
+    "id": "c_rest",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Minutes a day",
+    "inputs": {
+     "data": "rest_top.data"
+    },
+    "params": {
+     "x": "country",
+     "primary": [
+      "extra_leisure_men"
+     ],
+     "type": "bar",
+     "names": [
+      {
+       "column": "extra_leisure_men",
+       "name": "Minutes a day"
+      }
+     ],
+     "colours": [
+      {
+       "name": "extra_leisure_men",
+       "colour": "blue"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Free time: how many minutes a day more men have"
     }
    },
    {
@@ -699,6 +1053,81 @@
     }
    },
    {
+    "id": "c_wage",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Wage gap",
+    "inputs": {
+     "data": "pay_wide.data"
+    },
+    "params": {
+     "x": "year",
+     "primary": [
+      "South Korea",
+      "Japan",
+      "United States",
+      "United Kingdom",
+      "Germany",
+      "Sweden"
+     ],
+     "type": "lines",
+     "names": [
+      {
+       "column": "South Korea",
+       "name": "South Korea"
+      },
+      {
+       "column": "Japan",
+       "name": "Japan"
+      },
+      {
+       "column": "United States",
+       "name": "United States"
+      },
+      {
+       "column": "United Kingdom",
+       "name": "United Kingdom"
+      },
+      {
+       "column": "Germany",
+       "name": "Germany"
+      },
+      {
+       "column": "Sweden",
+       "name": "Sweden"
+      }
+     ],
+     "colours": [
+      {
+       "name": "South Korea",
+       "colour": "blue"
+      },
+      {
+       "name": "Japan",
+       "colour": "orange"
+      },
+      {
+       "name": "United States",
+       "colour": "green"
+      },
+      {
+       "name": "United Kingdom",
+       "colour": "purple"
+      },
+      {
+       "name": "Germany",
+       "colour": "pink"
+      },
+      {
+       "name": "Sweden",
+       "colour": "teal"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Wage gap between men and women who work full time, %"
+    }
+   },
+   {
     "id": "c_pay",
     "module": "viz.chart",
     "version": "1.0.0",
@@ -773,6 +1202,36 @@
     }
    },
    {
+    "id": "c_dots",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Wage gap, %",
+    "inputs": {
+     "data": "both.data"
+    },
+    "params": {
+     "x": "extra_unpaid",
+     "primary": [
+      "wage_gap"
+     ],
+     "type": "scatter",
+     "names": [
+      {
+       "column": "wage_gap",
+       "name": "Wage gap, %"
+      }
+     ],
+     "colours": [
+      {
+       "name": "wage_gap",
+       "colour": "purple"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Each dot is a country: extra unpaid work of women in minutes, and the wage gap in %"
+    }
+   },
+   {
     "id": "c_scatter",
     "module": "viz.chart",
     "version": "1.0.0",
@@ -801,6 +1260,24 @@
      "dependent": "wage_gap",
      "predictors": [
       "extra_unpaid"
+     ]
+    }
+   },
+   {
+    "id": "r2",
+    "module": "data.filter",
+    "version": "1.0.1",
+    "title": "How much is explained",
+    "inputs": {
+     "data": "relation.fit"
+    },
+    "params": {
+     "where": [
+      {
+       "column": "statistic",
+       "op": "==",
+       "value": "R²"
+      }
      ]
     }
    },
@@ -861,6 +1338,166 @@
  },
  "notebook": {
   "cells": [],
+  "view": {
+   "open": true
+  },
+  "sliders": [
+   {
+    "id": "her_paid",
+    "label": "She: paid work, per day",
+    "cell": {
+     "data": "choices",
+     "row": {
+      "name": "her_paid"
+     },
+     "column": "value"
+    },
+    "min": 0,
+    "max": 600,
+    "step": 5,
+    "unit": "minutes",
+    "note": "Start value 225: average of the countries, weekends included."
+   },
+   {
+    "id": "her_home",
+    "label": "She: unpaid work",
+    "cell": {
+     "data": "choices",
+     "row": {
+      "name": "her_home"
+     },
+     "column": "value"
+    },
+    "min": 0,
+    "max": 600,
+    "step": 5,
+    "unit": "minutes",
+    "note": "Start value 260."
+   },
+   {
+    "id": "his_paid",
+    "label": "He: paid work",
+    "cell": {
+     "data": "choices",
+     "row": {
+      "name": "his_paid"
+     },
+     "column": "value"
+    },
+    "min": 0,
+    "max": 600,
+    "step": 5,
+    "unit": "minutes",
+    "note": "Start value 320."
+   },
+   {
+    "id": "his_home",
+    "label": "He: unpaid work",
+    "cell": {
+     "data": "choices",
+     "row": {
+      "name": "his_home"
+     },
+     "column": "value"
+    },
+    "min": 0,
+    "max": 600,
+    "step": 5,
+    "unit": "minutes",
+    "note": "Start value 133."
+   }
+  ],
+  "story": [
+   {
+    "type": "text",
+    "text": "# Who does the second shift?\n\n*This example was made with AI. It is for educational purposes only.*\n\nThe working day is over. Now the cooking, the washing and the children. In every country in this table women do more of that than men. In {{big.country | decimals 0 | thousands}} it is {{big.hours | decimals 0 | thousands}} hours a day more, in {{small.country | decimals 0 | thousands}} less than one hour. Who does it in your home?\n\n**What you learn here:** how to measure a day, what 'unpaid work' is, and why two gaps need not have the same cause."
+   },
+   {
+    "type": "chart",
+    "step": "c_large"
+   },
+   {
+    "type": "chart",
+    "step": "c_small"
+   },
+   {
+    "type": "text",
+    "text": "Even in the north of Europe women do about 50 minutes a day more."
+   },
+   {
+    "type": "text",
+    "text": "## How the model works\n\nHow do you know what people do all day? You let them keep a **diary**: every ten minutes, what are you doing? Thousands of people did that. This gives the average minutes per day, weekends included.\n\n- **Paid work:** the job, and also going to school and travelling to work.\n- **Unpaid work:** cooking, cleaning, shopping, caring for children and others.\n- **Free time:** sport, friends, television.\n\nThe sociologist Arlie Hochschild called unpaid work after the job the **second shift**."
+   },
+   {
+    "type": "text",
+    "text": "## Divide a day\n\nPredict first, then move the sliders.\n\n1. Look at the start: who has the longer working day if you add up paid and unpaid work?\n2. Divide the unpaid work equally. How much free time does each have then?\n3. Fill in the grown-ups at your home. Let them guess first, and then keep count for a week."
+   },
+   {
+    "type": "sliders",
+    "text": "**Her working day:** {{own.her_day | decimals 1 | thousands}} hours, with your choices **{{own.her_day | choices | decimals 1 | thousands}} hours**\n\n**His working day:** {{own.his_day | decimals 1 | thousands}} hours, with your choices **{{own.his_day | choices | decimals 1 | thousands}} hours**\n\n**Her free time:** {{own.her_free | decimals 1 | thousands}} hours, with your choices **{{own.her_free | choices | decimals 1 | thousands}} hours**\n\n**His free time:** {{own.his_free | decimals 1 | thousands}} hours, with your choices **{{own.his_free | choices | decimals 1 | thousands}} hours**\n\n**Of the unpaid work she does:** {{own.share | percent | decimals 0 | thousands}}, with your choices **{{own.share | choices | percent | decimals 0 | thousands}}**\n\n**Extra unpaid work per year:** {{own.days | decimals 0 | thousands}} working days of 8 hours, with your choices **{{own.days | choices | decimals 0 | thousands}} working days of 8 hours**"
+   },
+   {
+    "type": "chart",
+    "step": "c_day"
+   },
+   {
+    "type": "text",
+    "text": "## What you have seen\n\nTwo hours a day seems little. In a year it comes to about 97 working days. All together women work a little longer than men, but they are paid for a smaller part of it. And that also counts later, in salary and pension."
+   },
+   {
+    "type": "chart",
+    "step": "c_rest"
+   },
+   {
+    "type": "chart",
+    "step": "c_dots"
+   },
+   {
+    "type": "text",
+    "text": "**Does more unpaid work go with a larger wage gap?** Hardly: the line explains only {{r2.value | percent | decimals 0 | thousands}} of the differences. That is partly because the wage gap only looks at people who work full time. Whoever works less because of the second shift is not in it."
+   },
+   {
+    "type": "chart",
+    "step": "c_wage"
+   },
+   {
+    "type": "text",
+    "text": "## Questions\n\nThink of your own answer first. Then open the question."
+   },
+   {
+    "type": "questions"
+   },
+   {
+    "type": "text",
+    "text": "## Work it out yourself\n\n1. **By hand:** 45 minutes a day more. How many hours is that in a year? *(About 274.)*\n2. **By hand:** she earns 18 euros an hour and he earns 20. What is the wage gap? *(10%.)*\n3. **Do it:** keep a diary for one day, a line every ten minutes. Add up: school, home, free time, sleep."
+   },
+   {
+    "type": "calculation",
+    "notes": {}
+   },
+   {
+    "type": "text",
+    "text": "## What this model leaves out\n\nThe diaries are from different years, for some countries more than ten years old. Paid and unpaid work at the same time (cooking with a child on your arm) counts only once. In the slider we take 11.4 hours a day for sleeping, eating and washing."
+   },
+   {
+    "type": "text",
+    "text": "## Read more\n\n**The source**\n\n- OECD, Time use database and Gender wage gap, CC BY 4.0.\n\n**The theory**\n\n- Hochschild, A. R., & Machung, A. (1989). *The Second Shift*. Viking.\n- OECD Development Centre, [Unpaid care work](https://search.oecd.org/dev/development-gender/Unpaid_care_work.pdf). The missing link in the gaps between women and men.\n\n**Going further**\n\n- Our World in Data, [Time women and men spend on unpaid work](https://ourworldindata.org/grapher/time-spent-in-domestic-work-female-vs-male). For many more countries."
+   }
+  ],
+  "questions": [
+   {
+    "question": "Is raising children work?",
+    "answer": "In these figures it is, if you are busy with a child: feeding, reading, taking it to school. Being at home while they play does not count, and that is a point of discussion."
+   },
+   {
+    "question": "What is the wage gap exactly?",
+    "answer": "Take the woman in the middle and the man in the middle, both working full time. The difference is given as a percentage of his wage. It does not compare people with the same job."
+   },
+   {
+    "question": "Is it changing?",
+    "answer": "Slowly. In many countries men do more at home than their fathers did, and women less than their mothers. Machines and takeaway food help both."
+   }
+  ],
   "tour": {
    "title": "OECD: who does the second shift?: a short tour",
    "steps": [
