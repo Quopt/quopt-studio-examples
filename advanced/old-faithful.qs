@@ -9,7 +9,7 @@
  "data": {
   "eruptions": {
    "title": "Eruptions of Old Faithful since 1 January 2026, reported by observers",
-   "source": "https://www.geysertimes.org/api/v5/entries/1767225600/4000000000/2",
+   "source": "https://www.geysertimes.org/api/v5/entries/1767225600/4000000000/2#entries.json",
    "read_only": true,
    "licence": "ODbL 1.0 (database), DbCL 1.0 (contents)",
    "attribution": "Source: GeyserTimes and its observers, https://geysertimes.org",
@@ -126,7 +126,7 @@
     "title": "How often each rule was right",
     "inputs": { "data": "tested.data"
     },
-    "params": { "query": "SELECT method, count(*) AS eruptions, 100.0*avg(CASE WHEN abs(off)<=margin THEN 1 ELSE 0 END) AS right_pct, avg(abs(off)) AS error FROM\n (SELECT 1 AS n, 'Same wait every time' AS method, one_number AS off, margin FROM a UNION ALL SELECT 2, 'Older rule for schools', park, margin FROM a UNION ALL SELECT 3, 'Your own rule', mine, margin FROM a UNION ALL SELECT 4, 'This model', model, margin FROM a)\nGROUP BY n, method ORDER BY n"
+    "params": { "query": "SELECT method, count(*) AS eruptions, 100.0*avg(CASE WHEN abs(off)<=margin THEN 1 ELSE 0 END) AS right_pct, avg(abs(off)) AS error FROM\n (SELECT 1 AS n, 'Same wait' AS method, one_number AS off, margin FROM a UNION ALL SELECT 2, 'Older rule', park, margin FROM a UNION ALL SELECT 3, 'Your rule', mine, margin FROM a UNION ALL SELECT 4, 'This model', model, margin FROM a)\nGROUP BY n, method ORDER BY n"
     }
    },
    {
@@ -171,7 +171,7 @@
    },
    {
     "type": "sliders",
-    "text": "Your rule: **{{score.right_pct | method = Your own rule | choices | decimals 0 | unit %}}** right. This model: **{{score.right_pct | method = This model | choices | decimals 0 | unit %}}** right."
+    "text": "Your rule: **{{score.right_pct | method = Your rule | choices | decimals 0 | unit %}}** right. This model: **{{score.right_pct | method = This model | choices | decimals 0 | unit %}}** right."
    },
    {
     "type": "text",
@@ -183,7 +183,7 @@
    },
    {
     "type": "text",
-    "text": "On average the model was {{score.error | method = This model | choices | decimals 1}} minutes off. With the same wait every time it is {{score.error | method = Same wait every time | choices | decimals 1}} minutes. The older rule comes from a lesson of the park: 68 minutes after a short eruption, 94 after a long one. It misses more now, because the waits have become longer.\n\n## What it does not know\n\nVolunteers report what they see, so some eruptions are missing. When nobody says whether the last one was short or long, the model can only use the average wait, and is right much less often. Do not plan your visit on it: the park gives its own times.\n\n## Questions"
+    "text": "On average the model was {{score.error | method = This model | choices | decimals 1}} minutes off. With the same wait every time it is {{score.error | method = Same wait | choices | decimals 1}} minutes. The older rule comes from a lesson of the park: 68 minutes after a short eruption, 94 after a long one. It misses more now, because the waits have become longer.\n\n## What it does not know\n\nVolunteers report what they see, so some eruptions are missing. When nobody says whether the last one was short or long, the model can only use the average wait, and is right much less often. Do not plan your visit on it: the park gives its own times.\n\n## Questions"
    },
    {
     "type": "questions"
