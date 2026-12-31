@@ -180,39 +180,6 @@
   "title": "Mendel's peas: the 3 : 1 ratio",
   "steps": [
    {
-    "id": "names",
-    "module": "io.embedded_source",
-    "version": "1.0.0",
-    "title": "Short names",
-    "params": {
-     "data": "names"
-    }
-   },
-   {
-    "id": "choices",
-    "module": "io.embedded_source",
-    "version": "1.0.0",
-    "title": "Your choices",
-    "params": {
-     "data": "choices"
-    }
-   },
-   {
-    "id": "choice_row",
-    "module": "data.pivot",
-    "version": "1.0.0",
-    "title": "Your choices, in one row",
-    "inputs": {
-     "data": "choices.data"
-    },
-    "params": {
-     "rows": [],
-     "key": "name",
-     "values": "value",
-     "fn": "first"
-    }
-   },
-   {
     "id": "src",
     "module": "io.embedded_source",
     "version": "1.0.0",
@@ -275,6 +242,15 @@
     }
    },
    {
+    "id": "names",
+    "module": "io.embedded_source",
+    "version": "1.0.0",
+    "title": "Short names",
+    "params": {
+     "data": "names"
+    }
+   },
+   {
     "id": "top_n",
     "module": "data.join",
     "version": "1.0.0",
@@ -287,6 +263,30 @@
      "on": [
       "trait"
      ]
+    }
+   },
+   {
+    "id": "choices",
+    "module": "io.embedded_source",
+    "version": "1.0.0",
+    "title": "Your choices",
+    "params": {
+     "data": "choices"
+    }
+   },
+   {
+    "id": "choice_row",
+    "module": "data.pivot",
+    "version": "1.0.0",
+    "title": "Your choices, in one row",
+    "inputs": {
+     "data": "choices.data"
+    },
+    "params": {
+     "rows": [],
+     "key": "name",
+     "values": "value",
+     "fn": "first"
     }
    },
    {

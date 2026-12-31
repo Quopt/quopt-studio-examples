@@ -3556,12 +3556,28 @@
   "title": "Penguins: groups, tests and a paradox",
   "steps": [
    {
-    "id": "c_flippers_x",
+    "id": "src",
     "module": "io.embedded_source",
     "version": "1.0.0",
-    "title": "All classes",
     "params": {
-     "data": "c_flippers_x"
+     "data": "penguins"
+    }
+   },
+   {
+    "id": "whole",
+    "module": "data.filter",
+    "version": "1.0.1",
+    "title": "Penguins with a flipper length",
+    "inputs": {
+     "data": "src.data"
+    },
+    "params": {
+     "where": [
+      {
+       "column": "flipper_length_mm",
+       "op": "not_missing"
+      }
+     ]
     }
    },
    {
@@ -3586,31 +3602,6 @@
      "key": "name",
      "values": "value",
      "fn": "first"
-    }
-   },
-   {
-    "id": "src",
-    "module": "io.embedded_source",
-    "version": "1.0.0",
-    "params": {
-     "data": "penguins"
-    }
-   },
-   {
-    "id": "whole",
-    "module": "data.filter",
-    "version": "1.0.1",
-    "title": "Penguins with a flipper length",
-    "inputs": {
-     "data": "src.data"
-    },
-    "params": {
-     "where": [
-      {
-       "column": "flipper_length_mm",
-       "op": "not_missing"
-      }
-     ]
     }
    },
    {
@@ -3707,6 +3698,15 @@
        "name": "gentoo"
       }
      ]
+    }
+   },
+   {
+    "id": "c_flippers_x",
+    "module": "io.embedded_source",
+    "version": "1.0.0",
+    "title": "All classes",
+    "params": {
+     "data": "c_flippers_x"
     }
    },
    {

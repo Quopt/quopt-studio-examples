@@ -95,30 +95,6 @@
   "title": "Denmark since 1901: a century of family life",
   "steps": [
    {
-    "id": "choices",
-    "module": "io.embedded_source",
-    "version": "1.0.0",
-    "title": "Your choices",
-    "params": {
-     "data": "choices"
-    }
-   },
-   {
-    "id": "choice_row",
-    "module": "data.pivot",
-    "version": "1.0.0",
-    "title": "Your choices, in one row",
-    "inputs": {
-     "data": "choices.data"
-    },
-    "params": {
-     "rows": [],
-     "key": "name",
-     "values": "value",
-     "fn": "first"
-    }
-   },
-   {
     "id": "vital",
     "module": "io.csv_source",
     "version": "1.0.1",
@@ -375,6 +351,30 @@
      ],
      "chart_size": "medium",
      "title": "Births and deaths per 1,000 inhabitants"
+    }
+   },
+   {
+    "id": "choices",
+    "module": "io.embedded_source",
+    "version": "1.0.0",
+    "title": "Your choices",
+    "params": {
+     "data": "choices"
+    }
+   },
+   {
+    "id": "choice_row",
+    "module": "data.pivot",
+    "version": "1.0.0",
+    "title": "Your choices, in one row",
+    "inputs": {
+     "data": "choices.data"
+    },
+    "params": {
+     "rows": [],
+     "key": "name",
+     "values": "value",
+     "fn": "first"
     }
    },
    {

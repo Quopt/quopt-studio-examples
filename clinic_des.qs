@@ -286,12 +286,11 @@
   "title": "Walk-in clinic, 8 hours",
   "steps": [
    {
-    "id": "names",
+    "id": "src",
     "module": "io.embedded_source",
     "version": "1.0.0",
-    "title": "Names for the charts",
     "params": {
-     "data": "names"
+     "data": "sources"
     }
    },
    {
@@ -316,14 +315,6 @@
      "key": "name",
      "values": "value",
      "fn": "first"
-    }
-   },
-   {
-    "id": "src",
-    "module": "io.embedded_source",
-    "version": "1.0.0",
-    "params": {
-     "data": "sources"
     }
    },
    {
@@ -633,6 +624,15 @@
        "value": "resource"
       }
      ]
+    }
+   },
+   {
+    "id": "names",
+    "module": "io.embedded_source",
+    "version": "1.0.0",
+    "title": "Names for the charts",
+    "params": {
+     "data": "names"
     }
    },
    {

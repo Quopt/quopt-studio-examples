@@ -197,12 +197,11 @@
   "title": "Galton's bean machine",
   "steps": [
    {
-    "id": "slots",
+    "id": "tr",
     "module": "io.embedded_source",
     "version": "1.0.0",
-    "title": "The slots",
     "params": {
-     "data": "slots"
+     "data": "transitions"
     }
    },
    {
@@ -227,14 +226,6 @@
      "key": "name",
      "values": "value",
      "fn": "first"
-    }
-   },
-   {
-    "id": "tr",
-    "module": "io.embedded_source",
-    "version": "1.0.0",
-    "params": {
-     "data": "transitions"
     }
    },
    {
@@ -305,6 +296,15 @@
     },
     "params": {
      "periods": 12
+    }
+   },
+   {
+    "id": "slots",
+    "module": "io.embedded_source",
+    "version": "1.0.0",
+    "title": "The slots",
+    "params": {
+     "data": "slots"
     }
    },
    {

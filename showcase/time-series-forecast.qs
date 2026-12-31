@@ -440,30 +440,6 @@
   "title": "Time series steps: trend, season and an honest forecast",
   "steps": [
    {
-    "id": "choices",
-    "module": "io.embedded_source",
-    "version": "1.0.0",
-    "title": "Your choices",
-    "params": {
-     "data": "choices"
-    }
-   },
-   {
-    "id": "choice_row",
-    "module": "data.pivot",
-    "version": "1.0.0",
-    "title": "Your choices, in one row",
-    "inputs": {
-     "data": "choices.data"
-    },
-    "params": {
-     "rows": [],
-     "key": "name",
-     "values": "value",
-     "fn": "first"
-    }
-   },
-   {
     "id": "src",
     "module": "io.embedded_source",
     "version": "1.0.0",
@@ -953,6 +929,30 @@
     },
     "params": {
      "how": "cross"
+    }
+   },
+   {
+    "id": "choices",
+    "module": "io.embedded_source",
+    "version": "1.0.0",
+    "title": "Your choices",
+    "params": {
+     "data": "choices"
+    }
+   },
+   {
+    "id": "choice_row",
+    "module": "data.pivot",
+    "version": "1.0.0",
+    "title": "Your choices, in one row",
+    "inputs": {
+     "data": "choices.data"
+    },
+    "params": {
+     "rows": [],
+     "key": "name",
+     "values": "value",
+     "fn": "first"
     }
    },
    {

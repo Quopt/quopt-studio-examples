@@ -36,7 +36,7 @@ Files that contain a header with `SPDX-License-Identifier: AGPL-3.0-only OR Lice
 
 **Your own model files and data are yours.** A `.qs` file you make with Quopt Studio, and the data in it, are not covered by this licence just because Quopt Studio made or opened them.
 
-**Third-party data** keeps its own licence. It is not relicensed by Quopt. Each model names the source, attribution and licence of its data in its data entries (for example CBS, Eurostat and OECD tables under CC BY 4.0). `cbs_income_provinces_2023.xlsx` is CBS StatLine table 86161NED (CC BY 4.0, source: Statistics Netherlands), used by `excel_in_out.qs`. The software parts are listed in THIRD_PARTY_NOTICES.md of the app (github.com/Quopt/quopt-studio).
+**Third-party data** keeps its own licence. It is not relicensed by Quopt. Each model names the source, attribution and licence of its data in its data entries (for example CBS, Eurostat and OECD tables under CC BY 4.0). `cbs_income_provinces_2023.xlsx` is CBS StatLine table 86161NED (CC BY 4.0, source: Statistics Netherlands), used by `excel_in_out.qs`. The small tables behind the sliders of a lesson hold illustrative values by Quopt; their data entries say CC0-1.0, so you may use those tables freely. The software parts are listed in THIRD_PARTY_NOTICES.md of the app (github.com/Quopt/quopt-studio).
 
 ## Contributions
 

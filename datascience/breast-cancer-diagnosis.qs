@@ -7622,48 +7622,6 @@
   "title": "Breast cancer diagnosis from cell images",
   "steps": [
    {
-    "id": "c_dents_x",
-    "module": "io.embedded_source",
-    "version": "1.0.0",
-    "title": "All classes",
-    "params": {
-     "data": "c_dents_x"
-    }
-   },
-   {
-    "id": "cuts",
-    "module": "io.embedded_source",
-    "version": "1.0.0",
-    "title": "Borders to compare",
-    "params": {
-     "data": "cuts"
-    }
-   },
-   {
-    "id": "choices",
-    "module": "io.embedded_source",
-    "version": "1.0.0",
-    "title": "Your choices",
-    "params": {
-     "data": "choices"
-    }
-   },
-   {
-    "id": "choice_row",
-    "module": "data.pivot",
-    "version": "1.0.0",
-    "title": "Your choices, in one row",
-    "inputs": {
-     "data": "choices.data"
-    },
-    "params": {
-     "rows": [],
-     "key": "name",
-     "values": "value",
-     "fn": "first"
-    }
-   },
-   {
     "id": "src",
     "module": "io.embedded_source",
     "version": "1.0.0",
@@ -7734,6 +7692,15 @@
        "name": "sick"
       }
      ]
+    }
+   },
+   {
+    "id": "c_dents_x",
+    "module": "io.embedded_source",
+    "version": "1.0.0",
+    "title": "All classes",
+    "params": {
+     "data": "c_dents_x"
     }
    },
    {
@@ -7910,6 +7877,15 @@
     }
    },
    {
+    "id": "cuts",
+    "module": "io.embedded_source",
+    "version": "1.0.0",
+    "title": "Borders to compare",
+    "params": {
+     "data": "cuts"
+    }
+   },
+   {
     "id": "each_c",
     "module": "data.join",
     "version": "1.0.0",
@@ -8060,6 +8036,30 @@
      ],
      "chart_size": "medium",
      "title": "What each border gives, %, by the chance from which you raise the alarm"
+    }
+   },
+   {
+    "id": "choices",
+    "module": "io.embedded_source",
+    "version": "1.0.0",
+    "title": "Your choices",
+    "params": {
+     "data": "choices"
+    }
+   },
+   {
+    "id": "choice_row",
+    "module": "data.pivot",
+    "version": "1.0.0",
+    "title": "Your choices, in one row",
+    "inputs": {
+     "data": "choices.data"
+    },
+    "params": {
+     "rows": [],
+     "key": "name",
+     "values": "value",
+     "fn": "first"
     }
    },
    {

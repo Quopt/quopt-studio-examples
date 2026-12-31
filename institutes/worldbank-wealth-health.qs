@@ -502,39 +502,6 @@
   "title": "World Bank: can money buy years of life?",
   "steps": [
    {
-    "id": "money",
-    "module": "io.embedded_source",
-    "version": "1.0.0",
-    "title": "Incomes",
-    "params": {
-     "data": "money"
-    }
-   },
-   {
-    "id": "choices",
-    "module": "io.embedded_source",
-    "version": "1.0.0",
-    "title": "Your choices",
-    "params": {
-     "data": "choices"
-    }
-   },
-   {
-    "id": "choice_row",
-    "module": "data.pivot",
-    "version": "1.0.0",
-    "title": "Your choices, in one row",
-    "inputs": {
-     "data": "choices.data"
-    },
-    "params": {
-     "rows": [],
-     "key": "name",
-     "values": "value",
-     "fn": "first"
-    }
-   },
-   {
     "id": "income",
     "module": "io.csv_source",
     "version": "1.0.1",
@@ -1021,6 +988,30 @@
     }
    },
    {
+    "id": "choices",
+    "module": "io.embedded_source",
+    "version": "1.0.0",
+    "title": "Your choices",
+    "params": {
+     "data": "choices"
+    }
+   },
+   {
+    "id": "choice_row",
+    "module": "data.pivot",
+    "version": "1.0.0",
+    "title": "Your choices, in one row",
+    "inputs": {
+     "data": "choices.data"
+    },
+    "params": {
+     "rows": [],
+     "key": "name",
+     "values": "value",
+     "fn": "first"
+    }
+   },
+   {
     "id": "own_j",
     "module": "data.join",
     "version": "1.0.0",
@@ -1031,6 +1022,15 @@
     },
     "params": {
      "how": "cross"
+    }
+   },
+   {
+    "id": "money",
+    "module": "io.embedded_source",
+    "version": "1.0.0",
+    "title": "Incomes",
+    "params": {
+     "data": "money"
     }
    },
    {

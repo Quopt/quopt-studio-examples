@@ -360,15 +360,6 @@
   "title": "Solow growth model: saving, capital and the steady state",
   "steps": [
    {
-    "id": "saving",
-    "module": "io.embedded_source",
-    "version": "1.0.0",
-    "title": "Saving rates",
-    "params": {
-     "data": "saving"
-    }
-   },
-   {
     "id": "eq",
     "module": "io.embedded_source",
     "version": "1.0.0",
@@ -397,6 +388,15 @@
      "key": "name",
      "values": "value",
      "fn": "first"
+    }
+   },
+   {
+    "id": "saving",
+    "module": "io.embedded_source",
+    "version": "1.0.0",
+    "title": "Saving rates",
+    "params": {
+     "data": "saving"
     }
    },
    {

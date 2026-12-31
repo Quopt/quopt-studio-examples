@@ -111,15 +111,6 @@
   "title": "Our World in Data: fewer children die, and fewer are born",
   "steps": [
    {
-    "id": "gen",
-    "module": "io.embedded_source",
-    "version": "1.0.0",
-    "title": "Generations",
-    "params": {
-     "data": "gen"
-    }
-   },
-   {
     "id": "choices",
     "module": "io.embedded_source",
     "version": "1.0.0",
@@ -141,6 +132,15 @@
      "key": "name",
      "values": "value",
      "fn": "first"
+    }
+   },
+   {
+    "id": "gen",
+    "module": "io.embedded_source",
+    "version": "1.0.0",
+    "title": "Generations",
+    "params": {
+     "data": "gen"
     }
    },
    {

@@ -550,24 +550,6 @@
   "title": "Structural reliability: load against strength",
   "steps": [
    {
-    "id": "classes",
-    "module": "io.embedded_source",
-    "version": "1.0.0",
-    "title": "Classes of the margin",
-    "params": {
-     "data": "classes"
-    }
-   },
-   {
-    "id": "newtons",
-    "module": "io.embedded_source",
-    "version": "1.0.0",
-    "title": "Forces",
-    "params": {
-     "data": "newtons"
-    }
-   },
-   {
     "id": "eq",
     "module": "io.embedded_source",
     "version": "1.0.0",
@@ -661,6 +643,15 @@
     "params": {
      "name": "chance",
      "expr": "tail if beta >= 0 else 1 - tail"
+    }
+   },
+   {
+    "id": "newtons",
+    "module": "io.embedded_source",
+    "version": "1.0.0",
+    "title": "Forces",
+    "params": {
+     "data": "newtons"
     }
    },
    {
@@ -913,6 +904,15 @@
        "name": "beams"
       }
      ]
+    }
+   },
+   {
+    "id": "classes",
+    "module": "io.embedded_source",
+    "version": "1.0.0",
+    "title": "Classes of the margin",
+    "params": {
+     "data": "classes"
     }
    },
    {

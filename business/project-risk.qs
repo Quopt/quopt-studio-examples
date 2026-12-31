@@ -310,39 +310,6 @@
   "title": "Project risk: will we finish on time?",
   "steps": [
    {
-    "id": "weeks",
-    "module": "io.embedded_source",
-    "version": "1.0.0",
-    "title": "Weeks",
-    "params": {
-     "data": "weeks"
-    }
-   },
-   {
-    "id": "choices",
-    "module": "io.embedded_source",
-    "version": "1.0.0",
-    "title": "Your choices",
-    "params": {
-     "data": "choices"
-    }
-   },
-   {
-    "id": "choice_row",
-    "module": "data.pivot",
-    "version": "1.0.0",
-    "title": "Your choices, in one row",
-    "inputs": {
-     "data": "choices.data"
-    },
-    "params": {
-     "rows": [],
-     "key": "name",
-     "values": "value",
-     "fn": "first"
-    }
-   },
-   {
     "id": "eq",
     "module": "io.embedded_source",
     "version": "1.0.0",
@@ -519,6 +486,30 @@
     }
    },
    {
+    "id": "choices",
+    "module": "io.embedded_source",
+    "version": "1.0.0",
+    "title": "Your choices",
+    "params": {
+     "data": "choices"
+    }
+   },
+   {
+    "id": "choice_row",
+    "module": "data.pivot",
+    "version": "1.0.0",
+    "title": "Your choices, in one row",
+    "inputs": {
+     "data": "choices.data"
+    },
+    "params": {
+     "rows": [],
+     "key": "name",
+     "values": "value",
+     "fn": "first"
+    }
+   },
+   {
     "id": "draws",
     "module": "data.join",
     "version": "1.0.0",
@@ -654,6 +645,15 @@
        "name": "n"
       }
      ]
+    }
+   },
+   {
+    "id": "weeks",
+    "module": "io.embedded_source",
+    "version": "1.0.0",
+    "title": "Weeks",
+    "params": {
+     "data": "weeks"
     }
    },
    {

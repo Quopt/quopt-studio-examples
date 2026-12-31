@@ -243,6 +243,22 @@
     }
    },
    {
+    "id": "v",
+    "module": "io.embedded_source",
+    "version": "1.0.0",
+    "params": {
+     "data": "variables"
+    }
+   },
+   {
+    "id": "c",
+    "module": "io.embedded_source",
+    "version": "1.0.0",
+    "params": {
+     "data": "constraints"
+    }
+   },
+   {
     "id": "need_e",
     "module": "data.compute",
     "version": "1.0.0",
@@ -273,22 +289,6 @@
        "column": "expression"
       }
      ]
-    }
-   },
-   {
-    "id": "v",
-    "module": "io.embedded_source",
-    "version": "1.0.0",
-    "params": {
-     "data": "variables"
-    }
-   },
-   {
-    "id": "c",
-    "module": "io.embedded_source",
-    "version": "1.0.0",
-    "params": {
-     "data": "constraints"
     }
    },
    {

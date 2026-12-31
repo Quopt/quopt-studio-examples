@@ -1875,6 +1875,31 @@
   "title": "Genetic drift in a small population",
   "steps": [
    {
+    "id": "tr",
+    "module": "io.embedded_source",
+    "version": "1.0.0",
+    "params": {
+     "data": "transitions"
+    }
+   },
+   {
+    "id": "st",
+    "module": "io.embedded_source",
+    "version": "1.0.0",
+    "params": {
+     "data": "start"
+    }
+   },
+   {
+    "id": "copies",
+    "module": "io.embedded_source",
+    "version": "1.0.0",
+    "title": "The possible numbers of copies",
+    "params": {
+     "data": "copies"
+    }
+   },
+   {
     "id": "choice",
     "module": "io.embedded_source",
     "version": "1.0.0",
@@ -1896,15 +1921,6 @@
      "key": "name",
      "values": "value",
      "fn": "first"
-    }
-   },
-   {
-    "id": "copies",
-    "module": "io.embedded_source",
-    "version": "1.0.0",
-    "title": "The possible numbers of copies",
-    "params": {
-     "data": "copies"
     }
    },
    {
@@ -1951,22 +1967,6 @@
        "column": "value"
       }
      ]
-    }
-   },
-   {
-    "id": "tr",
-    "module": "io.embedded_source",
-    "version": "1.0.0",
-    "params": {
-     "data": "transitions"
-    }
-   },
-   {
-    "id": "st",
-    "module": "io.embedded_source",
-    "version": "1.0.0",
-    "params": {
-     "data": "start"
     }
    },
    {

@@ -3731,52 +3731,6 @@
   "title": "Machine learning steps: predict who leaves, and why",
   "steps": [
    {
-    "id": "tries",
-    "module": "io.embedded_source",
-    "version": "1.0.0",
-    "title": "Thresholds to try",
-    "params": {
-     "data": "tries"
-    }
-   },
-   {
-    "id": "choices",
-    "module": "io.embedded_source",
-    "version": "1.0.0",
-    "title": "Your choices",
-    "params": {
-     "data": "choices"
-    }
-   },
-   {
-    "id": "choice_row",
-    "module": "data.pivot",
-    "version": "1.0.0",
-    "title": "Your choices, in one row",
-    "inputs": {
-     "data": "choices.data"
-    },
-    "params": {
-     "rows": [],
-     "key": "name",
-     "values": "value",
-     "fn": "first"
-    }
-   },
-   {
-    "id": "tries_k",
-    "module": "data.join",
-    "version": "1.0.0",
-    "title": "Thresholds to try, with the constants",
-    "inputs": {
-     "left": "tries.data",
-     "right": "choice_row.data"
-    },
-    "params": {
-     "how": "cross"
-    }
-   },
-   {
     "id": "src",
     "module": "io.embedded_source",
     "version": "1.0.0",
@@ -3863,6 +3817,30 @@
        "value": "test"
       }
      ]
+    }
+   },
+   {
+    "id": "choices",
+    "module": "io.embedded_source",
+    "version": "1.0.0",
+    "title": "Your choices",
+    "params": {
+     "data": "choices"
+    }
+   },
+   {
+    "id": "choice_row",
+    "module": "data.pivot",
+    "version": "1.0.0",
+    "title": "Your choices, in one row",
+    "inputs": {
+     "data": "choices.data"
+    },
+    "params": {
+     "rows": [],
+     "key": "name",
+     "values": "value",
+     "fn": "first"
     }
    },
    {
@@ -3997,6 +3975,28 @@
        "name": "gain"
       }
      ]
+    }
+   },
+   {
+    "id": "tries",
+    "module": "io.embedded_source",
+    "version": "1.0.0",
+    "title": "Thresholds to try",
+    "params": {
+     "data": "tries"
+    }
+   },
+   {
+    "id": "tries_k",
+    "module": "data.join",
+    "version": "1.0.0",
+    "title": "Thresholds to try, with the constants",
+    "inputs": {
+     "left": "tries.data",
+     "right": "choice_row.data"
+    },
+    "params": {
+     "how": "cross"
     }
    },
    {

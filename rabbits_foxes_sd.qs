@@ -346,7 +346,7 @@
        "name": "Foxes"
       }
      ],
-     "title": "Foxes (up) and rabbits (to the right). The large dot is the end. Foxes at the start:"
+     "title": "Foxes (up) and rabbits (to the right). The large dot is the end. Foxes at the start"
     }
    },
    {
@@ -639,7 +639,7 @@
    },
    {
     "type": "text",
-    "text": "## Work it out yourself\n\n1. **By hand:** 20 rabbits, 10 foxes. How many rabbits are eaten per year, and how many are born? *(0.1 × 20 × 10 = 20, and also 20: it stands still.)*\n2. **By hand:** what if a disease doubles the deaths of foxes to 3? Where is the point of rest? *(40 rabbits, still 10 foxes.)*\n3. **Draw it:** put the pairs of numbers from the two charts in one picture, rabbits to the right and foxes up. You get the circle."
+    "text": "## Work it out yourself\n\n1. **By hand:** 20 rabbits, 10 foxes. How many rabbits are eaten per year, and how many are born? *(0.1 × 20 × 10 = 20, and also 20: it stands still.)*\n2. **By hand:** what if a disease doubles the deaths of foxes to 3? Where is the point of rest? *(40 rabbits, still 10 foxes.)*\n3. **Read it:** follow the circle with your finger. In which direction does it go round, and how do you see that the foxes lag behind?"
    },
    {
     "type": "calculation",

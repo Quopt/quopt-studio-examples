@@ -201,15 +201,6 @@
   "title": "Binomial tree: a share price and an option",
   "steps": [
    {
-    "id": "ways",
-    "module": "io.embedded_source",
-    "version": "1.0.0",
-    "title": "Ways to get there",
-    "params": {
-     "data": "ways"
-    }
-   },
-   {
     "id": "choices",
     "module": "io.embedded_source",
     "version": "1.0.0",
@@ -231,6 +222,15 @@
      "key": "name",
      "values": "value",
      "fn": "first"
+    }
+   },
+   {
+    "id": "ways",
+    "module": "io.embedded_source",
+    "version": "1.0.0",
+    "title": "Ways to get there",
+    "params": {
+     "data": "ways"
     }
    },
    {

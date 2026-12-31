@@ -367,15 +367,6 @@
   "title": "Fishery: sustainable yield and collapse",
   "steps": [
    {
-    "id": "fleets",
-    "module": "io.embedded_source",
-    "version": "1.0.0",
-    "title": "Sizes of the fleet",
-    "params": {
-     "data": "fleets"
-    }
-   },
-   {
     "id": "eq",
     "module": "io.embedded_source",
     "version": "1.0.0",
@@ -404,6 +395,15 @@
      "key": "name",
      "values": "value",
      "fn": "first"
+    }
+   },
+   {
+    "id": "fleets",
+    "module": "io.embedded_source",
+    "version": "1.0.0",
+    "title": "Sizes of the fleet",
+    "params": {
+     "data": "fleets"
     }
    },
    {

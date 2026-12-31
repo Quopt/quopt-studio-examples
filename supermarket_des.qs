@@ -246,12 +246,11 @@
   "title": "Supermarket checkout on Saturday",
   "steps": [
    {
-    "id": "minutes_",
+    "id": "src",
     "module": "io.embedded_source",
     "version": "1.0.0",
-    "title": "All minutes",
     "params": {
-     "data": "minutes_"
+     "data": "sources"
     }
    },
    {
@@ -276,14 +275,6 @@
      "key": "name",
      "values": "value",
      "fn": "first"
-    }
-   },
-   {
-    "id": "src",
-    "module": "io.embedded_source",
-    "version": "1.0.0",
-    "params": {
-     "data": "sources"
     }
    },
    {
@@ -583,6 +574,15 @@
        "name": "n"
       }
      ]
+    }
+   },
+   {
+    "id": "minutes_",
+    "module": "io.embedded_source",
+    "version": "1.0.0",
+    "title": "All minutes",
+    "params": {
+     "data": "minutes_"
     }
    },
    {

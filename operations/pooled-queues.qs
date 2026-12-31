@@ -311,15 +311,6 @@
   "title": "One queue or several: the pooling effect",
   "steps": [
    {
-    "id": "busy",
-    "module": "io.embedded_source",
-    "version": "1.0.0",
-    "title": "How busy",
-    "params": {
-     "data": "busy"
-    }
-   },
-   {
     "id": "choices",
     "module": "io.embedded_source",
     "version": "1.0.0",
@@ -341,6 +332,15 @@
      "key": "name",
      "values": "value",
      "fn": "first"
+    }
+   },
+   {
+    "id": "busy",
+    "module": "io.embedded_source",
+    "version": "1.0.0",
+    "title": "How busy",
+    "params": {
+     "data": "busy"
     }
    },
    {

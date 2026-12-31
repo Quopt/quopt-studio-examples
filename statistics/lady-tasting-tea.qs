@@ -361,15 +361,6 @@
   "title": "The lady tasting tea",
   "steps": [
    {
-    "id": "ways",
-    "module": "io.embedded_source",
-    "version": "1.0.0",
-    "title": "The number of ways",
-    "params": {
-     "data": "ways"
-    }
-   },
-   {
     "id": "choices",
     "module": "io.embedded_source",
     "version": "1.0.0",
@@ -391,6 +382,15 @@
      "key": "name",
      "values": "value",
      "fn": "first"
+    }
+   },
+   {
+    "id": "ways",
+    "module": "io.embedded_source",
+    "version": "1.0.0",
+    "title": "The number of ways",
+    "params": {
+     "data": "ways"
     }
    },
    {

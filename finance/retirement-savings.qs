@@ -302,15 +302,6 @@
   "title": "Retirement savings under uncertain returns",
   "steps": [
    {
-    "id": "years",
-    "module": "io.embedded_source",
-    "version": "1.0.0",
-    "title": "Years of saving",
-    "params": {
-     "data": "years"
-    }
-   },
-   {
     "id": "choices",
     "module": "io.embedded_source",
     "version": "1.0.0",
@@ -332,6 +323,15 @@
      "key": "name",
      "values": "value",
      "fn": "first"
+    }
+   },
+   {
+    "id": "years",
+    "module": "io.embedded_source",
+    "version": "1.0.0",
+    "title": "Years of saving",
+    "params": {
+     "data": "years"
     }
    },
    {

@@ -83,6 +83,14 @@
   "title": "Schelling's segregation model",
   "steps": [
    {
+    "id": "ag",
+    "module": "io.embedded_source",
+    "version": "1.0.0",
+    "params": {
+     "data": "agents"
+    }
+   },
+   {
     "id": "choices",
     "module": "io.embedded_source",
     "version": "1.0.0",
@@ -104,14 +112,6 @@
      "key": "name",
      "values": "value",
      "fn": "first"
-    }
-   },
-   {
-    "id": "ag",
-    "module": "io.embedded_source",
-    "version": "1.0.0",
-    "params": {
-     "data": "agents"
     }
    },
    {

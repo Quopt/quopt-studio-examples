@@ -2253,24 +2253,6 @@
     }
    },
    {
-    "id": "gap_2",
-    "module": "stats.aggregate",
-    "version": "1.0.0",
-    "title": "The second",
-    "inputs": {
-     "data": "votes_s.data"
-    },
-    "params": {
-     "aggregates": [
-      {
-       "fn": "min",
-       "column": "votes",
-       "name": "second"
-      }
-     ]
-    }
-   },
-   {
     "id": "gap",
     "module": "stats.aggregate",
     "version": "1.0.0",
@@ -2284,6 +2266,24 @@
        "fn": "max",
        "column": "votes",
        "name": "first"
+      }
+     ]
+    }
+   },
+   {
+    "id": "gap_2",
+    "module": "stats.aggregate",
+    "version": "1.0.0",
+    "title": "The second",
+    "inputs": {
+     "data": "votes_s.data"
+    },
+    "params": {
+     "aggregates": [
+      {
+       "fn": "min",
+       "column": "votes",
+       "name": "second"
       }
      ]
     }

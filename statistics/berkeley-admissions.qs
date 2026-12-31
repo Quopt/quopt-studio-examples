@@ -194,30 +194,6 @@
   "title": "Berkeley admissions 1973: Simpson's paradox",
   "steps": [
    {
-    "id": "choices",
-    "module": "io.embedded_source",
-    "version": "1.0.0",
-    "title": "Your choice",
-    "params": {
-     "data": "choices"
-    }
-   },
-   {
-    "id": "choice",
-    "module": "data.pivot",
-    "version": "1.0.0",
-    "title": "Your choice in one row",
-    "inputs": {
-     "data": "choices.data"
-    },
-    "params": {
-     "rows": [],
-     "key": "name",
-     "values": "value",
-     "fn": "first"
-    }
-   },
-   {
     "id": "src",
     "module": "io.embedded_source",
     "version": "1.0.0",
@@ -494,6 +470,30 @@
     },
     "params": {
      "how": "cross"
+    }
+   },
+   {
+    "id": "choices",
+    "module": "io.embedded_source",
+    "version": "1.0.0",
+    "title": "Your choice",
+    "params": {
+     "data": "choices"
+    }
+   },
+   {
+    "id": "choice",
+    "module": "data.pivot",
+    "version": "1.0.0",
+    "title": "Your choice in one row",
+    "inputs": {
+     "data": "choices.data"
+    },
+    "params": {
+     "rows": [],
+     "key": "name",
+     "values": "value",
+     "fn": "first"
     }
    },
    {

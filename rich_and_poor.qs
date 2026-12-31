@@ -3467,15 +3467,6 @@
   "title": "Rich and poor in the Netherlands",
   "steps": [
    {
-    "id": "street",
-    "module": "io.embedded_source",
-    "version": "1.0.0",
-    "title": "Nine houses in a street",
-    "params": {
-     "data": "street"
-    }
-   },
-   {
     "id": "choices",
     "module": "io.embedded_source",
     "version": "1.0.0",
@@ -3523,6 +3514,15 @@
     "params": {
      "name": "income",
      "expr": "tenth"
+    }
+   },
+   {
+    "id": "street",
+    "module": "io.embedded_source",
+    "version": "1.0.0",
+    "title": "Nine houses in a street",
+    "params": {
+     "data": "street"
     }
    },
    {

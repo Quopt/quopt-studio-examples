@@ -3684,6 +3684,22 @@
   "title": "World3, 1900-2100",
   "steps": [
    {
+    "id": "eq",
+    "module": "io.embedded_source",
+    "version": "1.0.0",
+    "params": {
+     "data": "equations"
+    }
+   },
+   {
+    "id": "k",
+    "module": "io.embedded_source",
+    "version": "1.0.0",
+    "params": {
+     "data": "constants"
+    }
+   },
+   {
     "id": "choices",
     "module": "io.embedded_source",
     "version": "1.0.0",
@@ -3705,22 +3721,6 @@
      "key": "name",
      "values": "value",
      "fn": "first"
-    }
-   },
-   {
-    "id": "eq",
-    "module": "io.embedded_source",
-    "version": "1.0.0",
-    "params": {
-     "data": "equations"
-    }
-   },
-   {
-    "id": "k",
-    "module": "io.embedded_source",
-    "version": "1.0.0",
-    "params": {
-     "data": "constants"
     }
    },
    {

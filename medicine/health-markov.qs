@@ -95,30 +95,6 @@
   "title": "Health states over a lifetime: a Markov cohort",
   "steps": [
    {
-    "id": "quality",
-    "module": "io.embedded_source",
-    "version": "1.0.0",
-    "title": "Worth of a year",
-    "params": {
-     "data": "quality"
-    }
-   },
-   {
-    "id": "quality_row",
-    "module": "data.pivot",
-    "version": "1.0.0",
-    "title": "The worth in one row",
-    "inputs": {
-     "data": "quality.data"
-    },
-    "params": {
-     "rows": [],
-     "key": "name",
-     "values": "value",
-     "fn": "first"
-    }
-   },
-   {
     "id": "tr",
     "module": "io.embedded_source",
     "version": "1.0.0",
@@ -254,6 +230,30 @@
      ],
      "chart_size": "medium",
      "title": "People, by age"
+    }
+   },
+   {
+    "id": "quality",
+    "module": "io.embedded_source",
+    "version": "1.0.0",
+    "title": "Worth of a year",
+    "params": {
+     "data": "quality"
+    }
+   },
+   {
+    "id": "quality_row",
+    "module": "data.pivot",
+    "version": "1.0.0",
+    "title": "The worth in one row",
+    "inputs": {
+     "data": "quality.data"
+    },
+    "params": {
+     "rows": [],
+     "key": "name",
+     "values": "value",
+     "fn": "first"
     }
    },
    {

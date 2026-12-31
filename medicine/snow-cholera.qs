@@ -64,6 +64,14 @@
   "title": "John Snow's Grand Experiment: cholera and drinking water",
   "steps": [
    {
+    "id": "src",
+    "module": "io.embedded_source",
+    "version": "1.0.0",
+    "params": {
+     "data": "houses"
+    }
+   },
+   {
     "id": "choices",
     "module": "io.embedded_source",
     "version": "1.0.0",
@@ -85,14 +93,6 @@
      "key": "name",
      "values": "value",
      "fn": "first"
-    }
-   },
-   {
-    "id": "src",
-    "module": "io.embedded_source",
-    "version": "1.0.0",
-    "params": {
-     "data": "houses"
     }
    },
    {

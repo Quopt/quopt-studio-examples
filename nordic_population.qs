@@ -284,15 +284,6 @@
   "title": "Population of Norway and Sweden",
   "steps": [
    {
-    "id": "ahead",
-    "module": "io.embedded_source",
-    "version": "1.0.0",
-    "title": "Years ahead",
-    "params": {
-     "data": "ahead"
-    }
-   },
-   {
     "id": "choices",
     "module": "io.embedded_source",
     "version": "1.0.0",
@@ -327,19 +318,6 @@
     "params": {
      "name": "years",
      "expr": "log(2) / log(1 + norway_pct / 100) if norway_pct > 0 else 0 / 0"
-    }
-   },
-   {
-    "id": "on_c",
-    "module": "data.join",
-    "version": "1.0.0",
-    "title": "With your choices",
-    "inputs": {
-     "left": "ahead.data",
-     "right": "choice_row.data"
-    },
-    "params": {
-     "how": "cross"
     }
    },
    {
@@ -664,6 +642,28 @@
     "params": {
      "name": "sweden_pace",
      "expr": "100 * ((sweden / sweden_0) ** (1 / years) - 1)"
+    }
+   },
+   {
+    "id": "ahead",
+    "module": "io.embedded_source",
+    "version": "1.0.0",
+    "title": "Years ahead",
+    "params": {
+     "data": "ahead"
+    }
+   },
+   {
+    "id": "on_c",
+    "module": "data.join",
+    "version": "1.0.0",
+    "title": "With your choices",
+    "inputs": {
+     "left": "ahead.data",
+     "right": "choice_row.data"
+    },
+    "params": {
+     "how": "cross"
     }
    },
    {

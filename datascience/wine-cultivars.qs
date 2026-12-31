@@ -3205,75 +3205,6 @@
   "title": "Wines of three cultivars: training a classifier",
   "steps": [
    {
-    "id": "names",
-    "module": "io.embedded_source",
-    "version": "1.0.0",
-    "title": "Short names",
-    "params": {
-     "data": "names"
-    }
-   },
-   {
-    "id": "c_proline_x",
-    "module": "io.embedded_source",
-    "version": "1.0.0",
-    "title": "All classes",
-    "params": {
-     "data": "c_proline_x"
-    }
-   },
-   {
-    "id": "c_flavan_x",
-    "module": "io.embedded_source",
-    "version": "1.0.0",
-    "title": "All classes",
-    "params": {
-     "data": "c_flavan_x"
-    }
-   },
-   {
-    "id": "c_colour_x",
-    "module": "io.embedded_source",
-    "version": "1.0.0",
-    "title": "All classes",
-    "params": {
-     "data": "c_colour_x"
-    }
-   },
-   {
-    "id": "grapes",
-    "module": "io.embedded_source",
-    "version": "1.0.0",
-    "title": "Names of the grapes",
-    "params": {
-     "data": "grapes"
-    }
-   },
-   {
-    "id": "choices",
-    "module": "io.embedded_source",
-    "version": "1.0.0",
-    "title": "Your choices",
-    "params": {
-     "data": "choices"
-    }
-   },
-   {
-    "id": "choice_row",
-    "module": "data.pivot",
-    "version": "1.0.0",
-    "title": "Your choices, in one row",
-    "inputs": {
-     "data": "choices.data"
-    },
-    "params": {
-     "rows": [],
-     "key": "name",
-     "values": "value",
-     "fn": "first"
-    }
-   },
-   {
     "id": "src",
     "module": "io.embedded_source",
     "version": "1.0.0",
@@ -3362,6 +3293,15 @@
        "name": "grape_3"
       }
      ]
+    }
+   },
+   {
+    "id": "c_proline_x",
+    "module": "io.embedded_source",
+    "version": "1.0.0",
+    "title": "All classes",
+    "params": {
+     "data": "c_proline_x"
     }
    },
    {
@@ -3551,6 +3491,15 @@
     }
    },
    {
+    "id": "c_flavan_x",
+    "module": "io.embedded_source",
+    "version": "1.0.0",
+    "title": "All classes",
+    "params": {
+     "data": "c_flavan_x"
+    }
+   },
+   {
     "id": "c_flavan_j",
     "module": "data.join",
     "version": "1.0.0",
@@ -3737,6 +3686,15 @@
     }
    },
    {
+    "id": "c_colour_x",
+    "module": "io.embedded_source",
+    "version": "1.0.0",
+    "title": "All classes",
+    "params": {
+     "data": "c_colour_x"
+    }
+   },
+   {
     "id": "c_colour_j",
     "module": "data.join",
     "version": "1.0.0",
@@ -3840,6 +3798,30 @@
     }
    },
    {
+    "id": "choices",
+    "module": "io.embedded_source",
+    "version": "1.0.0",
+    "title": "Your choices",
+    "params": {
+     "data": "choices"
+    }
+   },
+   {
+    "id": "choice_row",
+    "module": "data.pivot",
+    "version": "1.0.0",
+    "title": "Your choices, in one row",
+    "inputs": {
+     "data": "choices.data"
+    },
+    "params": {
+     "rows": [],
+     "key": "name",
+     "values": "value",
+     "fn": "first"
+    }
+   },
+   {
     "id": "tree_c",
     "module": "data.join",
     "version": "1.0.0",
@@ -3915,6 +3897,15 @@
        "name": "n"
       }
      ]
+    }
+   },
+   {
+    "id": "grapes",
+    "module": "io.embedded_source",
+    "version": "1.0.0",
+    "title": "Names of the grapes",
+    "params": {
+     "data": "grapes"
     }
    },
    {
@@ -4040,6 +4031,15 @@
      "algorithm": "forest",
      "test_share": 0.25,
      "seed": 1
+    }
+   },
+   {
+    "id": "names",
+    "module": "io.embedded_source",
+    "version": "1.0.0",
+    "title": "Short names",
+    "params": {
+     "data": "names"
     }
    },
    {

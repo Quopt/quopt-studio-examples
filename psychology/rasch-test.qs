@@ -7202,15 +7202,6 @@
   "title": "A school test with item response theory",
   "steps": [
    {
-    "id": "abilities",
-    "module": "io.embedded_source",
-    "version": "1.0.0",
-    "title": "Abilities",
-    "params": {
-     "data": "abilities"
-    }
-   },
-   {
     "id": "choices",
     "module": "io.embedded_source",
     "version": "1.0.0",
@@ -7245,6 +7236,15 @@
     "params": {
      "name": "chance",
      "expr": "1 / (1 + exp(-(ability - difficulty)))"
+    }
+   },
+   {
+    "id": "abilities",
+    "module": "io.embedded_source",
+    "version": "1.0.0",
+    "title": "Abilities",
+    "params": {
+     "data": "abilities"
     }
    },
    {

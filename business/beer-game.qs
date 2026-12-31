@@ -403,6 +403,22 @@
   "title": "Beer game: the bullwhip effect",
   "steps": [
    {
+    "id": "n",
+    "module": "io.embedded_source",
+    "version": "1.0.0",
+    "params": {
+     "data": "nodes"
+    }
+   },
+   {
+    "id": "l",
+    "module": "io.embedded_source",
+    "version": "1.0.0",
+    "params": {
+     "data": "links"
+    }
+   },
+   {
     "id": "choices",
     "module": "io.embedded_source",
     "version": "1.0.0",
@@ -424,22 +440,6 @@
      "key": "name",
      "values": "value",
      "fn": "first"
-    }
-   },
-   {
-    "id": "n",
-    "module": "io.embedded_source",
-    "version": "1.0.0",
-    "params": {
-     "data": "nodes"
-    }
-   },
-   {
-    "id": "l",
-    "module": "io.embedded_source",
-    "version": "1.0.0",
-    "params": {
-     "data": "links"
     }
    },
    {

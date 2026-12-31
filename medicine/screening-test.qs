@@ -327,24 +327,6 @@
   "title": "Screening test: why a positive result is often wrong",
   "steps": [
    {
-    "id": "groups",
-    "module": "io.embedded_source",
-    "version": "1.0.0",
-    "title": "Groups",
-    "params": {
-     "data": "groups"
-    }
-   },
-   {
-    "id": "how_common",
-    "module": "io.embedded_source",
-    "version": "1.0.0",
-    "title": "How common the disease is",
-    "params": {
-     "data": "how_common"
-    }
-   },
-   {
     "id": "eq",
     "module": "io.embedded_source",
     "version": "1.0.0",
@@ -399,6 +381,15 @@
     "params": {
      "name": "two",
      "expr": "sensitivity * once / (sensitivity * once + (1 - specificity) * (1 - once))"
+    }
+   },
+   {
+    "id": "how_common",
+    "module": "io.embedded_source",
+    "version": "1.0.0",
+    "title": "How common the disease is",
+    "params": {
+     "data": "how_common"
     }
    },
    {
@@ -492,6 +483,15 @@
     "params": {
      "order_by": "time",
      "n": 1
+    }
+   },
+   {
+    "id": "groups",
+    "module": "io.embedded_source",
+    "version": "1.0.0",
+    "title": "Groups",
+    "params": {
+     "data": "groups"
     }
    },
    {

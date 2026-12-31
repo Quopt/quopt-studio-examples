@@ -273,12 +273,19 @@
   "title": "Transportation problem: shipping at lowest cost",
   "steps": [
    {
-    "id": "routes",
+    "id": "v",
     "module": "io.embedded_source",
     "version": "1.0.0",
-    "title": "Routes",
     "params": {
-     "data": "routes"
+     "data": "variables"
+    }
+   },
+   {
+    "id": "c",
+    "module": "io.embedded_source",
+    "version": "1.0.0",
+    "params": {
+     "data": "constraints"
     }
    },
    {
@@ -303,22 +310,6 @@
      "key": "name",
      "values": "value",
      "fn": "first"
-    }
-   },
-   {
-    "id": "v",
-    "module": "io.embedded_source",
-    "version": "1.0.0",
-    "params": {
-     "data": "variables"
-    }
-   },
-   {
-    "id": "c",
-    "module": "io.embedded_source",
-    "version": "1.0.0",
-    "params": {
-     "data": "constraints"
     }
    },
    {
@@ -483,6 +474,15 @@
        "name": "routes"
       }
      ]
+    }
+   },
+   {
+    "id": "routes",
+    "module": "io.embedded_source",
+    "version": "1.0.0",
+    "title": "Routes",
+    "params": {
+     "data": "routes"
     }
    },
    {

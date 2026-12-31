@@ -730,29 +730,20 @@
   "title": "Same statistics, different data",
   "steps": [
    {
+    "id": "src",
+    "module": "io.embedded_source",
+    "version": "1.0.0",
+    "params": {
+     "data": "quartet"
+    }
+   },
+   {
     "id": "your_moves",
     "module": "io.embedded_source",
     "version": "1.0.0",
     "title": "The points you can move",
     "params": {
      "data": "your_points"
-    }
-   },
-   {
-    "id": "grid",
-    "module": "io.embedded_source",
-    "version": "1.0.0",
-    "title": "Places along the x axis",
-    "params": {
-     "data": "grid"
-    }
-   },
-   {
-    "id": "src",
-    "module": "io.embedded_source",
-    "version": "1.0.0",
-    "params": {
-     "data": "quartet"
     }
    },
    {
@@ -914,6 +905,15 @@
        "column": "slope"
       }
      ]
+    }
+   },
+   {
+    "id": "grid",
+    "module": "io.embedded_source",
+    "version": "1.0.0",
+    "title": "Places along the x axis",
+    "params": {
+     "data": "grid"
     }
    },
    {

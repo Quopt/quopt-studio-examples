@@ -366,6 +366,31 @@
   "title": "Projectile: a throw with and without air",
   "steps": [
    {
+    "id": "eq",
+    "module": "io.embedded_source",
+    "version": "1.0.0",
+    "params": {
+     "data": "equations"
+    }
+   },
+   {
+    "id": "k",
+    "module": "io.embedded_source",
+    "version": "1.0.0",
+    "params": {
+     "data": "constants"
+    }
+   },
+   {
+    "id": "angles",
+    "module": "io.embedded_source",
+    "version": "1.0.0",
+    "title": "Cosine and sine per angle",
+    "params": {
+     "data": "angles"
+    }
+   },
+   {
     "id": "launch",
     "module": "io.embedded_source",
     "version": "1.0.0",
@@ -387,15 +412,6 @@
      "key": "name",
      "values": "value",
      "fn": "first"
-    }
-   },
-   {
-    "id": "angles",
-    "module": "io.embedded_source",
-    "version": "1.0.0",
-    "title": "Cosine and sine per angle",
-    "params": {
-     "data": "angles"
     }
    },
    {
@@ -440,22 +456,6 @@
        "value": 1
       }
      ]
-    }
-   },
-   {
-    "id": "eq",
-    "module": "io.embedded_source",
-    "version": "1.0.0",
-    "params": {
-     "data": "equations"
-    }
-   },
-   {
-    "id": "k",
-    "module": "io.embedded_source",
-    "version": "1.0.0",
-    "params": {
-     "data": "constants"
     }
    },
    {

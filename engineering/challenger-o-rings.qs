@@ -526,12 +526,11 @@
   "title": "Challenger: O-ring damage and launch temperature",
   "steps": [
    {
-    "id": "degrees",
+    "id": "src",
     "module": "io.embedded_source",
     "version": "1.0.0",
-    "title": "Temperatures",
     "params": {
-     "data": "degrees"
+     "data": "flights"
     }
    },
    {
@@ -556,14 +555,6 @@
      "key": "name",
      "values": "value",
      "fn": "first"
-    }
-   },
-   {
-    "id": "src",
-    "module": "io.embedded_source",
-    "version": "1.0.0",
-    "params": {
-     "data": "flights"
     }
    },
    {
@@ -696,6 +687,15 @@
     "params": {
      "name": "any",
      "expr": "1 - (1 - one) ** 6"
+    }
+   },
+   {
+    "id": "degrees",
+    "module": "io.embedded_source",
+    "version": "1.0.0",
+    "title": "Temperatures",
+    "params": {
+     "data": "degrees"
     }
    },
    {

@@ -194,21 +194,21 @@
   "title": "Australia: a nation of newcomers",
   "steps": [
    {
-    "id": "k",
-    "module": "io.embedded_source",
-    "version": "1.0.0",
-    "title": "Constants",
-    "params": {
-     "data": "constants"
-    }
-   },
-   {
     "id": "eq",
     "module": "io.embedded_source",
     "version": "1.0.0",
     "title": "Equations",
     "params": {
      "data": "equations"
+    }
+   },
+   {
+    "id": "k",
+    "module": "io.embedded_source",
+    "version": "1.0.0",
+    "title": "Constants",
+    "params": {
+     "data": "constants"
     }
    },
    {

@@ -3877,6 +3877,15 @@
   "description": "Reads the constants and lookup tables from the model file. Each sector step owns its sector's constants and tables (change a constant for one run in its params.constants); the solver integrates the five sectors together, because they are coupled in every time step. The chart step draws the main variables; every other variable can be shown on demand.",
   "steps": [
    {
+    "id": "constants",
+    "title": "Constants",
+    "module": "io.embedded_source",
+    "version": "1.0.0",
+    "params": {
+     "data": "world3_constants"
+    }
+   },
+   {
     "id": "choices",
     "module": "io.embedded_source",
     "version": "1.0.0",
@@ -3898,15 +3907,6 @@
      "key": "name",
      "values": "value",
      "fn": "first"
-    }
-   },
-   {
-    "id": "constants",
-    "title": "Constants",
-    "module": "io.embedded_source",
-    "version": "1.0.0",
-    "params": {
-     "data": "world3_constants"
     }
    },
    {

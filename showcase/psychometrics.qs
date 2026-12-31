@@ -8769,15 +8769,6 @@
   "title": "Psychometric steps: from item answers to a fair score",
   "steps": [
    {
-    "id": "people",
-    "module": "io.embedded_source",
-    "version": "1.0.0",
-    "title": "Ability",
-    "params": {
-     "data": "people"
-    }
-   },
-   {
     "id": "choices",
     "module": "io.embedded_source",
     "version": "1.0.0",
@@ -8851,6 +8842,15 @@
     "params": {
      "name": "info",
      "expr": "sharp * sharp * chance_a / 100 * (1 - chance_a / 100)"
+    }
+   },
+   {
+    "id": "people",
+    "module": "io.embedded_source",
+    "version": "1.0.0",
+    "title": "Ability",
+    "params": {
+     "data": "people"
     }
    },
    {

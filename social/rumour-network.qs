@@ -98,6 +98,22 @@
   "title": "Rumours on a small-world network",
   "steps": [
    {
+    "id": "ag",
+    "module": "io.embedded_source",
+    "version": "1.0.0",
+    "params": {
+     "data": "agents"
+    }
+   },
+   {
+    "id": "ru",
+    "module": "io.embedded_source",
+    "version": "1.0.0",
+    "params": {
+     "data": "rules"
+    }
+   },
+   {
     "id": "choices",
     "module": "io.embedded_source",
     "version": "1.0.0",
@@ -119,22 +135,6 @@
      "key": "name",
      "values": "value",
      "fn": "first"
-    }
-   },
-   {
-    "id": "ag",
-    "module": "io.embedded_source",
-    "version": "1.0.0",
-    "params": {
-     "data": "agents"
-    }
-   },
-   {
-    "id": "ru",
-    "module": "io.embedded_source",
-    "version": "1.0.0",
-    "params": {
-     "data": "rules"
     }
    },
    {

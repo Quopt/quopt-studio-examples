@@ -540,7 +540,7 @@
    },
    {
     "type": "text",
-    "text": "## Read more\n\n**The source**\n\n- Harcourt, A. V., & Esson, W. (1866). On the laws of connexion between the conditions of a chemical change and its amount. *Philosophical Transactions of the Royal Society*, 156, 193–221. The first to work out such a chain.\n\n**The theory**\n\n- LibreTexts Chemistry, [Complex reaction mechanisms](https://chem.libretexts.org/Bookshelves/Organic_Chemistry/Intermediate_Physical_Organic_(Morsch)/02%3A_Reaction_Kinetics/2.02%3A_Introduction_to_reaction_kinetics-_Basic_rate_laws/2.2.02%3A_Complex_reaction_mechanisms).\n- Atkins, P., de Paula, J., & Keeler, J. (2018). *Physical Chemistry* (11th ed.), chapter 17. Oxford University Press.\n\n**Going further**\n\n- Levenspiel, O. (1999). *Chemical Reaction Engineering* (3rd ed.), chapter 8. Wiley. How to choose and run a reactor."
+    "text": "## Read more\n\n**The source**\n\n- Harcourt, A. V., & Esson, W. (1866). On the laws of connexion between the conditions of a chemical change and its amount. *Philosophical Transactions of the Royal Society*, 156, 193–221. The first to work out such a chain.\n\n**The theory**\n\n- LibreTexts Chemistry, [Complex reaction mechanisms](https://chem.libretexts.org/Bookshelves/Organic_Chemistry/Intermediate_Physical_Organic_%28Morsch%29/02%3A_Reaction_Kinetics/2.02%3A_Introduction_to_reaction_kinetics-_Basic_rate_laws/2.2.02%3A_Complex_reaction_mechanisms).\n- Atkins, P., de Paula, J., & Keeler, J. (2018). *Physical Chemistry* (11th ed.), chapter 17. Oxford University Press.\n\n**Going further**\n\n- Levenspiel, O. (1999). *Chemical Reaction Engineering* (3rd ed.), chapter 8. Wiley. How to choose and run a reactor."
    }
   ],
   "questions": [

@@ -110,39 +110,6 @@
   "title": "Excel in, Excel out",
   "steps": [
    {
-    "id": "short",
-    "module": "io.embedded_source",
-    "version": "1.0.0",
-    "title": "Short names",
-    "params": {
-     "data": "short"
-    }
-   },
-   {
-    "id": "choices",
-    "module": "io.embedded_source",
-    "version": "1.0.0",
-    "title": "Your choices",
-    "params": {
-     "data": "choices"
-    }
-   },
-   {
-    "id": "choice_row",
-    "module": "data.pivot",
-    "version": "1.0.0",
-    "title": "Your choices, in one row",
-    "inputs": {
-     "data": "choices.data"
-    },
-    "params": {
-     "rows": [],
-     "key": "name",
-     "values": "value",
-     "fn": "first"
-    }
-   },
-   {
     "id": "src",
     "module": "io.excel_source",
     "version": "1.0.0",
@@ -183,6 +150,30 @@
     }
    },
    {
+    "id": "choices",
+    "module": "io.embedded_source",
+    "version": "1.0.0",
+    "title": "Your choices",
+    "params": {
+     "data": "choices"
+    }
+   },
+   {
+    "id": "choice_row",
+    "module": "data.pivot",
+    "version": "1.0.0",
+    "title": "Your choices, in one row",
+    "inputs": {
+     "data": "choices.data"
+    },
+    "params": {
+     "rows": [],
+     "key": "name",
+     "values": "value",
+     "fn": "first"
+    }
+   },
+   {
     "id": "raise_c",
     "module": "data.join",
     "version": "1.0.0",
@@ -219,6 +210,15 @@
     "params": {
      "name": "more",
      "expr": "after - income"
+    }
+   },
+   {
+    "id": "short",
+    "module": "io.embedded_source",
+    "version": "1.0.0",
+    "title": "Short names",
+    "params": {
+     "data": "short"
     }
    },
    {

@@ -2883,12 +2883,11 @@
   "title": "Questionnaire: is the scale reliable?",
   "steps": [
    {
-    "id": "scores",
+    "id": "src",
     "module": "io.embedded_source",
     "version": "1.0.0",
-    "title": "All possible scores",
     "params": {
-     "data": "scores"
+     "data": "answers"
     }
    },
    {
@@ -2913,14 +2912,6 @@
      "key": "name",
      "values": "value",
      "fn": "first"
-    }
-   },
-   {
-    "id": "src",
-    "module": "io.embedded_source",
-    "version": "1.0.0",
-    "params": {
-     "data": "answers"
     }
    },
    {
@@ -3059,6 +3050,15 @@
        "name": "n"
       }
      ]
+    }
+   },
+   {
+    "id": "scores",
+    "module": "io.embedded_source",
+    "version": "1.0.0",
+    "title": "All possible scores",
+    "params": {
+     "data": "scores"
     }
    },
    {

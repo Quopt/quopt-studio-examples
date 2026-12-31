@@ -259,15 +259,6 @@
   "title": "CBS: how many years of income does a home cost?",
   "steps": [
    {
-    "id": "rates",
-    "module": "io.embedded_source",
-    "version": "1.0.0",
-    "title": "Interest rates",
-    "params": {
-     "data": "rates"
-    }
-   },
-   {
     "id": "choices",
     "module": "io.embedded_source",
     "version": "1.0.0",
@@ -289,6 +280,15 @@
      "key": "name",
      "values": "value",
      "fn": "first"
+    }
+   },
+   {
+    "id": "rates",
+    "module": "io.embedded_source",
+    "version": "1.0.0",
+    "title": "Interest rates",
+    "params": {
+     "data": "rates"
     }
    },
    {

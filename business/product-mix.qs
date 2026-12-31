@@ -190,15 +190,6 @@
   "title": "Product mix: linear programming",
   "steps": [
    {
-    "id": "batches",
-    "module": "io.embedded_source",
-    "version": "1.0.0",
-    "title": "Batches of doors",
-    "params": {
-     "data": "batches"
-    }
-   },
-   {
     "id": "choices",
     "module": "io.embedded_source",
     "version": "1.0.0",
@@ -220,6 +211,15 @@
      "key": "name",
      "values": "value",
      "fn": "first"
+    }
+   },
+   {
+    "id": "batches",
+    "module": "io.embedded_source",
+    "version": "1.0.0",
+    "title": "Batches of doors",
+    "params": {
+     "data": "batches"
     }
    },
    {

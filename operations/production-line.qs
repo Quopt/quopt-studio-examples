@@ -268,6 +268,14 @@
   "title": "Production line: the bottleneck",
   "steps": [
    {
+    "id": "src",
+    "module": "io.embedded_source",
+    "version": "1.0.0",
+    "params": {
+     "data": "sources"
+    }
+   },
+   {
     "id": "choices",
     "module": "io.embedded_source",
     "version": "1.0.0",
@@ -289,14 +297,6 @@
      "key": "name",
      "values": "value",
      "fn": "first"
-    }
-   },
-   {
-    "id": "src",
-    "module": "io.embedded_source",
-    "version": "1.0.0",
-    "params": {
-     "data": "sources"
     }
    },
    {

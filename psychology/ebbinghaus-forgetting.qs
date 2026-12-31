@@ -168,15 +168,6 @@
   "title": "Ebbinghaus's forgetting curve (1885)",
   "steps": [
    {
-    "id": "hours",
-    "module": "io.embedded_source",
-    "version": "1.0.0",
-    "title": "Hours after learning",
-    "params": {
-     "data": "hours"
-    }
-   },
-   {
     "id": "choices",
     "module": "io.embedded_source",
     "version": "1.0.0",
@@ -198,6 +189,15 @@
      "key": "name",
      "values": "value",
      "fn": "first"
+    }
+   },
+   {
+    "id": "hours",
+    "module": "io.embedded_source",
+    "version": "1.0.0",
+    "title": "Hours after learning",
+    "params": {
+     "data": "hours"
     }
    },
    {

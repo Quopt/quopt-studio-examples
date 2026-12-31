@@ -1124,21 +1124,29 @@
   "title": "Machine repair: how many mechanics?",
   "steps": [
    {
-    "id": "cases",
+    "id": "src",
     "module": "io.embedded_source",
     "version": "1.0.0",
-    "title": "Mechanics and broken machines",
     "params": {
-     "data": "cases"
+     "data": "sources"
     }
    },
    {
-    "id": "factorials",
-    "module": "io.embedded_source",
+    "id": "k_machines",
+    "module": "data.select",
     "version": "1.0.0",
-    "title": "Logarithms of factorials",
+    "title": "Number of machines",
+    "inputs": {
+     "data": "src.data"
+    },
     "params": {
-     "data": "factorials"
+     "others": "drop",
+     "columns": [
+      {
+       "column": "limit",
+       "rename": "machines"
+      }
+     ]
     }
    },
    {
@@ -1166,6 +1174,15 @@
     }
    },
    {
+    "id": "cases",
+    "module": "io.embedded_source",
+    "version": "1.0.0",
+    "title": "Mechanics and broken machines",
+    "params": {
+     "data": "cases"
+    }
+   },
+   {
     "id": "cases_c",
     "module": "data.join",
     "version": "1.0.0",
@@ -1176,32 +1193,6 @@
     },
     "params": {
      "how": "cross"
-    }
-   },
-   {
-    "id": "src",
-    "module": "io.embedded_source",
-    "version": "1.0.0",
-    "params": {
-     "data": "sources"
-    }
-   },
-   {
-    "id": "k_machines",
-    "module": "data.select",
-    "version": "1.0.0",
-    "title": "Number of machines",
-    "inputs": {
-     "data": "src.data"
-    },
-    "params": {
-     "others": "drop",
-     "columns": [
-      {
-       "column": "limit",
-       "rename": "machines"
-      }
-     ]
     }
    },
    {
@@ -1228,6 +1219,15 @@
     "params": {
      "name": "f",
      "expr": "machines - n"
+    }
+   },
+   {
+    "id": "factorials",
+    "module": "io.embedded_source",
+    "version": "1.0.0",
+    "title": "Logarithms of factorials",
+    "params": {
+     "data": "factorials"
     }
    },
    {

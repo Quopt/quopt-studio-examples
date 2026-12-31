@@ -275,52 +275,6 @@
   "title": "Norway: how fast can a country go electric?",
   "steps": [
    {
-    "id": "later",
-    "module": "io.embedded_source",
-    "version": "1.0.0",
-    "title": "Years from now",
-    "params": {
-     "data": "later"
-    }
-   },
-   {
-    "id": "choices",
-    "module": "io.embedded_source",
-    "version": "1.0.0",
-    "title": "Your choices",
-    "params": {
-     "data": "choices"
-    }
-   },
-   {
-    "id": "choice_row",
-    "module": "data.pivot",
-    "version": "1.0.0",
-    "title": "Your choices, in one row",
-    "inputs": {
-     "data": "choices.data"
-    },
-    "params": {
-     "rows": [],
-     "key": "name",
-     "values": "value",
-     "fn": "first"
-    }
-   },
-   {
-    "id": "later_k",
-    "module": "data.join",
-    "version": "1.0.0",
-    "title": "Years from now, with the constants",
-    "inputs": {
-     "left": "later.data",
-     "right": "choice_row.data"
-    },
-    "params": {
-     "how": "cross"
-    }
-   },
-   {
     "id": "new_cars",
     "module": "io.csv_source",
     "version": "1.0.1",
@@ -720,6 +674,30 @@
     }
    },
    {
+    "id": "choices",
+    "module": "io.embedded_source",
+    "version": "1.0.0",
+    "title": "Your choices",
+    "params": {
+     "data": "choices"
+    }
+   },
+   {
+    "id": "choice_row",
+    "module": "data.pivot",
+    "version": "1.0.0",
+    "title": "Your choices, in one row",
+    "inputs": {
+     "data": "choices.data"
+    },
+    "params": {
+     "rows": [],
+     "key": "name",
+     "values": "value",
+     "fn": "first"
+    }
+   },
+   {
     "id": "own_j",
     "module": "data.join",
     "version": "1.0.0",
@@ -769,6 +747,28 @@
     "params": {
      "name": "twenty",
      "expr": "new_share - (new_share - now_pct) * exp(0 - 20 / life)"
+    }
+   },
+   {
+    "id": "later",
+    "module": "io.embedded_source",
+    "version": "1.0.0",
+    "title": "Years from now",
+    "params": {
+     "data": "later"
+    }
+   },
+   {
+    "id": "later_k",
+    "module": "data.join",
+    "version": "1.0.0",
+    "title": "Years from now, with the constants",
+    "inputs": {
+     "left": "later.data",
+     "right": "choice_row.data"
+    },
+    "params": {
+     "how": "cross"
     }
    },
    {

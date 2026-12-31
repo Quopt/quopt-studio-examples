@@ -566,15 +566,6 @@
   "title": "Enzyme kinetics: Michaelis–Menten",
   "steps": [
    {
-    "id": "amounts",
-    "module": "io.embedded_source",
-    "version": "1.0.0",
-    "title": "Amounts of substrate",
-    "params": {
-     "data": "amounts"
-    }
-   },
-   {
     "id": "eq",
     "module": "io.embedded_source",
     "version": "1.0.0",
@@ -603,6 +594,15 @@
      "key": "name",
      "values": "value",
      "fn": "first"
+    }
+   },
+   {
+    "id": "amounts",
+    "module": "io.embedded_source",
+    "version": "1.0.0",
+    "title": "Amounts of substrate",
+    "params": {
+     "data": "amounts"
     }
    },
    {
@@ -1035,7 +1035,7 @@
    },
    {
     "type": "text",
-    "text": "## Read more\n\n**The source**\n\n- Michaelis, L., & Menten, M. L. (1913). Die Kinetik der Invertinwirkung. *Biochemische Zeitschrift*, 49, 333–369.\n- Briggs, G. E., & Haldane, J. B. S. (1925). A note on the kinetics of enzyme action. *Biochemical Journal*, 19(2), 338–339.\n\n**The theory**\n\n- LibreTexts Chemistry, [Michaelis-Menten kinetics](https://chem.libretexts.org/Bookshelves/Biological_Chemistry/Supplemental_Modules_%28Biological_Chemistry%29/Enzymes/Enzymatic_Kinetics/Michaelis-Menten_Kinetics).\n\n**Going further**\n\n- Fundamentals of Biochemistry, [Kinetics with enzymes](https://bio.libretexts.org/Bookshelves/Biochemistry/Fundamentals_of_Biochemistry_(Jakubowski_and_Flatt)/01%3A_Unit_I-_Structure_and_Catalysis/06%3A_Enzyme_Activity/6.03%3A_Kinetics_with_Enzymes). With inhibitors.\n- Berg, J. M., Tymoczko, J. L., & Stryer, L. (2015). *Biochemistry* (8th ed.), chapter 8. W. H. Freeman."
+    "text": "## Read more\n\n**The source**\n\n- Michaelis, L., & Menten, M. L. (1913). Die Kinetik der Invertinwirkung. *Biochemische Zeitschrift*, 49, 333–369.\n- Briggs, G. E., & Haldane, J. B. S. (1925). A note on the kinetics of enzyme action. *Biochemical Journal*, 19(2), 338–339.\n\n**The theory**\n\n- LibreTexts Chemistry, [Michaelis-Menten kinetics](https://chem.libretexts.org/Bookshelves/Biological_Chemistry/Supplemental_Modules_%28Biological_Chemistry%29/Enzymes/Enzymatic_Kinetics/Michaelis-Menten_Kinetics).\n\n**Going further**\n\n- Fundamentals of Biochemistry, [Kinetics with enzymes](https://bio.libretexts.org/Bookshelves/Biochemistry/Fundamentals_of_Biochemistry_%28Jakubowski_and_Flatt%29/01%3A_Unit_I-_Structure_and_Catalysis/06%3A_Enzyme_Activity/6.03%3A_Kinetics_with_Enzymes). With inhibitors.\n- Berg, J. M., Tymoczko, J. L., & Stryer, L. (2015). *Biochemistry* (8th ed.), chapter 8. W. H. Freeman."
    }
   ],
   "questions": [

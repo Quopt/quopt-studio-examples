@@ -561,39 +561,6 @@
   "title": "The Keeling curve: CO₂ at Mauna Loa",
   "steps": [
    {
-    "id": "future",
-    "module": "io.embedded_source",
-    "version": "1.0.0",
-    "title": "Years to come",
-    "params": {
-     "data": "future"
-    }
-   },
-   {
-    "id": "choices",
-    "module": "io.embedded_source",
-    "version": "1.0.0",
-    "title": "Your choices",
-    "params": {
-     "data": "choices"
-    }
-   },
-   {
-    "id": "choice_row",
-    "module": "data.pivot",
-    "version": "1.0.0",
-    "title": "Your choices in one row",
-    "inputs": {
-     "data": "choices.data"
-    },
-    "params": {
-     "rows": [],
-     "key": "name",
-     "values": "value",
-     "fn": "first"
-    }
-   },
-   {
     "id": "src",
     "module": "io.embedded_source",
     "version": "1.0.0",
@@ -762,6 +729,30 @@
     }
    },
    {
+    "id": "choices",
+    "module": "io.embedded_source",
+    "version": "1.0.0",
+    "title": "Your choices",
+    "params": {
+     "data": "choices"
+    }
+   },
+   {
+    "id": "choice_row",
+    "module": "data.pivot",
+    "version": "1.0.0",
+    "title": "Your choices in one row",
+    "inputs": {
+     "data": "choices.data"
+    },
+    "params": {
+     "rows": [],
+     "key": "name",
+     "values": "value",
+     "fn": "first"
+    }
+   },
+   {
     "id": "future_row",
     "module": "data.join",
     "version": "1.0.0",
@@ -772,6 +763,15 @@
     },
     "params": {
      "how": "cross"
+    }
+   },
+   {
+    "id": "future",
+    "module": "io.embedded_source",
+    "version": "1.0.0",
+    "title": "Years to come",
+    "params": {
+     "data": "future"
     }
    },
    {

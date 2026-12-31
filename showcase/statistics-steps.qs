@@ -1033,15 +1033,6 @@
   "title": "Statistics steps: describe, check, test and model",
   "steps": [
    {
-    "id": "sizes",
-    "module": "io.embedded_source",
-    "version": "1.0.0",
-    "title": "Students per class",
-    "params": {
-     "data": "sizes"
-    }
-   },
-   {
     "id": "choices",
     "module": "io.embedded_source",
     "version": "1.0.0",
@@ -1063,6 +1054,15 @@
      "key": "name",
      "values": "value",
      "fn": "first"
+    }
+   },
+   {
+    "id": "sizes",
+    "module": "io.embedded_source",
+    "version": "1.0.0",
+    "title": "Students per class",
+    "params": {
+     "data": "sizes"
     }
    },
    {

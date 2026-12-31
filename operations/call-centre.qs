@@ -362,15 +362,6 @@
   "title": "Call centre: how many agents?",
   "steps": [
    {
-    "id": "agents",
-    "module": "io.embedded_source",
-    "version": "1.0.0",
-    "title": "Numbers of agents",
-    "params": {
-     "data": "agents"
-    }
-   },
-   {
     "id": "choices",
     "module": "io.embedded_source",
     "version": "1.0.0",
@@ -392,6 +383,15 @@
      "key": "name",
      "values": "value",
      "fn": "first"
+    }
+   },
+   {
+    "id": "agents",
+    "module": "io.embedded_source",
+    "version": "1.0.0",
+    "title": "Numbers of agents",
+    "params": {
+     "data": "agents"
     }
    },
    {
