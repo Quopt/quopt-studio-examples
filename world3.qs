@@ -4508,7 +4508,7 @@
    },
    {
     "type": "text",
-    "text": "## Another world\n\nPredict first, then move the sliders.\n\n1. Critics said: there are far more raw materials than you think. Set them to 2×. Does the decline go away? Look at the pollution.\n2. Now also make production four times as clean: 0.2×. What is the next limit that you hit?\n3. Let people wish for only 2 children, from 1900 on. Is that enough on its own?"
+    "text": "## Another world\n\nPredict first, then move the sliders.\n\n1. Critics said: there are far more raw materials than you think. Set them to 2×. Does the decline go away? Look at the pollution.\n2. Now also make production five times as clean: 0.2×. What is the next limit that you hit?\n3. Let people wish for only 2 children, from 1900 on. Is that enough on its own?"
    },
    {
     "type": "sliders",

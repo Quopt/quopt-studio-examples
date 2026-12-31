@@ -160,6 +160,54 @@
      ]
     ]
    }
+  },
+  "choices": {
+   "title": "Your choices",
+   "description": "Out of 100 adults in a village.",
+   "embedded": {
+    "columns": [
+     "name",
+     "value"
+    ],
+    "rows": [
+     [
+      "hidden",
+      0
+     ],
+     [
+      "small",
+      0
+     ]
+    ]
+   }
+  },
+  "village": {
+   "title": "A village",
+   "description": "100 adults, made up.",
+   "embedded": {
+    "columns": [
+     "who",
+     "people"
+    ],
+    "rows": [
+     [
+      "At work",
+      63
+     ],
+     [
+      "Without work, looking and available",
+      3
+     ],
+     [
+      "Wants to work, but does not look",
+      4
+     ],
+     [
+      "Does not want or cannot work",
+      30
+     ]
+    ]
+   }
   }
  },
  "catalogues": {
@@ -280,6 +328,134 @@
   "id": "unemployment-compare",
   "title": "Unemployment in six countries from three institutes",
   "steps": [
+   {
+    "id": "village",
+    "module": "io.embedded_source",
+    "version": "1.0.0",
+    "title": "A village of 100 adults",
+    "params": {
+     "data": "village"
+    }
+   },
+   {
+    "id": "nr",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Short names",
+    "inputs": {
+     "data": "village.data"
+    },
+    "params": {
+     "name": "group",
+     "expr": "'At work' if people == 63 else ('Looking' if people == 3 else ('Would like' if people == 4 else 'Not'))"
+    }
+   },
+   {
+    "id": "c_village",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "People",
+    "inputs": {
+     "data": "nr.data"
+    },
+    "params": {
+     "x": "group",
+     "primary": [
+      "people"
+     ],
+     "type": "column",
+     "names": [
+      {
+       "column": "people",
+       "name": "People"
+      }
+     ],
+     "colours": [
+      {
+       "name": "people",
+       "colour": "teal"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "100 adults in a village"
+    }
+   },
+   {
+    "id": "choices",
+    "module": "io.embedded_source",
+    "version": "1.0.0",
+    "title": "Your choices",
+    "params": {
+     "data": "choices"
+    }
+   },
+   {
+    "id": "choice_row",
+    "module": "data.pivot",
+    "version": "1.0.0",
+    "title": "Your choices, in one row",
+    "inputs": {
+     "data": "choices.data"
+    },
+    "params": {
+     "rows": [],
+     "key": "name",
+     "values": "value",
+     "fn": "first"
+    }
+   },
+   {
+    "id": "count_1",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "The village counted your way",
+    "inputs": {
+     "data": "choice_row.data"
+    },
+    "params": {
+     "name": "looking",
+     "expr": "3 + hidden * 4 / 100 + small * 0.08"
+    }
+   },
+   {
+    "id": "count_2",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "The village counted your way",
+    "inputs": {
+     "data": "count_1.data"
+    },
+    "params": {
+     "name": "working",
+     "expr": "63 - small * 0.08"
+    }
+   },
+   {
+    "id": "count_3",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "The village counted your way",
+    "inputs": {
+     "data": "count_2.data"
+    },
+    "params": {
+     "name": "rate",
+     "expr": "100 * looking / (looking + working)"
+    }
+   },
+   {
+    "id": "count",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "The village counted your way",
+    "inputs": {
+     "data": "count_3.data"
+    },
+    "params": {
+     "name": "outside",
+     "expr": "4 * (1 - hidden / 100) + 30"
+    }
+   },
    {
     "id": "eurostat",
     "module": "io.sdmx_source",
@@ -447,6 +623,63 @@
     }
    },
    {
+    "id": "c_nl",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "The Netherlands",
+    "inputs": {
+     "data": "nl.data"
+    },
+    "params": {
+     "x": "year",
+     "primary": [
+      "u_eurostat",
+      "u_oecd",
+      "u_ilo",
+      "u_cbs"
+     ],
+     "type": "lines",
+     "names": [
+      {
+       "column": "u_eurostat",
+       "name": "Eurostat, 15 to 74"
+      },
+      {
+       "column": "u_oecd",
+       "name": "OECD, 15 and over"
+      },
+      {
+       "column": "u_ilo",
+       "name": "ILO, estimate"
+      },
+      {
+       "column": "u_cbs",
+       "name": "CBS, 15 to 74"
+      }
+     ],
+     "colours": [
+      {
+       "name": "u_eurostat",
+       "colour": "blue"
+      },
+      {
+       "name": "u_oecd",
+       "colour": "orange"
+      },
+      {
+       "name": "u_ilo",
+       "colour": "green"
+      },
+      {
+       "name": "u_cbs",
+       "colour": "purple"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Unemployment in the Netherlands, % of the labour force"
+    }
+   },
+   {
     "id": "titles",
     "module": "io.embedded_source",
     "version": "1.0.0",
@@ -478,5 +711,117 @@
  "analyses": [],
  "provenance": {
   "notes": "Three open SDMX sources (CC BY 4.0) in one model, to test combining them despite differences in definition (owner, 2026-12-17). Built overnight without access to the three hosts: the dataflow keys follow the published dimension order but were not run against the live APIs yet. If a source answers 404 or 400, open it on the Data page and check its key (ADR-0032). CBS 80590ned and the concept mappings added 2026-12-18 (A10b); the relations are proposals until a person confirms them."
+ },
+ "description": "The unemployment rate of the Netherlands according to Eurostat, the OECD, the ILO and Statistics Netherlands. Why do they differ, and who is right? This example was made with AI. It is for educational purposes only.",
+ "notebook": {
+  "cells": [],
+  "view": {
+   "open": true
+  },
+  "sliders": [
+   {
+    "id": "hidden",
+    "label": "People who want to work but do not look: count them as unemployed",
+    "cell": {
+     "data": "choices",
+     "row": {
+      "name": "hidden"
+     },
+     "column": "value"
+    },
+    "min": 0,
+    "max": 100,
+    "step": 5,
+    "unit": "%",
+    "note": "Start value 0, as in the official figure."
+   },
+   {
+    "id": "small",
+    "label": "People with a small job who want more hours: count them as well",
+    "cell": {
+     "data": "choices",
+     "row": {
+      "name": "small"
+     },
+     "column": "value"
+    },
+    "min": 0,
+    "max": 50,
+    "step": 5,
+    "unit": "%",
+    "note": "Start value 0. In this village 8 of the 63 workers would like more hours."
+   }
+  ],
+  "story": [
+   {
+    "type": "text",
+    "text": "# Four offices, one country, four figures\n\n*This example was made with AI. It is for educational purposes only.*\n\nHow many people are unemployed in the Netherlands? Ask four offices: Eurostat, the OECD, the ILO in Geneva and the Dutch office CBS. You get up to four answers for the same year. Nobody has made a mistake. They have each counted something slightly different.\n\n**What you learn here:** that every figure rests on a definition, and how you find out which one."
+   },
+   {
+    "type": "chart",
+    "step": "c_nl"
+   },
+   {
+    "type": "text",
+    "text": "Four lines that go up and down together: a crisis around 2013, a dip before corona. They tell the same story, but at a slightly different height."
+   },
+   {
+    "type": "text",
+    "text": "## How the model works\n\nNearly all offices follow the same rule, of the International Labour Organization (**ILO**). You are unemployed if you\n\n1. have no paid work, not even one hour a week,\n2. have looked for it in the past four weeks, and\n3. can start within two weeks.\n\n**unemployment rate = unemployed ÷ (unemployed + people at work)**\n\nSo people who do not look are in neither. Still the figures differ: one office takes ages 15 to 74 and the other everybody over 15, one revises old years after a new survey and the other does not yet, and the ILO fills in gaps with a model.\n\nThis example fetches the figures live from the four offices and puts them next to each other per country and year."
+   },
+   {
+    "type": "text",
+    "text": "## Change the definition\n\nPredict first, then move the sliders.\n\n1. In the village 3 of the 100 adults are unemployed. Why is the rate not 3%?\n2. Count everybody who would like to work. How high does the rate become?\n3. A minister wants a low figure and the opposition a high one. Which definition does each choose? Who is lying?"
+   },
+   {
+    "type": "sliders",
+    "text": "**Unemployment in the village:** {{count.rate | decimals 1 | thousands}}%, with your choices **{{count.rate | choices | decimals 1 | thousands}}%**\n\n**Counted as unemployed:** {{count.looking | decimals 1 | thousands}}, with your choices **{{count.looking | choices | decimals 1 | thousands}}** of the 100\n\n**Outside the labour force:** {{count.outside | decimals 1 | thousands}}, with your choices **{{count.outside | choices | decimals 1 | thousands}}**"
+   },
+   {
+    "type": "chart",
+    "step": "c_village"
+   },
+   {
+    "type": "text",
+    "text": "## What you have seen\n\nWithout a single person getting or losing a job, unemployment more than doubles. Only the definition has changed. That is why a comparison is fair only if everything was counted in the same way. Compare one office with itself, not one with another."
+   },
+   {
+    "type": "text",
+    "text": "## Questions\n\nThink of your own answer first. Then open the question."
+   },
+   {
+    "type": "questions"
+   },
+   {
+    "type": "text",
+    "text": "## Work it out yourself\n\n1. **By hand:** 450 at work, 50 unemployed, 200 outside the labour force. What is the unemployment rate? *(50 ÷ 500 = 10%.)*\n2. **By hand:** 20 of those unemployed stop looking. What is the rate now? *(30 ÷ 480 = 6.3%.)*\n3. **Look it up:** find two news items with a different unemployment figure for the same month. Can you find the definitions?"
+   },
+   {
+    "type": "calculation",
+    "notes": {}
+   },
+   {
+    "type": "text",
+    "text": "## What this model leaves out\n\nThe village is made up. The real figures come from surveys: a sample of households, so with a margin."
+   },
+   {
+    "type": "text",
+    "text": "## Read more\n\n**The source**\n\n- Eurostat (une_rt_a), OECD (Infra-annual labour statistics), ILO (modelled estimates) and Statistics Netherlands (80590ned), all CC BY 4.0.\n\n**The theory**\n\n- Eurostat, [Glossary: unemployment](https://ec.europa.eu/eurostat/statistics-explained/index.php/Glossary:Unemployment). The definition that nearly all countries use.\n\n**Going further**\n\n- Eurostat, [Labour market flow statistics in the EU](https://ec.europa.eu/eurostat/statistics-explained/index.php/Labour_market_flow_statistics_in_the_EU). Who moves from one group to another."
+   }
+  ],
+  "questions": [
+   {
+    "question": "Which one is right?",
+    "answer": "All four, for their own question. To compare countries in Europe, take Eurostat. For the whole world, the ILO. For the finest detail about the Netherlands, CBS."
+   },
+   {
+    "question": "Why does an old figure sometimes change?",
+    "answer": "In 2021 the survey was renewed throughout Europe, with other questions. Offices then calculate the old years again, so that you can compare. If one has done that and another has not yet, their lines drift apart."
+   },
+   {
+    "question": "Is somebody with one hour of work really employed?",
+    "answer": "By the rule, yes. That makes countries comparable. But it also shows that one figure is not enough: look at the number of hours and at who would like more."
+   }
+  ]
  }
 }

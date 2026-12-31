@@ -868,7 +868,7 @@
    },
    {
     "type": "text",
-    "text": "The same figures, but both start at 100. Now you see it: Norway has grown much more in proportion."
+    "text": "The same figures, but both start at 100. Now you see it: Norway has grown more in proportion, above all since 2005."
    },
    {
     "type": "text",

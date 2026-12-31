@@ -36,6 +36,66 @@
      ]
     ]
    }
+  },
+  "short": {
+   "title": "Short names",
+   "description": "Short names of the provinces, for the chart.",
+   "embedded": {
+    "columns": [
+     "Region",
+     "province"
+    ],
+    "rows": [
+     [
+      "Utrecht",
+      "Utr"
+     ],
+     [
+      "Noord-Holland",
+      "N-Hol"
+     ],
+     [
+      "Zuid-Holland",
+      "Z-Hol"
+     ],
+     [
+      "Noord-Brabant",
+      "N-Bra"
+     ],
+     [
+      "Gelderland",
+      "Geld"
+     ],
+     [
+      "Flevoland",
+      "Flevo"
+     ],
+     [
+      "Overijssel",
+      "Over"
+     ],
+     [
+      "Zeeland",
+      "Zeel"
+     ],
+     [
+      "Drenthe",
+      "Dren"
+     ],
+     [
+      "Limburg",
+      "Limb"
+     ],
+     [
+      "Fryslân",
+      "Frys"
+     ],
+     [
+      "Groningen",
+      "Gron"
+     ]
+    ]
+   }
   }
  },
  "variants": {},
@@ -45,6 +105,15 @@
   "id": "excel-in-out",
   "title": "Excel in, Excel out",
   "steps": [
+   {
+    "id": "short",
+    "module": "io.embedded_source",
+    "version": "1.0.0",
+    "title": "Short names",
+    "params": {
+     "data": "short"
+    }
+   },
    {
     "id": "choices",
     "module": "io.embedded_source",
@@ -149,15 +218,48 @@
     }
    },
    {
+    "id": "raise_n",
+    "module": "data.join",
+    "version": "1.0.0",
+    "title": "With a short name",
+    "inputs": {
+     "left": "raise.data",
+     "right": "short.data"
+    },
+    "params": {
+     "on": [
+      "Region"
+     ],
+     "how": "left"
+    }
+   },
+   {
+    "id": "raise_s",
+    "module": "data.sort",
+    "version": "1.0.0",
+    "title": "Highest first",
+    "inputs": {
+     "data": "raise_n.data"
+    },
+    "params": {
+     "by": [
+      {
+       "column": "income",
+       "descending": true
+      }
+     ]
+    }
+   },
+   {
     "id": "c_now",
     "module": "viz.chart",
     "version": "1.0.0",
     "title": "Income, thousands of euros",
     "inputs": {
-     "data": "raise.data"
+     "data": "raise_s.data"
     },
     "params": {
-     "x": "Region",
+     "x": "province",
      "primary": [
       "after"
      ],
