@@ -5,7 +5,7 @@
  "title": "How many aftershocks will follow?",
  "version": 1,
  "field": "advanced",
- "description": "This example was made with AI. It is for educational purposes only. It gives the chance of aftershocks after the newest strong earthquakes, from live data of the US Geological Survey, and shows how such forecasts did for every strong earthquake since 2013. Not for safety decisions.",
+ "description": "It gives the chance of aftershocks after the newest strong earthquakes, from live data of the US Geological Survey, and shows how such forecasts did for every strong earthquake since 2013. Not for safety decisions. This example was made with AI. It is for educational purposes only.",
  "data": {
   "mainshocks": {
    "title": "Strong earthquakes, 2000 to 2026",

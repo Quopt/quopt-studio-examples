@@ -789,6 +789,6 @@
    }
   ]
  },
- "description": "This example was made with AI. It is for educational purposes only. It shows a map of the whole of the Netherlands with noise, air quality, nitrogen and heat stress, read live from public map services, and below it who lives in the area in view.",
+ "description": "It shows a map of the whole of the Netherlands with noise, air quality, nitrogen and heat stress, read live from public map services, and below it who lives in the area in view. This example was made with AI. It is for educational purposes only.",
  "field": "advanced"
 }

@@ -5,7 +5,7 @@
  "title": "When will the northern lights come?",
  "version": 1,
  "field": "advanced",
- "description": "This example was made with AI. It is for educational purposes only. It calculates the chance of a magnetic storm for the coming 26 days from live measurements of NOAA, and shows how such forecasts did on every day since 2016.",
+ "description": "It calculates the chance of a magnetic storm for the coming 26 days from live measurements of NOAA, and shows how such forecasts did on every day since 2016. This example was made with AI. It is for educational purposes only.",
  "data": {
   "history": {
    "title": "Strongest disturbance of each day, 1995 to 2026-12-27",

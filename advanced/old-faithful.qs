@@ -5,7 +5,7 @@
  "title": "When will Old Faithful erupt again?",
  "version": 1,
  "field": "advanced",
- "description": "This example was made with AI. It is for educational purposes only. It predicts the next eruption of the geyser Old Faithful from live reports of observers (GeyserTimes), and shows how often such forecasts were right.",
+ "description": "It predicts the next eruption of the geyser Old Faithful from live reports of observers (GeyserTimes), and shows how often such forecasts were right. This example was made with AI. It is for educational purposes only.",
  "data": {
   "eruptions": {
    "title": "Eruptions of Old Faithful since 1 January 2026, reported by observers",

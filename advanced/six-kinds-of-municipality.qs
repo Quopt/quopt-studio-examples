@@ -4,7 +4,7 @@
  "id": "six-kinds-of-municipality",
  "title": "Six kinds of Dutch municipality: which ones look alike?",
  "version": 1,
- "description": "This example was made with AI. It is for educational purposes only. It sorts all Dutch municipalities into six types on nine public figures from Statistics Netherlands (CBS), without using where they are, finds the lookalike of each one in another province, and checks everything with a second method.",
+ "description": "It sorts all Dutch municipalities into six types on nine public figures from Statistics Netherlands (CBS), without using where they are, finds the lookalike of each one in another province, and checks everything with a second method. This example was made with AI. It is for educational purposes only.",
  "data": {
   "figures": {
    "title": "Regional key figures of the Netherlands 2023, CBS (70072ned)",
