@@ -5,7 +5,7 @@
  "title": "Genetic drift in a small population",
  "version": 1,
  "field": "biology",
- "description": "In a population of ten plants, chance alone decides which gene copies are passed on. Over the generations one allele is lost and the other fixed, without any selection. The model computes the exact probabilities with a Markov chain.",
+ "description": "In a population of ten plants, chance alone decides which gene copies are passed on. Over the generations one allele is lost and the other fixed, without any selection. The model computes the exact probabilities with a Markov chain. This example was made with AI. It is for educational purposes only.",
  "data": {
   "transitions": {
    "title": "Wright–Fisher transitions",
@@ -1749,6 +1749,118 @@
      ]
     ]
    }
+  },
+  "copies": {
+   "title": "Numbers of copies",
+   "description": "The 21 possible numbers of copies of A. One row per number.",
+   "embedded": {
+    "columns": [
+     "state",
+     "copies"
+    ],
+    "rows": [
+     [
+      "copies_00",
+      0
+     ],
+     [
+      "copies_01",
+      1
+     ],
+     [
+      "copies_02",
+      2
+     ],
+     [
+      "copies_03",
+      3
+     ],
+     [
+      "copies_04",
+      4
+     ],
+     [
+      "copies_05",
+      5
+     ],
+     [
+      "copies_06",
+      6
+     ],
+     [
+      "copies_07",
+      7
+     ],
+     [
+      "copies_08",
+      8
+     ],
+     [
+      "copies_09",
+      9
+     ],
+     [
+      "copies_10",
+      10
+     ],
+     [
+      "copies_11",
+      11
+     ],
+     [
+      "copies_12",
+      12
+     ],
+     [
+      "copies_13",
+      13
+     ],
+     [
+      "copies_14",
+      14
+     ],
+     [
+      "copies_15",
+      15
+     ],
+     [
+      "copies_16",
+      16
+     ],
+     [
+      "copies_17",
+      17
+     ],
+     [
+      "copies_18",
+      18
+     ],
+     [
+      "copies_19",
+      19
+     ],
+     [
+      "copies_20",
+      20
+     ]
+    ]
+   }
+  },
+  "choice": {
+   "title": "Your start",
+   "description": "The number of copies of A at the start.",
+   "embedded": {
+    "columns": [
+     "name",
+     "value"
+    ],
+    "rows": [
+     [
+      "start_copies",
+      10
+     ]
+    ]
+   }
   }
  },
  "variants": {},
@@ -1758,6 +1870,85 @@
   "id": "genetic-drift",
   "title": "Genetic drift in a small population",
   "steps": [
+   {
+    "id": "choice",
+    "module": "io.embedded_source",
+    "version": "1.0.0",
+    "title": "Your start",
+    "params": {
+     "data": "choice"
+    }
+   },
+   {
+    "id": "choice_row",
+    "module": "data.pivot",
+    "version": "1.0.0",
+    "title": "Your start in one row",
+    "inputs": {
+     "data": "choice.data"
+    },
+    "params": {
+     "rows": [],
+     "key": "name",
+     "values": "value",
+     "fn": "first"
+    }
+   },
+   {
+    "id": "copies",
+    "module": "io.embedded_source",
+    "version": "1.0.0",
+    "title": "The possible numbers of copies",
+    "params": {
+     "data": "copies"
+    }
+   },
+   {
+    "id": "with_choice",
+    "module": "data.join",
+    "version": "1.0.0",
+    "title": "Every number with your start",
+    "inputs": {
+     "left": "copies.data",
+     "right": "choice_row.data"
+    },
+    "params": {
+     "how": "cross"
+    }
+   },
+   {
+    "id": "start_value",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Where the population starts",
+    "inputs": {
+     "data": "with_choice.data"
+    },
+    "params": {
+     "name": "value",
+     "expr": "1 if copies == start_copies else 0"
+    }
+   },
+   {
+    "id": "start",
+    "module": "data.select",
+    "version": "1.0.0",
+    "title": "The start",
+    "inputs": {
+     "data": "start_value.data"
+    },
+    "params": {
+     "others": "drop",
+     "columns": [
+      {
+       "column": "state"
+      },
+      {
+       "column": "value"
+      }
+     ]
+    }
+   },
    {
     "id": "tr",
     "module": "io.embedded_source",
@@ -1778,13 +1969,236 @@
     "id": "chain",
     "module": "sim.markov",
     "version": "1.0.0",
-    "title": "Probability of every number of copies, generation by generation",
+    "title": "Generation by generation",
     "inputs": {
      "transitions": "tr.data",
-     "start": "st.data"
+     "start": "start.data"
     },
     "params": {
      "periods": 100
+    }
+   },
+   {
+    "id": "later",
+    "module": "data.filter",
+    "version": "1.0.1",
+    "title": "After ten generations",
+    "inputs": {
+     "data": "chain.states"
+    },
+    "params": {
+     "where": [
+      {
+       "column": "period",
+       "op": "==",
+       "value": 10
+      }
+     ]
+    }
+   },
+   {
+    "id": "later_n",
+    "module": "data.join",
+    "version": "1.0.0",
+    "title": "With the number of copies",
+    "inputs": {
+     "left": "later.data",
+     "right": "copies.data"
+    },
+    "params": {
+     "how": "inner",
+     "on": [
+      "state"
+     ]
+    }
+   },
+   {
+    "id": "later_pct",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Chance, %",
+    "inputs": {
+     "data": "later_n.data"
+    },
+    "params": {
+     "name": "chance",
+     "expr": "100 * share"
+    }
+   },
+   {
+    "id": "in_order",
+    "module": "data.sort",
+    "version": "1.0.0",
+    "title": "In order of the number of copies",
+    "inputs": {
+     "data": "later_pct.data"
+    },
+    "params": {
+     "by": [
+      {
+       "column": "copies"
+      }
+     ]
+    }
+   },
+   {
+    "id": "c_ten",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Chance, %",
+    "inputs": {
+     "data": "in_order.data"
+    },
+    "params": {
+     "x": "copies",
+     "primary": [
+      "chance"
+     ],
+     "type": "bar",
+     "names": [
+      {
+       "column": "chance",
+       "name": "Chance, %"
+      }
+     ],
+     "colours": [
+      {
+       "name": "chance",
+       "colour": "blue"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Copies of A after ten generations, chance in %"
+    }
+   },
+   {
+    "id": "gone",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "One of the two is gone",
+    "inputs": {
+     "data": "chain.series"
+    },
+    "params": {
+     "name": "gone",
+     "expr": "copies_00 + copies_20"
+    }
+   },
+   {
+    "id": "percent_a",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Only A is left, %",
+    "inputs": {
+     "data": "gone.data"
+    },
+    "params": {
+     "name": "only_a",
+     "expr": "100 * copies_20"
+    }
+   },
+   {
+    "id": "percents",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "A is lost, %",
+    "inputs": {
+     "data": "percent_a.data"
+    },
+    "params": {
+     "name": "lost_a",
+     "expr": "100 * copies_00"
+    }
+   },
+   {
+    "id": "mixed",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Both are left, %",
+    "inputs": {
+     "data": "percents.data"
+    },
+    "params": {
+     "name": "both_left",
+     "expr": "100 * (1 - gone)"
+    }
+   },
+   {
+    "id": "c_only_a",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Only A is left, %",
+    "inputs": {
+     "data": "mixed.data"
+    },
+    "params": {
+     "x": "period",
+     "primary": [
+      "only_a"
+     ],
+     "type": "line",
+     "names": [
+      {
+       "column": "only_a",
+       "name": "Only A is left, %"
+      }
+     ],
+     "colours": [
+      {
+       "name": "only_a",
+       "colour": "blue"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Chance that only A is left, %"
+    }
+   },
+   {
+    "id": "c_fate",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "What becomes of A",
+    "inputs": {
+     "data": "mixed.data"
+    },
+    "params": {
+     "x": "period",
+     "primary": [
+      "both_left",
+      "only_a",
+      "lost_a"
+     ],
+     "type": "lines",
+     "names": [
+      {
+       "column": "both_left",
+       "name": "Both forms are left"
+      },
+      {
+       "column": "only_a",
+       "name": "Only A is left"
+      },
+      {
+       "column": "lost_a",
+       "name": "A is lost"
+      }
+     ],
+     "colours": [
+      {
+       "name": "both_left",
+       "colour": "grey"
+      },
+      {
+       "name": "only_a",
+       "colour": "blue"
+      },
+      {
+       "name": "lost_a",
+       "colour": "orange"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Chance per generation, %"
     }
    },
    {
@@ -1824,6 +2238,102 @@
  },
  "notebook": {
   "cells": [],
+  "view": {
+   "open": true
+  },
+  "sliders": [
+   {
+    "id": "start_copies",
+    "label": "Copies of A at the start, out of 20",
+    "cell": {
+     "data": "choice",
+     "row": {
+      "name": "start_copies"
+     },
+     "column": "value"
+    },
+    "min": 1,
+    "max": 19,
+    "step": 1,
+    "unit": "copies",
+    "note": "A new mutation starts with a single copy.",
+    "min_text": "a new mutation",
+    "max_text": "nearly fixed"
+   }
+  ],
+  "story": [
+   {
+    "type": "text",
+    "text": "# When chance decides which gene stays\n\n*This example was made with AI. It is for educational purposes only.*\n\nA small population has ten plants. A gene comes in two forms, A and a, and each plant carries two copies: twenty copies in all, ten of each. Neither form is better. Still, after {{chain.series.period | period = last | decimals 0 | thousands}} generations the chance that one of the two is gone is {{gone.gone | period = 100 | percent | decimals 1 | thousands}}.\n\n**What you learn here:** what genetic drift is, why it is strong in small populations, and what a chance per generation adds up to."
+   },
+   {
+    "type": "chart",
+    "step": "c_fate"
+   },
+   {
+    "type": "text",
+    "text": "## How the model works\n\nEvery new plant gets its copies at random from the plants before it. So the next generation is like drawing twenty times from a bag with ten blue and ten orange marbles, putting each marble back.\n\nYou will not often draw exactly ten blue ones. Say you draw twelve: then the next bag has twelve blue marbles, and the draw starts from there. There is no force that brings it back to ten. Once the bag has one colour, it stays that way.\n\nThe model does not draw at random. It works out the chance of every number of copies, in every generation. That is a **Markov chain**."
+   },
+   {
+    "type": "text",
+    "text": "## Start with a rare form\n\nPredict first, then move the sliders.\n\n1. Start with 5 of the 20 copies. What is the chance that only A is left in the end?\n2. Start with a single copy. Is a new mutation lost for certain?"
+   },
+   {
+    "type": "sliders",
+    "text": "**Only A is left after 100 generations:** {{mixed.only_a | period = 100 | decimals 1 | thousands}}%, with your choices **{{mixed.only_a | period = 100 | choices | decimals 1 | thousands}}%**\n\n**A is lost after 100 generations:** {{mixed.lost_a | period = 100 | decimals 1 | thousands}}%, with your choices **{{mixed.lost_a | period = 100 | choices | decimals 1 | thousands}}%**"
+   },
+   {
+    "type": "chart",
+    "step": "c_only_a"
+   },
+   {
+    "type": "chart",
+    "step": "c_ten"
+   },
+   {
+    "type": "text",
+    "text": "## What you have seen\n\nIn the end the chance that A stays is simply its share at the start: 5 of 20 copies gives 25%. A new mutation is lost 19 times out of 20, and still wins once in a while, without being any better."
+   },
+   {
+    "type": "text",
+    "text": "## Questions\n\nThink of your own answer first. Then open the question."
+   },
+   {
+    "type": "questions"
+   },
+   {
+    "type": "text",
+    "text": "## Work it out yourself\n\n1. **Do it:** put ten marbles of each colour in a bag. Draw one, note it, put it back, twenty times. Fill the bag again with what you drew and repeat. How many rounds until one colour is left?\n2. **By hand:** with 4 of the 20 copies at the start, what is the chance that A stays in the end? *(4 ÷ 20 = 20%.)*\n3. **Discuss:** a rare animal has two groups of ten in two forests. Would you bring them together?"
+   },
+   {
+    "type": "calculation",
+    "notes": {
+     "chain": "Multiplies the chances of this generation by the chances of every step to the next."
+    }
+   },
+   {
+    "type": "text",
+    "text": "## What this model leaves out\n\nThe size stays at ten plants, nobody moves in or out, there is no new mutation and no form is better than the other. In real populations not every plant has the same chance of offspring, which makes drift even stronger."
+   },
+   {
+    "type": "text",
+    "text": "## Read more\n\n**The source**\n\n- Wright, S. (1931). [Evolution in Mendelian populations](https://pmc.ncbi.nlm.nih.gov/articles/1201091). *Genetics*, 16(2), 97–159.\n- Fisher, R. A. (1930). *The Genetical Theory of Natural Selection*. Clarendon Press.\n\n**The theory**\n\n- OpenStax Biology 2e, [Population genetics](https://openstax.org/books/biology-2e/pages/19-2-population-genetics). Drift, bottlenecks and founders in a free textbook.\n\n**Going further**\n\n- Hartl, D. L., & Clark, A. G. (2007). *Principles of Population Genetics* (4th ed.), chapter 3. Sinauer."
+   }
+  ],
+  "questions": [
+   {
+    "question": "Is this evolution?",
+    "answer": "Yes. Evolution is a change in how often gene forms occur, whatever the cause. Selection is one cause and chance is another."
+   },
+   {
+    "question": "Why does size matter so much?",
+    "answer": "In twenty draws you can easily get twelve instead of ten. In twenty thousand draws you never get twelve thousand. On average it takes about four generations per plant before one form is gone, so forty here."
+   },
+   {
+    "question": "Does this happen in nature?",
+    "answer": "Yes. Cheetahs and northern elephant seals were once reduced to very few animals, and they still have little variation in their genes. Zoos plan their matings to slow drift down."
+   }
+  ],
   "tour": {
    "title": "Genetic drift in a small population: a short tour",
    "steps": [

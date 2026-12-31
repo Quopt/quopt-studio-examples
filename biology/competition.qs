@@ -5,7 +5,7 @@
  "title": "Competition: two species, one niche",
  "version": 1,
  "field": "biology",
- "description": "Two species compete for the same food. Depending on how strongly each hinders the other, one wins and the other dies out, or both live on together. The model shows Gause's competitive exclusion principle.",
+ "description": "Two species compete for the same food. Depending on how strongly each hinders the other, one wins and the other dies out, or both live on together. The model shows Gause's competitive exclusion principle. This example was made with AI. It is for educational purposes only.",
  "assistant": {
   "main_variable": "species_1"
  },
@@ -221,6 +221,21 @@
     }
    },
    {
+    "id": "k_row",
+    "module": "data.pivot",
+    "version": "1.0.0",
+    "title": "The constants in one row",
+    "inputs": {
+     "data": "k.data"
+    },
+    "params": {
+     "rows": [],
+     "key": "name",
+     "values": "value",
+     "fn": "first"
+    }
+   },
+   {
     "id": "lk",
     "module": "io.embedded_source",
     "version": "1.0.0",
@@ -242,6 +257,121 @@
      "stop": 80,
      "dt": 0.05,
      "save_every": 8
+    }
+   },
+   {
+    "id": "c_2",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Species 2",
+    "inputs": {
+     "data": "sim.data",
+     "labels": "sim.structure"
+    },
+    "params": {
+     "x": "time",
+     "primary": [
+      "species_2"
+     ],
+     "type": "line",
+     "names": [
+      {
+       "column": "species_2",
+       "name": "Species 2"
+      }
+     ],
+     "colours": [
+      {
+       "name": "species_2",
+       "colour": "orange"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Species 2"
+    }
+   },
+   {
+    "id": "c_1",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Species 1",
+    "inputs": {
+     "data": "sim.data",
+     "labels": "sim.structure"
+    },
+    "params": {
+     "x": "time",
+     "primary": [
+      "species_1"
+     ],
+     "type": "line",
+     "names": [
+      {
+       "column": "species_1",
+       "name": "Species 1"
+      }
+     ],
+     "colours": [
+      {
+       "name": "species_1",
+       "colour": "blue"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Species 1"
+    }
+   },
+   {
+    "id": "c_both",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Both species",
+    "inputs": {
+     "data": "sim.data",
+     "labels": "sim.structure"
+    },
+    "params": {
+     "x": "time",
+     "primary": [
+      "species_1",
+      "species_2"
+     ],
+     "type": "lines",
+     "names": [
+      {
+       "column": "species_1",
+       "name": "Species 1"
+      },
+      {
+       "column": "species_2",
+       "name": "Species 2"
+      }
+     ],
+     "colours": [
+      {
+       "name": "species_1",
+       "colour": "blue"
+      },
+      {
+       "name": "species_2",
+       "colour": "orange"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Individuals of each species"
+    }
+   },
+   {
+    "id": "at_end",
+    "module": "data.top_n",
+    "version": "1.0.0",
+    "title": "The last moment",
+    "inputs": {
+     "data": "sim.data"
+    },
+    "params": {
+     "order_by": "time",
+     "n": 1
     }
    },
    {
@@ -282,6 +412,118 @@
  },
  "notebook": {
   "cells": [],
+  "view": {
+   "open": true
+  },
+  "sliders": [
+   {
+    "id": "alpha",
+    "label": "How much species 2 hinders species 1 (α)",
+    "cell": {
+     "data": "constants",
+     "row": {
+      "name": "alpha"
+     },
+     "column": "value"
+    },
+    "min": 0,
+    "max": 2,
+    "step": 0.05,
+    "unit": "",
+    "note": "0: they eat different things. 1: an individual of species 2 counts as one of your own.",
+    "min_text": "not at all",
+    "max_text": "very much"
+   },
+   {
+    "id": "beta",
+    "label": "How much species 1 hinders species 2 (β)",
+    "cell": {
+     "data": "constants",
+     "row": {
+      "name": "beta"
+     },
+     "column": "value"
+    },
+    "min": 0,
+    "max": 2,
+    "step": 0.05,
+    "unit": "",
+    "note": "The same the other way round.",
+    "min_text": "not at all",
+    "max_text": "very much"
+   }
+  ],
+  "story": [
+   {
+    "type": "text",
+    "text": "# Two species, one meal\n\n*This example was made with AI. It is for educational purposes only.*\n\nTwo species eat the same food. Each could fill the place alone: species 1 with {{k_row.k1 | decimals 0 | thousands}} individuals, species 2 with {{k_row.k2 | decimals 0 | thousands}}. Together they settle at {{sim.data.species_1 | time = last | decimals 0 | thousands}} and {{sim.data.species_2 | time = last | decimals 0 | thousands}}. When can they share, and when does one push the other out?\n\n**What you learn here:** what competition between species is, what decides who wins, and why two species cannot live on exactly the same thing."
+   },
+   {
+    "type": "chart",
+    "step": "c_both"
+   },
+   {
+    "type": "text",
+    "text": "## How the model works\n\nEach species grows until its place is full. The other species takes part of that place.\n\n- Room for species 1 = capacity 1 − species 1 − **α** × species 2\n- Room for species 2 = capacity 2 − species 2 − **β** × species 1\n\nα says how much one individual of species 2 counts for species 1. With α = 0 they do not meet at all. With α = 1 the other eats as much of your food as your own kind does. Here α is {{k_row.alpha | decimals 1 | thousands}} and β is {{k_row.beta | decimals 1 | thousands}}."
+   },
+   {
+    "type": "text",
+    "text": "## Let them compete harder\n\nPredict first, then move the sliders.\n\n1. Raise β until species 2 cannot survive. At which value does that happen?\n2. Set both to 1.5. Who wins, and why not the other?\n3. Set both to 0. What do you see?"
+   },
+   {
+    "type": "sliders",
+    "text": "**Species 1 at the end:** {{sim.data.species_1 | time = last | decimals 0 | thousands}}, with your choices **{{sim.data.species_1 | time = last | choices | decimals 0 | thousands}}**\n\n**Species 2 at the end:** {{sim.data.species_2 | time = last | decimals 0 | thousands}}, with your choices **{{sim.data.species_2 | time = last | choices | decimals 0 | thousands}}**"
+   },
+   {
+    "type": "chart",
+    "step": "c_1"
+   },
+   {
+    "type": "chart",
+    "step": "c_2"
+   },
+   {
+    "type": "text",
+    "text": "## What you have seen\n\nSpecies 2 dies out when β is above 0.8: that is capacity 2 divided by capacity 1. Just above 0.8 it goes slowly. The two live together only when each species hinders **itself** more than it hinders the other. That is the **competitive exclusion principle**: two species that live on exactly the same thing cannot stay together."
+   },
+   {
+    "type": "text",
+    "text": "## Questions\n\nThink of your own answer first. Then open the question."
+   },
+   {
+    "type": "questions"
+   },
+   {
+    "type": "text",
+    "text": "## Work it out yourself\n\n1. **By hand:** at the end nothing changes, so the room is 0 for both. Solve N1 = 500 − 0.5 × N2 and N2 = 400 − 0.5 × N1. *(N1 = 400 and N2 = 200.)*\n2. **Together:** name two animals in your neighbourhood that eat nearly the same. What do they do differently?\n3. **Try:** what if species 2 is a new, invasive species? Which slider describes a strong invader?"
+   },
+   {
+    "type": "calculation",
+    "notes": {}
+   },
+   {
+    "type": "text",
+    "text": "## What this model leaves out\n\nThere are two species and one kind of place. A real landscape has corners where the weaker species can hide, enemies that eat the stronger one, and bad years that mix things up."
+   },
+   {
+    "type": "text",
+    "text": "## Read more\n\n**The source**\n\n- Lotka, A. J. (1925). *Elements of Physical Biology*. Williams & Wilkins.\n- Volterra, V. (1926). Variazioni e fluttuazioni del numero d'individui in specie animali conviventi. *Memorie della Regia Accademia dei Lincei*, 2, 31–113.\n- Gause, G. F. (1934). [The Struggle for Existence](https://archive.org/stream/struggleforexist00gauz/struggleforexist00gauz_djvu.txt). Williams & Wilkins. Two species in one tube, free to read.\n\n**The theory**\n\n- OpenStax Biology 2e, [Community ecology](https://openstax.org/books/biology-2e/pages/45-6-community-ecology). Competition, niches and enemies in a free textbook.\n\n**Going further**\n\n- Gotelli, N. J. (2008). *A Primer of Ecology* (4th ed.), chapter 5. Sinauer. How to see the outcome in a drawing."
+   }
+  ],
+  "questions": [
+   {
+    "question": "Then why are there so many species?",
+    "answer": "Because they are not after exactly the same thing. They eat at another height, another time or another size of seed. Ecologists call that a niche. Every difference makes α and β smaller."
+   },
+   {
+    "question": "What happens when both hinder each other strongly?",
+    "answer": "One of them wins, and which one can depend on the start. The species that is ahead keeps the other down. Both species start at 10 here, so the one that grows faster or has more room gets ahead."
+   },
+   {
+    "question": "Does growing faster help?",
+    "answer": "Not when they can live together: then the end depends only on the capacities, α and β. Growing faster only helps to get ahead."
+   }
+  ],
   "tour": {
    "title": "Competition: two species, one niche: a short tour",
    "steps": [

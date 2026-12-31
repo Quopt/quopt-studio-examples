@@ -5,7 +5,7 @@
  "title": "Island biogeography: how many species?",
  "version": 1,
  "field": "biology",
- "description": "New species reach an island from the mainland and species on the island die out. The number of species settles where the two balance, and that number depends on the island's size and distance.",
+ "description": "New species reach an island from the mainland and species on the island die out. The number of species settles where the two balance, and that number depends on the island's size and distance. This example was made with AI. It is for educational purposes only.",
  "assistant": {
   "main_variable": "species"
  },
@@ -190,6 +190,21 @@
     }
    },
    {
+    "id": "k_row",
+    "module": "data.pivot",
+    "version": "1.0.0",
+    "title": "The constants in one row",
+    "inputs": {
+     "data": "k.data"
+    },
+    "params": {
+     "rows": [],
+     "key": "name",
+     "values": "value",
+     "fn": "first"
+    }
+   },
+   {
     "id": "lk",
     "module": "io.embedded_source",
     "version": "1.0.0",
@@ -211,6 +226,90 @@
      "stop": 50,
      "dt": 0.05,
      "save_every": 5
+    }
+   },
+   {
+    "id": "c_rates",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Arrive and die out",
+    "inputs": {
+     "data": "sim.data",
+     "labels": "sim.structure"
+    },
+    "params": {
+     "x": "time",
+     "primary": [
+      "immigration",
+      "extinction"
+     ],
+     "type": "lines",
+     "names": [
+      {
+       "column": "immigration",
+       "name": "Arrive"
+      },
+      {
+       "column": "extinction",
+       "name": "Die out"
+      }
+     ],
+     "colours": [
+      {
+       "name": "immigration",
+       "colour": "blue"
+      },
+      {
+       "name": "extinction",
+       "colour": "orange"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Species a year"
+    }
+   },
+   {
+    "id": "c_species",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Species on the island",
+    "inputs": {
+     "data": "sim.data",
+     "labels": "sim.structure"
+    },
+    "params": {
+     "x": "time",
+     "primary": [
+      "species"
+     ],
+     "type": "area",
+     "names": [
+      {
+       "column": "species",
+       "name": "Species on the island"
+      }
+     ],
+     "colours": [
+      {
+       "name": "species",
+       "colour": "teal"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Species on the island"
+    }
+   },
+   {
+    "id": "at_end",
+    "module": "data.top_n",
+    "version": "1.0.0",
+    "title": "The last moment",
+    "inputs": {
+     "data": "sim.data"
+    },
+    "params": {
+     "order_by": "time",
+     "n": 1
     }
    },
    {
@@ -252,6 +351,118 @@
  },
  "notebook": {
   "cells": [],
+  "view": {
+   "open": true
+  },
+  "sliders": [
+   {
+    "id": "immigration_max",
+    "label": "Arrivals on an empty island",
+    "cell": {
+     "data": "constants",
+     "row": {
+      "name": "immigration_max"
+     },
+     "column": "value"
+    },
+    "min": 1,
+    "max": 40,
+    "step": 1,
+    "unit": "a year",
+    "note": "Near the coast many species find the island.",
+    "min_text": "far away",
+    "max_text": "near the coast"
+   },
+   {
+    "id": "extinction_max",
+    "label": "Losses on a full island",
+    "cell": {
+     "data": "constants",
+     "row": {
+      "name": "extinction_max"
+     },
+     "column": "value"
+    },
+    "min": 1,
+    "max": 40,
+    "step": 1,
+    "unit": "a year",
+    "note": "On a small island a population is small, and one bad year can end it.",
+    "min_text": "large island",
+    "max_text": "small island"
+   }
+  ],
+  "story": [
+   {
+    "type": "text",
+    "text": "# How many species fit on an island?\n\n*This example was made with AI. It is for educational purposes only.*\n\nAn island rises from the sea, empty. Birds, seeds and beetles arrive from the mainland, where {{k_row.pool | decimals 0 | thousands}} species live. After {{at_end.time | decimals 0 | thousands}} years {{sim.data.species | time = last | decimals 0 | thousands}} species live on the island. Species keep arriving, so why does the number stop there?\n\n**What you learn here:** what a dynamic balance is, and why large islands near the coast have the most species."
+   },
+   {
+    "type": "chart",
+    "step": "c_species"
+   },
+   {
+    "type": "chart",
+    "step": "c_rates"
+   },
+   {
+    "type": "text",
+    "text": "The two lines meet. From then on as many species arrive as die out. The number stays the same, but the names on the list keep changing. That is a **dynamic balance**."
+   },
+   {
+    "type": "text",
+    "text": "## How the model works\n\n- **Arrivals** = most arrivals × share of the mainland species that are not there yet. On a full island nobody new can arrive.\n- **Losses** = most losses × share of the mainland species that are there. More species, more that can disappear.\n\nNear the coast the most arrivals are high. On a large island populations are large, so few die out and the most losses are low. Here they are {{k_row.immigration_max | decimals 0 | thousands}} and {{k_row.extinction_max | decimals 0 | thousands}} species a year."
+   },
+   {
+    "type": "text",
+    "text": "## Move and stretch the island\n\nPredict first, then move the sliders.\n\n1. Move the island far away. Does it end with fewer species, does it take longer, or both?\n2. Make it both far and large. Can size make up for distance?\n3. Set both sliders to the same value. Which number do you always get?"
+   },
+   {
+    "type": "sliders",
+    "text": "**Species at the end:** {{sim.data.species | time = last | decimals 0 | thousands}}, with your choices **{{sim.data.species | time = last | choices | decimals 0 | thousands}}**\n\n**New species a year at the end:** {{sim.data.immigration | time = last | decimals 1 | thousands}}, with your choices **{{sim.data.immigration | time = last | choices | decimals 1 | thousands}}**"
+   },
+   {
+    "type": "chart",
+    "step": "c_species"
+   },
+   {
+    "type": "text",
+    "text": "## What you have seen\n\nThe number of species depends only on the **ratio** of arrivals and losses. When they are equal, half of the mainland species live on the island. How fast the island fills depends on their sum."
+   },
+   {
+    "type": "text",
+    "text": "## Questions\n\nThink of your own answer first. Then open the question."
+   },
+   {
+    "type": "questions"
+   },
+   {
+    "type": "text",
+    "text": "## Work it out yourself\n\n1. **By hand:** the balance is pool × arrivals ÷ (arrivals + losses). Work it out for this island. *(100 × 10 ÷ 25 = 40.)*\n2. **On the map:** find two islands of the same size at different distances from the coast. Look up how many kinds of birds breed there.\n3. **Discuss:** one large nature area or ten small ones with the same total surface. What does the model say, and what does it leave out?"
+   },
+   {
+    "type": "calculation",
+    "notes": {}
+   },
+   {
+    "type": "text",
+    "text": "## What this model leaves out\n\nAll species are the same here. In reality good flyers come first, some species need others, and new species can arise on the island itself."
+   },
+   {
+    "type": "text",
+    "text": "## Read more\n\n**The source**\n\n- MacArthur, R. H., & Wilson, E. O. (1967). *The Theory of Island Biogeography*. Princeton University Press.\n- Simberloff, D. S., & Wilson, E. O. (1969). [Experimental zoogeography of islands: the colonization of empty islands](https://is.muni.cz/el/sci/podzim2016/Bi8710/um/65297276/Simberloff_Wilson_colonisation.pdf). *Ecology*, 50(2), 278–296.\n\n**The theory**\n\n- OpenStax Biology 2e, [Community ecology](https://openstax.org/books/biology-2e/pages/45-6-community-ecology). How communities of species are built up.\n\n**Going further**\n\n- Gotelli, N. J. (2008). *A Primer of Ecology* (4th ed.), chapter 7. Sinauer."
+   }
+  ],
+  "questions": [
+   {
+    "question": "Did anyone test this?",
+    "answer": "Yes. Simberloff and Wilson covered six tiny mangrove islands in Florida, removed all insects and spiders with gas and counted the return. Within about a year the numbers were near the old level, often with other species."
+   },
+   {
+    "question": "Is this only about islands in the sea?",
+    "answer": "No. A forest between fields, a pond or a mountain top is an island for the species that live there. That is why nature areas are connected by corridors: a corridor raises the arrivals."
+   }
+  ],
   "tour": {
    "title": "Island biogeography: how many species?: a short tour",
    "steps": [

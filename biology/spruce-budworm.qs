@@ -5,7 +5,7 @@
  "title": "Spruce budworm: a sudden outbreak",
  "version": 1,
  "field": "biology",
- "description": "Budworm larvae live at low numbers in a young forest, kept down by birds. As the forest grows, nothing seems to change until the population jumps to an outbreak. The model shows a tipping point.",
+ "description": "Budworm larvae live at low numbers in a young forest, kept down by birds. As the forest grows, nothing seems to change until the population jumps to an outbreak. The model shows a tipping point. This example was made with AI. It is for educational purposes only.",
  "assistant": {
   "main_variable": "budworm"
  },
@@ -211,6 +211,21 @@
     }
    },
    {
+    "id": "k_row",
+    "module": "data.pivot",
+    "version": "1.0.0",
+    "title": "The constants in one row",
+    "inputs": {
+     "data": "k.data"
+    },
+    "params": {
+     "rows": [],
+     "key": "name",
+     "values": "value",
+     "fn": "first"
+    }
+   },
+   {
     "id": "lk",
     "module": "io.embedded_source",
     "version": "1.0.0",
@@ -232,6 +247,153 @@
      "stop": 100,
      "dt": 0.02,
      "save_every": 25
+    }
+   },
+   {
+    "id": "c_birds",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Eaten by birds",
+    "inputs": {
+     "data": "sim.data",
+     "labels": "sim.structure"
+    },
+    "params": {
+     "x": "time",
+     "primary": [
+      "predation"
+     ],
+     "type": "line",
+     "names": [
+      {
+       "column": "predation",
+       "name": "Eaten by birds"
+      }
+     ],
+     "colours": [
+      {
+       "name": "predation",
+       "colour": "blue"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Larvae eaten by birds, per branch per year"
+    }
+   },
+   {
+    "id": "c_forest",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Room in the forest",
+    "inputs": {
+     "data": "sim.data",
+     "labels": "sim.structure"
+    },
+    "params": {
+     "x": "time",
+     "primary": [
+      "capacity"
+     ],
+     "type": "area",
+     "names": [
+      {
+       "column": "capacity",
+       "name": "Room in the forest"
+      }
+     ],
+     "colours": [
+      {
+       "name": "capacity",
+       "colour": "green"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Larvae that the forest could feed, per branch"
+    }
+   },
+   {
+    "id": "c_worm",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Larvae per branch",
+    "inputs": {
+     "data": "sim.data",
+     "labels": "sim.structure"
+    },
+    "params": {
+     "x": "time",
+     "primary": [
+      "budworm"
+     ],
+     "type": "line",
+     "names": [
+      {
+       "column": "budworm",
+       "name": "Larvae per branch"
+      }
+     ],
+     "colours": [
+      {
+       "name": "budworm",
+       "colour": "orange"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Budworm larvae per branch"
+    }
+   },
+   {
+    "id": "many",
+    "module": "data.filter",
+    "version": "1.0.1",
+    "title": "An outbreak: more than ten larvae",
+    "inputs": {
+     "data": "sim.data"
+    },
+    "params": {
+     "where": [
+      {
+       "column": "budworm",
+       "op": ">=",
+       "value": 10
+      }
+     ]
+    }
+   },
+   {
+    "id": "outbreak",
+    "module": "stats.aggregate",
+    "version": "1.0.0",
+    "title": "The first year of the outbreak",
+    "inputs": {
+     "data": "many.data"
+    },
+    "params": {
+     "aggregates": [
+      {
+       "fn": "min",
+       "column": "time",
+       "name": "year"
+      },
+      {
+       "fn": "min",
+       "column": "capacity",
+       "name": "capacity"
+      }
+     ]
+    }
+   },
+   {
+    "id": "at_end",
+    "module": "data.top_n",
+    "version": "1.0.0",
+    "title": "The last moment",
+    "inputs": {
+     "data": "sim.data"
+    },
+    "params": {
+     "order_by": "time",
+     "n": 1
     }
    },
    {
@@ -272,6 +434,140 @@
  },
  "notebook": {
   "cells": [],
+  "view": {
+   "open": true
+  },
+  "sliders": [
+   {
+    "id": "capacity_growth",
+    "label": "Growth of the forest",
+    "cell": {
+     "data": "constants",
+     "row": {
+      "name": "capacity_growth"
+     },
+     "column": "value"
+    },
+    "min": 0,
+    "max": 0.5,
+    "step": 0.05,
+    "unit": "a year",
+    "note": "How much room for larvae the forest adds each year.",
+    "min_text": "no growth",
+    "max_text": "fast"
+   },
+   {
+    "id": "beta",
+    "label": "Most that the birds can eat",
+    "cell": {
+     "data": "constants",
+     "row": {
+      "name": "beta"
+     },
+     "column": "value"
+    },
+    "min": 0.5,
+    "max": 2,
+    "step": 0.1,
+    "unit": "larvae a year",
+    "note": "More birds, more larvae eaten. Spraying works in the same way."
+   },
+   {
+    "id": "r",
+    "label": "Growth of the larvae",
+    "cell": {
+     "data": "constants",
+     "row": {
+      "name": "r"
+     },
+     "column": "value"
+    },
+    "min": 0.3,
+    "max": 0.8,
+    "step": 0.05,
+    "unit": "a year",
+    "note": "Warm, dry springs are good for the larvae."
+   }
+  ],
+  "story": [
+   {
+    "type": "text",
+    "text": "# The forest that suddenly loses its needles\n\n*This example was made with AI. It is for educational purposes only.*\n\nFor decades you find {{sim.data.budworm | time = 20 | decimals 1 | thousands}} larvae on a branch of a spruce, and nobody notices. Then, within a few years, there are {{sim.data.budworm | time = 80 | decimals 0 | thousands}}. Nothing special happened. The forest only grew a little, as it did every year.\n\n**What you learn here:** what a tipping point is, and why a slow change can have a sudden effect that is hard to undo."
+   },
+   {
+    "type": "chart",
+    "step": "c_worm"
+   },
+   {
+    "type": "chart",
+    "step": "c_forest"
+   },
+   {
+    "type": "text",
+    "text": "Look at both charts. The forest grows in a straight line. The larvae jump, in year {{outbreak.year | decimals 0 | thousands}}."
+   },
+   {
+    "type": "text",
+    "text": "## How the model works\n\n- **Larvae** multiply like any population: r × larvae × (1 − larvae ÷ room in the forest).\n- **Birds** eat them. With few larvae the birds do not bother. With more they learn to look for them. But a bird can eat only so much, at most {{k_row.beta | decimals 0 | thousands}} larva per branch per year here.\n- **The forest** grows, and with it the room for larvae: {{k_row.capacity_growth | decimals 2 | thousands}} a year.\n\nWhile the larvae are few, the birds eat what is born. When a few more are born than the birds can eat, nothing holds them back any more."
+   },
+   {
+    "type": "text",
+    "text": "## Look for the tipping point\n\nPredict first, then move the sliders.\n\n1. Stop the growth of the forest. Is there still an outbreak?\n2. Give the birds a little more appetite. Does the outbreak become smaller, later, or both?\n3. Find a growth of the larvae at which there is no outbreak within a hundred years."
+   },
+   {
+    "type": "sliders",
+    "text": "**Larvae per branch in year 50:** {{sim.data.budworm | time = 50 | decimals 1 | thousands}}, with your choices **{{sim.data.budworm | time = 50 | choices | decimals 1 | thousands}}**\n\n**Larvae per branch in year 100:** {{sim.data.budworm | time = last | decimals 1 | thousands}}, with your choices **{{sim.data.budworm | time = last | choices | decimals 1 | thousands}}**"
+   },
+   {
+    "type": "chart",
+    "step": "c_worm"
+   },
+   {
+    "type": "chart",
+    "step": "c_birds"
+   },
+   {
+    "type": "text",
+    "text": "## What you have seen\n\nMore birds delay the outbreak and hardly make it smaller. Between low and high there is almost nothing: the forest has two states, and it jumps from one to the other. That is a **tipping point**."
+   },
+   {
+    "type": "text",
+    "text": "## Questions\n\nThink of your own answer first. Then open the question."
+   },
+   {
+    "type": "questions"
+   },
+   {
+    "type": "text",
+    "text": "## Work it out yourself\n\n1. **Sketch:** draw how many larvae the birds eat, against the number of larvae. Why does the line flatten?\n2. **Compare:** open the example about a lake with phosphorus. What plays the part of the birds there?\n3. **Discuss:** you manage this forest and may spend money once. Do you spray early, spray during the outbreak, or cut old trees?"
+   },
+   {
+    "type": "calculation",
+    "notes": {}
+   },
+   {
+    "type": "text",
+    "text": "## What this model leaves out\n\nThe trees do not die in this model, so the outbreak never ends. The original model of Ludwig, Jones and Holling lets the forest react, and then you get outbreaks that come back."
+   },
+   {
+    "type": "text",
+    "text": "## Read more\n\n**The source**\n\n- Ludwig, D., Jones, D. D., & Holling, C. S. (1978). [Qualitative analysis of insect outbreak systems: the spruce budworm and forest](https://web.math.ku.dk/~moller/e04/bio/ludwig78.pdf). *Journal of Animal Ecology*, 47(1), 315–332.\n\n**The theory**\n\n- Strogatz, S. H. (2015). *Nonlinear Dynamics and Chaos* (2nd ed.), section 3.7. Westview Press. This model step by step.\n\n**Going further**\n\n- Scheffer, M., Carpenter, S., Foley, J. A., Folke, C., & Walker, B. (2001). Catastrophic shifts in ecosystems. *Nature*, 413, 591–596. Lakes, coral reefs and deserts."
+   }
+  ],
+  "questions": [
+   {
+    "question": "Can you see it coming?",
+    "answer": "Hardly, from the larvae alone: the number is low until just before the jump. Researchers look for signs such as a slower recovery after a disturbance."
+   },
+   {
+    "question": "Does it go back when the forest shrinks a little?",
+    "answer": "No. Once there are many larvae, the birds cannot bring them down, even with less room. The forest has to become much smaller first. Going back by another road than you came is called **hysteresis**. In reality the larvae kill the trees, and it all starts again after some forty years."
+   },
+   {
+    "question": "Where else do you find this?",
+    "answer": "In a clear lake that turns green, a savanna that turns to forest, and perhaps in parts of the climate. A slow change, and then a jump."
+   }
+  ],
   "tour": {
    "title": "Spruce budworm: a sudden outbreak: a short tour",
    "steps": [

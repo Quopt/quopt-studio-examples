@@ -452,7 +452,7 @@
        "name": "Catch that lasts"
       }
      ],
-     "chart_size": "full",
+     "chart_size": "medium",
      "title": "Catch a year that lasts, tonnes, by number of boats"
     }
    },
@@ -478,6 +478,24 @@
      "stop": 50,
      "dt": 0.05,
      "save_every": 5
+    }
+   },
+   {
+    "id": "at_end",
+    "module": "data.filter",
+    "version": "1.0.1",
+    "title": "Year 50",
+    "inputs": {
+     "data": "sim.data"
+    },
+    "params": {
+     "where": [
+      {
+       "column": "time",
+       "op": "==",
+       "value": 50
+      }
+     ]
     }
    },
    {
@@ -507,7 +525,7 @@
        "colour": "teal"
       }
      ],
-     "chart_size": "full",
+     "chart_size": "medium",
      "title": "Fish in the sea, tonnes"
     }
    },
@@ -532,7 +550,7 @@
        "name": "Catch a year"
       }
      ],
-     "chart_size": "full",
+     "chart_size": "medium",
      "title": "Catch a year, tonnes"
     }
    },
@@ -667,7 +685,7 @@
    },
    {
     "type": "text",
-    "text": "**The catch in the first year and after fifty years, in tonnes a year**\n\n- **200 boats:** first {{sim.data.total_catch | time = 1 | scenario msy_effort | decimals 0 | thousands}}, later {{sim.data.catch | time = last | scenario msy_effort | decimals 0 | thousands}}\n- **{{k_row.effort | decimals 0}} boats:** first {{sim.data.total_catch | time = 1 | decimals 0 | thousands}}, later {{sim.data.catch | time = last | decimals 0 | thousands}}\n- **380 boats:** first {{sim.data.total_catch | time = 1 | scenario overfishing | decimals 0 | thousands}}, later {{sim.data.catch | time = last | scenario overfishing | decimals 0 | thousands}}\n\nThe largest fleet has the best first year and the worst fiftieth. Every skipper gains from one more boat, and together they lose. That is why a sea needs an agreement."
+    "text": "**The catch in the first year and after fifty years, in tonnes a year**\n\n- **200 boats:** first {{sim.data.total_catch | time = 1 | scenario msy_effort | decimals 0 | thousands}}, later {{at_end.catch | scenario msy_effort | decimals 0 | thousands}}\n- **{{k_row.effort | decimals 0}} boats:** first {{sim.data.total_catch | time = 1 | decimals 0 | thousands}}, later {{sim.data.catch | time = last | decimals 0 | thousands}}\n- **380 boats:** first {{sim.data.total_catch | time = 1 | scenario overfishing | decimals 0 | thousands}}, later {{at_end.catch | scenario overfishing | decimals 0 | thousands}}\n\nThe largest fleet has the best first year and the worst fiftieth. Every skipper gains from one more boat, and together they lose. That is why a sea needs an agreement."
    },
    {
     "type": "text",
