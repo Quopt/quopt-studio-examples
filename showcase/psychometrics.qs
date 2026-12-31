@@ -8560,7 +8560,9 @@
       0
      ]
     ]
-   }
+   },
+   "licence": "CC0-1.0",
+   "attribution": "Quopt Studio example (illustrative values)"
   },
   "people": {
    "title": "Ability",
@@ -8754,7 +8756,9 @@
       3.0
      ]
     ]
-   }
+   },
+   "licence": "CC0-1.0",
+   "attribution": "Quopt Studio example (illustrative values)"
   }
  },
  "variants": {},

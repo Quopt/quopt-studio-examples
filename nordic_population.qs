@@ -107,7 +107,9 @@
       0.6
      ]
     ]
-   }
+   },
+   "licence": "CC0-1.0",
+   "attribution": "Quopt Studio example (illustrative values)"
   },
   "ahead": {
    "title": "Years ahead",
@@ -271,7 +273,9 @@
       50
      ]
     ]
-   }
+   },
+   "licence": "CC0-1.0",
+   "attribution": "Quopt Studio example (illustrative values)"
   }
  },
  "pipeline": {

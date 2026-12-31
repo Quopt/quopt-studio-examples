@@ -123,7 +123,9 @@
       4
      ]
     ]
-   }
+   },
+   "licence": "CC0-1.0",
+   "attribution": "Quopt Studio example (illustrative values)"
   },
   "agents": {
    "title": "Numbers of agents",
@@ -299,7 +301,9 @@
       110.320639715
      ]
     ]
-   }
+   },
+   "licence": "CC0-1.0",
+   "attribution": "Quopt Studio example (illustrative values)"
   }
  },
  "variants": {

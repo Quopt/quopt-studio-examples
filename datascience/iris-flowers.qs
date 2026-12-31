@@ -1092,7 +1092,9 @@
       1.4
      ]
     ]
-   }
+   },
+   "licence": "CC0-1.0",
+   "attribution": "Quopt Studio example (illustrative values)"
   },
   "widths": {
    "title": "Widths",
@@ -1178,7 +1180,9 @@
       2.5
      ]
     ]
-   }
+   },
+   "licence": "CC0-1.0",
+   "attribution": "Quopt Studio example (illustrative values)"
   }
  },
  "variants": {},

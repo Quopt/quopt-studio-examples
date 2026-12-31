@@ -146,7 +146,9 @@
       "Population"
      ]
     ]
-   }
+   },
+   "licence": "CC0-1.0",
+   "attribution": "Quopt Studio example (illustrative values)"
   },
   "constants": {
    "title": "Constants",
@@ -179,7 +181,9 @@
       "Births per 1,000 inhabitants per year"
      ]
     ]
-   }
+   },
+   "licence": "CC0-1.0",
+   "attribution": "Quopt Studio example (illustrative values)"
   }
  },
  "variants": {},

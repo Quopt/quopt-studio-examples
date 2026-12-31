@@ -279,7 +279,9 @@
       0.984808
      ]
     ]
-   }
+   },
+   "licence": "CC0-1.0",
+   "attribution": "Quopt Studio example (illustrative values)"
   },
   "launch": {
    "title": "Your angle",
@@ -295,7 +297,9 @@
       45
      ]
     ]
-   }
+   },
+   "licence": "CC0-1.0",
+   "attribution": "Quopt Studio example (illustrative values)"
   }
  },
  "variants": {

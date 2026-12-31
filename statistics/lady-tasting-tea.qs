@@ -80,7 +80,9 @@
       0
      ]
     ]
-   }
+   },
+   "licence": "CC0-1.0",
+   "attribution": "Quopt Studio example (illustrative values)"
   },
   "ways": {
    "title": "The number of ways",
@@ -346,7 +348,9 @@
       12870
      ]
     ]
-   }
+   },
+   "licence": "CC0-1.0",
+   "attribution": "Quopt Studio example (illustrative values)"
   }
  },
  "variants": {},

@@ -3490,7 +3490,9 @@
       210
      ]
     ]
-   }
+   },
+   "licence": "CC0-1.0",
+   "attribution": "Quopt Studio example (illustrative values)"
   },
   "c_flippers_x": {
    "title": "Penguins by the length of their flippers, mm",
@@ -3543,7 +3545,9 @@
       235
      ]
     ]
-   }
+   },
+   "licence": "CC0-1.0",
+   "attribution": "Quopt Studio example (illustrative values)"
   }
  },
  "pipeline": {

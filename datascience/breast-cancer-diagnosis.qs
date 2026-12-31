@@ -7445,7 +7445,9 @@
       37
      ]
     ]
-   }
+   },
+   "licence": "CC0-1.0",
+   "attribution": "Quopt Studio example (illustrative values)"
   },
   "c_dents_x": {
    "title": "Women, by how dented the nuclei are",
@@ -7519,7 +7521,9 @@
       0.2
      ]
     ]
-   }
+   },
+   "licence": "CC0-1.0",
+   "attribution": "Quopt Studio example (illustrative values)"
   },
   "cuts": {
    "title": "Borders",
@@ -7605,7 +7609,9 @@
       99
      ]
     ]
-   }
+   },
+   "licence": "CC0-1.0",
+   "attribution": "Quopt Studio example (illustrative values)"
   }
  },
  "variants": {},

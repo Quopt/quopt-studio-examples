@@ -890,7 +890,9 @@
       0.6
      ]
     ]
-   }
+   },
+   "licence": "CC0-1.0",
+   "attribution": "Quopt Studio example (illustrative values)"
   },
   "sizes": {
    "title": "Students per class",
@@ -1018,7 +1020,9 @@
       200
      ]
     ]
-   }
+   },
+   "licence": "CC0-1.0",
+   "attribution": "Quopt Studio example (illustrative values)"
   }
  },
  "variants": {},

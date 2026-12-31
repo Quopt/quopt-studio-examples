@@ -153,7 +153,9 @@
       100
      ]
     ]
-   }
+   },
+   "licence": "CC0-1.0",
+   "attribution": "Quopt Studio example (illustrative values)"
   },
   "factorials": {
    "title": "Logarithms of factorials",
@@ -289,7 +291,9 @@
       74.658236349
      ]
     ]
-   }
+   },
+   "licence": "CC0-1.0",
+   "attribution": "Quopt Studio example (illustrative values)"
   },
   "cases": {
    "title": "Mechanics and broken machines",
@@ -1059,7 +1063,9 @@
       6.579251212
      ]
     ]
-   }
+   },
+   "licence": "CC0-1.0",
+   "attribution": "Quopt Studio example (illustrative values)"
   }
  },
  "variants": {

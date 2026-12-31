@@ -3648,7 +3648,9 @@
       200
      ]
     ]
-   }
+   },
+   "licence": "CC0-1.0",
+   "attribution": "Quopt Studio example (illustrative values)"
   },
   "tries": {
    "title": "Thresholds to try",
@@ -3716,7 +3718,9 @@
       0.95
      ]
     ]
-   }
+   },
+   "licence": "CC0-1.0",
+   "attribution": "Quopt Studio example (illustrative values)"
   }
  },
  "variants": {},

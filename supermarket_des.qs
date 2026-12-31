@@ -132,7 +132,9 @@
       2.5
      ]
     ]
-   }
+   },
+   "licence": "CC0-1.0",
+   "attribution": "Quopt Studio example (illustrative values)"
   },
   "minutes_": {
    "title": "Minutes of waiting",
@@ -206,7 +208,9 @@
       20
      ]
     ]
-   }
+   },
+   "licence": "CC0-1.0",
+   "attribution": "Quopt Studio example (illustrative values)"
   }
  },
  "variants": {

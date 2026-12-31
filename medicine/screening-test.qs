@@ -244,7 +244,9 @@
       500
      ]
     ]
-   }
+   },
+   "licence": "CC0-1.0",
+   "attribution": "Quopt Studio example (illustrative values)"
   },
   "groups": {
    "title": "Groups",
@@ -264,7 +266,9 @@
       "Ill, negative"
      ]
     ]
-   }
+   },
+   "licence": "CC0-1.0",
+   "attribution": "Quopt Studio example (illustrative values)"
   }
  },
  "variants": {

@@ -689,7 +689,9 @@
       null
      ]
     ]
-   }
+   },
+   "licence": "CC0-1.0",
+   "attribution": "Quopt Studio example (illustrative values)"
   },
   "your_points": {
    "title": "The points you can move",

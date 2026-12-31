@@ -2903,7 +2903,9 @@
       1000
      ]
     ]
-   }
+   },
+   "licence": "CC0-1.0",
+   "attribution": "Quopt Studio example (illustrative values)"
   },
   "c_colour_x": {
    "title": "Wines by the strength of the colour",
@@ -2989,7 +2991,9 @@
       13.0
      ]
     ]
-   }
+   },
+   "licence": "CC0-1.0",
+   "attribution": "Quopt Studio example (illustrative values)"
   },
   "c_flavan_x": {
    "title": "Wines by the amount of flavanoids",
@@ -3063,7 +3067,9 @@
       5.25
      ]
     ]
-   }
+   },
+   "licence": "CC0-1.0",
+   "attribution": "Quopt Studio example (illustrative values)"
   },
   "c_proline_x": {
    "title": "Wines by the amount of proline",
@@ -3122,7 +3128,9 @@
       1700
      ]
     ]
-   }
+   },
+   "licence": "CC0-1.0",
+   "attribution": "Quopt Studio example (illustrative values)"
   },
   "names": {
    "title": "Short names",
@@ -3158,7 +3166,9 @@
       "Hue"
      ]
     ]
-   }
+   },
+   "licence": "CC0-1.0",
+   "attribution": "Quopt Studio example (illustrative values)"
   },
   "grapes": {
    "title": "The grapes",
@@ -3182,7 +3192,9 @@
       "Grape 3"
      ]
     ]
-   }
+   },
+   "licence": "CC0-1.0",
+   "attribution": "Quopt Studio example (illustrative values)"
   }
  },
  "variants": {},
