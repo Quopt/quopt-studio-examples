@@ -1044,6 +1044,7 @@
       "Nobody has seen it",
       "Seen, on a board"
      ],
+     "label": "what",
      "moment": "date",
      "chart_size": "full",
      "title": "Open cases: the larger the circle, the larger the loss"
@@ -1397,7 +1398,7 @@
    },
    {
     "type": "text",
-    "text": "A dark circle is fraud that nobody in the company has seen. It grows with the loss. As soon as a check, a customer or a colleague notices it, it changes colour, and a card appears on the first board."
+    "text": "A dark circle is fraud that nobody in the company has seen. It grows with the loss. As soon as a check, a customer or a colleague notices it, it changes colour, and a card appears on a board.\n\nThe number at a circle stands on its card too, so you can follow a case from the map to the boards. When the number of an open card is not on the map, it is an honest customer, or somebody who did not pay a bill. Hold the pointer on a card or a circle to read all of it."
    },
    {
     "type": "chart",
@@ -1497,7 +1498,7 @@
     },
     {
      "title": "Let the days go by",
-     "text": "Press ▶ in the bar at the top. Dark circles are fraud that nobody has seen. When it is noticed, the circle changes colour and a card appears on a board.",
+     "text": "Press ▶ in the bar at the top. Dark circles are fraud that nobody has seen. When it is noticed, the circle changes colour and a card with the same number appears on a board.",
      "action": "goto",
      "goto": "#output"
     },
