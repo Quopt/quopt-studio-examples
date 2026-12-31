@@ -5,7 +5,7 @@
  "title": "Fishery: sustainable yield and collapse",
  "version": 1,
  "field": "biology",
- "description": "A fish stock grows logistically and a fleet fishes it with a given effort. Moderate effort gives a steady catch; too much effort first catches more, then destroys the stock. The step Optimise looks for the effort with the highest lasting catch.",
+ "description": "A fish stock grows logistically and a fleet fishes it with a given effort. Moderate effort gives a steady catch; too much effort first catches more, then destroys the stock. The step Optimise looks for the effort with the highest lasting catch. This example was made with AI. It is for educational purposes only.",
  "assistant": {
   "main_variable": "catch"
  },
@@ -631,7 +631,7 @@
   "story": [
    {
     "type": "text",
-    "text": "# How many boats can a sea bear?\n\nA fleet of {{k_row.effort | decimals 0}} boats fishes a sea that nobody fished before. In the first year the nets are full. After fifty years the catch is {{sim.data.catch | time = last | decimals 0 | thousands}} tonnes a year, and {{sim.data.fish | time = last | decimals 0 | thousands}} tonnes of fish are left of the {{k_row.capacity | decimals 0 | thousands}} at the start."
+    "text": "# How many boats can a sea bear?\n\n*This example was made with AI. It is for educational purposes only.*\n\nA fleet of {{k_row.effort | decimals 0}} boats fishes a sea that nobody fished before. In the first year the nets are full. After fifty years the catch is {{sim.data.catch | time = last | decimals 0 | thousands}} tonnes a year, and {{sim.data.fish | time = last | decimals 0 | thousands}} tonnes of fish are left of the {{k_row.capacity | decimals 0 | thousands}} at the start.\n\n**What you learn here:** why a fuller net today can mean an emptier net later, what the highest lasting catch is, and why fishers need an agreement."
    },
    {
     "type": "text",
@@ -647,7 +647,11 @@
    },
    {
     "type": "text",
-    "text": "## Now you are in charge of the fleet\n\nMove the sliders. Which fleet still has the best catch after fifty years?"
+    "text": "## How the model works\n\nEvery year two things happen to the fish.\n\n- **Fish are born.** New fish = growth × fish × (1 − fish ÷ the most the sea can feed). Few fish have few young. In a full sea there is no food left for more.\n- **Fish are caught.** Catch = share per boat × boats × fish. Twice the boats catch twice as much, but only while there are as many fish.\n\nHere the growth is {{k_row.r | decimals 2}} a year and one boat catches {{k_row.catchability | percent | decimals 1}} of the fish in a year. When births and catch are equal, the stock stands still. That is a **lasting catch**."
+   },
+   {
+    "type": "text",
+    "text": "## Now you are in charge of the fleet\n\nPredict first, then move the sliders.\n\n1. Which fleet has the best catch after fifty years?\n2. How large must the fleet be before the fish die out?\n3. Take a slow fish: set the growth to 0.2. What happens to the best fleet?"
    },
    {
     "type": "sliders",
@@ -663,14 +667,18 @@
    },
    {
     "type": "text",
-    "text": "| Fleet | Catch in the first year | Catch after 50 years |\n|---|---|---|\n| {{k_row.effort | decimals 0}} boats | {{sim.data.total_catch | time = 1 | decimals 0 | thousands}} | {{sim.data.catch | time = last | decimals 0 | thousands}} |\n| 200 boats | {{sim.data.total_catch | time = 1 | scenario msy_effort | decimals 0 | thousands}} | {{sim.data.catch | time = last | scenario msy_effort | decimals 0 | thousands}} |\n| 380 boats | {{sim.data.total_catch | time = 1 | scenario overfishing | decimals 0 | thousands}} | {{sim.data.catch | time = last | scenario overfishing | decimals 0 | thousands}} |\n\nThe largest fleet has the best first year and the worst fiftieth. Every skipper gains from one more boat, and together they lose. That is why a sea needs an agreement."
+    "text": "**The catch in the first year and after fifty years, in tonnes a year**\n\n- **200 boats:** first {{sim.data.total_catch | time = 1 | scenario msy_effort | decimals 0 | thousands}}, later {{sim.data.catch | time = last | scenario msy_effort | decimals 0 | thousands}}\n- **{{k_row.effort | decimals 0}} boats:** first {{sim.data.total_catch | time = 1 | decimals 0 | thousands}}, later {{sim.data.catch | time = last | decimals 0 | thousands}}\n- **380 boats:** first {{sim.data.total_catch | time = 1 | scenario overfishing | decimals 0 | thousands}}, later {{sim.data.catch | time = last | scenario overfishing | decimals 0 | thousands}}\n\nThe largest fleet has the best first year and the worst fiftieth. Every skipper gains from one more boat, and together they lose. That is why a sea needs an agreement."
    },
    {
     "type": "text",
-    "text": "## Questions"
+    "text": "## Questions\n\nThink of your own answer first. Then open the question."
    },
    {
     "type": "questions"
+   },
+   {
+    "type": "text",
+    "text": "## Work it out yourself\n\n1. **By hand:** the best fleet is growth ÷ (2 × share per boat). Work it out for a growth of 0.2 and check it with the slider. *(You should find 100 boats.)*\n2. **Together:** play four skippers who each choose a number of boats, without talking. Add the boats up and set the slider. Then do it again after a talk.\n3. **Look it up:** which share of the world's fish stocks is overfished today? The link to Our World in Data below shows it."
    },
    {
     "type": "calculation",
@@ -682,7 +690,11 @@
    },
    {
     "type": "text",
-    "text": "## About this model\n\nThis is the model of Schaefer (1954), still the start of every course on fisheries. The numbers are made up and of a realistic order. A real sea has good and bad years, several kinds of fish and skippers who go home when the catch no longer pays. The theory, the sources and exercises are on the Model page."
+    "text": "## What this model leaves out\n\nThe numbers are made up and of a realistic order. A real sea has good and bad years, several kinds of fish, and skippers who go home when the catch no longer pays. Use the model to understand the idea, not to manage a fishery."
+   },
+   {
+    "type": "text",
+    "text": "## Read more\n\n**The source**\n\n- Schaefer, M. B. (1954). Some aspects of the dynamics of populations important to the management of the commercial marine fisheries. *Bulletin of the Inter-American Tropical Tuna Commission*, 1(2), 27–56. The model on this page.\n- Gordon, H. S. (1954). [The economic theory of a common-property resource: the fishery](https://doi.org/10.1086/257497). *Journal of Political Economy*, 62(2), 124–142. Why everyone keeps adding boats.\n\n**The theory in practice**\n\n- FAO, [Some simple methods for the assessment of tropical fish stocks](https://www.fao.org/4/X6845E/X6845E05.htm). How to find the highest lasting catch from real catches, with an example from Java.\n- Our World in Data, [Share of fish stocks that are overexploited](https://ourworldindata.org/grapher/share-of-fish-stocks-overexploited). How it goes in the real seas.\n\n**Going further**\n\n- Clark, C. W. (2010). *Mathematical Bioeconomics* (3rd ed.), chapter 1. Wiley. The same model with prices and costs."
    }
   ],
   "questions": [

@@ -5,7 +5,7 @@
  "title": "Berkeley admissions 1973: Simpson's paradox",
  "version": 1,
  "field": "statistics",
- "description": "In 1973 the University of California, Berkeley admitted 45 % of male and 30 % of female applicants to its six largest departments. Was it biased against women? Department by department, women did about as well or better. Women applied more to the departments that admitted few.",
+ "description": "In 1973 the University of California, Berkeley admitted 45 % of male and 30 % of female applicants to its six largest departments. Was it biased against women? Department by department, women did about as well or better. Women applied more to the departments that admitted few. This example was made with AI. It is for educational purposes only.",
  "data": {
   "applicants": {
    "title": "Applicants to the six largest departments",
@@ -700,7 +700,7 @@
   "story": [
    {
     "type": "text",
-    "text": "# Did Berkeley turn women away?\n\nIn the autumn of 1973 the University of California in Berkeley admitted **{{overall_rate.admitted_percent | sex = men | decimals 0 | unit %}}** of the men and **{{overall_rate.admitted_percent | sex = women | decimals 0 | unit %}}** of the women who applied to its six largest departments. That looks like a clear case."
+    "text": "# Did Berkeley turn women away?\n\n*This example was made with AI. It is for educational purposes only.*\n\nIn the autumn of 1973 the University of California in Berkeley admitted **{{overall_rate.admitted_percent | sex = men | decimals 0 | unit %}}** of the men and **{{overall_rate.admitted_percent | sex = women | decimals 0 | unit %}}** of the women who applied to its six largest departments. That looks like a clear case.\n\n**What you learn here:** why a total can say the opposite of its parts, and what to ask before you compare two groups."
    },
    {
     "type": "chart",
@@ -724,7 +724,7 @@
    },
    {
     "type": "text",
-    "text": "## Try it yourself\n\nWhat if women had chosen their departments as men did?"
+    "text": "## Try it yourself\n\nWhat if women had chosen their departments as men did? Every department stays exactly as strict as it was.\n\nPredict first: will women then be admitted less often than men, as often, or more often? At which point do the two draw level?"
    },
    {
     "type": "sliders",
@@ -736,14 +736,22 @@
    },
    {
     "type": "text",
-    "text": "Slide it to the end and women are ahead. No department changed a single decision. This is Simpson's paradox: a difference in the total can turn around when you look inside the groups."
+    "text": "Slide it to the end and women are ahead. No department changed a single decision. This is **Simpson's paradox**: a difference in the total can turn around when you look inside the groups."
    },
    {
     "type": "text",
-    "text": "## Questions"
+    "text": "## How it works\n\nThe total is a **weighted average** of the departments. Each department counts as heavily as the number of people who applied there.\n\n**total % = sum of (share of applicants in a department × % admitted there)**\n\nFor men the easy departments A and B weigh most. For women the strict departments C to F weigh most. So the two totals mix the same departments in a different way. The slider changes only those weights."
+   },
+   {
+    "type": "text",
+    "text": "## Questions\n\nThink of your own answer first. Then open the question."
    },
    {
     "type": "questions"
+   },
+   {
+    "type": "text",
+    "text": "## Work it out yourself\n\n1. **By hand:** a hard course passes 20% and an easy course passes 80%. Ten girls take the hard course and ten the easy one. All twenty boys take the easy one. What are the two totals? *(Girls 50%, boys 80%.)*\n2. **Together:** make up two hospitals. The better one has more deaths in total. Which patients does it get?\n3. **Discuss:** a department may be fair while the whole is not. What would you want to know about the road that leads to the departments?"
    },
    {
     "type": "calculation",
@@ -756,7 +764,11 @@
    },
    {
     "type": "text",
-    "text": "## What this does not show\n\nThe figures say nothing about why women and men chose other departments, or whether schools and families had pushed them there. They cover the six largest departments in one year. Bickel, Hammel and O'Connell published the case in Science in 1975."
+    "text": "## What this does not show\n\nThe figures say nothing about why women and men chose other departments, or whether schools and families had pushed them there. They cover the six largest departments in one year. You may read that the university was sued. That never happened: it feared a lawsuit and asked for this study."
+   },
+   {
+    "type": "text",
+    "text": "## Read more\n\n**The source**\n\n- Bickel, P. J., Hammel, E. A., & O'Connell, J. W. (1975). [Sex bias in graduate admissions: data from Berkeley](https://doi.org/10.1126/science.187.4175.398). *Science*, 187(4175), 398–404. The study itself, clear and short.\n\n**The theory**\n\n- Freedman, D., Pisani, R., & Purves, R. (2007). *Statistics* (4th ed.), chapter 2. W. W. Norton. This case in a textbook for beginners.\n- Stanford Encyclopedia of Philosophy, [Simpson's paradox](https://plato.stanford.edu/entries/paradox-simpson/). What it is, and when to trust the total or the parts.\n\n**Going further**\n\n- Reinhart, A. (2016). [Simpson's paradox and statistical urban legends](https://www.refsmmat.com/posts/2016-05-08-simpsons-paradox-berkeley.html). How the story of the lawsuit came about.\n- Pearl, J., & Mackenzie, D. (2018). *The Book of Why*, chapter 6. Basic Books. Why cause and effect decide which figure you need."
    }
   ],
   "questions": [
