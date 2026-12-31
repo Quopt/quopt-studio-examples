@@ -143,6 +143,172 @@
     ],
     "rows": []
    }
+  },
+  "fleets": {
+   "title": "Sizes of the fleet",
+   "description": "The numbers of boats for which the lasting catch is worked out. One row per size.",
+   "licence": "CC0-1.0",
+   "attribution": "Quopt Studio example (illustrative values)",
+   "embedded": {
+    "columns": [
+     "boats"
+    ],
+    "rows": [
+     [
+      0
+     ],
+     [
+      10
+     ],
+     [
+      20
+     ],
+     [
+      30
+     ],
+     [
+      40
+     ],
+     [
+      50
+     ],
+     [
+      60
+     ],
+     [
+      70
+     ],
+     [
+      80
+     ],
+     [
+      90
+     ],
+     [
+      100
+     ],
+     [
+      110
+     ],
+     [
+      120
+     ],
+     [
+      130
+     ],
+     [
+      140
+     ],
+     [
+      150
+     ],
+     [
+      160
+     ],
+     [
+      170
+     ],
+     [
+      180
+     ],
+     [
+      190
+     ],
+     [
+      200
+     ],
+     [
+      210
+     ],
+     [
+      220
+     ],
+     [
+      230
+     ],
+     [
+      240
+     ],
+     [
+      250
+     ],
+     [
+      260
+     ],
+     [
+      270
+     ],
+     [
+      280
+     ],
+     [
+      290
+     ],
+     [
+      300
+     ],
+     [
+      310
+     ],
+     [
+      320
+     ],
+     [
+      330
+     ],
+     [
+      340
+     ],
+     [
+      350
+     ],
+     [
+      360
+     ],
+     [
+      370
+     ],
+     [
+      380
+     ],
+     [
+      390
+     ],
+     [
+      400
+     ],
+     [
+      410
+     ],
+     [
+      420
+     ],
+     [
+      430
+     ],
+     [
+      440
+     ],
+     [
+      450
+     ],
+     [
+      460
+     ],
+     [
+      470
+     ],
+     [
+      480
+     ],
+     [
+      490
+     ],
+     [
+      500
+     ]
+    ]
+   }
   }
  },
  "variants": {
@@ -201,6 +367,15 @@
   "title": "Fishery: sustainable yield and collapse",
   "steps": [
    {
+    "id": "fleets",
+    "module": "io.embedded_source",
+    "version": "1.0.0",
+    "title": "Sizes of the fleet",
+    "params": {
+     "data": "fleets"
+    }
+   },
+   {
     "id": "eq",
     "module": "io.embedded_source",
     "version": "1.0.0",
@@ -214,6 +389,71 @@
     "version": "1.0.0",
     "params": {
      "data": "constants"
+    }
+   },
+   {
+    "id": "k_row",
+    "module": "data.pivot",
+    "version": "1.0.0",
+    "title": "The constants in one row",
+    "inputs": {
+     "data": "k.data"
+    },
+    "params": {
+     "rows": [],
+     "key": "name",
+     "values": "value",
+     "fn": "first"
+    }
+   },
+   {
+    "id": "fleet_k",
+    "module": "data.join",
+    "version": "1.0.0",
+    "title": "Every size of the fleet with the constants",
+    "inputs": {
+     "left": "fleets.data",
+     "right": "k_row.data"
+    },
+    "params": {
+     "how": "cross"
+    }
+   },
+   {
+    "id": "lasting",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Catch that lasts, per size of the fleet",
+    "inputs": {
+     "data": "fleet_k.data"
+    },
+    "params": {
+     "name": "lasting_catch",
+     "expr": "max(0, catchability * boats * capacity * (1 - catchability * boats / r))"
+    }
+   },
+   {
+    "id": "c_lasting",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Catch that lasts",
+    "inputs": {
+     "data": "lasting.data"
+    },
+    "params": {
+     "x": "boats",
+     "primary": [
+      "lasting_catch"
+     ],
+     "type": "line",
+     "names": [
+      {
+       "column": "lasting_catch",
+       "name": "Catch that lasts"
+      }
+     ],
+     "chart_size": "full",
+     "title": "Catch a year that lasts, tonnes, by number of boats"
     }
    },
    {
@@ -241,10 +481,10 @@
     }
    },
    {
-    "id": "chart",
+    "id": "c_stock",
     "module": "viz.chart",
     "version": "1.0.0",
-    "title": "Fish stock and catch",
+    "title": "Fish in the sea",
     "inputs": {
      "data": "sim.data",
      "labels": "sim.structure"
@@ -252,10 +492,48 @@
     "params": {
      "x": "time",
      "primary": [
-      "fish",
-      "catch",
-      "msy"
-     ]
+      "fish"
+     ],
+     "type": "area",
+     "names": [
+      {
+       "column": "fish",
+       "name": "Fish in the sea"
+      }
+     ],
+     "colours": [
+      {
+       "name": "fish",
+       "colour": "teal"
+      }
+     ],
+     "chart_size": "full",
+     "title": "Fish in the sea, tonnes"
+    }
+   },
+   {
+    "id": "chart",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Catch a year",
+    "inputs": {
+     "data": "sim.data",
+     "labels": "sim.structure"
+    },
+    "params": {
+     "x": "time",
+     "primary": [
+      "catch"
+     ],
+     "type": "line",
+     "names": [
+      {
+       "column": "catch",
+       "name": "Catch a year"
+      }
+     ],
+     "chart_size": "full",
+     "title": "Catch a year, tonnes"
     }
    },
    {
@@ -302,6 +580,125 @@
  },
  "notebook": {
   "cells": [],
+  "view": {
+   "open": true
+  },
+  "time": {
+   "step": "sim",
+   "column": "time",
+   "label": "Year",
+   "start": 0
+  },
+  "sliders": [
+   {
+    "id": "effort",
+    "label": "Boats at sea",
+    "cell": {
+     "data": "constants",
+     "row": {
+      "name": "effort"
+     },
+     "column": "value"
+    },
+    "min": 0,
+    "max": 500,
+    "step": 10,
+    "unit": "boats",
+    "note": "Each boat catches a fixed share of the fish that are there. More boats catch more today.",
+    "note_moved": "After 50 years this fleet catches {{sim.data.catch | time = last | choices | decimals 0 | thousands}} tonnes a year.",
+    "min_text": "nobody fishes"
+   },
+   {
+    "id": "r",
+    "label": "How fast the fish multiply",
+    "cell": {
+     "data": "constants",
+     "row": {
+      "name": "r"
+     },
+     "column": "value"
+    },
+    "min": 0.1,
+    "max": 1,
+    "step": 0.05,
+    "unit": "a year",
+    "note": "Herring multiplies fast, a deep-sea fish slowly. The slower the fish, the smaller the fleet it can bear.",
+    "note_moved": "The highest catch that lasts now needs {{sim.data.msy_effort | time = last | choices | decimals 0}} boats.",
+    "min_text": "slow",
+    "max_text": "fast"
+   }
+  ],
+  "story": [
+   {
+    "type": "text",
+    "text": "# How many boats can a sea bear?\n\nA fleet of {{k_row.effort | decimals 0}} boats fishes a sea that nobody fished before. In the first year the nets are full. After fifty years the catch is {{sim.data.catch | time = last | decimals 0 | thousands}} tonnes a year, and {{sim.data.fish | time = last | decimals 0 | thousands}} tonnes of fish are left of the {{k_row.capacity | decimals 0 | thousands}} at the start."
+   },
+   {
+    "type": "text",
+    "text": "In year {{sim.data.time | time = chosen | decimals 0}} there are **{{sim.data.fish | time = chosen | decimals 0 | thousands}}** tonnes of fish, and the fleet catches **{{sim.data.catch | time = chosen | decimals 0 | thousands}}** tonnes a year. Press ▶ in the bar at the top to let the years go by."
+   },
+   {
+    "type": "chart",
+    "step": "c_stock"
+   },
+   {
+    "type": "chart",
+    "step": "chart"
+   },
+   {
+    "type": "text",
+    "text": "## Now you are in charge of the fleet\n\nMove the sliders. Which fleet still has the best catch after fifty years?"
+   },
+   {
+    "type": "sliders",
+    "text": "**Catch in year 50:** {{sim.data.catch | time = last | decimals 0 | thousands}} tonnes a year, with your choices **{{sim.data.catch | time = last | choices | decimals 0 | thousands}}**\n\n**Fish left in year 50:** {{sim.data.fish | time = last | decimals 0 | thousands}} tonnes, with your choices **{{sim.data.fish | time = last | choices | decimals 0 | thousands}}**"
+   },
+   {
+    "type": "text",
+    "text": "## More boats, less fish\n\nThe line shows the catch that a fleet can keep up for ever. It rises, reaches a top and falls. The computer tried many fleets and found the top at **{{best.best.effort | decimals 0}} boats**, good for {{best.best.catch | decimals 0 | thousands}} tonnes a year."
+   },
+   {
+    "type": "chart",
+    "step": "c_lasting"
+   },
+   {
+    "type": "text",
+    "text": "| Fleet | Catch in the first year | Catch after 50 years |\n|---|---|---|\n| {{k_row.effort | decimals 0}} boats | {{sim.data.total_catch | time = 1 | decimals 0 | thousands}} | {{sim.data.catch | time = last | decimals 0 | thousands}} |\n| 200 boats | {{sim.data.total_catch | time = 1 | scenario msy_effort | decimals 0 | thousands}} | {{sim.data.catch | time = last | scenario msy_effort | decimals 0 | thousands}} |\n| 380 boats | {{sim.data.total_catch | time = 1 | scenario overfishing | decimals 0 | thousands}} | {{sim.data.catch | time = last | scenario overfishing | decimals 0 | thousands}} |\n\nThe largest fleet has the best first year and the worst fiftieth. Every skipper gains from one more boat, and together they lose. That is why a sea needs an agreement."
+   },
+   {
+    "type": "text",
+    "text": "## Questions"
+   },
+   {
+    "type": "questions"
+   },
+   {
+    "type": "calculation",
+    "notes": {
+     "sim": "Every small step in time: fish are born, fish are caught, and the rest is the stock of the next step.",
+     "best": "Runs the model again and again with another number of boats, and keeps the one with the highest catch in year 50.",
+     "lasting": "The catch at which as many fish are born as are caught, for each number of boats."
+    }
+   },
+   {
+    "type": "text",
+    "text": "## About this model\n\nThis is the model of Schaefer (1954), still the start of every course on fisheries. The numbers are made up and of a realistic order. A real sea has good and bad years, several kinds of fish and skippers who go home when the catch no longer pays. The theory, the sources and exercises are on the Model page."
+   }
+  ],
+  "questions": [
+   {
+    "question": "Why does the catch fall when nothing changes?",
+    "answer": "At the start the sea is full, so every net is full. The fleet takes more than is born, and the stock shrinks until births and catch are equal. With {{k_row.effort | decimals 0}} boats that is at {{sim.data.fish | time = last | decimals 0 | thousands}} tonnes of fish."
+   },
+   {
+    "question": "When do fish multiply fastest?",
+    "answer": "When the sea is half full. In an empty sea there are few parents, in a full sea there is no food left. Half full is {{sim.data.msy | time = last | decimals 0 | thousands}} tonnes of new fish a year here, and that is the most a fleet can take for ever."
+   },
+   {
+    "question": "At how many boats do the fish die out?",
+    "answer": "When a fleet takes a larger share each year than the fish can multiply by. Here that is at 400 boats: 400 times 0.1% is 40%, and the fish multiply by at most 40% a year."
+   }
+  ],
   "tour": {
    "title": "Fishery: sustainable yield and collapse: a short tour",
    "steps": [

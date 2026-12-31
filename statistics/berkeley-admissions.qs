@@ -166,6 +166,24 @@
      ]
     ]
    }
+  },
+  "choices": {
+   "title": "Your choice",
+   "description": "How far women choose their department as men did: 0 as they did in 1973, 100 exactly as men.",
+   "licence": "CC0-1.0",
+   "attribution": "Quopt Studio example (your own choice)",
+   "embedded": {
+    "columns": [
+     "name",
+     "value"
+    ],
+    "rows": [
+     [
+      "same_choice",
+      0
+     ]
+    ]
+   }
   }
  },
  "variants": {},
@@ -175,6 +193,30 @@
   "id": "berkeley-admissions",
   "title": "Berkeley admissions 1973: Simpson's paradox",
   "steps": [
+   {
+    "id": "choices",
+    "module": "io.embedded_source",
+    "version": "1.0.0",
+    "title": "Your choice",
+    "params": {
+     "data": "choices"
+    }
+   },
+   {
+    "id": "choice",
+    "module": "data.pivot",
+    "version": "1.0.0",
+    "title": "Your choice in one row",
+    "inputs": {
+     "data": "choices.data"
+    },
+    "params": {
+     "rows": [],
+     "key": "name",
+     "values": "value",
+     "fn": "first"
+    }
+   },
    {
     "id": "src",
     "module": "io.embedded_source",
@@ -240,6 +282,160 @@
     }
    },
    {
+    "id": "applied",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Applicants",
+    "inputs": {
+     "data": "by_dept.data"
+    },
+    "params": {
+     "name": "applicants",
+     "expr": "admitted + rejected"
+    }
+   },
+   {
+    "id": "applied_side",
+    "module": "data.pivot",
+    "version": "1.0.0",
+    "title": "Applicants, men and women side by side",
+    "inputs": {
+     "data": "applied.data"
+    },
+    "params": {
+     "rows": [
+      "department"
+     ],
+     "key": "sex",
+     "values": "applicants",
+     "fn": "first"
+    }
+   },
+   {
+    "id": "both_totals",
+    "module": "stats.aggregate",
+    "version": "1.0.0",
+    "title": "All men and all women",
+    "inputs": {
+     "data": "applied_side.data"
+    },
+    "params": {
+     "aggregates": [
+      {
+       "fn": "sum",
+       "column": "men",
+       "name": "all_men"
+      },
+      {
+       "fn": "sum",
+       "column": "women",
+       "name": "all_women"
+      }
+     ]
+    }
+   },
+   {
+    "id": "c_applied",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Where they applied",
+    "inputs": {
+     "data": "applied_side.data"
+    },
+    "params": {
+     "x": "department",
+     "primary": [
+      "men",
+      "women"
+     ],
+     "type": "column",
+     "title": "Applicants per department",
+     "names": [
+      {
+       "column": "men",
+       "name": "Men"
+      },
+      {
+       "column": "women",
+       "name": "Women"
+      }
+     ],
+     "colours": [
+      {
+       "name": "men",
+       "colour": "blue"
+      },
+      {
+       "name": "women",
+       "colour": "orange"
+      }
+     ]
+    }
+   },
+   {
+    "id": "totals",
+    "module": "stats.aggregate",
+    "version": "1.0.0",
+    "title": "Applicants of each sex",
+    "inputs": {
+     "data": "by_dept.data"
+    },
+    "params": {
+     "group_by": [
+      "sex"
+     ],
+     "aggregates": [
+      {
+       "fn": "sum",
+       "column": "admitted",
+       "name": "admitted"
+      },
+      {
+       "fn": "sum",
+       "column": "rejected",
+       "name": "rejected"
+      }
+     ]
+    }
+   },
+   {
+    "id": "overall_rate",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Admitted, all departments together",
+    "inputs": {
+     "data": "totals.data"
+    },
+    "params": {
+     "name": "admitted_percent",
+     "expr": "100 * admitted / (admitted + rejected)"
+    }
+   },
+   {
+    "id": "c_overall",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "All departments together",
+    "inputs": {
+     "data": "overall_rate.data"
+    },
+    "params": {
+     "x": "sex",
+     "primary": [
+      "admitted_percent"
+     ],
+     "type": "bar",
+     "names": [
+      {
+       "column": "admitted_percent",
+       "name": "Admitted, %"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Admitted, % of all applicants"
+    }
+   },
+   {
     "id": "rate",
     "module": "data.compute",
     "version": "1.0.0",
@@ -253,19 +449,209 @@
     }
    },
    {
-    "id": "chart",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Admission rate per department (men and women)",
+    "id": "women_rate",
+    "module": "data.filter",
+    "version": "1.0.1",
+    "title": "Women: admitted per department",
     "inputs": {
      "data": "rate.data"
     },
     "params": {
+     "where": [
+      {
+       "column": "sex",
+       "op": "==",
+       "value": "women"
+      }
+     ]
+    }
+   },
+   {
+    "id": "both",
+    "module": "data.join",
+    "version": "1.0.0",
+    "title": "Next to who applied where",
+    "inputs": {
+     "left": "applied_side.data",
+     "right": "women_rate.data"
+    },
+    "params": {
+     "how": "inner",
+     "on": [
+      "department"
+     ]
+    }
+   },
+   {
+    "id": "with_totals",
+    "module": "data.join",
+    "version": "1.0.0",
+    "title": "With the totals",
+    "inputs": {
+     "left": "both.data",
+     "right": "both_totals.data"
+    },
+    "params": {
+     "how": "cross"
+    }
+   },
+   {
+    "id": "with_choice",
+    "module": "data.join",
+    "version": "1.0.0",
+    "title": "With your choice",
+    "inputs": {
+     "left": "with_totals.data",
+     "right": "choice.data"
+    },
+    "params": {
+     "how": "cross"
+    }
+   },
+   {
+    "id": "moved",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Women per department, with your choice",
+    "inputs": {
+     "data": "with_choice.data"
+    },
+    "params": {
+     "name": "women_then",
+     "expr": "women + same_choice / 100 * (men / all_men * all_women - women)"
+    }
+   },
+   {
+    "id": "c_moved",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Women per department, with your choice",
+    "inputs": {
+     "data": "moved.data"
+    },
+    "params": {
      "x": "department",
      "primary": [
-      "admitted_percent"
+      "women_then"
      ],
-     "type": "bar"
+     "type": "column",
+     "names": [
+      {
+       "column": "women_then",
+       "name": "Women who apply"
+      }
+     ],
+     "colours": [
+      {
+       "name": "women_then",
+       "colour": "orange"
+      }
+     ],
+     "title": "Women who apply, per department"
+    }
+   },
+   {
+    "id": "admitted_then",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Women admitted, with your choice",
+    "inputs": {
+     "data": "moved.data"
+    },
+    "params": {
+     "name": "admitted_then",
+     "expr": "women_then * admitted / (admitted + rejected)"
+    }
+   },
+   {
+    "id": "then_sum",
+    "module": "stats.aggregate",
+    "version": "1.0.0",
+    "title": "All departments together, with your choice",
+    "inputs": {
+     "data": "admitted_then.data"
+    },
+    "params": {
+     "aggregates": [
+      {
+       "fn": "sum",
+       "column": "women_then",
+       "name": "women_then"
+      },
+      {
+       "fn": "sum",
+       "column": "admitted_then",
+       "name": "admitted_then"
+      }
+     ]
+    }
+   },
+   {
+    "id": "women_overall",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Women admitted, %, with your choice",
+    "inputs": {
+     "data": "then_sum.data"
+    },
+    "params": {
+     "name": "admitted_percent",
+     "expr": "100 * admitted_then / women_then"
+    }
+   },
+   {
+    "id": "side",
+    "module": "data.pivot",
+    "version": "1.0.0",
+    "title": "Men and women side by side",
+    "inputs": {
+     "data": "rate.data"
+    },
+    "params": {
+     "rows": [
+      "department"
+     ],
+     "key": "sex",
+     "values": "admitted_percent",
+     "fn": "first"
+    }
+   },
+   {
+    "id": "chart",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Admitted per department",
+    "inputs": {
+     "data": "side.data"
+    },
+    "params": {
+     "x": "department",
+     "primary": [
+      "men",
+      "women"
+     ],
+     "type": "column",
+     "title": "Admitted, % of the applicants per department",
+     "names": [
+      {
+       "column": "men",
+       "name": "Men"
+      },
+      {
+       "column": "women",
+       "name": "Women"
+      }
+     ],
+     "colours": [
+      {
+       "name": "men",
+       "colour": "blue"
+      },
+      {
+       "name": "women",
+       "colour": "orange"
+      }
+     ]
     }
    }
   ]
@@ -288,6 +674,105 @@
  },
  "notebook": {
   "cells": [],
+  "view": {
+   "open": true
+  },
+  "sliders": [
+   {
+    "id": "same_choice",
+    "label": "Women choose their department as men did",
+    "cell": {
+     "data": "choices",
+     "row": {
+      "name": "same_choice"
+     },
+     "column": "value"
+    },
+    "min": 0,
+    "max": 100,
+    "step": 5,
+    "unit": "%",
+    "note": "In 1973 women applied to other departments than men. The slider moves them, step by step, to the departments that men chose. Each department stays exactly as strict as it was.",
+    "min_text": "as in 1973",
+    "max_text": "exactly as men"
+   }
+  ],
+  "story": [
+   {
+    "type": "text",
+    "text": "# Did Berkeley turn women away?\n\nIn the autumn of 1973 the University of California in Berkeley admitted **{{overall_rate.admitted_percent | sex = men | decimals 0 | unit %}}** of the men and **{{overall_rate.admitted_percent | sex = women | decimals 0 | unit %}}** of the women who applied to its six largest departments. That looks like a clear case."
+   },
+   {
+    "type": "chart",
+    "step": "c_overall"
+   },
+   {
+    "type": "text",
+    "text": "## Now look at each department\n\nEach department decided on its own applicants. In department A it admitted {{rate.admitted_percent | department = A | sex = women | decimals 0 | unit %}} of the women and {{rate.admitted_percent | department = A | sex = men | decimals 0 | unit %}} of the men. In four of the six departments women did better than men, and in the other two the difference is small."
+   },
+   {
+    "type": "chart",
+    "step": "chart"
+   },
+   {
+    "type": "text",
+    "text": "Women did about as well in every department and still did worse in all of them together. How can both be true?\n\n## They knocked on other doors\n\nDepartments A and B took most of their applicants, and mostly men applied there: {{applied_side.men | department = A | decimals 0}} men against {{applied_side.women | department = A | decimals 0}} women in A. Women applied more to departments that turned most people away, whoever they were."
+   },
+   {
+    "type": "chart",
+    "step": "c_applied"
+   },
+   {
+    "type": "text",
+    "text": "## Try it yourself\n\nWhat if women had chosen their departments as men did?"
+   },
+   {
+    "type": "sliders",
+    "text": "**Women admitted:** {{women_overall.admitted_percent | decimals 0 | unit %}}, with your choice **{{women_overall.admitted_percent | choices | decimals 0 | unit %}}**\n\n**Men admitted:** {{overall_rate.admitted_percent | sex = men | decimals 0 | unit %}}"
+   },
+   {
+    "type": "chart",
+    "step": "c_moved"
+   },
+   {
+    "type": "text",
+    "text": "Slide it to the end and women are ahead. No department changed a single decision. This is Simpson's paradox: a difference in the total can turn around when you look inside the groups."
+   },
+   {
+    "type": "text",
+    "text": "## Questions"
+   },
+   {
+    "type": "questions"
+   },
+   {
+    "type": "calculation",
+    "notes": {
+     "overall": "Counts who was admitted, men and women, over all departments, and tests the difference.",
+     "logit": "Compares men and women within the same department.",
+     "moved": "Moves women between the departments, as far as you chose. The number of women stays the same.",
+     "admitted_then": "Each department admits the same part of the women as it did in 1973."
+    }
+   },
+   {
+    "type": "text",
+    "text": "## What this does not show\n\nThe figures say nothing about why women and men chose other departments, or whether schools and families had pushed them there. They cover the six largest departments in one year. Bickel, Hammel and O'Connell published the case in Science in 1975."
+   }
+  ],
+  "questions": [
+   {
+    "question": "Is the difference in the total just chance?",
+    "answer": "No. With {{overall.missing.used | decimals 0 | thousands}} applicants a difference this large is almost never chance. It is real, but it comes from where people applied and not from how a department chose."
+   },
+   {
+    "question": "What is left when you compare within a department?",
+    "answer": "Very little. Within the same department the odds of women are {{logit.coefficients.odds_ratio | term = sex=women | decimals 2}} times those of men. The 95% interval runs from {{logit.coefficients.or_ci_low | term = sex=women | decimals 2}} to {{logit.coefficients.or_ci_high | term = sex=women | decimals 2}}, so it could also be no difference at all."
+   },
+   {
+    "question": "Where else does this happen?",
+    "answer": "Wherever groups differ in what they do or need. A hospital that takes the most severely ill can have more deaths and still give better care. Always ask what the groups are made of before you compare totals."
+   }
+  ],
   "tour": {
    "title": "Berkeley admissions 1973: Simpson's paradox: a short tour",
    "steps": [
