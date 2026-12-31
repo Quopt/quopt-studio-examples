@@ -119,6 +119,20 @@
    "about": "Two days of rain on a hilly valley in Limburg and Belgium, as in July 2021. Follow the flood wave to Valkenburg and zoom in on its streets, in 3D. For educational use only."
   },
   {
+   "file": "models/advanced/aurora-forecast.qs",
+   "title": "When will the northern lights come?",
+   "field": "advanced",
+   "kind": "live",
+   "about": "The chance of a magnetic storm for the coming 26 days, from live measurements and the turning sun. Tested on every day since 2016. For educational use only."
+  },
+  {
+   "file": "models/advanced/aftershocks.qs",
+   "title": "How many aftershocks will follow?",
+   "field": "advanced",
+   "kind": "live",
+   "about": "Chances for the newest strong earthquakes in the world, from live data. Tested on every strong earthquake since 2013. For educational use only."
+  },
+  {
    "file": "models/anscombe.qs",
    "title": "Anscombe's quartet",
    "field": "statistics",
