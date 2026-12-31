@@ -5,7 +5,7 @@
  "title": "Questionnaire: is the scale reliable?",
  "version": 1,
  "field": "psychology",
- "description": "300 pupils answer six statements about maths on a 1–5 scale. One statement is worded the other way round and one hardly measures the same thing. The model computes Cronbach's alpha and shows which items help or hurt the scale.",
+ "description": "300 pupils answer six statements about maths on a 1–5 scale. One statement is worded the other way round and one hardly measures the same thing. The model computes Cronbach's alpha and shows which items help or hurt the scale. This example was made with AI. It is for educational purposes only.",
  "data": {
   "answers": {
    "title": "Questionnaire answers",
@@ -2725,6 +2725,150 @@
      ]
     ]
    }
+  },
+  "choices": {
+   "title": "Your choices",
+   "description": "1 means that a statement counts, 0 that it does not.",
+   "embedded": {
+    "columns": [
+     "name",
+     "value"
+    ],
+    "rows": [
+     [
+      "turn",
+      1
+     ],
+     [
+      "use_enjoy_maths",
+      1
+     ],
+     [
+      "use_maths_confident",
+      1
+     ],
+     [
+      "use_maths_useful",
+      1
+     ],
+     [
+      "use_maths_anxious",
+      1
+     ],
+     [
+      "use_likes_puzzles",
+      1
+     ],
+     [
+      "use_maths_effort",
+      1
+     ]
+    ]
+   }
+  },
+  "scores": {
+   "title": "Scores",
+   "description": "All possible totals.",
+   "embedded": {
+    "columns": [
+     "score"
+    ],
+    "rows": [
+     [
+      0
+     ],
+     [
+      1
+     ],
+     [
+      2
+     ],
+     [
+      3
+     ],
+     [
+      4
+     ],
+     [
+      5
+     ],
+     [
+      6
+     ],
+     [
+      7
+     ],
+     [
+      8
+     ],
+     [
+      9
+     ],
+     [
+      10
+     ],
+     [
+      11
+     ],
+     [
+      12
+     ],
+     [
+      13
+     ],
+     [
+      14
+     ],
+     [
+      15
+     ],
+     [
+      16
+     ],
+     [
+      17
+     ],
+     [
+      18
+     ],
+     [
+      19
+     ],
+     [
+      20
+     ],
+     [
+      21
+     ],
+     [
+      22
+     ],
+     [
+      23
+     ],
+     [
+      24
+     ],
+     [
+      25
+     ],
+     [
+      26
+     ],
+     [
+      27
+     ],
+     [
+      28
+     ],
+     [
+      29
+     ],
+     [
+      30
+     ]
+    ]
+   }
   }
  },
  "variants": {},
@@ -2735,11 +2879,358 @@
   "title": "Questionnaire: is the scale reliable?",
   "steps": [
    {
+    "id": "scores",
+    "module": "io.embedded_source",
+    "version": "1.0.0",
+    "title": "All possible scores",
+    "params": {
+     "data": "scores"
+    }
+   },
+   {
+    "id": "choices",
+    "module": "io.embedded_source",
+    "version": "1.0.0",
+    "title": "Your choices",
+    "params": {
+     "data": "choices"
+    }
+   },
+   {
+    "id": "choice_row",
+    "module": "data.pivot",
+    "version": "1.0.0",
+    "title": "Your choices, in one row",
+    "inputs": {
+     "data": "choices.data"
+    },
+    "params": {
+     "rows": [],
+     "key": "name",
+     "values": "value",
+     "fn": "first"
+    }
+   },
+   {
     "id": "src",
     "module": "io.embedded_source",
     "version": "1.0.0",
     "params": {
      "data": "answers"
+    }
+   },
+   {
+    "id": "mine_c",
+    "module": "data.join",
+    "version": "1.0.0",
+    "title": "The answers and your choices",
+    "inputs": {
+     "left": "src.data",
+     "right": "choice_row.data"
+    },
+    "params": {
+     "how": "cross"
+    }
+   },
+   {
+    "id": "mine_1",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "The score of every pupil",
+    "inputs": {
+     "data": "mine_c.data"
+    },
+    "params": {
+     "name": "s_enjoy_maths",
+     "expr": "enjoy_maths * use_enjoy_maths"
+    }
+   },
+   {
+    "id": "mine_2",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "The score of every pupil",
+    "inputs": {
+     "data": "mine_1.data"
+    },
+    "params": {
+     "name": "s_maths_confident",
+     "expr": "maths_confident * use_maths_confident"
+    }
+   },
+   {
+    "id": "mine_3",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "The score of every pupil",
+    "inputs": {
+     "data": "mine_2.data"
+    },
+    "params": {
+     "name": "s_maths_useful",
+     "expr": "maths_useful * use_maths_useful"
+    }
+   },
+   {
+    "id": "mine_4",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "The score of every pupil",
+    "inputs": {
+     "data": "mine_3.data"
+    },
+    "params": {
+     "name": "s_maths_anxious",
+     "expr": "((maths_anxious if turn < 0.5 else 6 - maths_anxious) * use_maths_anxious)"
+    }
+   },
+   {
+    "id": "mine_5",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "The score of every pupil",
+    "inputs": {
+     "data": "mine_4.data"
+    },
+    "params": {
+     "name": "s_likes_puzzles",
+     "expr": "likes_puzzles * use_likes_puzzles"
+    }
+   },
+   {
+    "id": "mine_6",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "The score of every pupil",
+    "inputs": {
+     "data": "mine_5.data"
+    },
+    "params": {
+     "name": "s_maths_effort",
+     "expr": "maths_effort * use_maths_effort"
+    }
+   },
+   {
+    "id": "mine",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "The score of every pupil",
+    "inputs": {
+     "data": "mine_6.data"
+    },
+    "params": {
+     "name": "total",
+     "expr": "s_enjoy_maths + s_maths_confident + s_maths_useful + s_maths_anxious + s_likes_puzzles + s_maths_effort"
+    }
+   },
+   {
+    "id": "bins",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Whole scores",
+    "inputs": {
+     "data": "mine.data"
+    },
+    "params": {
+     "name": "score",
+     "expr": "round(total)"
+    }
+   },
+   {
+    "id": "hist",
+    "module": "stats.aggregate",
+    "version": "1.0.0",
+    "title": "Pupils per score",
+    "inputs": {
+     "data": "bins.data"
+    },
+    "params": {
+     "group_by": [
+      "score"
+     ],
+     "aggregates": [
+      {
+       "fn": "count",
+       "column": "pupil",
+       "name": "n"
+      }
+     ]
+    }
+   },
+   {
+    "id": "hist_j",
+    "module": "data.join",
+    "version": "1.0.0",
+    "title": "Every score, also without pupils",
+    "inputs": {
+     "left": "scores.data",
+     "right": "hist.data"
+    },
+    "params": {
+     "on": [
+      "score"
+     ],
+     "how": "left"
+    }
+   },
+   {
+    "id": "hist_f",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Pupils per score",
+    "inputs": {
+     "data": "hist_j.data"
+    },
+    "params": {
+     "name": "pupils",
+     "expr": "coalesce(n, 0)"
+    }
+   },
+   {
+    "id": "c_hist",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Pupils",
+    "inputs": {
+     "data": "hist_f.data"
+    },
+    "params": {
+     "x": "score",
+     "primary": [
+      "pupils"
+     ],
+     "type": "line",
+     "names": [
+      {
+       "column": "pupils",
+       "name": "Pupils"
+      }
+     ],
+     "colours": [
+      {
+       "name": "pupils",
+       "colour": "green"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Pupils per total score"
+    }
+   },
+   {
+    "id": "var",
+    "module": "stats.aggregate",
+    "version": "1.0.0",
+    "title": "Spread per statement and of the total",
+    "inputs": {
+     "data": "mine.data"
+    },
+    "params": {
+     "aggregates": [
+      {
+       "fn": "std",
+       "column": "s_enjoy_maths",
+       "name": "sd_enjoy_maths"
+      },
+      {
+       "fn": "std",
+       "column": "s_maths_confident",
+       "name": "sd_maths_confident"
+      },
+      {
+       "fn": "std",
+       "column": "s_maths_useful",
+       "name": "sd_maths_useful"
+      },
+      {
+       "fn": "std",
+       "column": "s_maths_anxious",
+       "name": "sd_maths_anxious"
+      },
+      {
+       "fn": "std",
+       "column": "s_likes_puzzles",
+       "name": "sd_likes_puzzles"
+      },
+      {
+       "fn": "std",
+       "column": "s_maths_effort",
+       "name": "sd_maths_effort"
+      },
+      {
+       "fn": "std",
+       "column": "total",
+       "name": "sd_total"
+      },
+      {
+       "fn": "max",
+       "column": "use_enjoy_maths",
+       "name": "n_enjoy_maths"
+      },
+      {
+       "fn": "max",
+       "column": "use_maths_confident",
+       "name": "n_maths_confident"
+      },
+      {
+       "fn": "max",
+       "column": "use_maths_useful",
+       "name": "n_maths_useful"
+      },
+      {
+       "fn": "max",
+       "column": "use_maths_anxious",
+       "name": "n_maths_anxious"
+      },
+      {
+       "fn": "max",
+       "column": "use_likes_puzzles",
+       "name": "n_likes_puzzles"
+      },
+      {
+       "fn": "max",
+       "column": "use_maths_effort",
+       "name": "n_maths_effort"
+      }
+     ]
+    }
+   },
+   {
+    "id": "own_1",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Alpha worked out by hand",
+    "inputs": {
+     "data": "var.data"
+    },
+    "params": {
+     "name": "k",
+     "expr": "n_enjoy_maths + n_maths_confident + n_maths_useful + n_maths_anxious + n_likes_puzzles + n_maths_effort"
+    }
+   },
+   {
+    "id": "own_2",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Alpha worked out by hand",
+    "inputs": {
+     "data": "own_1.data"
+    },
+    "params": {
+     "name": "parts",
+     "expr": "sd_enjoy_maths ** 2 + sd_maths_confident ** 2 + sd_maths_useful ** 2 + sd_maths_anxious ** 2 + sd_likes_puzzles ** 2 + sd_maths_effort ** 2"
+    }
+   },
+   {
+    "id": "own",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Alpha worked out by hand",
+    "inputs": {
+     "data": "own_2.data"
+    },
+    "params": {
+     "name": "alpha",
+     "expr": "k / (k - 1) * (1 - parts / sd_total ** 2) if k > 1 else 0 / 0"
     }
    },
    {
@@ -2808,6 +3299,105 @@
      "scale_min": 1,
      "scale_max": 5
     }
+   },
+   {
+    "id": "named",
+    "module": "data.recode",
+    "version": "1.0.0",
+    "title": "Readable names",
+    "inputs": {
+     "data": "items.items"
+    },
+    "params": {
+     "column": "item",
+     "into": "statement",
+     "mapping": [
+      {
+       "from": "enjoy_maths",
+       "to": "I enjoy maths"
+      },
+      {
+       "from": "maths_confident",
+       "to": "I am confident in maths"
+      },
+      {
+       "from": "maths_useful",
+       "to": "Maths is useful"
+      },
+      {
+       "from": "maths_anxious (reversed)",
+       "to": "Maths anxiety (turned)"
+      },
+      {
+       "from": "likes_puzzles",
+       "to": "I like puzzles"
+      },
+      {
+       "from": "maths_effort",
+       "to": "I do my best for maths"
+      }
+     ]
+    }
+   },
+   {
+    "id": "c_without",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Alpha without it",
+    "inputs": {
+     "data": "named.data"
+    },
+    "params": {
+     "x": "statement",
+     "primary": [
+      "alpha_if_deleted"
+     ],
+     "type": "bar",
+     "names": [
+      {
+       "column": "alpha_if_deleted",
+       "name": "Alpha without it"
+      }
+     ],
+     "colours": [
+      {
+       "name": "alpha_if_deleted",
+       "colour": "orange"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Alpha of the scale if you leave this statement out"
+    }
+   },
+   {
+    "id": "c_fit",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Fits with the rest",
+    "inputs": {
+     "data": "named.data"
+    },
+    "params": {
+     "x": "statement",
+     "primary": [
+      "item_rest_r"
+     ],
+     "type": "bar",
+     "names": [
+      {
+       "column": "item_rest_r",
+       "name": "Fits with the rest"
+      }
+     ],
+     "colours": [
+      {
+       "name": "item_rest_r",
+       "colour": "blue"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "How well each statement goes with the other five (0 = not, 1 = completely)"
+    }
    }
   ]
  },
@@ -2829,6 +3419,206 @@
  },
  "notebook": {
   "cells": [],
+  "view": {
+   "open": true
+  },
+  "sliders": [
+   {
+    "id": "turn",
+    "label": "Turn 'Maths makes me anxious' round",
+    "cell": {
+     "data": "choices",
+     "row": {
+      "name": "turn"
+     },
+     "column": "value"
+    },
+    "min": 0,
+    "max": 1,
+    "step": 1,
+    "unit": "",
+    "note": "1 = yes, 0 = forgotten."
+   },
+   {
+    "id": "use_enjoy_maths",
+    "label": "I enjoy maths",
+    "cell": {
+     "data": "choices",
+     "row": {
+      "name": "use_enjoy_maths"
+     },
+     "column": "value"
+    },
+    "min": 0,
+    "max": 1,
+    "step": 1,
+    "unit": "",
+    "note": "1 = counts, 0 = left out."
+   },
+   {
+    "id": "use_maths_confident",
+    "label": "I am confident in maths",
+    "cell": {
+     "data": "choices",
+     "row": {
+      "name": "use_maths_confident"
+     },
+     "column": "value"
+    },
+    "min": 0,
+    "max": 1,
+    "step": 1,
+    "unit": "",
+    "note": "1 = counts, 0 = left out."
+   },
+   {
+    "id": "use_maths_useful",
+    "label": "Maths is useful",
+    "cell": {
+     "data": "choices",
+     "row": {
+      "name": "use_maths_useful"
+     },
+     "column": "value"
+    },
+    "min": 0,
+    "max": 1,
+    "step": 1,
+    "unit": "",
+    "note": "1 = counts, 0 = left out."
+   },
+   {
+    "id": "use_maths_anxious",
+    "label": "Maths makes me anxious",
+    "cell": {
+     "data": "choices",
+     "row": {
+      "name": "use_maths_anxious"
+     },
+     "column": "value"
+    },
+    "min": 0,
+    "max": 1,
+    "step": 1,
+    "unit": "",
+    "note": "1 = counts, 0 = left out."
+   },
+   {
+    "id": "use_likes_puzzles",
+    "label": "I like puzzles",
+    "cell": {
+     "data": "choices",
+     "row": {
+      "name": "use_likes_puzzles"
+     },
+     "column": "value"
+    },
+    "min": 0,
+    "max": 1,
+    "step": 1,
+    "unit": "",
+    "note": "1 = counts, 0 = left out."
+   },
+   {
+    "id": "use_maths_effort",
+    "label": "I do my best for maths",
+    "cell": {
+     "data": "choices",
+     "row": {
+      "name": "use_maths_effort"
+     },
+     "column": "value"
+    },
+    "min": 0,
+    "max": 1,
+    "step": 1,
+    "unit": "",
+    "note": "1 = counts, 0 = left out."
+   }
+  ],
+  "story": [
+   {
+    "type": "text",
+    "text": "# Six questions, one answer?\n\n*This example was made with AI. It is for educational purposes only.*\n\n300 pupils say how much they agree with six statements about maths. Add up the answers, and you have a mark for 'attitude to maths'. But may you add them up? One of the statements is the other way round, 'maths makes me anxious', and one is about puzzles. If you just add everything up, the scale gets a {{alpha_raw.summary.value | statistic = Cronbach's alpha | decimals 2 | thousands}}. That is a fail.\n\n**What you learn here:** how you check whether questions belong together, and why you should look at the answers before you calculate with them."
+   },
+   {
+    "type": "chart",
+    "step": "c_fit"
+   },
+   {
+    "type": "text",
+    "text": "Five statements clearly go together. The one about puzzles goes along least: you can like puzzles and hate maths."
+   },
+   {
+    "type": "chart",
+    "step": "c_without"
+   },
+   {
+    "type": "text",
+    "text": "## How the model works\n\nSuppose all statements measure the same thing. Then someone who agrees with the first will usually agree with the others as well. The sum then varies **a lot** between people. If the answers have nothing to do with each other, high and low cancel out, and the sum varies little.\n\n**Cronbach's alpha** compares exactly those two:\n\n**α = k ÷ (k − 1) × (1 − sum of the separate variances ÷ variance of the total)**\n\nwith k the number of statements. 0 means that they have nothing in common, 1 that they all say the same. From about 0.7 people call it usable for research. For a decision about one person you want 0.9.\n\nA statement that is the other way round has to be turned first: 1 becomes 5, 2 becomes 4."
+   },
+   {
+    "type": "text",
+    "text": "## Put your own questionnaire together\n\nPredict first, then move the sliders.\n\n1. Forget to turn the anxious one round: 0. What happens to alpha?\n2. Leave out the statement about puzzles. Better or worse? And what do you lose?\n3. Leave out a good one, for example 'I enjoy maths'. Why does alpha go down although nothing bad was added?\n4. Make the shortest questionnaire that still gets 0.7."
+   },
+   {
+    "type": "sliders",
+    "text": "**Alpha of your questionnaire:** {{own.alpha | decimals 2 | thousands}}, with your choices **{{own.alpha | choices | decimals 2 | thousands}}**\n\n**Number of statements:** {{own.k | decimals 0 | thousands}}, with your choices **{{own.k | choices | decimals 0 | thousands}}**"
+   },
+   {
+    "type": "chart",
+    "step": "c_hist"
+   },
+   {
+    "type": "chart",
+    "step": "c_without"
+   },
+   {
+    "type": "chart",
+    "step": "c_fit"
+   },
+   {
+    "type": "text",
+    "text": "## What you have seen\n\nForgetting one minus sign ruins the whole scale. And more questions make a scale more reliable, even if they are not better. That is why a high alpha is not proof of a good questionnaire: ask the same thing ten times, and alpha is almost 1."
+   },
+   {
+    "type": "text",
+    "text": "## Questions\n\nThink of your own answer first. Then open the question."
+   },
+   {
+    "type": "questions"
+   },
+   {
+    "type": "text",
+    "text": "## Work it out yourself\n\n1. **By hand:** someone answers 4, 5, 3, 2, 3, 4 and the fourth must be turned round. What is the score? *(4 + 5 + 3 + 4 + 3 + 4 = 23.)*\n2. **By hand:** 4 statements, separate variances add up to 4, variance of the total is 10. Work out alpha. *(4/3 × 0.6 = 0.80.)*\n3. **Do it:** make five statements about sport in class, one the other way round. Let everyone fill it in and calculate alpha."
+   },
+   {
+    "type": "calculation",
+    "notes": {}
+   },
+   {
+    "type": "text",
+    "text": "## What this model leaves out\n\nThe answers are invented. The steps from 1 to 5 are treated as if they were equally large, and people who tick 3 everywhere are counted as normal answers."
+   },
+   {
+    "type": "text",
+    "text": "## Read more\n\n**The source**\n\n- Cronbach, L. J. (1951). Coefficient alpha and the internal structure of tests. *Psychometrika*, 16(3), 297–334.\n\n**The theory**\n\n- Tavakol, M., & Dennick, R. (2011). [Making sense of Cronbach's alpha](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4205511/). *International Journal of Medical Education*, 2, 53–55. Short and clear.\n\n**Going further**\n\n- Sijtsma, K. (2009). [On the use, the misuse, and the very limited usefulness of Cronbach's alpha](https://link.springer.com/article/10.1007/S11336-008-9101-0). *Psychometrika*, 74(1), 107–120."
+   }
+  ],
+  "questions": [
+   {
+    "question": "Does a high alpha mean that you are measuring what you want to measure?",
+    "answer": "No. It only says that the questions go together. A bathroom scale that is always 5 kilos off is reliable, but not right. The second is called validity."
+   },
+   {
+    "question": "What does a negative alpha mean?",
+    "answer": "Almost always that a question is the wrong way round and you forgot to turn it."
+   },
+   {
+    "question": "Is there something better than alpha?",
+    "answer": "Yes, for example McDonald's omega. Alpha assumes that all questions are equally good, omega does not. Here omega is {{items.summary.value | statistic = McDonald's omega | decimals 2 | thousands}}, almost the same."
+   }
+  ],
   "tour": {
    "title": "Questionnaire: is the scale reliable?: a short tour",
    "steps": [

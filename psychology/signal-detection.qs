@@ -5,7 +5,7 @@
  "title": "Signal detection: sensitivity and the criterion",
  "version": 1,
  "field": "psychology",
- "description": "A radiologist looks for tumours on scans. Moving the decision criterion trades misses for false alarms; only a better eye or a better scanner (higher d′) improves both. The model traces the ROC curve.",
+ "description": "A radiologist looks for tumours on scans. Moving the decision criterion trades misses for false alarms; only a better eye or a better scanner (higher d′) improves both. The model traces the ROC curve. This example was made with AI. It is for educational purposes only.",
  "assistant": {
   "main_variable": "hit_rate"
  },
@@ -634,6 +634,26 @@
      ]
     ]
    }
+  },
+  "choices": {
+   "title": "Your choices",
+   "description": "Where the radiologist draws the line, and how many people are ill.",
+   "embedded": {
+    "columns": [
+     "name",
+     "value"
+    ],
+    "rows": [
+     [
+      "line",
+      0.75
+     ],
+     [
+      "ill",
+      1
+     ]
+    ]
+   }
   }
  },
  "variants": {
@@ -692,6 +712,30 @@
   "title": "Signal detection: sensitivity and the criterion",
   "steps": [
    {
+    "id": "choices",
+    "module": "io.embedded_source",
+    "version": "1.0.0",
+    "title": "Your choices",
+    "params": {
+     "data": "choices"
+    }
+   },
+   {
+    "id": "choice_row",
+    "module": "data.pivot",
+    "version": "1.0.0",
+    "title": "Your choices, in one row",
+    "inputs": {
+     "data": "choices.data"
+    },
+    "params": {
+     "rows": [],
+     "key": "name",
+     "values": "value",
+     "fn": "first"
+    }
+   },
+   {
     "id": "eq",
     "module": "io.embedded_source",
     "version": "1.0.0",
@@ -705,6 +749,21 @@
     "version": "1.0.0",
     "params": {
      "data": "constants"
+    }
+   },
+   {
+    "id": "k_row",
+    "module": "data.pivot",
+    "version": "1.0.0",
+    "title": "The constants in one row",
+    "inputs": {
+     "data": "k.data"
+    },
+    "params": {
+     "rows": [],
+     "key": "name",
+     "values": "value",
+     "fn": "first"
     }
    },
    {
@@ -729,6 +788,272 @@
      "stop": 5,
      "dt": 0.05,
      "save_every": 1
+    }
+   },
+   {
+    "id": "pct_1",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "In per cent",
+    "inputs": {
+     "data": "sim.data"
+    },
+    "params": {
+     "name": "hits",
+     "expr": "100 * hit_rate"
+    }
+   },
+   {
+    "id": "pct",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "In per cent",
+    "inputs": {
+     "data": "pct_1.data"
+    },
+    "params": {
+     "name": "alarms",
+     "expr": "100 * false_alarm_rate"
+    }
+   },
+   {
+    "id": "roc_c",
+    "module": "data.sort",
+    "version": "1.0.0",
+    "title": "By how strict the line is",
+    "inputs": {
+     "data": "pct.data"
+    },
+    "params": {
+     "by": [
+      {
+       "column": "criterion"
+      }
+     ]
+    }
+   },
+   {
+    "id": "c_alarm",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "False alarms, %",
+    "inputs": {
+     "data": "roc_c.data"
+    },
+    "params": {
+     "x": "criterion",
+     "primary": [
+      "alarms"
+     ],
+     "type": "line",
+     "names": [
+      {
+       "column": "alarms",
+       "name": "False alarms, %"
+      }
+     ],
+     "colours": [
+      {
+       "name": "alarms",
+       "colour": "orange"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Healthy people with a false alarm, %, by how strict the line is"
+    }
+   },
+   {
+    "id": "c_hit",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Ill people found, %",
+    "inputs": {
+     "data": "roc_c.data"
+    },
+    "params": {
+     "x": "criterion",
+     "primary": [
+      "hits"
+     ],
+     "type": "line",
+     "names": [
+      {
+       "column": "hits",
+       "name": "Ill people found, %"
+      }
+     ],
+     "colours": [
+      {
+       "name": "hits",
+       "colour": "green"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Ill people found, %, by how strict the line is"
+    }
+   },
+   {
+    "id": "roc",
+    "module": "data.sort",
+    "version": "1.0.0",
+    "title": "From strict to easy",
+    "inputs": {
+     "data": "pct.data"
+    },
+    "params": {
+     "by": [
+      {
+       "column": "alarms"
+      }
+     ]
+    }
+   },
+   {
+    "id": "c_roc",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Ill people found, %",
+    "inputs": {
+     "data": "roc.data"
+    },
+    "params": {
+     "x": "alarms",
+     "primary": [
+      "hits"
+     ],
+     "type": "line",
+     "names": [
+      {
+       "column": "hits",
+       "name": "Ill people found, %"
+      }
+     ],
+     "colours": [
+      {
+       "name": "hits",
+       "colour": "blue"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Ill people found, %, by the healthy people who get a false alarm, %"
+    }
+   },
+   {
+    "id": "points",
+    "module": "data.join",
+    "version": "1.0.0",
+    "title": "Every line with your choice next to it",
+    "inputs": {
+     "left": "sim.data",
+     "right": "choice_row.data"
+    },
+    "params": {
+     "how": "cross"
+    }
+   },
+   {
+    "id": "points_d",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Distance to your line",
+    "inputs": {
+     "data": "points.data"
+    },
+    "params": {
+     "name": "apart",
+     "expr": "abs(criterion - line)"
+    }
+   },
+   {
+    "id": "here",
+    "module": "data.top_n",
+    "version": "1.0.0",
+    "title": "At your line",
+    "inputs": {
+     "data": "points_d.data"
+    },
+    "params": {
+     "order_by": "apart",
+     "n": 1,
+     "largest": false
+    }
+   },
+   {
+    "id": "people_1",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "A thousand people",
+    "inputs": {
+     "data": "here.data"
+    },
+    "params": {
+     "name": "sick",
+     "expr": "10 * ill"
+    }
+   },
+   {
+    "id": "people_2",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "A thousand people",
+    "inputs": {
+     "data": "people_1.data"
+    },
+    "params": {
+     "name": "found",
+     "expr": "sick * hit_rate"
+    }
+   },
+   {
+    "id": "people_3",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "A thousand people",
+    "inputs": {
+     "data": "people_2.data"
+    },
+    "params": {
+     "name": "missed",
+     "expr": "sick - found"
+    }
+   },
+   {
+    "id": "people_4",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "A thousand people",
+    "inputs": {
+     "data": "people_3.data"
+    },
+    "params": {
+     "name": "scared",
+     "expr": "(1000 - sick) * false_alarm_rate"
+    }
+   },
+   {
+    "id": "people",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "A thousand people",
+    "inputs": {
+     "data": "people_4.data"
+    },
+    "params": {
+     "name": "true",
+     "expr": "found / (found + scared)"
+    }
+   },
+   {
+    "id": "at_end",
+    "module": "data.top_n",
+    "version": "1.0.0",
+    "title": "The last moment",
+    "inputs": {
+     "data": "sim.data"
+    },
+    "params": {
+     "order_by": "time",
+     "n": 1
     }
    },
    {
@@ -769,6 +1094,138 @@
  },
  "notebook": {
   "cells": [],
+  "view": {
+   "open": true
+  },
+  "sliders": [
+   {
+    "id": "line",
+    "label": "Where you say 'yes' (higher is stricter)",
+    "cell": {
+     "data": "choices",
+     "row": {
+      "name": "line"
+     },
+     "column": "value"
+    },
+    "min": -2,
+    "max": 3,
+    "step": 0.05,
+    "unit": "",
+    "note": "Start value 0.75, exactly between the two hills."
+   },
+   {
+    "id": "d_prime",
+    "label": "How well you see the difference (d′)",
+    "cell": {
+     "data": "constants",
+     "row": {
+      "name": "d_prime"
+     },
+     "column": "value"
+    },
+    "min": 0,
+    "max": 4,
+    "step": 0.1,
+    "unit": "",
+    "note": "Start value 1.5. 0 is guessing."
+   },
+   {
+    "id": "ill",
+    "label": "People who really have it",
+    "cell": {
+     "data": "choices",
+     "row": {
+      "name": "ill"
+     },
+     "column": "value"
+    },
+    "min": 0.5,
+    "max": 50,
+    "step": 0.5,
+    "unit": "%",
+    "note": "Start value 1%, as in screening."
+   }
+  ],
+  "story": [
+   {
+    "type": "text",
+    "text": "# Seeing a tumour that is not there\n\n*This example was made with AI. It is for educational purposes only.*\n\nA radiologist looks at a grey spot. Tumour or not? If they say 'yes' quickly, they miss little but frighten many healthy people. If they are strict, it is the other way round. You cannot get out of that by paying more attention. But you can say exactly how good someone is, apart from how strict they are.\n\n**What you learn here:** that there are two kinds of mistakes, that you exchange one for the other, and what a ROC curve is."
+   },
+   {
+    "type": "chart",
+    "step": "c_roc"
+   },
+   {
+    "type": "text",
+    "text": "This is the **ROC curve**. Each point is one way of being strict. At the bottom left you never say yes, at the top right always. The better someone can see the difference, the further the curve bulges to the top left."
+   },
+   {
+    "type": "text",
+    "text": "## How the model works\n\nEvery scan gives the doctor a certain feeling of 'suspicious'. In healthy people it is low on average, in ill people higher, but both vary. The two hills overlap. Whoever is in the overlap cannot be told apart.\n\n- **d′** (d-prime) is the distance between the hills: how well you can see the difference. Here {{k_row.d_prime | decimals 1 | thousands}}.\n- **The line** is where you say 'yes'. That is a choice.\n\nMoving the line exchanges misses for false alarms. Only a better scan or more experience makes d′ larger, and then both get better. The area under the curve sums it up: {{sim.data.area_under_roc | time = last | decimals 2 | thousands}}. That is the chance that an ill person looks more suspicious than a healthy one. 0.5 is guessing."
+   },
+   {
+    "type": "text",
+    "text": "## Draw the line\n\nPredict first, then move the sliders.\n\n1. Do not miss more than 5% of the ill people. Where must the line be, and how many healthy people do you frighten?\n2. Look at the last figure: of the people who hear 'yes', how many are really ill? Does that surprise you?\n3. Buy a better scanner: d′ = 3. Put the line halfway again, at 1.5. What happens to both mistakes?\n4. Set d′ to 0. What does the curve look like?"
+   },
+   {
+    "type": "sliders",
+    "text": "**Ill people found:** {{here.hit_rate | percent | decimals 0 | thousands}}, with your choices **{{here.hit_rate | choices | percent | decimals 0 | thousands}}**\n\n**Healthy people with a false alarm:** {{here.false_alarm_rate | percent | decimals 0 | thousands}}, with your choices **{{here.false_alarm_rate | choices | percent | decimals 0 | thousands}}**\n\n**Of 1,000 people: ill and missed:** {{people.missed | decimals 1 | thousands}}, with your choices **{{people.missed | choices | decimals 1 | thousands}}**\n\n**Of 1,000 people: healthy and frightened:** {{people.scared | decimals 0 | thousands}}, with your choices **{{people.scared | choices | decimals 0 | thousands}}**\n\n**Of those who hear 'yes', really ill:** {{people.true | percent | decimals 0 | thousands}}, with your choices **{{people.true | choices | percent | decimals 0 | thousands}}**"
+   },
+   {
+    "type": "chart",
+    "step": "c_roc"
+   },
+   {
+    "type": "chart",
+    "step": "c_hit"
+   },
+   {
+    "type": "chart",
+    "step": "c_alarm"
+   },
+   {
+    "type": "text",
+    "text": "## What you have seen\n\nThere is no best line, only a best line **for a purpose**. If missing is terrible, be easy. If a false alarm is terrible, be strict. And when few people are ill, most alarms are false, even with a good test."
+   },
+   {
+    "type": "text",
+    "text": "## Questions\n\nThink of your own answer first. Then open the question."
+   },
+   {
+    "type": "questions"
+   },
+   {
+    "type": "text",
+    "text": "## Work it out yourself\n\n1. **By hand:** of 50 ill people you find 40, of 200 healthy people you frighten 30. Work out the hit rate and the false alarm rate. *(80% and 15%.)*\n2. **By hand:** of the 70 who heard 'yes', which share is ill? *(40 ÷ 70 = 57%.)*\n3. **Do it:** let someone whisper a word or nothing at all behind a closed door, 40 times. Say yes or no. Then be stricter. What changes?"
+   },
+   {
+    "type": "calculation",
+    "notes": {}
+   },
+   {
+    "type": "text",
+    "text": "## What this model leaves out\n\nBoth hills are equally wide here, and the doctor does not get tired. In reality people change their line without noticing, for example after having missed something."
+   },
+   {
+    "type": "text",
+    "text": "## Read more\n\n**The source**\n\n- Green, D. M., & Swets, J. A. (1966). *Signal Detection Theory and Psychophysics*. Wiley.\n\n**The theory**\n\n- Heeger, D. [Signal detection theory](https://www.cns.nyu.edu/~david/courses/perception/lecturenotes/sdt/sdt.html). Lecture notes of New York University, with the example of the radiologist.\n\n**Going further**\n\n- Swets, J. A. (1988). Measuring the accuracy of diagnostic systems. *Science*, 240(4857), 1285–1293."
+   }
+  ],
+  "questions": [
+   {
+    "question": "Where does this come from?",
+    "answer": "From radar in the Second World War. Is that dot an aeroplane or a flock of birds? One operator gave more alarms than another without having better eyes. The theory separates the two."
+   },
+   {
+    "question": "Where else does it hold?",
+    "answer": "Spam filters, smoke detectors, judges, customs, and computers that recognise faces. A smoke detector that goes off when you make toast has its line set low, and that is a good thing."
+   },
+   {
+    "question": "Why are so many alarms false in screening?",
+    "answer": "Because there are so many more healthy people. Of 10 ill people you find 8; of 990 healthy people a small percentage is already dozens. The medicine examples calculate that out."
+   }
+  ],
   "tour": {
    "title": "Signal detection: sensitivity and the criterion: a short tour",
    "steps": [

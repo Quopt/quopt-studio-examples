@@ -5,7 +5,7 @@
  "title": "A school test with item response theory",
  "version": 1,
  "field": "psychology",
- "description": "500 students answer 10 test questions, right or wrong. Classical item analysis gives each question's difficulty and discrimination; the Rasch model puts students and questions on one scale and flags a question that is unfair to one group.",
+ "description": "500 students answer 10 test questions, right or wrong. Classical item analysis gives each question's difficulty and discrimination; the Rasch model puts students and questions on one scale and flags a question that is unfair to one group. This example was made with AI. It is for educational purposes only.",
  "data": {
   "answers": {
    "title": "Test answers",
@@ -7030,6 +7030,164 @@
      ]
     ]
    }
+  },
+  "choices": {
+   "title": "Your choices",
+   "description": "A student, a question and the length of the test.",
+   "embedded": {
+    "columns": [
+     "name",
+     "value"
+    ],
+    "rows": [
+     [
+      "ability",
+      0
+     ],
+     [
+      "difficulty",
+      0
+     ],
+     [
+      "times",
+      1
+     ]
+    ]
+   }
+  },
+  "abilities": {
+   "title": "Abilities",
+   "description": "The values of theta along the curve. One row per value.",
+   "embedded": {
+    "columns": [
+     "theta"
+    ],
+    "rows": [
+     [
+      -4.0
+     ],
+     [
+      -3.8
+     ],
+     [
+      -3.6
+     ],
+     [
+      -3.4
+     ],
+     [
+      -3.2
+     ],
+     [
+      -3.0
+     ],
+     [
+      -2.8
+     ],
+     [
+      -2.6
+     ],
+     [
+      -2.4
+     ],
+     [
+      -2.2
+     ],
+     [
+      -2.0
+     ],
+     [
+      -1.8
+     ],
+     [
+      -1.6
+     ],
+     [
+      -1.4
+     ],
+     [
+      -1.2
+     ],
+     [
+      -1.0
+     ],
+     [
+      -0.8
+     ],
+     [
+      -0.6
+     ],
+     [
+      -0.4
+     ],
+     [
+      -0.2
+     ],
+     [
+      0.0
+     ],
+     [
+      0.2
+     ],
+     [
+      0.4
+     ],
+     [
+      0.6
+     ],
+     [
+      0.8
+     ],
+     [
+      1.0
+     ],
+     [
+      1.2
+     ],
+     [
+      1.4
+     ],
+     [
+      1.6
+     ],
+     [
+      1.8
+     ],
+     [
+      2.0
+     ],
+     [
+      2.2
+     ],
+     [
+      2.4
+     ],
+     [
+      2.6
+     ],
+     [
+      2.8
+     ],
+     [
+      3.0
+     ],
+     [
+      3.2
+     ],
+     [
+      3.4
+     ],
+     [
+      3.6
+     ],
+     [
+      3.8
+     ],
+     [
+      4.0
+     ]
+    ]
+   }
   }
  },
  "variants": {},
@@ -7039,6 +7197,108 @@
   "id": "rasch-test",
   "title": "A school test with item response theory",
   "steps": [
+   {
+    "id": "abilities",
+    "module": "io.embedded_source",
+    "version": "1.0.0",
+    "title": "Abilities",
+    "params": {
+     "data": "abilities"
+    }
+   },
+   {
+    "id": "choices",
+    "module": "io.embedded_source",
+    "version": "1.0.0",
+    "title": "Your choices",
+    "params": {
+     "data": "choices"
+    }
+   },
+   {
+    "id": "choice_row",
+    "module": "data.pivot",
+    "version": "1.0.0",
+    "title": "Your choices, in one row",
+    "inputs": {
+     "data": "choices.data"
+    },
+    "params": {
+     "rows": [],
+     "key": "name",
+     "values": "value",
+     "fn": "first"
+    }
+   },
+   {
+    "id": "one",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Your student and your question",
+    "inputs": {
+     "data": "choice_row.data"
+    },
+    "params": {
+     "name": "chance",
+     "expr": "1 / (1 + exp(-(ability - difficulty)))"
+    }
+   },
+   {
+    "id": "abilities_k",
+    "module": "data.join",
+    "version": "1.0.0",
+    "title": "Abilities, with the constants",
+    "inputs": {
+     "left": "abilities.data",
+     "right": "choice_row.data"
+    },
+    "params": {
+     "how": "cross"
+    }
+   },
+   {
+    "id": "curve",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Chance of a right answer",
+    "inputs": {
+     "data": "abilities_k.data"
+    },
+    "params": {
+     "name": "chance",
+     "expr": "100 / (1 + exp(-(theta - difficulty)))"
+    }
+   },
+   {
+    "id": "c_icc",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Chance of a right answer, %",
+    "inputs": {
+     "data": "curve.data"
+    },
+    "params": {
+     "x": "theta",
+     "primary": [
+      "chance"
+     ],
+     "type": "line",
+     "names": [
+      {
+       "column": "chance",
+       "name": "Chance of a right answer, %"
+      }
+     ],
+     "colours": [
+      {
+       "name": "chance",
+       "colour": "blue"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Chance of a right answer to your question, %, by the level of the student"
+    }
+   },
    {
     "id": "src",
     "module": "io.embedded_source",
@@ -7071,6 +7331,63 @@
     }
    },
    {
+    "id": "a_row",
+    "module": "data.filter",
+    "version": "1.0.1",
+    "title": "Reliability of the test",
+    "inputs": {
+     "data": "classic.summary"
+    },
+    "params": {
+     "where": [
+      {
+       "column": "statistic",
+       "op": "==",
+       "value": "Cronbach's alpha"
+      }
+     ]
+    }
+   },
+   {
+    "id": "a_c",
+    "module": "data.join",
+    "version": "1.0.0",
+    "title": "Reliability with your length",
+    "inputs": {
+     "left": "a_row.data",
+     "right": "choice_row.data"
+    },
+    "params": {
+     "how": "cross"
+    }
+   },
+   {
+    "id": "long_1",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "A longer test",
+    "inputs": {
+     "data": "a_c.data"
+    },
+    "params": {
+     "name": "questions",
+     "expr": "10 * times"
+    }
+   },
+   {
+    "id": "long",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "A longer test",
+    "inputs": {
+     "data": "long_1.data"
+    },
+    "params": {
+     "name": "reliability",
+     "expr": "times * value / (1 + (times - 1) * value)"
+    }
+   },
+   {
     "id": "irt",
     "module": "psy.irt",
     "version": "1.0.0",
@@ -7095,6 +7412,182 @@
      "id": "student",
      "group": "group"
     }
+   },
+   {
+    "id": "c_info",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Information",
+    "inputs": {
+     "data": "irt.information"
+    },
+    "params": {
+     "x": "theta",
+     "primary": [
+      "test_information"
+     ],
+     "type": "line",
+     "names": [
+      {
+       "column": "test_information",
+       "name": "Information"
+      }
+     ],
+     "colours": [
+      {
+       "name": "test_information",
+       "colour": "green"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "How precisely the test measures, by the level of the student"
+    }
+   },
+   {
+    "id": "levels",
+    "module": "data.sort",
+    "version": "1.0.0",
+    "title": "Questions in the order of the test",
+    "inputs": {
+     "data": "irt.items"
+    },
+    "params": {
+     "by": [
+      {
+       "column": "item"
+      }
+     ]
+    }
+   },
+   {
+    "id": "c_level",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Difficulty",
+    "inputs": {
+     "data": "levels.data"
+    },
+    "params": {
+     "x": "item",
+     "primary": [
+      "difficulty"
+     ],
+     "type": "bar",
+     "names": [
+      {
+       "column": "difficulty",
+       "name": "Difficulty"
+      }
+     ],
+     "colours": [
+      {
+       "name": "difficulty",
+       "colour": "purple"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "How difficult each question is (0 = average)"
+    }
+   },
+   {
+    "id": "dif_s",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Size of the difference",
+    "inputs": {
+     "data": "irt.dif"
+    },
+    "params": {
+     "name": "size",
+     "expr": "abs(mh_delta)"
+    }
+   },
+   {
+    "id": "c_dif",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Difference between the groups",
+    "inputs": {
+     "data": "dif_s.data"
+    },
+    "params": {
+     "x": "item",
+     "primary": [
+      "size"
+     ],
+     "type": "bar",
+     "names": [
+      {
+       "column": "size",
+       "name": "Difference between the groups"
+      }
+     ],
+     "colours": [
+      {
+       "name": "size",
+       "colour": "orange"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "How much harder a question is for one group, at the same level"
+    }
+   },
+   {
+    "id": "unfair",
+    "module": "data.top_n",
+    "version": "1.0.0",
+    "title": "The largest difference",
+    "inputs": {
+     "data": "dif_s.data"
+    },
+    "params": {
+     "order_by": "size",
+     "n": 1
+    }
+   },
+   {
+    "id": "whole_c",
+    "module": "data.join",
+    "version": "1.0.0",
+    "title": "Your student and the ten questions",
+    "inputs": {
+     "left": "irt.items",
+     "right": "choice_row.data"
+    },
+    "params": {
+     "how": "cross"
+    }
+   },
+   {
+    "id": "whole_p",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Chance on each question",
+    "inputs": {
+     "data": "whole_c.data"
+    },
+    "params": {
+     "name": "chance",
+     "expr": "1 / (1 + exp(-discrimination * (ability - difficulty)))"
+    }
+   },
+   {
+    "id": "whole",
+    "module": "stats.aggregate",
+    "version": "1.0.0",
+    "title": "Expected mark",
+    "inputs": {
+     "data": "whole_p.data"
+    },
+    "params": {
+     "aggregates": [
+      {
+       "fn": "sum",
+       "column": "chance",
+       "name": "right"
+      }
+     ]
+    }
    }
   ]
  },
@@ -7116,6 +7609,142 @@
  },
  "notebook": {
   "cells": [],
+  "view": {
+   "open": true
+  },
+  "sliders": [
+   {
+    "id": "ability",
+    "label": "Level of the student",
+    "cell": {
+     "data": "choices",
+     "row": {
+      "name": "ability"
+     },
+     "column": "value"
+    },
+    "min": -3,
+    "max": 3,
+    "step": 0.1,
+    "unit": "",
+    "note": "0 is average. 2 is very good."
+   },
+   {
+    "id": "difficulty",
+    "label": "Difficulty of the question",
+    "cell": {
+     "data": "choices",
+     "row": {
+      "name": "difficulty"
+     },
+     "column": "value"
+    },
+    "min": -3,
+    "max": 3,
+    "step": 0.1,
+    "unit": "",
+    "note": "0 is average."
+   },
+   {
+    "id": "times",
+    "label": "Make the test longer",
+    "cell": {
+     "data": "choices",
+     "row": {
+      "name": "times"
+     },
+     "column": "value"
+    },
+    "min": 1,
+    "max": 6,
+    "step": 0.5,
+    "unit": "times",
+    "note": "1 is ten questions, 2 is twenty equally good ones."
+   }
+  ],
+  "story": [
+   {
+    "type": "text",
+    "text": "# Is this question unfair?\n\n*This example was made with AI. It is for educational purposes only.*\n\n500 students answer ten questions. Group B scores lower on question 8 than group A. Does group B know less? Or is something wrong with the question? To find that out you have to compare students who are equally good. Then {{unfair.item | decimals 0 | thousands}} turns out to be the odd one out: at the same level it is harder for one group.\n\n**What you learn here:** how you put students and questions on one ladder, and how you find an unfair question."
+   },
+   {
+    "type": "chart",
+    "step": "c_level"
+   },
+   {
+    "type": "text",
+    "text": "The questions are on a ladder from easy to hard. The students are on the same ladder."
+   },
+   {
+    "type": "chart",
+    "step": "c_dif"
+   },
+   {
+    "type": "text",
+    "text": "One question stands out. That one has to be looked at by people: why is it harder for one group? Sometimes it is a word, sometimes a subject that only one group knows."
+   },
+   {
+    "type": "text",
+    "text": "## How the model works\n\nThe Danish mathematician Georg Rasch had one idea in 1960: only the **difference** between the level of the student and the difficulty of the question counts.\n\n**chance of a right answer = 1 ÷ (1 + e^−(level − difficulty))**\n\nIf level and difficulty are equal, the chance is 50%. One step higher makes it 73%, two steps 88%. The computer looks for the levels and difficulties that make the 5,000 answers most likely.\n\nThe benefit: students with **different** tests can be put on the same ladder. That is how international comparisons such as PISA work."
+   },
+   {
+    "type": "text",
+    "text": "## Set a student against a question\n\nPredict first, then move the sliders.\n\n1. Give the student level 1 and the question difficulty 1. What is the chance? And with 2 and 2?\n2. How many of the ten questions will a student of level −2 have right?\n3. How long must the test be for a reliability of 0.8? And of 0.9?"
+   },
+   {
+    "type": "sliders",
+    "text": "**Chance that this student gets this question right:** {{one.chance | percent | decimals 0 | thousands}}, with your choices **{{one.chance | choices | percent | decimals 0 | thousands}}**\n\n**Expected number right out of the ten:** {{whole.right | decimals 1 | thousands}}, with your choices **{{whole.right | choices | decimals 1 | thousands}}**\n\n**Reliability of a test of this length:** {{long.reliability | decimals 2 | thousands}}, with your choices **{{long.reliability | choices | decimals 2 | thousands}}**\n\n**Number of questions:** {{long.questions | decimals 0 | thousands}}, with your choices **{{long.questions | choices | decimals 0 | thousands}}**"
+   },
+   {
+    "type": "chart",
+    "step": "c_icc"
+   },
+   {
+    "type": "chart",
+    "step": "c_info"
+   },
+   {
+    "type": "text",
+    "text": "## What you have seen\n\nA hard question says little about a weak student and an easy one little about a strong student. You measure best with questions that someone gets right half of the time. Computers use that: a test that adapts chooses a harder question after a right answer. Then you need half the number of questions."
+   },
+   {
+    "type": "text",
+    "text": "## Questions\n\nThink of your own answer first. Then open the question."
+   },
+   {
+    "type": "questions"
+   },
+   {
+    "type": "text",
+    "text": "## Work it out yourself\n\n1. **By hand:** level 2, difficulty 1. What is the chance? e^−1 = 0.37. *(1 ÷ 1.37 = 73%.)*\n2. **By hand:** a test has a reliability of 0.6. You make it twice as long. *(2 × 0.6 ÷ (1 + 0.6) = 0.75.)*\n3. **Think:** make a maths question that is unfair for people who do not know football."
+   },
+   {
+    "type": "calculation",
+    "notes": {}
+   },
+   {
+    "type": "text",
+    "text": "## What this model leaves out\n\nHere all questions separate good and weak students equally well, and nobody guesses. For multiple choice there are models with a guessing chance."
+   },
+   {
+    "type": "text",
+    "text": "## Read more\n\n**The source**\n\n- Rasch, G. (1960). *Probabilistic Models for Some Intelligence and Attainment Tests*. Danish Institute for Educational Research.\n\n**The theory**\n\n- Columbia University, [Rasch modeling](https://www.publichealth.columbia.edu/research/population-health-methods/rasch-modeling).\n- Columbia University, [Item response theory](https://www.publichealth.columbia.edu/research/population-health-methods/item-response-theory). The wider family.\n\n**Going further**\n\n- Embretson, S. E., & Reise, S. P. (2000). *Item Response Theory for Psychologists*. Lawrence Erlbaum."
+   }
+  ],
+  "questions": [
+   {
+    "question": "Is a question on which one group scores lower always unfair?",
+    "answer": "No. Perhaps the group has had less teaching. It is only suspect if students of the **same** level get different results on that one question."
+   },
+   {
+    "question": "What is wrong with simply counting the right answers?",
+    "answer": "For one test nothing. In this model students with the same number right even get the same level. But you cannot compare a 7 on an easy test with a 6 on a hard one."
+   },
+   {
+    "question": "Where does the 'hidden' unfairness come from here?",
+    "answer": "The data are invented, and question 8 was made harder for group B on purpose. The analysis did not know that and found it."
+   }
+  ],
   "tour": {
    "title": "A school test with item response theory: a short tour",
    "steps": [
