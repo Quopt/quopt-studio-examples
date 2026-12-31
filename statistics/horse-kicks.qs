@@ -275,45 +275,6 @@
     }
    },
    {
-    "id": "c_fit",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Counted and expected",
-    "inputs": {
-     "data": "own.data"
-    },
-    "params": {
-     "x": "deaths",
-     "primary": [
-      "corps_years",
-      "yours"
-     ],
-     "type": "column",
-     "names": [
-      {
-       "column": "corps_years",
-       "name": "Counted"
-      },
-      {
-       "column": "yours",
-       "name": "Expected by chance"
-      }
-     ],
-     "colours": [
-      {
-       "name": "corps_years",
-       "colour": "blue"
-      },
-      {
-       "name": "yours",
-       "colour": "orange"
-      }
-     ],
-     "chart_size": "medium",
-     "title": "Corps with so many deaths in one year"
-    }
-   },
-   {
     "id": "own_s",
     "module": "stats.aggregate",
     "version": "1.0.0",
@@ -433,6 +394,45 @@
       "expected"
      ],
      "type": "bar"
+    }
+   },
+   {
+    "id": "c_fit",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Counted and expected",
+    "inputs": {
+     "data": "own.data"
+    },
+    "params": {
+     "x": "deaths",
+     "primary": [
+      "corps_years",
+      "yours"
+     ],
+     "type": "column",
+     "names": [
+      {
+       "column": "corps_years",
+       "name": "Counted"
+      },
+      {
+       "column": "yours",
+       "name": "Expected by chance"
+      }
+     ],
+     "colours": [
+      {
+       "name": "corps_years",
+       "colour": "blue"
+      },
+      {
+       "name": "yours",
+       "colour": "orange"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Corps with so many deaths in one year"
     }
    }
   ]
@@ -586,5 +586,8 @@
     }
    ]
   }
+ },
+ "assistant": {
+  "main_result": "fit.data"
  }
 }

@@ -4112,66 +4112,6 @@
     }
    },
    {
-    "id": "c_hit",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Leavers called",
-    "inputs": {
-     "data": "curve_s.data"
-    },
-    "params": {
-     "x": "limit_pct",
-     "primary": [
-      "hit"
-     ],
-     "type": "line",
-     "names": [
-      {
-       "column": "hit",
-       "name": "Leavers called"
-      }
-     ],
-     "colours": [
-      {
-       "name": "hit",
-       "colour": "blue"
-      }
-     ],
-     "chart_size": "medium",
-     "title": "Leavers that you call, by the threshold in %"
-    }
-   },
-   {
-    "id": "c_gain",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Profit, euros",
-    "inputs": {
-     "data": "curve_s.data"
-    },
-    "params": {
-     "x": "limit_pct",
-     "primary": [
-      "gain"
-     ],
-     "type": "line",
-     "names": [
-      {
-       "column": "gain",
-       "name": "Profit, euros"
-      }
-     ],
-     "colours": [
-      {
-       "name": "gain",
-       "colour": "green"
-      }
-     ],
-     "chart_size": "medium",
-     "title": "What the calls bring in, by the threshold in %"
-    }
-   },
-   {
     "id": "linear",
     "module": "ml.train",
     "version": "1.0.0",
@@ -4349,36 +4289,6 @@
     }
    },
    {
-    "id": "c_why",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Fewer right, percentage points",
-    "inputs": {
-     "data": "why_p.data"
-    },
-    "params": {
-     "x": "what",
-     "primary": [
-      "points"
-     ],
-     "type": "bar",
-     "names": [
-      {
-       "column": "points",
-       "name": "Fewer right, percentage points"
-      }
-     ],
-     "colours": [
-      {
-       "name": "points",
-       "colour": "purple"
-      }
-     ],
-     "chart_size": "medium",
-     "title": "How much worse the guess gets if you shuffle one property"
-    }
-   },
-   {
     "id": "groups",
     "module": "ml.cluster",
     "version": "1.0.0",
@@ -4429,6 +4339,96 @@
      ],
      "type": "bar",
      "title": "How much worse the forest gets when a feature is shuffled"
+    }
+   },
+   {
+    "id": "c_hit",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Leavers called",
+    "inputs": {
+     "data": "curve_s.data"
+    },
+    "params": {
+     "x": "limit_pct",
+     "primary": [
+      "hit"
+     ],
+     "type": "line",
+     "names": [
+      {
+       "column": "hit",
+       "name": "Leavers called"
+      }
+     ],
+     "colours": [
+      {
+       "name": "hit",
+       "colour": "blue"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Leavers that you call, by the threshold in %"
+    }
+   },
+   {
+    "id": "c_gain",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Profit, euros",
+    "inputs": {
+     "data": "curve_s.data"
+    },
+    "params": {
+     "x": "limit_pct",
+     "primary": [
+      "gain"
+     ],
+     "type": "line",
+     "names": [
+      {
+       "column": "gain",
+       "name": "Profit, euros"
+      }
+     ],
+     "colours": [
+      {
+       "name": "gain",
+       "colour": "green"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "What the calls bring in, by the threshold in %"
+    }
+   },
+   {
+    "id": "c_why",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Fewer right, percentage points",
+    "inputs": {
+     "data": "why_p.data"
+    },
+    "params": {
+     "x": "what",
+     "primary": [
+      "points"
+     ],
+     "type": "bar",
+     "names": [
+      {
+       "column": "points",
+       "name": "Fewer right, percentage points"
+      }
+     ],
+     "colours": [
+      {
+       "name": "points",
+       "colour": "purple"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "How much worse the guess gets if you shuffle one property"
     }
    },
    {
@@ -4646,5 +4646,8 @@
     }
    ]
   }
+ },
+ "assistant": {
+  "main_result": "odd.data"
  }
 }

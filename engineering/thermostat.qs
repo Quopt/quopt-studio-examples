@@ -400,68 +400,6 @@
     }
    },
    {
-    "id": "c_o",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Outside, °C",
-    "inputs": {
-     "data": "sim.data",
-     "labels": "sim.structure"
-    },
-    "params": {
-     "x": "time",
-     "primary": [
-      "outside"
-     ],
-     "type": "line",
-     "names": [
-      {
-       "column": "outside",
-       "name": "Outside, °C"
-      }
-     ],
-     "colours": [
-      {
-       "name": "outside",
-       "colour": "grey"
-      }
-     ],
-     "chart_size": "medium",
-     "title": "Temperature outside, °C, per hour"
-    }
-   },
-   {
-    "id": "c_h",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Heating, kW",
-    "inputs": {
-     "data": "sim.data",
-     "labels": "sim.structure"
-    },
-    "params": {
-     "x": "time",
-     "primary": [
-      "heater"
-     ],
-     "type": "area",
-     "names": [
-      {
-       "column": "heater",
-       "name": "Heating, kW"
-      }
-     ],
-     "colours": [
-      {
-       "name": "heater",
-       "colour": "blue"
-      }
-     ],
-     "chart_size": "medium",
-     "title": "Power of the heating, kW, per hour"
-    }
-   },
-   {
     "id": "off",
     "module": "data.compute",
     "version": "1.0.0",
@@ -472,36 +410,6 @@
     "params": {
      "name": "off",
      "expr": "temperature - 20"
-    }
-   },
-   {
-    "id": "c_t",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Warmer or colder than 20 °C",
-    "inputs": {
-     "data": "off.data"
-    },
-    "params": {
-     "x": "time",
-     "primary": [
-      "off"
-     ],
-     "type": "line",
-     "names": [
-      {
-       "column": "off",
-       "name": "Warmer or colder than 20 °C"
-      }
-     ],
-     "colours": [
-      {
-       "name": "off",
-       "colour": "orange"
-      }
-     ],
-     "chart_size": "medium",
-     "title": "Indoors: how many degrees warmer or colder than 20 °C, per hour"
     }
    },
    {
@@ -610,6 +518,98 @@
       "heater",
       "outside"
      ]
+    }
+   },
+   {
+    "id": "c_o",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Outside, °C",
+    "inputs": {
+     "data": "sim.data",
+     "labels": "sim.structure"
+    },
+    "params": {
+     "x": "time",
+     "primary": [
+      "outside"
+     ],
+     "type": "line",
+     "names": [
+      {
+       "column": "outside",
+       "name": "Outside, °C"
+      }
+     ],
+     "colours": [
+      {
+       "name": "outside",
+       "colour": "grey"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Temperature outside, °C, per hour"
+    }
+   },
+   {
+    "id": "c_h",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Heating, kW",
+    "inputs": {
+     "data": "sim.data",
+     "labels": "sim.structure"
+    },
+    "params": {
+     "x": "time",
+     "primary": [
+      "heater"
+     ],
+     "type": "area",
+     "names": [
+      {
+       "column": "heater",
+       "name": "Heating, kW"
+      }
+     ],
+     "colours": [
+      {
+       "name": "heater",
+       "colour": "blue"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Power of the heating, kW, per hour"
+    }
+   },
+   {
+    "id": "c_t",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Warmer or colder than 20 °C",
+    "inputs": {
+     "data": "off.data"
+    },
+    "params": {
+     "x": "time",
+     "primary": [
+      "off"
+     ],
+     "type": "line",
+     "names": [
+      {
+       "column": "off",
+       "name": "Warmer or colder than 20 °C"
+      }
+     ],
+     "colours": [
+      {
+       "name": "off",
+       "colour": "orange"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Indoors: how many degrees warmer or colder than 20 °C, per hour"
     }
    }
   ]

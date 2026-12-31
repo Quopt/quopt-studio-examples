@@ -194,36 +194,6 @@
     }
    },
    {
-    "id": "c_repeat",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Repeats the year, %",
-    "inputs": {
-     "data": "repeat.data"
-    },
-    "params": {
-     "x": "class",
-     "primary": [
-      "pct"
-     ],
-     "type": "bar",
-     "names": [
-      {
-       "column": "pct",
-       "name": "Repeats the year, %"
-      }
-     ],
-     "colours": [
-      {
-       "name": "pct",
-       "colour": "purple"
-      }
-     ],
-     "chart_size": "medium",
-     "title": "Pupils who repeat the year, %, per year"
-    }
-   },
-   {
     "id": "wide",
     "module": "data.pivot",
     "version": "1.0.0",
@@ -238,66 +208,6 @@
      "key": "state",
      "values": "value",
      "fn": "sum"
-    }
-   },
-   {
-    "id": "c_left",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Left without a diploma",
-    "inputs": {
-     "data": "wide.data"
-    },
-    "params": {
-     "x": "period",
-     "primary": [
-      "left"
-     ],
-     "type": "line",
-     "names": [
-      {
-       "column": "left",
-       "name": "Left without a diploma"
-      }
-     ],
-     "colours": [
-      {
-       "name": "left",
-       "colour": "orange"
-      }
-     ],
-     "chart_size": "medium",
-     "title": "Pupils who left without a diploma, out of 1,000"
-    }
-   },
-   {
-    "id": "c_done",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Diploma",
-    "inputs": {
-     "data": "wide.data"
-    },
-    "params": {
-     "x": "period",
-     "primary": [
-      "graduated"
-     ],
-     "type": "line",
-     "names": [
-      {
-       "column": "graduated",
-       "name": "Diploma"
-      }
-     ],
-     "colours": [
-      {
-       "name": "graduated",
-       "colour": "green"
-      }
-     ],
-     "chart_size": "medium",
-     "title": "Pupils with a diploma, out of 1,000, by the number of years since the start"
     }
    },
    {
@@ -404,6 +314,96 @@
       "year_1",
       "year_5"
      ]
+    }
+   },
+   {
+    "id": "c_repeat",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Repeats the year, %",
+    "inputs": {
+     "data": "repeat.data"
+    },
+    "params": {
+     "x": "class",
+     "primary": [
+      "pct"
+     ],
+     "type": "bar",
+     "names": [
+      {
+       "column": "pct",
+       "name": "Repeats the year, %"
+      }
+     ],
+     "colours": [
+      {
+       "name": "pct",
+       "colour": "purple"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Pupils who repeat the year, %, per year"
+    }
+   },
+   {
+    "id": "c_left",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Left without a diploma",
+    "inputs": {
+     "data": "wide.data"
+    },
+    "params": {
+     "x": "period",
+     "primary": [
+      "left"
+     ],
+     "type": "line",
+     "names": [
+      {
+       "column": "left",
+       "name": "Left without a diploma"
+      }
+     ],
+     "colours": [
+      {
+       "name": "left",
+       "colour": "orange"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Pupils who left without a diploma, out of 1,000"
+    }
+   },
+   {
+    "id": "c_done",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Diploma",
+    "inputs": {
+     "data": "wide.data"
+    },
+    "params": {
+     "x": "period",
+     "primary": [
+      "graduated"
+     ],
+     "type": "line",
+     "names": [
+      {
+       "column": "graduated",
+       "name": "Diploma"
+      }
+     ],
+     "colours": [
+      {
+       "name": "graduated",
+       "colour": "green"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Pupils with a diploma, out of 1,000, by the number of years since the start"
     }
    }
   ]

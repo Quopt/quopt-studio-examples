@@ -170,36 +170,6 @@
     }
    },
    {
-    "id": "c_gen",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "People",
-    "inputs": {
-     "data": "line_g.data"
-    },
-    "params": {
-     "x": "generation",
-     "primary": [
-      "people"
-     ],
-     "type": "line",
-     "names": [
-      {
-       "column": "people",
-       "name": "People"
-      }
-     ],
-     "colours": [
-      {
-       "name": "people",
-       "colour": "green"
-      }
-     ],
-     "chart_size": "medium",
-     "title": "Your village: 100 people, and their descendants by generation"
-    }
-   },
-   {
     "id": "g4",
     "module": "data.filter",
     "version": "1.0.1",
@@ -375,6 +345,58 @@
     }
    },
    {
+    "id": "c_deaths",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Children who die",
+    "inputs": {
+     "data": "deaths_sorted.data"
+    },
+    "params": {
+     "x": "year",
+     "primary": [
+      "Sweden",
+      "United States",
+      "Brazil",
+      "India",
+      "South Korea",
+      "Nigeria"
+     ],
+     "type": "lines",
+     "title": "Children who die before their fifth birthday, %, since 1950"
+    }
+   },
+   {
+    "id": "c_gen",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "People",
+    "inputs": {
+     "data": "line_g.data"
+    },
+    "params": {
+     "x": "generation",
+     "primary": [
+      "people"
+     ],
+     "type": "line",
+     "names": [
+      {
+       "column": "people",
+       "name": "People"
+      }
+     ],
+     "colours": [
+      {
+       "name": "people",
+       "colour": "green"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Your village: 100 people, and their descendants by generation"
+    }
+   },
+   {
     "id": "c_die",
     "module": "viz.chart",
     "version": "1.0.0",
@@ -447,28 +469,6 @@
      ],
      "chart_size": "medium",
      "title": "Children who die before the age of five, %"
-    }
-   },
-   {
-    "id": "c_deaths",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Children who die",
-    "inputs": {
-     "data": "deaths_sorted.data"
-    },
-    "params": {
-     "x": "year",
-     "primary": [
-      "Sweden",
-      "United States",
-      "Brazil",
-      "India",
-      "South Korea",
-      "Nigeria"
-     ],
-     "type": "lines",
-     "title": "Children who die before their fifth birthday, %, since 1950"
     }
    },
    {

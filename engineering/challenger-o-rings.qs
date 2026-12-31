@@ -725,36 +725,6 @@
     }
    },
    {
-    "id": "c_curve",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Chance that a ring is damaged, %",
-    "inputs": {
-     "data": "curve.data"
-    },
-    "params": {
-     "x": "temperature_f",
-     "primary": [
-      "chance"
-     ],
-     "type": "line",
-     "names": [
-      {
-       "column": "chance",
-       "name": "Chance that a ring is damaged, %"
-      }
-     ],
-     "colours": [
-      {
-       "name": "chance",
-       "colour": "purple"
-      }
-     ],
-     "chart_size": "medium",
-     "title": "Chance that a ring is damaged, in % (upwards), by temperature at the launch, °F (to the right)"
-    }
-   },
-   {
     "id": "logit",
     "module": "stats.logistic_regression",
     "version": "1.0.0",
@@ -790,6 +760,70 @@
     }
    },
    {
+    "id": "bad",
+    "module": "data.filter",
+    "version": "1.0.1",
+    "title": "Flights with damage",
+    "inputs": {
+     "data": "dmg.data"
+    },
+    "params": {
+     "where": [
+      {
+       "column": "o_rings",
+       "op": ">",
+       "value": 0
+      }
+     ]
+    }
+   },
+   {
+    "id": "chart",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "O-rings damaged per flight against temperature",
+    "inputs": {
+     "data": "dmg.data"
+    },
+    "params": {
+     "x": "temperature_f",
+     "primary": [
+      "o_rings"
+     ],
+     "type": "scatter"
+    }
+   },
+   {
+    "id": "c_curve",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Chance that a ring is damaged, %",
+    "inputs": {
+     "data": "curve.data"
+    },
+    "params": {
+     "x": "temperature_f",
+     "primary": [
+      "chance"
+     ],
+     "type": "line",
+     "names": [
+      {
+       "column": "chance",
+       "name": "Chance that a ring is damaged, %"
+      }
+     ],
+     "colours": [
+      {
+       "name": "chance",
+       "colour": "purple"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Chance that a ring is damaged, in % (upwards), by temperature at the launch, °F (to the right)"
+    }
+   },
+   {
     "id": "c_all",
     "module": "viz.chart",
     "version": "1.0.0",
@@ -821,24 +855,6 @@
     }
    },
    {
-    "id": "bad",
-    "module": "data.filter",
-    "version": "1.0.1",
-    "title": "Flights with damage",
-    "inputs": {
-     "data": "dmg.data"
-    },
-    "params": {
-     "where": [
-      {
-       "column": "o_rings",
-       "op": ">",
-       "value": 0
-      }
-     ]
-    }
-   },
-   {
     "id": "c_bad",
     "module": "viz.chart",
     "version": "1.0.0",
@@ -867,22 +883,6 @@
      ],
      "chart_size": "medium",
      "title": "Only flights with damage: damaged rings (upwards) by temperature, °F"
-    }
-   },
-   {
-    "id": "chart",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "O-rings damaged per flight against temperature",
-    "inputs": {
-     "data": "dmg.data"
-    },
-    "params": {
-     "x": "temperature_f",
-     "primary": [
-      "o_rings"
-     ],
-     "type": "scatter"
     }
    }
   ]
@@ -1060,5 +1060,8 @@
     }
    ]
   }
+ },
+ "assistant": {
+  "main_result": "logit.coefficients"
  }
 }

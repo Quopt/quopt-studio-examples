@@ -294,6 +294,50 @@
     }
    },
    {
+    "id": "gap_y",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "The difference",
+    "inputs": {
+     "data": "study_named.data"
+    },
+    "params": {
+     "name": "ahead",
+     "expr": "women - men"
+    }
+   },
+   {
+    "id": "study_l",
+    "module": "data.top_n",
+    "version": "1.0.0",
+    "title": "The last year",
+    "inputs": {
+     "data": "study_named.data"
+    },
+    "params": {
+     "order_by": "year",
+     "n": 1
+    }
+   },
+   {
+    "id": "c_study",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Women overtook men",
+    "inputs": {
+     "data": "study_named.data"
+    },
+    "params": {
+     "x": "year",
+     "primary": [
+      "women",
+      "men"
+     ],
+     "type": "lines",
+     "title": "35-year-olds with three years or more of university, %"
+    }
+   },
+   {
     "id": "c_uni",
     "module": "viz.chart",
     "version": "1.0.0",
@@ -333,19 +377,6 @@
     }
    },
    {
-    "id": "gap_y",
-    "module": "data.compute",
-    "version": "1.0.0",
-    "title": "The difference",
-    "inputs": {
-     "data": "study_named.data"
-    },
-    "params": {
-     "name": "ahead",
-     "expr": "women - men"
-    }
-   },
-   {
     "id": "c_ahead",
     "module": "viz.chart",
     "version": "1.0.0",
@@ -373,37 +404,6 @@
      ],
      "chart_size": "medium",
      "title": "How far women are ahead of men, points"
-    }
-   },
-   {
-    "id": "study_l",
-    "module": "data.top_n",
-    "version": "1.0.0",
-    "title": "The last year",
-    "inputs": {
-     "data": "study_named.data"
-    },
-    "params": {
-     "order_by": "year",
-     "n": 1
-    }
-   },
-   {
-    "id": "c_study",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Women overtook men",
-    "inputs": {
-     "data": "study_named.data"
-    },
-    "params": {
-     "x": "year",
-     "primary": [
-      "women",
-      "men"
-     ],
-     "type": "lines",
-     "title": "35-year-olds with three years or more of university, %"
     }
    },
    {

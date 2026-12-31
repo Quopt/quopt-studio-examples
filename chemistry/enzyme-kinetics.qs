@@ -632,6 +632,80 @@
     }
    },
    {
+    "id": "lk",
+    "module": "io.embedded_source",
+    "version": "1.0.0",
+    "params": {
+     "data": "tables"
+    }
+   },
+   {
+    "id": "sim",
+    "module": "sim.system_dynamics",
+    "version": "1.1.0",
+    "inputs": {
+     "equations": "eq.data",
+     "constants": "k.data",
+     "tables": "lk.data"
+    },
+    "params": {
+     "start": 0,
+     "stop": 120,
+     "dt": 0.005,
+     "save_every": 120
+    }
+   },
+   {
+    "id": "nolag",
+    "module": "data.filter",
+    "version": "1.0.1",
+    "title": "Without the very first moment",
+    "inputs": {
+     "data": "sim.data"
+    },
+    "params": {
+     "where": [
+      {
+       "column": "time",
+       "op": ">",
+       "value": 0
+      }
+     ]
+    }
+   },
+   {
+    "id": "at_end",
+    "module": "data.top_n",
+    "version": "1.0.0",
+    "title": "The last moment",
+    "inputs": {
+     "data": "sim.data"
+    },
+    "params": {
+     "order_by": "time",
+     "n": 1
+    }
+   },
+   {
+    "id": "chart",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Substrate, product and rate",
+    "inputs": {
+     "data": "sim.data",
+     "labels": "sim.structure"
+    },
+    "params": {
+     "x": "time",
+     "primary": [
+      "substrate",
+      "product",
+      "catalysis",
+      "mm_rate"
+     ]
+    }
+   },
+   {
     "id": "c_curve",
     "module": "viz.chart",
     "version": "1.0.0",
@@ -659,30 +733,6 @@
      ],
      "chart_size": "medium",
      "title": "Speed of the enzyme (upwards) at each amount of substrate, µmol/L (to the right)"
-    }
-   },
-   {
-    "id": "lk",
-    "module": "io.embedded_source",
-    "version": "1.0.0",
-    "params": {
-     "data": "tables"
-    }
-   },
-   {
-    "id": "sim",
-    "module": "sim.system_dynamics",
-    "version": "1.1.0",
-    "inputs": {
-     "equations": "eq.data",
-     "constants": "k.data",
-     "tables": "lk.data"
-    },
-    "params": {
-     "start": 0,
-     "stop": 120,
-     "dt": 0.005,
-     "save_every": 120
     }
    },
    {
@@ -788,24 +838,6 @@
     }
    },
    {
-    "id": "nolag",
-    "module": "data.filter",
-    "version": "1.0.1",
-    "title": "Without the very first moment",
-    "inputs": {
-     "data": "sim.data"
-    },
-    "params": {
-     "where": [
-      {
-       "column": "time",
-       "op": ">",
-       "value": 0
-      }
-     ]
-    }
-   },
-   {
     "id": "c_rates",
     "module": "viz.chart",
     "version": "1.0.0",
@@ -842,38 +874,6 @@
      ],
      "chart_size": "medium",
      "title": "Product made, µmol/L a second, per second"
-    }
-   },
-   {
-    "id": "at_end",
-    "module": "data.top_n",
-    "version": "1.0.0",
-    "title": "The last moment",
-    "inputs": {
-     "data": "sim.data"
-    },
-    "params": {
-     "order_by": "time",
-     "n": 1
-    }
-   },
-   {
-    "id": "chart",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Substrate, product and rate",
-    "inputs": {
-     "data": "sim.data",
-     "labels": "sim.structure"
-    },
-    "params": {
-     "x": "time",
-     "primary": [
-      "substrate",
-      "product",
-      "catalysis",
-      "mm_rate"
-     ]
     }
    }
   ]

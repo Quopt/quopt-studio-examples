@@ -336,6 +336,50 @@
     }
    },
    {
+    "id": "top",
+    "module": "data.top_n",
+    "version": "1.0.0",
+    "title": "The highest level",
+    "inputs": {
+     "data": "sim.data"
+    },
+    "params": {
+     "order_by": "co2_ppm",
+     "n": 1
+    }
+   },
+   {
+    "id": "at_end",
+    "module": "data.top_n",
+    "version": "1.0.0",
+    "title": "The last moment",
+    "inputs": {
+     "data": "sim.data"
+    },
+    "params": {
+     "order_by": "time",
+     "n": 1
+    }
+   },
+   {
+    "id": "chart",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "CO₂ and emissions",
+    "inputs": {
+     "data": "sim.data",
+     "labels": "sim.structure"
+    },
+    "params": {
+     "x": "time",
+     "primary": [
+      "co2_ppm",
+      "emissions",
+      "airborne_fraction"
+     ]
+    }
+   },
+   {
     "id": "c_boxes",
     "module": "viz.chart",
     "version": "1.0.0",
@@ -435,50 +479,6 @@
      ],
      "chart_size": "medium",
      "title": "Emissions, billion tonnes of carbon a year"
-    }
-   },
-   {
-    "id": "top",
-    "module": "data.top_n",
-    "version": "1.0.0",
-    "title": "The highest level",
-    "inputs": {
-     "data": "sim.data"
-    },
-    "params": {
-     "order_by": "co2_ppm",
-     "n": 1
-    }
-   },
-   {
-    "id": "at_end",
-    "module": "data.top_n",
-    "version": "1.0.0",
-    "title": "The last moment",
-    "inputs": {
-     "data": "sim.data"
-    },
-    "params": {
-     "order_by": "time",
-     "n": 1
-    }
-   },
-   {
-    "id": "chart",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "CO₂ and emissions",
-    "inputs": {
-     "data": "sim.data",
-     "labels": "sim.structure"
-    },
-    "params": {
-     "x": "time",
-     "primary": [
-      "co2_ppm",
-      "emissions",
-      "airborne_fraction"
-     ]
     }
    }
   ]

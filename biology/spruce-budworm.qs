@@ -250,6 +250,68 @@
     }
    },
    {
+    "id": "outbreak_mark",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "An outbreak: more than ten larvae",
+    "inputs": {
+     "data": "sim.data"
+    },
+    "params": {
+     "name": "year",
+     "expr": "time if budworm >= 10 else 0 / 0"
+    }
+   },
+   {
+    "id": "outbreak",
+    "module": "stats.aggregate",
+    "version": "1.0.0",
+    "title": "An outbreak: more than ten larvae: the first moment",
+    "inputs": {
+     "data": "outbreak_mark.data"
+    },
+    "params": {
+     "aggregates": [
+      {
+       "fn": "min",
+       "column": "year",
+       "name": "year"
+      }
+     ]
+    }
+   },
+   {
+    "id": "at_end",
+    "module": "data.top_n",
+    "version": "1.0.0",
+    "title": "The last moment",
+    "inputs": {
+     "data": "sim.data"
+    },
+    "params": {
+     "order_by": "time",
+     "n": 1
+    }
+   },
+   {
+    "id": "chart",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Budworm density as the forest matures",
+    "inputs": {
+     "data": "sim.data",
+     "labels": "sim.structure"
+    },
+    "params": {
+     "x": "time",
+     "primary": [
+      "budworm",
+      "capacity",
+      "predation"
+     ]
+    }
+   },
+   {
     "id": "c_birds",
     "module": "viz.chart",
     "version": "1.0.0",
@@ -340,68 +402,6 @@
      ],
      "chart_size": "medium",
      "title": "Budworm larvae per branch"
-    }
-   },
-   {
-    "id": "outbreak_mark",
-    "module": "data.compute",
-    "version": "1.0.0",
-    "title": "An outbreak: more than ten larvae",
-    "inputs": {
-     "data": "sim.data"
-    },
-    "params": {
-     "name": "year",
-     "expr": "time if budworm >= 10 else 0 / 0"
-    }
-   },
-   {
-    "id": "outbreak",
-    "module": "stats.aggregate",
-    "version": "1.0.0",
-    "title": "An outbreak: more than ten larvae: the first moment",
-    "inputs": {
-     "data": "outbreak_mark.data"
-    },
-    "params": {
-     "aggregates": [
-      {
-       "fn": "min",
-       "column": "year",
-       "name": "year"
-      }
-     ]
-    }
-   },
-   {
-    "id": "at_end",
-    "module": "data.top_n",
-    "version": "1.0.0",
-    "title": "The last moment",
-    "inputs": {
-     "data": "sim.data"
-    },
-    "params": {
-     "order_by": "time",
-     "n": 1
-    }
-   },
-   {
-    "id": "chart",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Budworm density as the forest matures",
-    "inputs": {
-     "data": "sim.data",
-     "labels": "sim.structure"
-    },
-    "params": {
-     "x": "time",
-     "primary": [
-      "budworm",
-      "capacity",
-      "predation"
-     ]
     }
    }
   ]

@@ -390,36 +390,6 @@
     }
    },
    {
-    "id": "c_km",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Kilometres, as the crow flies",
-    "inputs": {
-     "data": "far_s.data"
-    },
-    "params": {
-     "x": "shop",
-     "primary": [
-      "nearest_km"
-     ],
-     "type": "bar",
-     "names": [
-      {
-       "column": "nearest_km",
-       "name": "Kilometres, as the crow flies"
-      }
-     ],
-     "colours": [
-      {
-       "name": "nearest_km",
-       "colour": "teal"
-      }
-     ],
-     "chart_size": "medium",
-     "title": "Distance to the nearest depot, km"
-    }
-   },
-   {
     "id": "net",
     "module": "net.analyse",
     "version": "1.0.0",
@@ -515,36 +485,6 @@
     }
    },
    {
-    "id": "c_mid",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Share of the shortest routes, %",
-    "inputs": {
-     "data": "mid_s.data"
-    },
-    "params": {
-     "x": "node",
-     "primary": [
-      "share"
-     ],
-     "type": "bar",
-     "names": [
-      {
-       "column": "share",
-       "name": "Share of the shortest routes, %"
-      }
-     ],
-     "colours": [
-      {
-       "name": "share",
-       "colour": "purple"
-      }
-     ],
-     "chart_size": "medium",
-     "title": "Which share of the shortest routes runs through a city, %"
-    }
-   },
-   {
     "id": "vars",
     "module": "io.embedded_source",
     "version": "1.0.0",
@@ -621,36 +561,6 @@
     }
    },
    {
-    "id": "c_ship",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Pallets per week",
-    "inputs": {
-     "data": "plan_n.data"
-    },
-    "params": {
-     "x": "depot",
-     "primary": [
-      "value"
-     ],
-     "type": "column",
-     "names": [
-      {
-       "column": "value",
-       "name": "Pallets per week"
-      }
-     ],
-     "colours": [
-      {
-       "name": "value",
-       "colour": "blue"
-      }
-     ],
-     "chart_size": "medium",
-     "title": "The cheapest plan: pallets per week"
-    }
-   },
-   {
     "id": "plan_w",
     "module": "data.pivot",
     "version": "1.0.0",
@@ -698,6 +608,96 @@
      ],
      "type": "bar",
      "title": "Distance to the nearest depot (km)"
+    }
+   },
+   {
+    "id": "c_km",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Kilometres, as the crow flies",
+    "inputs": {
+     "data": "far_s.data"
+    },
+    "params": {
+     "x": "shop",
+     "primary": [
+      "nearest_km"
+     ],
+     "type": "bar",
+     "names": [
+      {
+       "column": "nearest_km",
+       "name": "Kilometres, as the crow flies"
+      }
+     ],
+     "colours": [
+      {
+       "name": "nearest_km",
+       "colour": "teal"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Distance to the nearest depot, km"
+    }
+   },
+   {
+    "id": "c_mid",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Share of the shortest routes, %",
+    "inputs": {
+     "data": "mid_s.data"
+    },
+    "params": {
+     "x": "node",
+     "primary": [
+      "share"
+     ],
+     "type": "bar",
+     "names": [
+      {
+       "column": "share",
+       "name": "Share of the shortest routes, %"
+      }
+     ],
+     "colours": [
+      {
+       "name": "share",
+       "colour": "purple"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Which share of the shortest routes runs through a city, %"
+    }
+   },
+   {
+    "id": "c_ship",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Pallets per week",
+    "inputs": {
+     "data": "plan_n.data"
+    },
+    "params": {
+     "x": "depot",
+     "primary": [
+      "value"
+     ],
+     "type": "column",
+     "names": [
+      {
+       "column": "value",
+       "name": "Pallets per week"
+      }
+     ],
+     "colours": [
+      {
+       "name": "value",
+       "colour": "blue"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "The cheapest plan: pallets per week"
     }
    },
    {
@@ -946,5 +946,8 @@
     }
    ]
   }
+ },
+ "assistant": {
+  "main_result": "plan.solution"
  }
 }

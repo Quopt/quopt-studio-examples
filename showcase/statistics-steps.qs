@@ -1105,36 +1105,6 @@
     }
    },
    {
-    "id": "c_low",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Lower end of the margin",
-    "inputs": {
-     "data": "size_d.data"
-    },
-    "params": {
-     "x": "n_x",
-     "primary": [
-      "low_x"
-     ],
-     "type": "line",
-     "names": [
-      {
-       "column": "low_x",
-       "name": "Lower end of the margin"
-      }
-     ],
-     "colours": [
-      {
-       "name": "low_x",
-       "colour": "orange"
-      }
-     ],
-     "chart_size": "medium",
-     "title": "Lower end of the margin, by students per class. Above 0: proven"
-    }
-   },
-   {
     "id": "exp_1",
     "module": "data.compute",
     "version": "1.0.0",
@@ -1251,32 +1221,6 @@
       }
      ],
      "into": "method"
-    }
-   },
-   {
-    "id": "c_spread",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Exam marks per method",
-    "inputs": {
-     "data": "box_n.data"
-    },
-    "params": {
-     "x": "method",
-     "primary": [
-      "median"
-     ],
-     "type": "floating_bar",
-     "low": "q1",
-     "high": "q3",
-     "names": [
-      {
-       "column": "median",
-       "name": "Middle half of the students"
-      }
-     ],
-     "chart_size": "medium",
-     "title": "Exam marks: the middle half of each group"
     }
    },
    {
@@ -1614,6 +1558,79 @@
     }
    },
    {
+    "id": "c_means",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Column chart",
+    "inputs": {
+     "data": "anova.means"
+    },
+    "params": {
+     "x": "group",
+     "primary": [
+      "mean"
+     ],
+     "type": "column",
+     "title": "Mean exam score per teaching method"
+    }
+   },
+   {
+    "id": "c_low",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Lower end of the margin",
+    "inputs": {
+     "data": "size_d.data"
+    },
+    "params": {
+     "x": "n_x",
+     "primary": [
+      "low_x"
+     ],
+     "type": "line",
+     "names": [
+      {
+       "column": "low_x",
+       "name": "Lower end of the margin"
+      }
+     ],
+     "colours": [
+      {
+       "name": "low_x",
+       "colour": "orange"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Lower end of the margin, by students per class. Above 0: proven"
+    }
+   },
+   {
+    "id": "c_spread",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Exam marks per method",
+    "inputs": {
+     "data": "box_n.data"
+    },
+    "params": {
+     "x": "method",
+     "primary": [
+      "median"
+     ],
+     "type": "floating_bar",
+     "low": "q1",
+     "high": "q3",
+     "names": [
+      {
+       "column": "median",
+       "name": "Middle half of the students"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Exam marks: the middle half of each group"
+    }
+   },
+   {
     "id": "c_one",
     "module": "viz.chart",
     "version": "1.0.0",
@@ -1641,23 +1658,6 @@
      ],
      "chart_size": "medium",
      "title": "The expected mark of your student"
-    }
-   },
-   {
-    "id": "c_means",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Column chart",
-    "inputs": {
-     "data": "anova.means"
-    },
-    "params": {
-     "x": "group",
-     "primary": [
-      "mean"
-     ],
-     "type": "column",
-     "title": "Mean exam score per teaching method"
     }
    },
    {
@@ -1882,5 +1882,8 @@
     }
    ]
   }
+ },
+ "assistant": {
+  "main_result": "reg.coefficients"
  }
 }

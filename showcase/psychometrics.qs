@@ -8893,66 +8893,6 @@
     }
    },
    {
-    "id": "c_b",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Group B, chance in %",
-    "inputs": {
-     "data": "curve.data"
-    },
-    "params": {
-     "x": "ability_x",
-     "primary": [
-      "group_b"
-     ],
-     "type": "line",
-     "names": [
-      {
-       "column": "group_b",
-       "name": "Group B, chance in %"
-      }
-     ],
-     "colours": [
-      {
-       "name": "group_b",
-       "colour": "orange"
-      }
-     ],
-     "chart_size": "medium",
-     "title": "The same question for group B"
-    }
-   },
-   {
-    "id": "c_a",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Group A, chance in %",
-    "inputs": {
-     "data": "curve.data"
-    },
-    "params": {
-     "x": "ability_x",
-     "primary": [
-      "group_a"
-     ],
-     "type": "line",
-     "names": [
-      {
-       "column": "group_a",
-       "name": "Group A, chance in %"
-      }
-     ],
-     "colours": [
-      {
-       "name": "group_a",
-       "colour": "blue"
-      }
-     ],
-     "chart_size": "medium",
-     "title": "Your question: the chance of a right answer by ability, group A"
-    }
-   },
-   {
     "id": "src",
     "module": "io.embedded_source",
     "version": "1.0.0",
@@ -9033,36 +8973,6 @@
     "params": {
      "name": "right",
      "expr": "p * 100"
-    }
-   },
-   {
-    "id": "c_right",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Right, %",
-    "inputs": {
-     "data": "item_p.data"
-    },
-    "params": {
-     "x": "item",
-     "primary": [
-      "right"
-     ],
-     "type": "column",
-     "names": [
-      {
-       "column": "right",
-       "name": "Right, %"
-      }
-     ],
-     "colours": [
-      {
-       "name": "right",
-       "colour": "blue"
-      }
-     ],
-     "chart_size": "medium",
-     "title": "How many people have each question right, %"
     }
    },
    {
@@ -9329,45 +9239,6 @@
     }
    },
    {
-    "id": "c_bias",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Question 7",
-    "inputs": {
-     "data": "bias_s.data"
-    },
-    "params": {
-     "x": "level",
-     "primary": [
-      "a",
-      "b"
-     ],
-     "type": "lines",
-     "names": [
-      {
-       "column": "a",
-       "name": "Group A"
-      },
-      {
-       "column": "b",
-       "name": "Group B"
-      }
-     ],
-     "colours": [
-      {
-       "name": "a",
-       "colour": "blue"
-      },
-      {
-       "name": "b",
-       "colour": "orange"
-      }
-     ],
-     "chart_size": "medium",
-     "title": "Question 7 right in %, by the score on the other questions"
-    }
-   },
-   {
     "id": "norms",
     "module": "psy.norm_table",
     "version": "1.0.0",
@@ -9414,6 +9285,135 @@
      ],
      "type": "scatter",
      "title": "Items: difficulty against discrimination"
+    }
+   },
+   {
+    "id": "c_b",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Group B, chance in %",
+    "inputs": {
+     "data": "curve.data"
+    },
+    "params": {
+     "x": "ability_x",
+     "primary": [
+      "group_b"
+     ],
+     "type": "line",
+     "names": [
+      {
+       "column": "group_b",
+       "name": "Group B, chance in %"
+      }
+     ],
+     "colours": [
+      {
+       "name": "group_b",
+       "colour": "orange"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "The same question for group B"
+    }
+   },
+   {
+    "id": "c_a",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Group A, chance in %",
+    "inputs": {
+     "data": "curve.data"
+    },
+    "params": {
+     "x": "ability_x",
+     "primary": [
+      "group_a"
+     ],
+     "type": "line",
+     "names": [
+      {
+       "column": "group_a",
+       "name": "Group A, chance in %"
+      }
+     ],
+     "colours": [
+      {
+       "name": "group_a",
+       "colour": "blue"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Your question: the chance of a right answer by ability, group A"
+    }
+   },
+   {
+    "id": "c_right",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Right, %",
+    "inputs": {
+     "data": "item_p.data"
+    },
+    "params": {
+     "x": "item",
+     "primary": [
+      "right"
+     ],
+     "type": "column",
+     "names": [
+      {
+       "column": "right",
+       "name": "Right, %"
+      }
+     ],
+     "colours": [
+      {
+       "name": "right",
+       "colour": "blue"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "How many people have each question right, %"
+    }
+   },
+   {
+    "id": "c_bias",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Question 7",
+    "inputs": {
+     "data": "bias_s.data"
+    },
+    "params": {
+     "x": "level",
+     "primary": [
+      "a",
+      "b"
+     ],
+     "type": "lines",
+     "names": [
+      {
+       "column": "a",
+       "name": "Group A"
+      },
+      {
+       "column": "b",
+       "name": "Group B"
+      }
+     ],
+     "colours": [
+      {
+       "name": "a",
+       "colour": "blue"
+      },
+      {
+       "name": "b",
+       "colour": "orange"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Question 7 right in %, by the score on the other questions"
     }
    },
    {
@@ -9703,5 +9703,8 @@
     }
    ]
   }
+ },
+ "assistant": {
+  "main_result": "norms.data"
  }
 }

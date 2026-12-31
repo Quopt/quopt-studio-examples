@@ -3662,5 +3662,8 @@
     }
    ]
   }
+ },
+ "assistant": {
+  "main_result": "items.items"
  }
 }

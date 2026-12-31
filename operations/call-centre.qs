@@ -524,66 +524,6 @@
     }
    },
    {
-    "id": "c_quick",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Answered within 20 seconds, %",
-    "inputs": {
-     "data": "near.data"
-    },
-    "params": {
-     "x": "n",
-     "primary": [
-      "quick"
-     ],
-     "type": "line",
-     "names": [
-      {
-       "column": "quick",
-       "name": "Answered within 20 seconds, %"
-      }
-     ],
-     "colours": [
-      {
-       "name": "quick",
-       "colour": "green"
-      }
-     ],
-     "chart_size": "medium",
-     "title": "Answered within 20 seconds, %, by the number of agents"
-    }
-   },
-   {
-    "id": "c_wait",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Average wait, seconds",
-    "inputs": {
-     "data": "near.data"
-    },
-    "params": {
-     "x": "n",
-     "primary": [
-      "shown"
-     ],
-     "type": "line",
-     "names": [
-      {
-       "column": "shown",
-       "name": "Average wait, seconds"
-      }
-     ],
-     "colours": [
-      {
-       "name": "shown",
-       "colour": "blue"
-      }
-     ],
-     "chart_size": "medium",
-     "title": "Average wait by the number of agents, seconds (formula of Erlang)"
-    }
-   },
-   {
     "id": "enough_mark",
     "module": "data.compute",
     "version": "1.0.0",
@@ -840,6 +780,84 @@
     }
    },
    {
+    "id": "chart",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Callers waiting and agents busy",
+    "inputs": {
+     "data": "des.timeline",
+     "labels": "des.labels"
+    },
+    "params": {
+     "x": "time",
+     "primary": [
+      "in_system",
+      "agent_queue",
+      "agent_busy"
+     ]
+    }
+   },
+   {
+    "id": "c_quick",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Answered within 20 seconds, %",
+    "inputs": {
+     "data": "near.data"
+    },
+    "params": {
+     "x": "n",
+     "primary": [
+      "quick"
+     ],
+     "type": "line",
+     "names": [
+      {
+       "column": "quick",
+       "name": "Answered within 20 seconds, %"
+      }
+     ],
+     "colours": [
+      {
+       "name": "quick",
+       "colour": "green"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Answered within 20 seconds, %, by the number of agents"
+    }
+   },
+   {
+    "id": "c_wait",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Average wait, seconds",
+    "inputs": {
+     "data": "near.data"
+    },
+    "params": {
+     "x": "n",
+     "primary": [
+      "shown"
+     ],
+     "type": "line",
+     "names": [
+      {
+       "column": "shown",
+       "name": "Average wait, seconds"
+      }
+     ],
+     "colours": [
+      {
+       "name": "shown",
+       "colour": "blue"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Average wait by the number of agents, seconds (formula of Erlang)"
+    }
+   },
+   {
     "id": "c_queue",
     "module": "viz.chart",
     "version": "1.0.0",
@@ -867,24 +885,6 @@
      ],
      "chart_size": "medium",
      "title": "Callers waiting, in one working day, per 5 minutes"
-    }
-   },
-   {
-    "id": "chart",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Callers waiting and agents busy",
-    "inputs": {
-     "data": "des.timeline",
-     "labels": "des.labels"
-    },
-    "params": {
-     "x": "time",
-     "primary": [
-      "in_system",
-      "agent_queue",
-      "agent_busy"
-     ]
     }
    },
    {

@@ -2709,36 +2709,6 @@
     }
    },
    {
-    "id": "c_ages",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "People, thousands",
-    "inputs": {
-     "data": "sexes_sorted.data"
-    },
-    "params": {
-     "x": "age",
-     "primary": [
-      "people"
-     ],
-     "type": "area",
-     "names": [
-      {
-       "column": "people",
-       "name": "People, thousands"
-      }
-     ],
-     "colours": [
-      {
-       "name": "people",
-       "colour": "purple"
-      }
-     ],
-     "chart_size": "medium",
-     "title": "How many people there are now of each age, thousands"
-    }
-   },
-   {
     "id": "mort",
     "module": "io.embedded_source",
     "version": "1.0.0",
@@ -2896,36 +2866,6 @@
     }
    },
    {
-    "id": "c_old",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Older than 65, %",
-    "inputs": {
-     "data": "proj.totals"
-    },
-    "params": {
-     "x": "year",
-     "primary": [
-      "pct_65_plus"
-     ],
-     "type": "line",
-     "names": [
-      {
-       "column": "pct_65_plus",
-       "name": "Older than 65, %"
-      }
-     ],
-     "colours": [
-      {
-       "name": "pct_65_plus",
-       "colour": "orange"
-      }
-     ],
-     "chart_size": "medium",
-     "title": "People of 65 and older, % of the population"
-    }
-   },
-   {
     "id": "ages",
     "module": "data.join",
     "version": "1.0.0",
@@ -3038,6 +2978,95 @@
     }
    },
    {
+    "id": "last",
+    "module": "data.top_n",
+    "version": "1.0.0",
+    "title": "The last year",
+    "inputs": {
+     "data": "now.data"
+    },
+    "params": {
+     "order_by": "year",
+     "n": 1
+    }
+   },
+   {
+    "id": "chart",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Young and old as a share of the population",
+    "inputs": {
+     "data": "proj.totals"
+    },
+    "params": {
+     "x": "year",
+     "primary": [
+      "pct_65_plus",
+      "pct_0_19"
+     ]
+    }
+   },
+   {
+    "id": "c_ages",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "People, thousands",
+    "inputs": {
+     "data": "sexes_sorted.data"
+    },
+    "params": {
+     "x": "age",
+     "primary": [
+      "people"
+     ],
+     "type": "area",
+     "names": [
+      {
+       "column": "people",
+       "name": "People, thousands"
+      }
+     ],
+     "colours": [
+      {
+       "name": "people",
+       "colour": "purple"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "How many people there are now of each age, thousands"
+    }
+   },
+   {
+    "id": "c_old",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Older than 65, %",
+    "inputs": {
+     "data": "proj.totals"
+    },
+    "params": {
+     "x": "year",
+     "primary": [
+      "pct_65_plus"
+     ],
+     "type": "line",
+     "names": [
+      {
+       "column": "pct_65_plus",
+       "name": "Older than 65, %"
+      }
+     ],
+     "colours": [
+      {
+       "name": "pct_65_plus",
+       "colour": "orange"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "People of 65 and older, % of the population"
+    }
+   },
+   {
     "id": "c_people",
     "module": "viz.chart",
     "version": "1.0.0",
@@ -3095,35 +3124,6 @@
      ],
      "chart_size": "medium",
      "title": "People of working age for every retired person"
-    }
-   },
-   {
-    "id": "last",
-    "module": "data.top_n",
-    "version": "1.0.0",
-    "title": "The last year",
-    "inputs": {
-     "data": "now.data"
-    },
-    "params": {
-     "order_by": "year",
-     "n": 1
-    }
-   },
-   {
-    "id": "chart",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Young and old as a share of the population",
-    "inputs": {
-     "data": "proj.totals"
-    },
-    "params": {
-     "x": "year",
-     "primary": [
-      "pct_65_plus",
-      "pct_0_19"
-     ]
     }
    }
   ]

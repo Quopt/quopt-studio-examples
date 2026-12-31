@@ -220,75 +220,6 @@
     }
    },
    {
-    "id": "c_marry",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Marriage",
-    "inputs": {
-     "data": "split.data"
-    },
-    "params": {
-     "x": "year",
-     "primary": [
-      "outside_marriage_pct",
-      "divorces_per_100_marriages"
-     ],
-     "type": "lines",
-     "names": [
-      {
-       "column": "outside_marriage_pct",
-       "name": "Born outside marriage, %"
-      },
-      {
-       "column": "divorces_per_100_marriages",
-       "name": "Divorces per 100 weddings"
-      }
-     ],
-     "colours": [
-      {
-       "name": "outside_marriage_pct",
-       "colour": "blue"
-      },
-      {
-       "name": "divorces_per_100_marriages",
-       "colour": "orange"
-      }
-     ],
-     "chart_size": "medium",
-     "title": "Children outside marriage, and divorces"
-    }
-   },
-   {
-    "id": "c_baby",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Per 1,000 births",
-    "inputs": {
-     "data": "split.data"
-    },
-    "params": {
-     "x": "year",
-     "primary": [
-      "infant_deaths_per_1000"
-     ],
-     "type": "area",
-     "names": [
-      {
-       "column": "infant_deaths_per_1000",
-       "name": "Per 1,000 births"
-      }
-     ],
-     "colours": [
-      {
-       "name": "infant_deaths_per_1000",
-       "colour": "purple"
-      }
-     ],
-     "chart_size": "medium",
-     "title": "Babies who die in their first year, per 1,000"
-    }
-   },
-   {
     "id": "per_1",
     "module": "data.compute",
     "version": "1.0.0",
@@ -312,45 +243,6 @@
     "params": {
      "name": "died",
      "expr": "deaths_per_10000 / 10"
-    }
-   },
-   {
-    "id": "c_life",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Births and deaths",
-    "inputs": {
-     "data": "per.data"
-    },
-    "params": {
-     "x": "year",
-     "primary": [
-      "born",
-      "died"
-     ],
-     "type": "lines",
-     "names": [
-      {
-       "column": "born",
-       "name": "Births"
-      },
-      {
-       "column": "died",
-       "name": "Deaths"
-      }
-     ],
-     "colours": [
-      {
-       "name": "born",
-       "colour": "blue"
-      },
-      {
-       "name": "died",
-       "colour": "orange"
-      }
-     ],
-     "chart_size": "medium",
-     "title": "Births and deaths per 1,000 inhabitants"
     }
    },
    {
@@ -589,6 +481,114 @@
      ],
      "type": "lines",
      "title": "Births and deaths per 10,000 inhabitants"
+    }
+   },
+   {
+    "id": "c_marry",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Marriage",
+    "inputs": {
+     "data": "split.data"
+    },
+    "params": {
+     "x": "year",
+     "primary": [
+      "outside_marriage_pct",
+      "divorces_per_100_marriages"
+     ],
+     "type": "lines",
+     "names": [
+      {
+       "column": "outside_marriage_pct",
+       "name": "Born outside marriage, %"
+      },
+      {
+       "column": "divorces_per_100_marriages",
+       "name": "Divorces per 100 weddings"
+      }
+     ],
+     "colours": [
+      {
+       "name": "outside_marriage_pct",
+       "colour": "blue"
+      },
+      {
+       "name": "divorces_per_100_marriages",
+       "colour": "orange"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Children outside marriage, and divorces"
+    }
+   },
+   {
+    "id": "c_baby",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Per 1,000 births",
+    "inputs": {
+     "data": "split.data"
+    },
+    "params": {
+     "x": "year",
+     "primary": [
+      "infant_deaths_per_1000"
+     ],
+     "type": "area",
+     "names": [
+      {
+       "column": "infant_deaths_per_1000",
+       "name": "Per 1,000 births"
+      }
+     ],
+     "colours": [
+      {
+       "name": "infant_deaths_per_1000",
+       "colour": "purple"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Babies who die in their first year, per 1,000"
+    }
+   },
+   {
+    "id": "c_life",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Births and deaths",
+    "inputs": {
+     "data": "per.data"
+    },
+    "params": {
+     "x": "year",
+     "primary": [
+      "born",
+      "died"
+     ],
+     "type": "lines",
+     "names": [
+      {
+       "column": "born",
+       "name": "Births"
+      },
+      {
+       "column": "died",
+       "name": "Deaths"
+      }
+     ],
+     "colours": [
+      {
+       "name": "born",
+       "colour": "blue"
+      },
+      {
+       "name": "died",
+       "colour": "orange"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Births and deaths per 1,000 inhabitants"
     }
    },
    {

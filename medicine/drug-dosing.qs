@@ -329,6 +329,82 @@
     }
    },
    {
+    "id": "fifth",
+    "module": "data.filter",
+    "version": "1.0.1",
+    "title": "The fifth day",
+    "inputs": {
+     "data": "sim.data"
+    },
+    "params": {
+     "where": [
+      {
+       "column": "time",
+       "op": ">=",
+       "value": 96
+      },
+      {
+       "column": "time",
+       "op": "<=",
+       "value": 120
+      }
+     ]
+    }
+   },
+   {
+    "id": "day5",
+    "module": "stats.aggregate",
+    "version": "1.0.0",
+    "title": "Highest and lowest on the fifth day",
+    "inputs": {
+     "data": "fifth.data"
+    },
+    "params": {
+     "aggregates": [
+      {
+       "fn": "max",
+       "column": "concentration",
+       "name": "top"
+      },
+      {
+       "fn": "min",
+       "column": "concentration",
+       "name": "low"
+      }
+     ]
+    }
+   },
+   {
+    "id": "at_end",
+    "module": "data.top_n",
+    "version": "1.0.0",
+    "title": "The last moment",
+    "inputs": {
+     "data": "sim.data"
+    },
+    "params": {
+     "order_by": "time",
+     "n": 1
+    }
+   },
+   {
+    "id": "chart",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Drug concentration in the blood",
+    "inputs": {
+     "data": "sim.data",
+     "labels": "sim.structure"
+    },
+    "params": {
+     "x": "time",
+     "primary": [
+      "concentration",
+      "steady_average"
+     ]
+    }
+   },
+   {
     "id": "c_gut",
     "module": "viz.chart",
     "version": "1.0.0",
@@ -428,82 +504,6 @@
      ],
      "chart_size": "medium",
      "title": "Medicine in the blood, mg/L, per hour"
-    }
-   },
-   {
-    "id": "fifth",
-    "module": "data.filter",
-    "version": "1.0.1",
-    "title": "The fifth day",
-    "inputs": {
-     "data": "sim.data"
-    },
-    "params": {
-     "where": [
-      {
-       "column": "time",
-       "op": ">=",
-       "value": 96
-      },
-      {
-       "column": "time",
-       "op": "<=",
-       "value": 120
-      }
-     ]
-    }
-   },
-   {
-    "id": "day5",
-    "module": "stats.aggregate",
-    "version": "1.0.0",
-    "title": "Highest and lowest on the fifth day",
-    "inputs": {
-     "data": "fifth.data"
-    },
-    "params": {
-     "aggregates": [
-      {
-       "fn": "max",
-       "column": "concentration",
-       "name": "top"
-      },
-      {
-       "fn": "min",
-       "column": "concentration",
-       "name": "low"
-      }
-     ]
-    }
-   },
-   {
-    "id": "at_end",
-    "module": "data.top_n",
-    "version": "1.0.0",
-    "title": "The last moment",
-    "inputs": {
-     "data": "sim.data"
-    },
-    "params": {
-     "order_by": "time",
-     "n": 1
-    }
-   },
-   {
-    "id": "chart",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Drug concentration in the blood",
-    "inputs": {
-     "data": "sim.data",
-     "labels": "sim.structure"
-    },
-    "params": {
-     "x": "time",
-     "primary": [
-      "concentration",
-      "steady_average"
-     ]
     }
    }
   ]

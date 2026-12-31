@@ -925,36 +925,6 @@
     }
    },
    {
-    "id": "c_region",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Turnover",
-    "inputs": {
-     "data": "reg_s.data"
-    },
-    "params": {
-     "x": "region",
-     "primary": [
-      "turnover"
-     ],
-     "type": "column",
-     "names": [
-      {
-       "column": "turnover",
-       "name": "Turnover"
-      }
-     ],
-     "colours": [
-      {
-       "name": "turnover",
-       "colour": "blue"
-      }
-     ],
-     "chart_size": "medium",
-     "title": "Turnover per region, euros"
-    }
-   },
-   {
     "id": "sums",
     "module": "stats.aggregate",
     "version": "1.0.0",
@@ -1075,6 +1045,71 @@
     }
    },
    {
+    "id": "running",
+    "module": "data.window",
+    "version": "1.0.0",
+    "title": "Running total North",
+    "inputs": {
+     "data": "sorted.data"
+    },
+    "params": {
+     "order_by": "date_month",
+     "column": "North",
+     "function": "running_total",
+     "into": "north_so_far"
+    }
+   },
+   {
+    "id": "chart",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Stacked bar chart",
+    "inputs": {
+     "data": "running.data"
+    },
+    "params": {
+     "x": "date_month",
+     "primary": [
+      "North",
+      "South",
+      "East",
+      "West"
+     ],
+     "type": "stacked_bar",
+     "title": "Chart"
+    }
+   },
+   {
+    "id": "c_region",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Turnover",
+    "inputs": {
+     "data": "reg_s.data"
+    },
+    "params": {
+     "x": "region",
+     "primary": [
+      "turnover"
+     ],
+     "type": "column",
+     "names": [
+      {
+       "column": "turnover",
+       "name": "Turnover"
+      }
+     ],
+     "colours": [
+      {
+       "name": "turnover",
+       "colour": "blue"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Turnover per region, euros"
+    }
+   },
+   {
     "id": "c_month",
     "module": "viz.chart",
     "version": "1.0.0",
@@ -1129,41 +1164,6 @@
      ],
      "chart_size": "medium",
      "title": "Turnover per month and region, euros"
-    }
-   },
-   {
-    "id": "running",
-    "module": "data.window",
-    "version": "1.0.0",
-    "title": "Running total North",
-    "inputs": {
-     "data": "sorted.data"
-    },
-    "params": {
-     "order_by": "date_month",
-     "column": "North",
-     "function": "running_total",
-     "into": "north_so_far"
-    }
-   },
-   {
-    "id": "chart",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Stacked bar chart",
-    "inputs": {
-     "data": "running.data"
-    },
-    "params": {
-     "x": "date_month",
-     "primary": [
-      "North",
-      "South",
-      "East",
-      "West"
-     ],
-     "type": "stacked_bar",
-     "title": "Chart"
     }
    }
   ]
@@ -1332,5 +1332,8 @@
     }
    ]
   }
+ },
+ "assistant": {
+  "main_result": "size.data"
  }
 }

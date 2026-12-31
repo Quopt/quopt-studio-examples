@@ -303,6 +303,95 @@
     }
    },
    {
+    "id": "half_k",
+    "module": "data.join",
+    "version": "1.0.0",
+    "title": "Next to the size of the market",
+    "inputs": {
+     "left": "sim.data",
+     "right": "k_row.data"
+    },
+    "params": {
+     "how": "cross"
+    }
+   },
+   {
+    "id": "half_m_mark",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Half of the market",
+    "inputs": {
+     "data": "half_k.data"
+    },
+    "params": {
+     "name": "year",
+     "expr": "time if adopters >= market / 2 else 0 / 0"
+    }
+   },
+   {
+    "id": "half_m",
+    "module": "stats.aggregate",
+    "version": "1.0.0",
+    "title": "Half of the market: the first moment",
+    "inputs": {
+     "data": "half_m_mark.data"
+    },
+    "params": {
+     "aggregates": [
+      {
+       "fn": "min",
+       "column": "year",
+       "name": "year"
+      }
+     ]
+    }
+   },
+   {
+    "id": "top",
+    "module": "data.top_n",
+    "version": "1.0.0",
+    "title": "The best moment",
+    "inputs": {
+     "data": "sim.data"
+    },
+    "params": {
+     "order_by": "adoption",
+     "n": 1
+    }
+   },
+   {
+    "id": "at_end",
+    "module": "data.top_n",
+    "version": "1.0.0",
+    "title": "The last moment",
+    "inputs": {
+     "data": "sim.data"
+    },
+    "params": {
+     "order_by": "time",
+     "n": 1
+    }
+   },
+   {
+    "id": "chart",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Sales and adopters",
+    "inputs": {
+     "data": "sim.data",
+     "labels": "sim.structure"
+    },
+    "params": {
+     "x": "time",
+     "primary": [
+      "adoption",
+      "adopters",
+      "from_advertising",
+      "from_word_of_mouth"
+     ]
+    }
+   },
+   {
     "id": "c_sales",
     "module": "viz.chart",
     "version": "1.0.0",
@@ -399,95 +488,6 @@
      ],
      "chart_size": "medium",
      "title": "Buyers a year, thousands, by reason"
-    }
-   },
-   {
-    "id": "half_k",
-    "module": "data.join",
-    "version": "1.0.0",
-    "title": "Next to the size of the market",
-    "inputs": {
-     "left": "sim.data",
-     "right": "k_row.data"
-    },
-    "params": {
-     "how": "cross"
-    }
-   },
-   {
-    "id": "half_m_mark",
-    "module": "data.compute",
-    "version": "1.0.0",
-    "title": "Half of the market",
-    "inputs": {
-     "data": "half_k.data"
-    },
-    "params": {
-     "name": "year",
-     "expr": "time if adopters >= market / 2 else 0 / 0"
-    }
-   },
-   {
-    "id": "half_m",
-    "module": "stats.aggregate",
-    "version": "1.0.0",
-    "title": "Half of the market: the first moment",
-    "inputs": {
-     "data": "half_m_mark.data"
-    },
-    "params": {
-     "aggregates": [
-      {
-       "fn": "min",
-       "column": "year",
-       "name": "year"
-      }
-     ]
-    }
-   },
-   {
-    "id": "top",
-    "module": "data.top_n",
-    "version": "1.0.0",
-    "title": "The best moment",
-    "inputs": {
-     "data": "sim.data"
-    },
-    "params": {
-     "order_by": "adoption",
-     "n": 1
-    }
-   },
-   {
-    "id": "at_end",
-    "module": "data.top_n",
-    "version": "1.0.0",
-    "title": "The last moment",
-    "inputs": {
-     "data": "sim.data"
-    },
-    "params": {
-     "order_by": "time",
-     "n": 1
-    }
-   },
-   {
-    "id": "chart",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Sales and adopters",
-    "inputs": {
-     "data": "sim.data",
-     "labels": "sim.structure"
-    },
-    "params": {
-     "x": "time",
-     "primary": [
-      "adoption",
-      "adopters",
-      "from_advertising",
-      "from_word_of_mouth"
-     ]
     }
    }
   ]

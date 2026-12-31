@@ -262,6 +262,81 @@
     }
    },
    {
+    "id": "trap_mark",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Less than one ration a person",
+    "inputs": {
+     "data": "sim.data"
+    },
+    "params": {
+     "name": "year",
+     "expr": "time if food_per_person < 1 else 0 / 0"
+    }
+   },
+   {
+    "id": "trap",
+    "module": "stats.aggregate",
+    "version": "1.0.0",
+    "title": "Less than one ration a person: the first moment",
+    "inputs": {
+     "data": "trap_mark.data"
+    },
+    "params": {
+     "aggregates": [
+      {
+       "fn": "min",
+       "column": "year",
+       "name": "year"
+      }
+     ]
+    }
+   },
+   {
+    "id": "rich",
+    "module": "data.top_n",
+    "version": "1.0.0",
+    "title": "The best year",
+    "inputs": {
+     "data": "sim.data"
+    },
+    "params": {
+     "order_by": "food_per_person",
+     "n": 1
+    }
+   },
+   {
+    "id": "at_end",
+    "module": "data.top_n",
+    "version": "1.0.0",
+    "title": "The last moment",
+    "inputs": {
+     "data": "sim.data"
+    },
+    "params": {
+     "order_by": "time",
+     "n": 1
+    }
+   },
+   {
+    "id": "chart",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Population and food",
+    "inputs": {
+     "data": "sim.data",
+     "labels": "sim.structure"
+    },
+    "params": {
+     "x": "time",
+     "primary": [
+      "population",
+      "food",
+      "food_per_person"
+     ]
+    }
+   },
+   {
     "id": "c_p",
     "module": "viz.chart",
     "version": "1.0.0",
@@ -361,81 +436,6 @@
      ],
      "chart_size": "medium",
      "title": "Million rations and million people, per year"
-    }
-   },
-   {
-    "id": "trap_mark",
-    "module": "data.compute",
-    "version": "1.0.0",
-    "title": "Less than one ration a person",
-    "inputs": {
-     "data": "sim.data"
-    },
-    "params": {
-     "name": "year",
-     "expr": "time if food_per_person < 1 else 0 / 0"
-    }
-   },
-   {
-    "id": "trap",
-    "module": "stats.aggregate",
-    "version": "1.0.0",
-    "title": "Less than one ration a person: the first moment",
-    "inputs": {
-     "data": "trap_mark.data"
-    },
-    "params": {
-     "aggregates": [
-      {
-       "fn": "min",
-       "column": "year",
-       "name": "year"
-      }
-     ]
-    }
-   },
-   {
-    "id": "rich",
-    "module": "data.top_n",
-    "version": "1.0.0",
-    "title": "The best year",
-    "inputs": {
-     "data": "sim.data"
-    },
-    "params": {
-     "order_by": "food_per_person",
-     "n": 1
-    }
-   },
-   {
-    "id": "at_end",
-    "module": "data.top_n",
-    "version": "1.0.0",
-    "title": "The last moment",
-    "inputs": {
-     "data": "sim.data"
-    },
-    "params": {
-     "order_by": "time",
-     "n": 1
-    }
-   },
-   {
-    "id": "chart",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Population and food",
-    "inputs": {
-     "data": "sim.data",
-     "labels": "sim.structure"
-    },
-    "params": {
-     "x": "time",
-     "primary": [
-      "population",
-      "food",
-      "food_per_person"
-     ]
     }
    }
   ]

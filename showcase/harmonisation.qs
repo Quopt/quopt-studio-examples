@@ -855,45 +855,6 @@
     }
    },
    {
-    "id": "c_same",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Both sources",
-    "inputs": {
-     "data": "num.data"
-    },
-    "params": {
-     "x": "quarter",
-     "primary": [
-      "index_rebase",
-      "sales_rebase"
-     ],
-     "type": "lines",
-     "names": [
-      {
-       "column": "index_rebase",
-       "name": "Index"
-      },
-      {
-       "column": "sales_rebase",
-       "name": "Sales"
-      }
-     ],
-     "colours": [
-      {
-       "name": "index_rebase",
-       "colour": "blue"
-      },
-      {
-       "name": "sales_rebase",
-       "colour": "orange"
-      }
-     ],
-     "chart_size": "medium",
-     "title": "Both sources, 2020 = 100"
-    }
-   },
-   {
     "id": "choices",
     "module": "io.embedded_source",
     "version": "1.0.0",
@@ -1019,6 +980,76 @@
     }
    },
    {
+    "id": "own_l",
+    "module": "data.top_n",
+    "version": "1.0.0",
+    "title": "The last year",
+    "inputs": {
+     "data": "own.data"
+    },
+    "params": {
+     "order_by": "quarter",
+     "n": 1
+    }
+   },
+   {
+    "id": "c_both",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Lines chart",
+    "inputs": {
+     "data": "num.data"
+    },
+    "params": {
+     "x": "quarter",
+     "primary": [
+      "index_rebase",
+      "sales_rebase"
+     ],
+     "type": "lines",
+     "title": "Index and sales, both 2020 = 100"
+    }
+   },
+   {
+    "id": "c_same",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Both sources",
+    "inputs": {
+     "data": "num.data"
+    },
+    "params": {
+     "x": "quarter",
+     "primary": [
+      "index_rebase",
+      "sales_rebase"
+     ],
+     "type": "lines",
+     "names": [
+      {
+       "column": "index_rebase",
+       "name": "Index"
+      },
+      {
+       "column": "sales_rebase",
+       "name": "Sales"
+      }
+     ],
+     "colours": [
+      {
+       "name": "index_rebase",
+       "colour": "blue"
+      },
+      {
+       "name": "sales_rebase",
+       "colour": "orange"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Both sources, 2020 = 100"
+    }
+   },
+   {
     "id": "c_own",
     "module": "viz.chart",
     "version": "1.0.0",
@@ -1055,37 +1086,6 @@
      ],
      "chart_size": "medium",
      "title": "Both sources, your base year = 100"
-    }
-   },
-   {
-    "id": "own_l",
-    "module": "data.top_n",
-    "version": "1.0.0",
-    "title": "The last year",
-    "inputs": {
-     "data": "own.data"
-    },
-    "params": {
-     "order_by": "quarter",
-     "n": 1
-    }
-   },
-   {
-    "id": "c_both",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Lines chart",
-    "inputs": {
-     "data": "num.data"
-    },
-    "params": {
-     "x": "quarter",
-     "primary": [
-      "index_rebase",
-      "sales_rebase"
-     ],
-     "type": "lines",
-     "title": "Index and sales, both 2020 = 100"
     }
    },
    {
@@ -1533,5 +1533,8 @@
     }
    ]
   }
+ },
+ "assistant": {
+  "main_result": "sat.data"
  }
 }

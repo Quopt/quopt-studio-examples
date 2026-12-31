@@ -255,36 +255,6 @@
     }
    },
    {
-    "id": "c_now",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Income, thousands of euros",
-    "inputs": {
-     "data": "raise_s.data"
-    },
-    "params": {
-     "x": "province",
-     "primary": [
-      "after"
-     ],
-     "type": "bar",
-     "names": [
-      {
-       "column": "after",
-       "name": "Income, thousands of euros"
-      }
-     ],
-     "colours": [
-      {
-       "name": "after",
-       "colour": "blue"
-      }
-     ],
-     "chart_size": "medium",
-     "title": "Mean income per household by province, 2023, thousands of euros, with your raise"
-    }
-   },
-   {
     "id": "ends",
     "module": "stats.aggregate",
     "version": "1.0.0",
@@ -384,6 +354,36 @@
       "Mean income (x 1 000 euro)"
      ],
      "title": "Mean disposable income per household, 2023 (x 1 000 euro)"
+    }
+   },
+   {
+    "id": "c_now",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Income, thousands of euros",
+    "inputs": {
+     "data": "raise_s.data"
+    },
+    "params": {
+     "x": "province",
+     "primary": [
+      "after"
+     ],
+     "type": "bar",
+     "names": [
+      {
+       "column": "after",
+       "name": "Income, thousands of euros"
+      }
+     ],
+     "colours": [
+      {
+       "name": "after",
+       "colour": "blue"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Mean income per household by province, 2023, thousands of euros, with your raise"
     }
    },
    {

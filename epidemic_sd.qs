@@ -466,37 +466,6 @@
     }
    },
    {
-    "id": "c_ill",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Ill people",
-    "inputs": {
-     "data": "sim.data",
-     "labels": "sim.structure"
-    },
-    "params": {
-     "x": "time",
-     "primary": [
-      "infected"
-     ],
-     "type": "line",
-     "names": [
-      {
-       "column": "infected",
-       "name": "Ill people"
-      }
-     ],
-     "colours": [
-      {
-       "name": "infected",
-       "colour": "orange"
-      }
-     ],
-     "chart_size": "medium",
-     "title": "Ill people, by the day"
-    }
-   },
-   {
     "id": "percent_1",
     "module": "data.compute",
     "version": "1.0.0",
@@ -520,66 +489,6 @@
     "params": {
      "name": "had",
      "expr": "100 * (1 - susceptible / 10000)"
-    }
-   },
-   {
-    "id": "c_had",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Had it, %",
-    "inputs": {
-     "data": "percent.data"
-    },
-    "params": {
-     "x": "time",
-     "primary": [
-      "had"
-     ],
-     "type": "line",
-     "names": [
-      {
-       "column": "had",
-       "name": "Had it, %"
-      }
-     ],
-     "colours": [
-      {
-       "name": "had",
-       "colour": "purple"
-      }
-     ],
-     "chart_size": "medium",
-     "title": "People who have had it, %"
-    }
-   },
-   {
-    "id": "c_contacts",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Contacts, % of normal",
-    "inputs": {
-     "data": "percent.data"
-    },
-    "params": {
-     "x": "time",
-     "primary": [
-      "contacts"
-     ],
-     "type": "line",
-     "names": [
-      {
-       "column": "contacts",
-       "name": "Contacts, % of normal"
-      }
-     ],
-     "colours": [
-      {
-       "name": "contacts",
-       "colour": "blue"
-      }
-     ],
-     "chart_size": "medium",
-     "title": "How much people still go out, % of normal"
     }
    },
    {
@@ -697,6 +606,97 @@
       "contact_effect"
      ],
      "title": "Epidemic over 200 days"
+    }
+   },
+   {
+    "id": "c_ill",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Ill people",
+    "inputs": {
+     "data": "sim.data",
+     "labels": "sim.structure"
+    },
+    "params": {
+     "x": "time",
+     "primary": [
+      "infected"
+     ],
+     "type": "line",
+     "names": [
+      {
+       "column": "infected",
+       "name": "Ill people"
+      }
+     ],
+     "colours": [
+      {
+       "name": "infected",
+       "colour": "orange"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Ill people, by the day"
+    }
+   },
+   {
+    "id": "c_had",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Had it, %",
+    "inputs": {
+     "data": "percent.data"
+    },
+    "params": {
+     "x": "time",
+     "primary": [
+      "had"
+     ],
+     "type": "line",
+     "names": [
+      {
+       "column": "had",
+       "name": "Had it, %"
+      }
+     ],
+     "colours": [
+      {
+       "name": "had",
+       "colour": "purple"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "People who have had it, %"
+    }
+   },
+   {
+    "id": "c_contacts",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Contacts, % of normal",
+    "inputs": {
+     "data": "percent.data"
+    },
+    "params": {
+     "x": "time",
+     "primary": [
+      "contacts"
+     ],
+     "type": "line",
+     "names": [
+      {
+       "column": "contacts",
+       "name": "Contacts, % of normal"
+      }
+     ],
+     "colours": [
+      {
+       "name": "contacts",
+       "colour": "blue"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "How much people still go out, % of normal"
     }
    }
   ]

@@ -308,6 +308,65 @@
     }
    },
    {
+    "id": "at_end",
+    "module": "data.top_n",
+    "version": "1.0.0",
+    "title": "The last moment",
+    "inputs": {
+     "data": "sim.data"
+    },
+    "params": {
+     "order_by": "time",
+     "n": 1
+    }
+   },
+   {
+    "id": "two",
+    "module": "data.join",
+    "version": "1.0.0",
+    "title": "Early and late",
+    "inputs": {
+     "left": "at_end.data",
+     "right": "late_end.data"
+    },
+    "params": {
+     "how": "cross",
+     "suffix": "_late"
+    }
+   },
+   {
+    "id": "loss",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "What starting ten years later costs",
+    "inputs": {
+     "data": "two.data"
+    },
+    "params": {
+     "name": "share",
+     "expr": "1 - balance_high_late / balance_high"
+    }
+   },
+   {
+    "id": "chart",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Savings over 40 years",
+    "inputs": {
+     "data": "sim.data",
+     "labels": "sim.structure"
+    },
+    "params": {
+     "x": "time",
+     "primary": [
+      "balance_high",
+      "balance_low",
+      "deposited",
+      "real_high"
+     ]
+    }
+   },
+   {
     "id": "c_real",
     "module": "viz.chart",
     "version": "1.0.0",
@@ -447,65 +506,6 @@
      ],
      "chart_size": "medium",
      "title": "Euros, per year"
-    }
-   },
-   {
-    "id": "at_end",
-    "module": "data.top_n",
-    "version": "1.0.0",
-    "title": "The last moment",
-    "inputs": {
-     "data": "sim.data"
-    },
-    "params": {
-     "order_by": "time",
-     "n": 1
-    }
-   },
-   {
-    "id": "two",
-    "module": "data.join",
-    "version": "1.0.0",
-    "title": "Early and late",
-    "inputs": {
-     "left": "at_end.data",
-     "right": "late_end.data"
-    },
-    "params": {
-     "how": "cross",
-     "suffix": "_late"
-    }
-   },
-   {
-    "id": "loss",
-    "module": "data.compute",
-    "version": "1.0.0",
-    "title": "What starting ten years later costs",
-    "inputs": {
-     "data": "two.data"
-    },
-    "params": {
-     "name": "share",
-     "expr": "1 - balance_high_late / balance_high"
-    }
-   },
-   {
-    "id": "chart",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Savings over 40 years",
-    "inputs": {
-     "data": "sim.data",
-     "labels": "sim.structure"
-    },
-    "params": {
-     "x": "time",
-     "primary": [
-      "balance_high",
-      "balance_low",
-      "deposited",
-      "real_high"
-     ]
     }
    }
   ]

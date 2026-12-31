@@ -290,68 +290,6 @@
     }
    },
    {
-    "id": "c_x",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Sideways",
-    "inputs": {
-     "data": "sim.data",
-     "labels": "sim.structure"
-    },
-    "params": {
-     "x": "time",
-     "primary": [
-      "x"
-     ],
-     "type": "line",
-     "names": [
-      {
-       "column": "x",
-       "name": "Sideways"
-      }
-     ],
-     "colours": [
-      {
-       "name": "x",
-       "colour": "teal"
-      }
-     ],
-     "chart_size": "medium",
-     "title": "Position to the left and right, per year"
-    }
-   },
-   {
-    "id": "c_r",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Distance",
-    "inputs": {
-     "data": "sim.data",
-     "labels": "sim.structure"
-    },
-    "params": {
-     "x": "time",
-     "primary": [
-      "r"
-     ],
-     "type": "line",
-     "names": [
-      {
-       "column": "r",
-       "name": "Distance"
-      }
-     ],
-     "colours": [
-      {
-       "name": "r",
-       "colour": "blue"
-      }
-     ],
-     "chart_size": "medium",
-     "title": "Distance to the Sun (the Earth is at 1), per year"
-    }
-   },
-   {
     "id": "reach",
     "module": "stats.aggregate",
     "version": "1.0.0",
@@ -465,6 +403,100 @@
     }
    },
    {
+    "id": "at_end",
+    "module": "data.top_n",
+    "version": "1.0.0",
+    "title": "The last moment",
+    "inputs": {
+     "data": "sim.data"
+    },
+    "params": {
+     "order_by": "time",
+     "n": 1
+    }
+   },
+   {
+    "id": "chart",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Distance to the Sun over three years",
+    "inputs": {
+     "data": "sim.data",
+     "labels": "sim.structure"
+    },
+    "params": {
+     "x": "time",
+     "primary": [
+      "r",
+      "x",
+      "y",
+      "energy"
+     ]
+    }
+   },
+   {
+    "id": "c_x",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Sideways",
+    "inputs": {
+     "data": "sim.data",
+     "labels": "sim.structure"
+    },
+    "params": {
+     "x": "time",
+     "primary": [
+      "x"
+     ],
+     "type": "line",
+     "names": [
+      {
+       "column": "x",
+       "name": "Sideways"
+      }
+     ],
+     "colours": [
+      {
+       "name": "x",
+       "colour": "teal"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Position to the left and right, per year"
+    }
+   },
+   {
+    "id": "c_r",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Distance",
+    "inputs": {
+     "data": "sim.data",
+     "labels": "sim.structure"
+    },
+    "params": {
+     "x": "time",
+     "primary": [
+      "r"
+     ],
+     "type": "line",
+     "names": [
+      {
+       "column": "r",
+       "name": "Distance"
+      }
+     ],
+     "colours": [
+      {
+       "name": "r",
+       "colour": "blue"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Distance to the Sun (the Earth is at 1), per year"
+    }
+   },
+   {
     "id": "c_orbit",
     "module": "viz.chart",
     "version": "1.0.0",
@@ -496,38 +528,6 @@
       }
      ],
      "title": "Orbit seen from above, starting speed"
-    }
-   },
-   {
-    "id": "at_end",
-    "module": "data.top_n",
-    "version": "1.0.0",
-    "title": "The last moment",
-    "inputs": {
-     "data": "sim.data"
-    },
-    "params": {
-     "order_by": "time",
-     "n": 1
-    }
-   },
-   {
-    "id": "chart",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Distance to the Sun over three years",
-    "inputs": {
-     "data": "sim.data",
-     "labels": "sim.structure"
-    },
-    "params": {
-     "x": "time",
-     "primary": [
-      "r",
-      "x",
-      "y",
-      "energy"
-     ]
     }
    }
   ]

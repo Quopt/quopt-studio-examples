@@ -218,6 +218,67 @@
     }
    },
    {
+    "id": "drink_at_mark",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Cool enough to drink",
+    "inputs": {
+     "data": "sim.data"
+    },
+    "params": {
+     "name": "minutes",
+     "expr": "time if temperature <= 60 else 0 / 0"
+    }
+   },
+   {
+    "id": "drink_at",
+    "module": "stats.aggregate",
+    "version": "1.0.0",
+    "title": "Cool enough to drink: the first moment",
+    "inputs": {
+     "data": "drink_at_mark.data"
+    },
+    "params": {
+     "aggregates": [
+      {
+       "fn": "min",
+       "column": "minutes",
+       "name": "minutes"
+      }
+     ]
+    }
+   },
+   {
+    "id": "at_end",
+    "module": "data.top_n",
+    "version": "1.0.0",
+    "title": "The last moment",
+    "inputs": {
+     "data": "sim.data"
+    },
+    "params": {
+     "order_by": "time",
+     "n": 1
+    }
+   },
+   {
+    "id": "chart",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Coffee temperature",
+    "inputs": {
+     "data": "sim.data",
+     "labels": "sim.structure"
+    },
+    "params": {
+     "x": "time",
+     "primary": [
+      "temperature",
+      "cooling"
+     ]
+    }
+   },
+   {
     "id": "c_loss",
     "module": "viz.chart",
     "version": "1.0.0",
@@ -277,67 +338,6 @@
      ],
      "chart_size": "medium",
      "title": "Temperature of the coffee, °C, per minute"
-    }
-   },
-   {
-    "id": "drink_at_mark",
-    "module": "data.compute",
-    "version": "1.0.0",
-    "title": "Cool enough to drink",
-    "inputs": {
-     "data": "sim.data"
-    },
-    "params": {
-     "name": "minutes",
-     "expr": "time if temperature <= 60 else 0 / 0"
-    }
-   },
-   {
-    "id": "drink_at",
-    "module": "stats.aggregate",
-    "version": "1.0.0",
-    "title": "Cool enough to drink: the first moment",
-    "inputs": {
-     "data": "drink_at_mark.data"
-    },
-    "params": {
-     "aggregates": [
-      {
-       "fn": "min",
-       "column": "minutes",
-       "name": "minutes"
-      }
-     ]
-    }
-   },
-   {
-    "id": "at_end",
-    "module": "data.top_n",
-    "version": "1.0.0",
-    "title": "The last moment",
-    "inputs": {
-     "data": "sim.data"
-    },
-    "params": {
-     "order_by": "time",
-     "n": 1
-    }
-   },
-   {
-    "id": "chart",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Coffee temperature",
-    "inputs": {
-     "data": "sim.data",
-     "labels": "sim.structure"
-    },
-    "params": {
-     "x": "time",
-     "primary": [
-      "temperature",
-      "cooling"
-     ]
     }
    }
   ]

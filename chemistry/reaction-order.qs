@@ -254,6 +254,38 @@
     }
    },
    {
+    "id": "at_end",
+    "module": "data.top_n",
+    "version": "1.0.0",
+    "title": "The last moment",
+    "inputs": {
+     "data": "sim.data"
+    },
+    "params": {
+     "order_by": "time",
+     "n": 1
+    }
+   },
+   {
+    "id": "chart",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "First- and second-order decay",
+    "inputs": {
+     "data": "sim.data",
+     "labels": "sim.structure"
+    },
+    "params": {
+     "x": "time",
+     "primary": [
+      "a_first",
+      "a_second",
+      "ln_a_first",
+      "inverse_a_second"
+     ]
+    }
+   },
+   {
     "id": "c_inv",
     "module": "viz.chart",
     "version": "1.0.0",
@@ -415,38 +447,6 @@
      ],
      "chart_size": "medium",
      "title": "What is left, mol/L, per minute"
-    }
-   },
-   {
-    "id": "at_end",
-    "module": "data.top_n",
-    "version": "1.0.0",
-    "title": "The last moment",
-    "inputs": {
-     "data": "sim.data"
-    },
-    "params": {
-     "order_by": "time",
-     "n": 1
-    }
-   },
-   {
-    "id": "chart",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "First- and second-order decay",
-    "inputs": {
-     "data": "sim.data",
-     "labels": "sim.structure"
-    },
-    "params": {
-     "x": "time",
-     "primary": [
-      "a_first",
-      "a_second",
-      "ln_a_first",
-      "inverse_a_second"
-     ]
     }
    }
   ]

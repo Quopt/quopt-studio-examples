@@ -756,6 +756,41 @@
     }
    },
    {
+    "id": "both",
+    "module": "data.join",
+    "version": "1.0.0",
+    "title": "With and without a view of the sales",
+    "inputs": {
+     "left": "orders.data",
+     "right": "open_orders.data"
+    },
+    "params": {
+     "on": [
+      "time"
+     ],
+     "how": "inner",
+     "suffix": "_open"
+    }
+   },
+   {
+    "id": "chart",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Orders placed by each firm",
+    "inputs": {
+     "data": "orders.data"
+    },
+    "params": {
+     "x": "time",
+     "primary": [
+      "retailer",
+      "wholesaler",
+      "distributor",
+      "factory"
+     ]
+    }
+   },
+   {
     "id": "c_r",
     "module": "viz.chart",
     "version": "1.0.0",
@@ -873,23 +908,6 @@
     }
    },
    {
-    "id": "both",
-    "module": "data.join",
-    "version": "1.0.0",
-    "title": "With and without a view of the sales",
-    "inputs": {
-     "left": "orders.data",
-     "right": "open_orders.data"
-    },
-    "params": {
-     "on": [
-      "time"
-     ],
-     "how": "inner",
-     "suffix": "_open"
-    }
-   },
-   {
     "id": "c_open",
     "module": "viz.chart",
     "version": "1.0.0",
@@ -917,24 +935,6 @@
      ],
      "chart_size": "medium",
      "title": "Crates the factory decides to brew when it sees what the shop sells, per week"
-    }
-   },
-   {
-    "id": "chart",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Orders placed by each firm",
-    "inputs": {
-     "data": "orders.data"
-    },
-    "params": {
-     "x": "time",
-     "primary": [
-      "retailer",
-      "wholesaler",
-      "distributor",
-      "factory"
-     ]
     }
    }
   ]

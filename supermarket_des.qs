@@ -477,36 +477,6 @@
     }
    },
    {
-    "id": "c_queue",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "People waiting",
-    "inputs": {
-     "data": "des.timeline"
-    },
-    "params": {
-     "x": "time",
-     "primary": [
-      "till_queue"
-     ],
-     "type": "line",
-     "names": [
-      {
-       "column": "till_queue",
-       "name": "People waiting"
-      }
-     ],
-     "colours": [
-      {
-       "name": "till_queue",
-       "colour": "orange"
-      }
-     ],
-     "chart_size": "medium",
-     "title": "People waiting, by the minute since opening"
-    }
-   },
-   {
     "id": "late",
     "module": "data.compute",
     "version": "1.0.0",
@@ -615,6 +585,54 @@
     }
    },
    {
+    "id": "chart",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "inputs": {
+     "data": "des.timeline",
+     "labels": "des.labels"
+    },
+    "params": {
+     "x": "time",
+     "primary": [
+      "in_system",
+      "till_queue",
+      "till_busy"
+     ],
+     "title": "Customers at the tills"
+    }
+   },
+   {
+    "id": "c_queue",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "People waiting",
+    "inputs": {
+     "data": "des.timeline"
+    },
+    "params": {
+     "x": "time",
+     "primary": [
+      "till_queue"
+     ],
+     "type": "line",
+     "names": [
+      {
+       "column": "till_queue",
+       "name": "People waiting"
+      }
+     ],
+     "colours": [
+      {
+       "name": "till_queue",
+       "colour": "orange"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "People waiting, by the minute since opening"
+    }
+   },
+   {
     "id": "c_wait",
     "module": "viz.chart",
     "version": "1.0.0",
@@ -642,24 +660,6 @@
      ],
      "chart_size": "medium",
      "title": "Customers, by the number of minutes they wait (20 means: 20 or more)"
-    }
-   },
-   {
-    "id": "chart",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "inputs": {
-     "data": "des.timeline",
-     "labels": "des.labels"
-    },
-    "params": {
-     "x": "time",
-     "primary": [
-      "in_system",
-      "till_queue",
-      "till_busy"
-     ],
-     "title": "Customers at the tills"
     }
    }
   ]

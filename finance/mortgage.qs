@@ -306,6 +306,128 @@
     }
    },
    {
+    "id": "pay_1",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Per month",
+    "inputs": {
+     "data": "sim.data"
+    },
+    "params": {
+     "name": "interest_part",
+     "expr": "interest_annuity / 12"
+    }
+   },
+   {
+    "id": "pay_2",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Per month",
+    "inputs": {
+     "data": "pay_1.data"
+    },
+    "params": {
+     "name": "repay_part",
+     "expr": "repay_annuity / 12"
+    }
+   },
+   {
+    "id": "pay",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Per month",
+    "inputs": {
+     "data": "pay_2.data"
+    },
+    "params": {
+     "name": "annuity_month",
+     "expr": "interest_part + repay_part"
+    }
+   },
+   {
+    "id": "running",
+    "module": "data.filter",
+    "version": "1.0.1",
+    "title": "As long as there is a debt",
+    "inputs": {
+     "data": "pay.data"
+    },
+    "params": {
+     "where": [
+      {
+       "column": "debt_annuity",
+       "op": ">",
+       "value": 1
+      }
+     ]
+    }
+   },
+   {
+    "id": "first",
+    "module": "data.filter",
+    "version": "1.0.1",
+    "title": "The first month",
+    "inputs": {
+     "data": "pay.data"
+    },
+    "params": {
+     "where": [
+      {
+       "column": "time",
+       "op": "==",
+       "value": 0
+      }
+     ]
+    }
+   },
+   {
+    "id": "at_end",
+    "module": "data.top_n",
+    "version": "1.0.0",
+    "title": "The last moment",
+    "inputs": {
+     "data": "sim.data"
+    },
+    "params": {
+     "order_by": "time",
+     "n": 1
+    }
+   },
+   {
+    "id": "extra",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Extra interest with a fixed payment",
+    "inputs": {
+     "data": "at_end.data"
+    },
+    "params": {
+     "name": "more",
+     "expr": "interest_annuity_total - interest_linear_total"
+    }
+   },
+   {
+    "id": "chart",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Two mortgages over 30 years",
+    "inputs": {
+     "data": "sim.data",
+     "labels": "sim.structure"
+    },
+    "params": {
+     "x": "time",
+     "primary": [
+      "annuity_payment",
+      "payment_linear",
+      "debt_annuity",
+      "debt_linear",
+      "interest_annuity_total",
+      "interest_linear_total"
+     ]
+    }
+   },
+   {
     "id": "c_ia",
     "module": "viz.chart",
     "version": "1.0.0",
@@ -399,45 +521,6 @@
     }
    },
    {
-    "id": "pay_1",
-    "module": "data.compute",
-    "version": "1.0.0",
-    "title": "Per month",
-    "inputs": {
-     "data": "sim.data"
-    },
-    "params": {
-     "name": "interest_part",
-     "expr": "interest_annuity / 12"
-    }
-   },
-   {
-    "id": "pay_2",
-    "module": "data.compute",
-    "version": "1.0.0",
-    "title": "Per month",
-    "inputs": {
-     "data": "pay_1.data"
-    },
-    "params": {
-     "name": "repay_part",
-     "expr": "repay_annuity / 12"
-    }
-   },
-   {
-    "id": "pay",
-    "module": "data.compute",
-    "version": "1.0.0",
-    "title": "Per month",
-    "inputs": {
-     "data": "pay_2.data"
-    },
-    "params": {
-     "name": "annuity_month",
-     "expr": "interest_part + repay_part"
-    }
-   },
-   {
     "id": "c_parts",
     "module": "viz.chart",
     "version": "1.0.0",
@@ -513,89 +596,6 @@
      ],
      "chart_size": "medium",
      "title": "What you pay each month, euros, per year"
-    }
-   },
-   {
-    "id": "running",
-    "module": "data.filter",
-    "version": "1.0.1",
-    "title": "As long as there is a debt",
-    "inputs": {
-     "data": "pay.data"
-    },
-    "params": {
-     "where": [
-      {
-       "column": "debt_annuity",
-       "op": ">",
-       "value": 1
-      }
-     ]
-    }
-   },
-   {
-    "id": "first",
-    "module": "data.filter",
-    "version": "1.0.1",
-    "title": "The first month",
-    "inputs": {
-     "data": "pay.data"
-    },
-    "params": {
-     "where": [
-      {
-       "column": "time",
-       "op": "==",
-       "value": 0
-      }
-     ]
-    }
-   },
-   {
-    "id": "at_end",
-    "module": "data.top_n",
-    "version": "1.0.0",
-    "title": "The last moment",
-    "inputs": {
-     "data": "sim.data"
-    },
-    "params": {
-     "order_by": "time",
-     "n": 1
-    }
-   },
-   {
-    "id": "extra",
-    "module": "data.compute",
-    "version": "1.0.0",
-    "title": "Extra interest with a fixed payment",
-    "inputs": {
-     "data": "at_end.data"
-    },
-    "params": {
-     "name": "more",
-     "expr": "interest_annuity_total - interest_linear_total"
-    }
-   },
-   {
-    "id": "chart",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Two mortgages over 30 years",
-    "inputs": {
-     "data": "sim.data",
-     "labels": "sim.structure"
-    },
-    "params": {
-     "x": "time",
-     "primary": [
-      "annuity_payment",
-      "payment_linear",
-      "debt_annuity",
-      "debt_linear",
-      "interest_annuity_total",
-      "interest_linear_total"
-     ]
     }
    }
   ]

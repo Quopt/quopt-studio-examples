@@ -7,7 +7,8 @@
  "assistant": {
   "notes": [
    "Norway counts on 1 January (Statistics Norway, table 07459); Sweden at 31 December (Statistics Sweden, table TAB638). Say so when comparing a year."
-  ]
+  ],
+  "main_result": "both.data"
  },
  "data": {
   "population_norway": {
@@ -446,45 +447,6 @@
     }
    },
    {
-    "id": "c_people",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Population",
-    "inputs": {
-     "data": "known.data"
-    },
-    "params": {
-     "x": "Tid",
-     "primary": [
-      "sweden",
-      "norway"
-     ],
-     "type": "lines",
-     "names": [
-      {
-       "column": "sweden",
-       "name": "Sweden, 31 December"
-      },
-      {
-       "column": "norway",
-       "name": "Norway, 1 January"
-      }
-     ],
-     "colours": [
-      {
-       "name": "sweden",
-       "colour": "blue"
-      },
-      {
-       "name": "norway",
-       "colour": "orange"
-      }
-     ],
-     "chart_size": "medium",
-     "title": "Population, millions"
-    }
-   },
-   {
     "id": "ends",
     "module": "stats.aggregate",
     "version": "1.0.0",
@@ -564,45 +526,6 @@
     "params": {
      "name": "s_index",
      "expr": "100 * sweden / sweden_0"
-    }
-   },
-   {
-    "id": "c_index",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "On one scale",
-    "inputs": {
-     "data": "index.data"
-    },
-    "params": {
-     "x": "Tid",
-     "primary": [
-      "n_index",
-      "s_index"
-     ],
-     "type": "lines",
-     "names": [
-      {
-       "column": "n_index",
-       "name": "Norway"
-      },
-      {
-       "column": "s_index",
-       "name": "Sweden"
-      }
-     ],
-     "colours": [
-      {
-       "name": "n_index",
-       "colour": "orange"
-      },
-      {
-       "name": "s_index",
-       "colour": "blue"
-      }
-     ],
-     "chart_size": "medium",
-     "title": "Population if you set the first year to 100"
     }
    },
    {
@@ -719,6 +642,113 @@
     }
    },
    {
+    "id": "later",
+    "module": "data.top_n",
+    "version": "1.0.0",
+    "title": "Fifty years on",
+    "inputs": {
+     "data": "on.data"
+    },
+    "params": {
+     "order_by": "n",
+     "n": 1
+    }
+   },
+   {
+    "id": "chart",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "inputs": {
+     "data": "both.data"
+    },
+    "params": {
+     "x": "Tid",
+     "primary": [
+      "norway",
+      "sweden"
+     ],
+     "title": "Population, millions (Norway: 1 January; Sweden: 31 December)"
+    }
+   },
+   {
+    "id": "c_people",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Population",
+    "inputs": {
+     "data": "known.data"
+    },
+    "params": {
+     "x": "Tid",
+     "primary": [
+      "sweden",
+      "norway"
+     ],
+     "type": "lines",
+     "names": [
+      {
+       "column": "sweden",
+       "name": "Sweden, 31 December"
+      },
+      {
+       "column": "norway",
+       "name": "Norway, 1 January"
+      }
+     ],
+     "colours": [
+      {
+       "name": "sweden",
+       "colour": "blue"
+      },
+      {
+       "name": "norway",
+       "colour": "orange"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Population, millions"
+    }
+   },
+   {
+    "id": "c_index",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "On one scale",
+    "inputs": {
+     "data": "index.data"
+    },
+    "params": {
+     "x": "Tid",
+     "primary": [
+      "n_index",
+      "s_index"
+     ],
+     "type": "lines",
+     "names": [
+      {
+       "column": "n_index",
+       "name": "Norway"
+      },
+      {
+       "column": "s_index",
+       "name": "Sweden"
+      }
+     ],
+     "colours": [
+      {
+       "name": "n_index",
+       "colour": "orange"
+      },
+      {
+       "name": "s_index",
+       "colour": "blue"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Population if you set the first year to 100"
+    }
+   },
+   {
     "id": "c_sweden",
     "module": "viz.chart",
     "version": "1.0.0",
@@ -776,35 +806,6 @@
      ],
      "chart_size": "medium",
      "title": "Norway, millions, if it goes on like this"
-    }
-   },
-   {
-    "id": "later",
-    "module": "data.top_n",
-    "version": "1.0.0",
-    "title": "Fifty years on",
-    "inputs": {
-     "data": "on.data"
-    },
-    "params": {
-     "order_by": "n",
-     "n": 1
-    }
-   },
-   {
-    "id": "chart",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "inputs": {
-     "data": "both.data"
-    },
-    "params": {
-     "x": "Tid",
-     "primary": [
-      "norway",
-      "sweden"
-     ],
-     "title": "Population, millions (Norway: 1 January; Sweden: 31 December)"
     }
    }
   ]

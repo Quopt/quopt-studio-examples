@@ -299,6 +299,63 @@
     }
    },
    {
+    "id": "deathk",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Births minus deaths",
+    "inputs": {
+     "data": "sim.data"
+    },
+    "params": {
+     "name": "gap",
+     "expr": "birth_rate - death_rate"
+    }
+   },
+   {
+    "id": "top",
+    "module": "data.top_n",
+    "version": "1.0.0",
+    "title": "The fastest growth",
+    "inputs": {
+     "data": "sim.data"
+    },
+    "params": {
+     "order_by": "natural_growth",
+     "n": 1
+    }
+   },
+   {
+    "id": "at_end",
+    "module": "data.top_n",
+    "version": "1.0.0",
+    "title": "The last moment",
+    "inputs": {
+     "data": "sim.data"
+    },
+    "params": {
+     "order_by": "time",
+     "n": 1
+    }
+   },
+   {
+    "id": "chart",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Birth and death rates through the transition",
+    "inputs": {
+     "data": "sim.data",
+     "labels": "sim.structure"
+    },
+    "params": {
+     "x": "time",
+     "primary": [
+      "birth_rate",
+      "death_rate",
+      "natural_growth"
+     ]
+    }
+   },
+   {
     "id": "c_b",
     "module": "viz.chart",
     "version": "1.0.0",
@@ -429,63 +486,6 @@
      ],
      "chart_size": "medium",
      "title": "Births and deaths a year, per 1,000 people"
-    }
-   },
-   {
-    "id": "deathk",
-    "module": "data.compute",
-    "version": "1.0.0",
-    "title": "Births minus deaths",
-    "inputs": {
-     "data": "sim.data"
-    },
-    "params": {
-     "name": "gap",
-     "expr": "birth_rate - death_rate"
-    }
-   },
-   {
-    "id": "top",
-    "module": "data.top_n",
-    "version": "1.0.0",
-    "title": "The fastest growth",
-    "inputs": {
-     "data": "sim.data"
-    },
-    "params": {
-     "order_by": "natural_growth",
-     "n": 1
-    }
-   },
-   {
-    "id": "at_end",
-    "module": "data.top_n",
-    "version": "1.0.0",
-    "title": "The last moment",
-    "inputs": {
-     "data": "sim.data"
-    },
-    "params": {
-     "order_by": "time",
-     "n": 1
-    }
-   },
-   {
-    "id": "chart",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Birth and death rates through the transition",
-    "inputs": {
-     "data": "sim.data",
-     "labels": "sim.structure"
-    },
-    "params": {
-     "x": "time",
-     "primary": [
-      "birth_rate",
-      "death_rate",
-      "natural_growth"
-     ]
     }
    }
   ]

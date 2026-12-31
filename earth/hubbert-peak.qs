@@ -251,6 +251,91 @@
     }
    },
    {
+    "id": "find",
+    "module": "data.top_n",
+    "version": "1.0.0",
+    "title": "The year with the most finds",
+    "inputs": {
+     "data": "sim.data"
+    },
+    "params": {
+     "order_by": "discovery",
+     "n": 1
+    }
+   },
+   {
+    "id": "top",
+    "module": "data.top_n",
+    "version": "1.0.0",
+    "title": "The year with the most production",
+    "inputs": {
+     "data": "sim.data"
+    },
+    "params": {
+     "order_by": "production",
+     "n": 1
+    }
+   },
+   {
+    "id": "topk",
+    "module": "data.join",
+    "version": "1.0.0",
+    "title": "With the constants",
+    "inputs": {
+     "left": "top.data",
+     "right": "k_row.data"
+    },
+    "params": {
+     "how": "cross",
+     "suffix": "_constant"
+    }
+   },
+   {
+    "id": "half",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Share used at the peak",
+    "inputs": {
+     "data": "topk.data"
+    },
+    "params": {
+     "name": "share",
+     "expr": "produced / ultimate"
+    }
+   },
+   {
+    "id": "at_end",
+    "module": "data.top_n",
+    "version": "1.0.0",
+    "title": "The last moment",
+    "inputs": {
+     "data": "sim.data"
+    },
+    "params": {
+     "order_by": "time",
+     "n": 1
+    }
+   },
+   {
+    "id": "chart",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Discoveries and production",
+    "inputs": {
+     "data": "sim.data",
+     "labels": "sim.structure"
+    },
+    "params": {
+     "x": "time",
+     "primary": [
+      "production",
+      "discovery",
+      "reserves",
+      "produced"
+     ]
+    }
+   },
+   {
     "id": "c_cum",
     "module": "viz.chart",
     "version": "1.0.0",
@@ -381,91 +466,6 @@
      ],
      "chart_size": "medium",
      "title": "Billion barrels a year"
-    }
-   },
-   {
-    "id": "find",
-    "module": "data.top_n",
-    "version": "1.0.0",
-    "title": "The year with the most finds",
-    "inputs": {
-     "data": "sim.data"
-    },
-    "params": {
-     "order_by": "discovery",
-     "n": 1
-    }
-   },
-   {
-    "id": "top",
-    "module": "data.top_n",
-    "version": "1.0.0",
-    "title": "The year with the most production",
-    "inputs": {
-     "data": "sim.data"
-    },
-    "params": {
-     "order_by": "production",
-     "n": 1
-    }
-   },
-   {
-    "id": "topk",
-    "module": "data.join",
-    "version": "1.0.0",
-    "title": "With the constants",
-    "inputs": {
-     "left": "top.data",
-     "right": "k_row.data"
-    },
-    "params": {
-     "how": "cross",
-     "suffix": "_constant"
-    }
-   },
-   {
-    "id": "half",
-    "module": "data.compute",
-    "version": "1.0.0",
-    "title": "Share used at the peak",
-    "inputs": {
-     "data": "topk.data"
-    },
-    "params": {
-     "name": "share",
-     "expr": "produced / ultimate"
-    }
-   },
-   {
-    "id": "at_end",
-    "module": "data.top_n",
-    "version": "1.0.0",
-    "title": "The last moment",
-    "inputs": {
-     "data": "sim.data"
-    },
-    "params": {
-     "order_by": "time",
-     "n": 1
-    }
-   },
-   {
-    "id": "chart",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Discoveries and production",
-    "inputs": {
-     "data": "sim.data",
-     "labels": "sim.structure"
-    },
-    "params": {
-     "x": "time",
-     "primary": [
-      "production",
-      "discovery",
-      "reserves",
-      "produced"
-     ]
     }
    }
   ]

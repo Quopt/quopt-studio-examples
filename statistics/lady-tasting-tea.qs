@@ -727,5 +727,8 @@
     }
    ]
   }
+ },
+ "assistant": {
+  "main_result": "table.table"
  }
 }

@@ -315,6 +315,96 @@
     }
    },
    {
+    "id": "after",
+    "module": "data.filter",
+    "version": "1.0.1",
+    "title": "After the extra spending",
+    "inputs": {
+     "data": "sim.data"
+    },
+    "params": {
+     "where": [
+      {
+       "column": "time",
+       "op": ">=",
+       "value": 5
+      },
+      {
+       "column": "time",
+       "op": "<=",
+       "value": 40
+      }
+     ]
+    }
+   },
+   {
+    "id": "range",
+    "module": "stats.aggregate",
+    "version": "1.0.0",
+    "title": "Highest and lowest after the extra spending",
+    "inputs": {
+     "data": "after.data"
+    },
+    "params": {
+     "aggregates": [
+      {
+       "fn": "max",
+       "column": "output",
+       "name": "top"
+      },
+      {
+       "fn": "min",
+       "column": "output",
+       "name": "low"
+      }
+     ]
+    }
+   },
+   {
+    "id": "top",
+    "module": "data.top_n",
+    "version": "1.0.0",
+    "title": "The highest income",
+    "inputs": {
+     "data": "sim.data"
+    },
+    "params": {
+     "order_by": "output",
+     "n": 1
+    }
+   },
+   {
+    "id": "at_end",
+    "module": "data.top_n",
+    "version": "1.0.0",
+    "title": "The last moment",
+    "inputs": {
+     "data": "sim.data"
+    },
+    "params": {
+     "order_by": "time",
+     "n": 1
+    }
+   },
+   {
+    "id": "chart",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Output after a rise in spending",
+    "inputs": {
+     "data": "sim.data",
+     "labels": "sim.structure"
+    },
+    "params": {
+     "x": "time",
+     "primary": [
+      "output",
+      "new_equilibrium",
+      "investment"
+     ]
+    }
+   },
+   {
     "id": "c_i",
     "module": "viz.chart",
     "version": "1.0.0",
@@ -423,96 +513,6 @@
      ],
      "chart_size": "medium",
      "title": "National income, billion euros, per year"
-    }
-   },
-   {
-    "id": "after",
-    "module": "data.filter",
-    "version": "1.0.1",
-    "title": "After the extra spending",
-    "inputs": {
-     "data": "sim.data"
-    },
-    "params": {
-     "where": [
-      {
-       "column": "time",
-       "op": ">=",
-       "value": 5
-      },
-      {
-       "column": "time",
-       "op": "<=",
-       "value": 40
-      }
-     ]
-    }
-   },
-   {
-    "id": "range",
-    "module": "stats.aggregate",
-    "version": "1.0.0",
-    "title": "Highest and lowest after the extra spending",
-    "inputs": {
-     "data": "after.data"
-    },
-    "params": {
-     "aggregates": [
-      {
-       "fn": "max",
-       "column": "output",
-       "name": "top"
-      },
-      {
-       "fn": "min",
-       "column": "output",
-       "name": "low"
-      }
-     ]
-    }
-   },
-   {
-    "id": "top",
-    "module": "data.top_n",
-    "version": "1.0.0",
-    "title": "The highest income",
-    "inputs": {
-     "data": "sim.data"
-    },
-    "params": {
-     "order_by": "output",
-     "n": 1
-    }
-   },
-   {
-    "id": "at_end",
-    "module": "data.top_n",
-    "version": "1.0.0",
-    "title": "The last moment",
-    "inputs": {
-     "data": "sim.data"
-    },
-    "params": {
-     "order_by": "time",
-     "n": 1
-    }
-   },
-   {
-    "id": "chart",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Output after a rise in spending",
-    "inputs": {
-     "data": "sim.data",
-     "labels": "sim.structure"
-    },
-    "params": {
-     "x": "time",
-     "primary": [
-      "output",
-      "new_equilibrium",
-      "investment"
-     ]
     }
    }
   ]

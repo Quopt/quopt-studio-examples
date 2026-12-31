@@ -7,7 +7,8 @@
  "assistant": {
   "notes": [
    "The four sources measure unemployment with different age bands and methods; always name the source and the relation between them (Exact, Convertible, Approximate, Incompatible, Unknown) when comparing values. A relation counts only when a person confirmed it."
-  ]
+  ],
+  "main_result": "all_cbs.data"
  },
  "data": {
   "unemployment_eurostat": {
@@ -355,36 +356,6 @@
     }
    },
    {
-    "id": "c_village",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "People",
-    "inputs": {
-     "data": "nr.data"
-    },
-    "params": {
-     "x": "group",
-     "primary": [
-      "people"
-     ],
-     "type": "column",
-     "names": [
-      {
-       "column": "people",
-       "name": "People"
-      }
-     ],
-     "colours": [
-      {
-       "name": "people",
-       "colour": "teal"
-      }
-     ],
-     "chart_size": "medium",
-     "title": "100 adults in a village"
-    }
-   },
-   {
     "id": "choices",
     "module": "io.embedded_source",
     "version": "1.0.0",
@@ -627,6 +598,63 @@
     }
    },
    {
+    "id": "titles",
+    "module": "io.embedded_source",
+    "version": "1.0.0",
+    "params": {
+     "data": "labels"
+    }
+   },
+   {
+    "id": "chart",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "inputs": {
+     "data": "nl.data",
+     "labels": "titles.data"
+    },
+    "params": {
+     "x": "year",
+     "primary": [
+      "u_eurostat",
+      "u_oecd",
+      "u_ilo",
+      "u_cbs"
+     ],
+     "title": "Netherlands: unemployment rate by source"
+    }
+   },
+   {
+    "id": "c_village",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "People",
+    "inputs": {
+     "data": "nr.data"
+    },
+    "params": {
+     "x": "group",
+     "primary": [
+      "people"
+     ],
+     "type": "column",
+     "names": [
+      {
+       "column": "people",
+       "name": "People"
+      }
+     ],
+     "colours": [
+      {
+       "name": "people",
+       "colour": "teal"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "100 adults in a village"
+    }
+   },
+   {
     "id": "c_nl",
     "module": "viz.chart",
     "version": "1.0.0",
@@ -681,33 +709,6 @@
      ],
      "chart_size": "medium",
      "title": "Unemployment in the Netherlands, % of the labour force"
-    }
-   },
-   {
-    "id": "titles",
-    "module": "io.embedded_source",
-    "version": "1.0.0",
-    "params": {
-     "data": "labels"
-    }
-   },
-   {
-    "id": "chart",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "inputs": {
-     "data": "nl.data",
-     "labels": "titles.data"
-    },
-    "params": {
-     "x": "year",
-     "primary": [
-      "u_eurostat",
-      "u_oecd",
-      "u_ilo",
-      "u_cbs"
-     ],
-     "title": "Netherlands: unemployment rate by source"
     }
    }
   ]

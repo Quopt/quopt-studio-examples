@@ -114,45 +114,6 @@
     }
    },
    {
-    "id": "c_heights",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "The heights",
-    "inputs": {
-     "data": "src.data"
-    },
-    "params": {
-     "x": "pot_pair",
-     "primary": [
-      "crossed",
-      "self_fertilised"
-     ],
-     "type": "lines",
-     "names": [
-      {
-       "column": "crossed",
-       "name": "Crossed"
-      },
-      {
-       "column": "self_fertilised",
-       "name": "Self-fertilised"
-      }
-     ],
-     "colours": [
-      {
-       "name": "crossed",
-       "colour": "blue"
-      },
-      {
-       "name": "self_fertilised",
-       "colour": "orange"
-      }
-     ],
-     "chart_size": "medium",
-     "title": "Height of the plants, in eighths of an inch, by pair"
-    }
-   },
-   {
     "id": "spread",
     "module": "stats.aggregate",
     "version": "1.0.0",
@@ -209,36 +170,6 @@
     "params": {
      "name": "difference",
      "expr": "crossed - self_fertilised"
-    }
-   },
-   {
-    "id": "c_diff",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Crossed minus self-fertilised",
-    "inputs": {
-     "data": "diff.data"
-    },
-    "params": {
-     "x": "pot_pair",
-     "primary": [
-      "difference"
-     ],
-     "type": "column",
-     "names": [
-      {
-       "column": "difference",
-       "name": "Crossed minus self-fertilised"
-      }
-     ],
-     "colours": [
-      {
-       "name": "difference",
-       "colour": "green"
-      }
-     ],
-     "chart_size": "medium",
-     "title": "How much taller the crossed plant is, in eighths of an inch"
     }
    },
    {
@@ -379,6 +310,75 @@
       "difference"
      ],
      "type": "bar"
+    }
+   },
+   {
+    "id": "c_heights",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "The heights",
+    "inputs": {
+     "data": "src.data"
+    },
+    "params": {
+     "x": "pot_pair",
+     "primary": [
+      "crossed",
+      "self_fertilised"
+     ],
+     "type": "lines",
+     "names": [
+      {
+       "column": "crossed",
+       "name": "Crossed"
+      },
+      {
+       "column": "self_fertilised",
+       "name": "Self-fertilised"
+      }
+     ],
+     "colours": [
+      {
+       "name": "crossed",
+       "colour": "blue"
+      },
+      {
+       "name": "self_fertilised",
+       "colour": "orange"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Height of the plants, in eighths of an inch, by pair"
+    }
+   },
+   {
+    "id": "c_diff",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Crossed minus self-fertilised",
+    "inputs": {
+     "data": "diff.data"
+    },
+    "params": {
+     "x": "pot_pair",
+     "primary": [
+      "difference"
+     ],
+     "type": "column",
+     "names": [
+      {
+       "column": "difference",
+       "name": "Crossed minus self-fertilised"
+      }
+     ],
+     "colours": [
+      {
+       "name": "difference",
+       "colour": "green"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "How much taller the crossed plant is, in eighths of an inch"
     }
    }
   ]
@@ -551,5 +551,8 @@
     }
    ]
   }
+ },
+ "assistant": {
+  "main_result": "sign.ranks"
  }
 }

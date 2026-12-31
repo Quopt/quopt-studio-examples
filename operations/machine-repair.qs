@@ -1413,66 +1413,6 @@
     }
    },
    {
-    "id": "c_broken",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Machines that stand still",
-    "inputs": {
-     "data": "money_sorted.data"
-    },
-    "params": {
-     "x": "c",
-     "primary": [
-      "broken"
-     ],
-     "type": "line",
-     "names": [
-      {
-       "column": "broken",
-       "name": "Machines that stand still"
-      }
-     ],
-     "colours": [
-      {
-       "name": "broken",
-       "colour": "blue"
-      }
-     ],
-     "chart_size": "medium",
-     "title": "Machines that stand still on average, by the number of mechanics"
-    }
-   },
-   {
-    "id": "c_profit",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Profit, € an hour",
-    "inputs": {
-     "data": "money_sorted.data"
-    },
-    "params": {
-     "x": "c",
-     "primary": [
-      "profit"
-     ],
-     "type": "line",
-     "names": [
-      {
-       "column": "profit",
-       "name": "Profit, € an hour"
-      }
-     ],
-     "colours": [
-      {
-       "name": "profit",
-       "colour": "green"
-      }
-     ],
-     "chart_size": "medium",
-     "title": "What the hall earns per hour minus the wages, euros, by the number of mechanics"
-    }
-   },
-   {
     "id": "res",
     "module": "io.embedded_source",
     "version": "1.0.0",
@@ -1666,36 +1606,6 @@
     }
    },
    {
-    "id": "c_queue",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Broken machines that wait",
-    "inputs": {
-     "data": "weeks_h.data"
-    },
-    "params": {
-     "x": "hour",
-     "primary": [
-      "mechanic_queue"
-     ],
-     "type": "line",
-     "names": [
-      {
-       "column": "mechanic_queue",
-       "name": "Broken machines that wait"
-      }
-     ],
-     "colours": [
-      {
-       "name": "mechanic_queue",
-       "colour": "orange"
-      }
-     ],
-     "chart_size": "medium",
-     "title": "Broken machines waiting for a mechanic, the first 100 hours"
-    }
-   },
-   {
     "id": "mechanic",
     "module": "data.filter",
     "version": "1.0.1",
@@ -1728,6 +1638,96 @@
       "mechanic_queue",
       "mechanic_busy"
      ]
+    }
+   },
+   {
+    "id": "c_broken",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Machines that stand still",
+    "inputs": {
+     "data": "money_sorted.data"
+    },
+    "params": {
+     "x": "c",
+     "primary": [
+      "broken"
+     ],
+     "type": "line",
+     "names": [
+      {
+       "column": "broken",
+       "name": "Machines that stand still"
+      }
+     ],
+     "colours": [
+      {
+       "name": "broken",
+       "colour": "blue"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Machines that stand still on average, by the number of mechanics"
+    }
+   },
+   {
+    "id": "c_profit",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Profit, € an hour",
+    "inputs": {
+     "data": "money_sorted.data"
+    },
+    "params": {
+     "x": "c",
+     "primary": [
+      "profit"
+     ],
+     "type": "line",
+     "names": [
+      {
+       "column": "profit",
+       "name": "Profit, € an hour"
+      }
+     ],
+     "colours": [
+      {
+       "name": "profit",
+       "colour": "green"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "What the hall earns per hour minus the wages, euros, by the number of mechanics"
+    }
+   },
+   {
+    "id": "c_queue",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Broken machines that wait",
+    "inputs": {
+     "data": "weeks_h.data"
+    },
+    "params": {
+     "x": "hour",
+     "primary": [
+      "mechanic_queue"
+     ],
+     "type": "line",
+     "names": [
+      {
+       "column": "mechanic_queue",
+       "name": "Broken machines that wait"
+      }
+     ],
+     "colours": [
+      {
+       "name": "mechanic_queue",
+       "colour": "orange"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Broken machines waiting for a mechanic, the first 100 hours"
     }
    },
    {

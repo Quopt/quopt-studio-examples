@@ -556,6 +556,29 @@
     }
    },
    {
+    "id": "c_time",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Since 2005",
+    "inputs": {
+     "data": "wide.data"
+    },
+    "params": {
+     "x": "year",
+     "primary": [
+      "Sweden",
+      "Netherlands",
+      "Germany",
+      "Poland",
+      "Italy",
+      "Spain",
+      "Croatia"
+     ],
+     "type": "lines",
+     "title": "Average age of leaving the parental home, 2005–2025"
+    }
+   },
+   {
     "id": "c_when",
     "module": "viz.chart",
     "version": "1.0.0",
@@ -637,29 +660,6 @@
      ],
      "chart_size": "medium",
      "title": "Average age at which people leave home"
-    }
-   },
-   {
-    "id": "c_time",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Since 2005",
-    "inputs": {
-     "data": "wide.data"
-    },
-    "params": {
-     "x": "year",
-     "primary": [
-      "Sweden",
-      "Netherlands",
-      "Germany",
-      "Poland",
-      "Italy",
-      "Spain",
-      "Croatia"
-     ],
-     "type": "lines",
-     "title": "Average age of leaving the parental home, 2005–2025"
     }
    },
    {

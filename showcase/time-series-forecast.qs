@@ -546,36 +546,6 @@
     }
    },
    {
-    "id": "c_test",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Off by, thousands",
-    "inputs": {
-     "data": "bt_n.data"
-    },
-    "params": {
-     "x": "way",
-     "primary": [
-      "mae"
-     ],
-     "type": "column",
-     "names": [
-      {
-       "column": "mae",
-       "name": "Off by, thousands"
-      }
-     ],
-     "colours": [
-      {
-       "name": "mae",
-       "colour": "orange"
-      }
-     ],
-     "chart_size": "medium",
-     "title": "Tested on the past: how far off on average, thousands"
-    }
-   },
-   {
     "id": "b_sn",
     "module": "data.filter",
     "version": "1.0.1",
@@ -655,6 +625,112 @@
     "params": {
      "name": "t",
      "expr": "month_year + (month_month - 1) / 12"
+    }
+   },
+   {
+    "id": "y25",
+    "module": "data.filter",
+    "version": "1.0.1",
+    "title": "The year 2025",
+    "inputs": {
+     "data": "pt.data"
+    },
+    "params": {
+     "where": [
+      {
+       "column": "month_year",
+       "op": "==",
+       "value": 2025
+      }
+     ]
+    }
+   },
+   {
+    "id": "last",
+    "module": "data.select",
+    "version": "1.0.0",
+    "title": "The year 2025",
+    "inputs": {
+     "data": "y25.data"
+    },
+    "params": {
+     "others": "drop",
+     "columns": [
+      {
+       "column": "month_month"
+      },
+      {
+       "column": "passengers",
+       "rename": "last_year"
+      }
+     ]
+    }
+   },
+   {
+    "id": "avg",
+    "module": "stats.aggregate",
+    "version": "1.0.0",
+    "title": "Average of 2025",
+    "inputs": {
+     "data": "last.data"
+    },
+    "params": {
+     "aggregates": [
+      {
+       "fn": "mean",
+       "column": "last_year",
+       "name": "level"
+      }
+     ]
+    }
+   },
+   {
+    "id": "c_parts",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Line chart",
+    "inputs": {
+     "data": "pt.data"
+    },
+    "params": {
+     "x": "t",
+     "primary": [
+      "passengers",
+      "trend",
+      "seasonal"
+     ],
+     "type": "line",
+     "title": "The series, its trend and its season"
+    }
+   },
+   {
+    "id": "c_test",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Off by, thousands",
+    "inputs": {
+     "data": "bt_n.data"
+    },
+    "params": {
+     "x": "way",
+     "primary": [
+      "mae"
+     ],
+     "type": "column",
+     "names": [
+      {
+       "column": "mae",
+       "name": "Off by, thousands"
+      }
+     ],
+     "colours": [
+      {
+       "name": "mae",
+       "colour": "orange"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Tested on the past: how far off on average, thousands"
     }
    },
    {
@@ -745,82 +821,6 @@
      ],
      "chart_size": "medium",
      "title": "Passengers per month, thousands"
-    }
-   },
-   {
-    "id": "y25",
-    "module": "data.filter",
-    "version": "1.0.1",
-    "title": "The year 2025",
-    "inputs": {
-     "data": "pt.data"
-    },
-    "params": {
-     "where": [
-      {
-       "column": "month_year",
-       "op": "==",
-       "value": 2025
-      }
-     ]
-    }
-   },
-   {
-    "id": "last",
-    "module": "data.select",
-    "version": "1.0.0",
-    "title": "The year 2025",
-    "inputs": {
-     "data": "y25.data"
-    },
-    "params": {
-     "others": "drop",
-     "columns": [
-      {
-       "column": "month_month"
-      },
-      {
-       "column": "passengers",
-       "rename": "last_year"
-      }
-     ]
-    }
-   },
-   {
-    "id": "avg",
-    "module": "stats.aggregate",
-    "version": "1.0.0",
-    "title": "Average of 2025",
-    "inputs": {
-     "data": "last.data"
-    },
-    "params": {
-     "aggregates": [
-      {
-       "fn": "mean",
-       "column": "last_year",
-       "name": "level"
-      }
-     ]
-    }
-   },
-   {
-    "id": "c_parts",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Line chart",
-    "inputs": {
-     "data": "pt.data"
-    },
-    "params": {
-     "x": "t",
-     "primary": [
-      "passengers",
-      "trend",
-      "seasonal"
-     ],
-     "type": "line",
-     "title": "The series, its trend and its season"
     }
    },
    {
@@ -1401,5 +1401,8 @@
     }
    ]
   }
+ },
+ "assistant": {
+  "main_result": "ft.data"
  }
 }

@@ -461,6 +461,71 @@
     }
    },
    {
+    "id": "best",
+    "module": "data.top_n",
+    "version": "1.0.0",
+    "title": "The fullest slot",
+    "inputs": {
+     "data": "bell.data"
+    },
+    "params": {
+     "order_by": "balls",
+     "n": 1
+    }
+   },
+   {
+    "id": "sums",
+    "module": "stats.aggregate",
+    "version": "1.0.0",
+    "title": "The board in a few numbers",
+    "inputs": {
+     "data": "bell.data"
+    },
+    "params": {
+     "aggregates": [
+      {
+       "fn": "sum",
+       "column": "times",
+       "name": "mean"
+      },
+      {
+       "fn": "sum",
+       "column": "near",
+       "name": "near"
+      },
+      {
+       "fn": "max",
+       "column": "top",
+       "name": "top"
+      },
+      {
+       "fn": "max",
+       "column": "sd",
+       "name": "sd"
+      }
+     ]
+    }
+   },
+   {
+    "id": "chart",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Balls by number of right bounces, row by row",
+    "inputs": {
+     "data": "chain.series"
+    },
+    "params": {
+     "x": "period",
+     "primary": [
+      "right_06",
+      "right_04",
+      "right_08",
+      "right_00",
+      "right_12"
+     ]
+    }
+   },
+   {
     "id": "c_bell",
     "module": "viz.chart",
     "version": "1.0.0",
@@ -527,71 +592,6 @@
      ],
      "chart_size": "medium",
      "title": "Balls per slot, by the number of times right"
-    }
-   },
-   {
-    "id": "best",
-    "module": "data.top_n",
-    "version": "1.0.0",
-    "title": "The fullest slot",
-    "inputs": {
-     "data": "bell.data"
-    },
-    "params": {
-     "order_by": "balls",
-     "n": 1
-    }
-   },
-   {
-    "id": "sums",
-    "module": "stats.aggregate",
-    "version": "1.0.0",
-    "title": "The board in a few numbers",
-    "inputs": {
-     "data": "bell.data"
-    },
-    "params": {
-     "aggregates": [
-      {
-       "fn": "sum",
-       "column": "times",
-       "name": "mean"
-      },
-      {
-       "fn": "sum",
-       "column": "near",
-       "name": "near"
-      },
-      {
-       "fn": "max",
-       "column": "top",
-       "name": "top"
-      },
-      {
-       "fn": "max",
-       "column": "sd",
-       "name": "sd"
-      }
-     ]
-    }
-   },
-   {
-    "id": "chart",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Balls by number of right bounces, row by row",
-    "inputs": {
-     "data": "chain.series"
-    },
-    "params": {
-     "x": "period",
-     "primary": [
-      "right_06",
-      "right_04",
-      "right_08",
-      "right_00",
-      "right_12"
-     ]
     }
    }
   ]

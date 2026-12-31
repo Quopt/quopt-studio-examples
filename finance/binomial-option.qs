@@ -364,96 +364,6 @@
     }
    },
    {
-    "id": "c_pays",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "What the option pays, €",
-    "inputs": {
-     "data": "tree.data"
-    },
-    "params": {
-     "x": "ups",
-     "primary": [
-      "pays"
-     ],
-     "type": "line",
-     "names": [
-      {
-       "column": "pays",
-       "name": "What the option pays, €"
-      }
-     ],
-     "colours": [
-      {
-       "name": "pays",
-       "colour": "green"
-      }
-     ],
-     "chart_size": "medium",
-     "title": "What the option pays after a year, €, by the number of good months"
-    }
-   },
-   {
-    "id": "c_price",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Price of the share, €",
-    "inputs": {
-     "data": "tree.data"
-    },
-    "params": {
-     "x": "ups",
-     "primary": [
-      "price"
-     ],
-     "type": "line",
-     "names": [
-      {
-       "column": "price",
-       "name": "Price of the share, €"
-      }
-     ],
-     "colours": [
-      {
-       "name": "price",
-       "colour": "grey"
-      }
-     ],
-     "chart_size": "medium",
-     "title": "Price of the share after a year, €, by the number of good months"
-    }
-   },
-   {
-    "id": "c_chance",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Chance, %",
-    "inputs": {
-     "data": "tree.data"
-    },
-    "params": {
-     "x": "ups",
-     "primary": [
-      "chance_pct"
-     ],
-     "type": "line",
-     "names": [
-      {
-       "column": "chance_pct",
-       "name": "Chance, %"
-      }
-     ],
-     "colours": [
-      {
-       "name": "chance_pct",
-       "colour": "blue"
-      }
-     ],
-     "chart_size": "medium",
-     "title": "Chance of so many good months out of twelve, %"
-    }
-   },
-   {
     "id": "win",
     "module": "data.compute",
     "version": "1.0.0",
@@ -707,6 +617,96 @@
       "share",
       "payoff"
      ]
+    }
+   },
+   {
+    "id": "c_pays",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "What the option pays, €",
+    "inputs": {
+     "data": "tree.data"
+    },
+    "params": {
+     "x": "ups",
+     "primary": [
+      "pays"
+     ],
+     "type": "line",
+     "names": [
+      {
+       "column": "pays",
+       "name": "What the option pays, €"
+      }
+     ],
+     "colours": [
+      {
+       "name": "pays",
+       "colour": "green"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "What the option pays after a year, €, by the number of good months"
+    }
+   },
+   {
+    "id": "c_price",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Price of the share, €",
+    "inputs": {
+     "data": "tree.data"
+    },
+    "params": {
+     "x": "ups",
+     "primary": [
+      "price"
+     ],
+     "type": "line",
+     "names": [
+      {
+       "column": "price",
+       "name": "Price of the share, €"
+      }
+     ],
+     "colours": [
+      {
+       "name": "price",
+       "colour": "grey"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Price of the share after a year, €, by the number of good months"
+    }
+   },
+   {
+    "id": "c_chance",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Chance, %",
+    "inputs": {
+     "data": "tree.data"
+    },
+    "params": {
+     "x": "ups",
+     "primary": [
+      "chance_pct"
+     ],
+     "type": "line",
+     "names": [
+      {
+       "column": "chance_pct",
+       "name": "Chance, %"
+      }
+     ],
+     "colours": [
+      {
+       "name": "chance_pct",
+       "colour": "blue"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Chance of so many good months out of twelve, %"
     }
    }
   ]

@@ -7,7 +7,8 @@
  "assistant": {
   "notes": [
    "The exchange rate is the ECB's monthly average reference rate (US dollars per euro). Irish inflation is the CSO's change of the CPI over 12 months, all items."
-  ]
+  ],
+  "main_result": "inflation_t.data"
  },
  "data": {
   "usd_per_euro": {
@@ -105,36 +106,6 @@
     }
    },
    {
-    "id": "c_rate",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Dollars for one euro",
-    "inputs": {
-     "data": "ecb_t.data"
-    },
-    "params": {
-     "x": "t",
-     "primary": [
-      "usd_per_euro"
-     ],
-     "type": "line",
-     "names": [
-      {
-       "column": "usd_per_euro",
-       "name": "Dollars for one euro"
-      }
-     ],
-     "colours": [
-      {
-       "name": "usd_per_euro",
-       "colour": "blue"
-      }
-     ],
-     "chart_size": "medium",
-     "title": "Dollars for one euro, monthly average"
-    }
-   },
-   {
     "id": "choices",
     "module": "io.embedded_source",
     "version": "1.0.0",
@@ -195,36 +166,6 @@
     "params": {
      "name": "eur",
      "expr": "dollars / usd_per_euro"
-    }
-   },
-   {
-    "id": "c_parcel",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Your parcel in euros",
-    "inputs": {
-     "data": "rate_y.data"
-    },
-    "params": {
-     "x": "t",
-     "primary": [
-      "eur"
-     ],
-     "type": "line",
-     "names": [
-      {
-       "column": "eur",
-       "name": "Your parcel in euros"
-      }
-     ],
-     "colours": [
-      {
-       "name": "eur",
-       "colour": "orange"
-      }
-     ],
-     "chart_size": "medium",
-     "title": "What your parcel costs in euros, by the month in which you buy"
     }
    },
    {
@@ -343,6 +284,66 @@
       "usd_per_euro"
      ],
      "title": "US dollars per euro (ECB)"
+    }
+   },
+   {
+    "id": "c_rate",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Dollars for one euro",
+    "inputs": {
+     "data": "ecb_t.data"
+    },
+    "params": {
+     "x": "t",
+     "primary": [
+      "usd_per_euro"
+     ],
+     "type": "line",
+     "names": [
+      {
+       "column": "usd_per_euro",
+       "name": "Dollars for one euro"
+      }
+     ],
+     "colours": [
+      {
+       "name": "usd_per_euro",
+       "colour": "blue"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Dollars for one euro, monthly average"
+    }
+   },
+   {
+    "id": "c_parcel",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Your parcel in euros",
+    "inputs": {
+     "data": "rate_y.data"
+    },
+    "params": {
+     "x": "t",
+     "primary": [
+      "eur"
+     ],
+     "type": "line",
+     "names": [
+      {
+       "column": "eur",
+       "name": "Your parcel in euros"
+      }
+     ],
+     "colours": [
+      {
+       "name": "eur",
+       "colour": "orange"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "What your parcel costs in euros, by the month in which you buy"
     }
    },
    {

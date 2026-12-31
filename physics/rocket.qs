@@ -302,6 +302,77 @@
     }
    },
    {
+    "id": "km",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Height in kilometres",
+    "inputs": {
+     "data": "sim.data"
+    },
+    "params": {
+     "name": "altitude_km",
+     "expr": "altitude / 1000"
+    }
+   },
+   {
+    "id": "tonnes",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Mass in tonnes",
+    "inputs": {
+     "data": "km.data"
+    },
+    "params": {
+     "name": "mass_t",
+     "expr": "mass / 1000"
+    }
+   },
+   {
+    "id": "fast",
+    "module": "data.top_n",
+    "version": "1.0.0",
+    "title": "The highest speed",
+    "inputs": {
+     "data": "sim.data"
+    },
+    "params": {
+     "order_by": "velocity",
+     "n": 1
+    }
+   },
+   {
+    "id": "at_end",
+    "module": "data.top_n",
+    "version": "1.0.0",
+    "title": "The last moment",
+    "inputs": {
+     "data": "sim.data"
+    },
+    "params": {
+     "order_by": "time",
+     "n": 1
+    }
+   },
+   {
+    "id": "chart",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Speed, height and mass of the rocket",
+    "inputs": {
+     "data": "sim.data",
+     "labels": "sim.structure"
+    },
+    "params": {
+     "x": "time",
+     "primary": [
+      "velocity",
+      "altitude",
+      "mass",
+      "ideal_delta_v"
+     ]
+    }
+   },
+   {
     "id": "c_v",
     "module": "viz.chart",
     "version": "1.0.0",
@@ -330,32 +401,6 @@
      ],
      "chart_size": "medium",
      "title": "Speed, metres a second, per second"
-    }
-   },
-   {
-    "id": "km",
-    "module": "data.compute",
-    "version": "1.0.0",
-    "title": "Height in kilometres",
-    "inputs": {
-     "data": "sim.data"
-    },
-    "params": {
-     "name": "altitude_km",
-     "expr": "altitude / 1000"
-    }
-   },
-   {
-    "id": "tonnes",
-    "module": "data.compute",
-    "version": "1.0.0",
-    "title": "Mass in tonnes",
-    "inputs": {
-     "data": "km.data"
-    },
-    "params": {
-     "name": "mass_t",
-     "expr": "mass / 1000"
     }
    },
    {
@@ -416,51 +461,6 @@
      ],
      "chart_size": "medium",
      "title": "Mass of the rocket, tonnes"
-    }
-   },
-   {
-    "id": "fast",
-    "module": "data.top_n",
-    "version": "1.0.0",
-    "title": "The highest speed",
-    "inputs": {
-     "data": "sim.data"
-    },
-    "params": {
-     "order_by": "velocity",
-     "n": 1
-    }
-   },
-   {
-    "id": "at_end",
-    "module": "data.top_n",
-    "version": "1.0.0",
-    "title": "The last moment",
-    "inputs": {
-     "data": "sim.data"
-    },
-    "params": {
-     "order_by": "time",
-     "n": 1
-    }
-   },
-   {
-    "id": "chart",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Speed, height and mass of the rocket",
-    "inputs": {
-     "data": "sim.data",
-     "labels": "sim.structure"
-    },
-    "params": {
-     "x": "time",
-     "primary": [
-      "velocity",
-      "altitude",
-      "mass",
-      "ideal_delta_v"
-     ]
     }
    }
   ]

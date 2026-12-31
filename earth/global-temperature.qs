@@ -644,36 +644,6 @@
     }
    },
    {
-    "id": "c_all",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Temperature",
-    "inputs": {
-     "data": "src.data"
-    },
-    "params": {
-     "x": "year",
-     "primary": [
-      "anomaly_c"
-     ],
-     "type": "lines",
-     "names": [
-      {
-       "column": "anomaly_c",
-       "name": "Degrees above or below 1951–1980"
-      }
-     ],
-     "colours": [
-      {
-       "name": "anomaly_c",
-       "colour": "orange"
-      }
-     ],
-     "chart_size": "medium",
-     "title": "Global temperature, °C above or below the average of 1951–1980"
-    }
-   },
-   {
     "id": "choices",
     "module": "io.embedded_source",
     "version": "1.0.0",
@@ -879,36 +849,6 @@
     }
    },
    {
-    "id": "c_trend",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Your trend",
-    "inputs": {
-     "data": "fitted.data"
-    },
-    "params": {
-     "x": "year",
-     "primary": [
-      "trend_line"
-     ],
-     "type": "lines",
-     "names": [
-      {
-       "column": "trend_line",
-       "name": "Trend, °C"
-      }
-     ],
-     "colours": [
-      {
-       "name": "trend_line",
-       "colour": "blue"
-      }
-     ],
-     "chart_size": "medium",
-     "title": "The trend in the years you chose, °C above or below 1951–1980"
-    }
-   },
-   {
     "id": "recent",
     "module": "data.filter",
     "version": "1.0.1",
@@ -955,6 +895,66 @@
       "anomaly_c"
      ],
      "type": "line"
+    }
+   },
+   {
+    "id": "c_all",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Temperature",
+    "inputs": {
+     "data": "src.data"
+    },
+    "params": {
+     "x": "year",
+     "primary": [
+      "anomaly_c"
+     ],
+     "type": "lines",
+     "names": [
+      {
+       "column": "anomaly_c",
+       "name": "Degrees above or below 1951–1980"
+      }
+     ],
+     "colours": [
+      {
+       "name": "anomaly_c",
+       "colour": "orange"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Global temperature, °C above or below the average of 1951–1980"
+    }
+   },
+   {
+    "id": "c_trend",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Your trend",
+    "inputs": {
+     "data": "fitted.data"
+    },
+    "params": {
+     "x": "year",
+     "primary": [
+      "trend_line"
+     ],
+     "type": "lines",
+     "names": [
+      {
+       "column": "trend_line",
+       "name": "Trend, °C"
+      }
+     ],
+     "colours": [
+      {
+       "name": "trend_line",
+       "colour": "blue"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "The trend in the years you chose, °C above or below 1951–1980"
     }
    }
   ]
@@ -1124,5 +1124,8 @@
     }
    ]
   }
+ },
+ "assistant": {
+  "main_result": "trend.coefficients"
  }
 }

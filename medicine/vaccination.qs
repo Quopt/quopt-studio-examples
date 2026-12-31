@@ -432,6 +432,37 @@
     }
    },
    {
+    "id": "at_end",
+    "module": "data.top_n",
+    "version": "1.0.0",
+    "title": "The last moment",
+    "inputs": {
+     "data": "sim.data"
+    },
+    "params": {
+     "order_by": "time",
+     "n": 1
+    }
+   },
+   {
+    "id": "chart",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Infections over 50 years",
+    "inputs": {
+     "data": "sim.data",
+     "labels": "sim.structure"
+    },
+    "params": {
+     "x": "time",
+     "primary": [
+      "infectious",
+      "susceptible_share",
+      "herd_threshold"
+     ]
+    }
+   },
+   {
     "id": "c_s",
     "module": "viz.chart",
     "version": "1.0.0",
@@ -489,37 +520,6 @@
      ],
      "chart_size": "medium",
      "title": "People with measles at the same moment, per year"
-    }
-   },
-   {
-    "id": "at_end",
-    "module": "data.top_n",
-    "version": "1.0.0",
-    "title": "The last moment",
-    "inputs": {
-     "data": "sim.data"
-    },
-    "params": {
-     "order_by": "time",
-     "n": 1
-    }
-   },
-   {
-    "id": "chart",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Infections over 50 years",
-    "inputs": {
-     "data": "sim.data",
-     "labels": "sim.structure"
-    },
-    "params": {
-     "x": "time",
-     "primary": [
-      "infectious",
-      "susceptible_share",
-      "herd_threshold"
-     ]
     }
    }
   ]

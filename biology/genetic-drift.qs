@@ -2046,36 +2046,6 @@
     }
    },
    {
-    "id": "c_ten",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Chance, %",
-    "inputs": {
-     "data": "in_order.data"
-    },
-    "params": {
-     "x": "copies",
-     "primary": [
-      "chance"
-     ],
-     "type": "bar",
-     "names": [
-      {
-       "column": "chance",
-       "name": "Chance, %"
-      }
-     ],
-     "colours": [
-      {
-       "name": "chance",
-       "colour": "blue"
-      }
-     ],
-     "chart_size": "medium",
-     "title": "Copies of A after ten generations, chance in %"
-    }
-   },
-   {
     "id": "gone",
     "module": "data.compute",
     "version": "1.0.0",
@@ -2125,6 +2095,53 @@
     "params": {
      "name": "both_left",
      "expr": "100 * (1 - gone)"
+    }
+   },
+   {
+    "id": "chart",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Chance that allele A is lost, fixed, or still at 10 copies",
+    "inputs": {
+     "data": "chain.series"
+    },
+    "params": {
+     "x": "period",
+     "primary": [
+      "copies_00",
+      "copies_20",
+      "copies_10"
+     ]
+    }
+   },
+   {
+    "id": "c_ten",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Chance, %",
+    "inputs": {
+     "data": "in_order.data"
+    },
+    "params": {
+     "x": "copies",
+     "primary": [
+      "chance"
+     ],
+     "type": "bar",
+     "names": [
+      {
+       "column": "chance",
+       "name": "Chance, %"
+      }
+     ],
+     "colours": [
+      {
+       "name": "chance",
+       "colour": "blue"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Copies of A after ten generations, chance in %"
     }
    },
    {
@@ -2203,23 +2220,6 @@
      ],
      "chart_size": "medium",
      "title": "Chance per generation, %"
-    }
-   },
-   {
-    "id": "chart",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Chance that allele A is lost, fixed, or still at 10 copies",
-    "inputs": {
-     "data": "chain.series"
-    },
-    "params": {
-     "x": "period",
-     "primary": [
-      "copies_00",
-      "copies_20",
-      "copies_10"
-     ]
     }
    }
   ]

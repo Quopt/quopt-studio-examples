@@ -569,37 +569,6 @@
     }
    },
    {
-    "id": "c_all",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "CO₂ in the air",
-    "inputs": {
-     "data": "src.data"
-    },
-    "params": {
-     "x": "year",
-     "primary": [
-      "co2_ppm"
-     ],
-     "type": "lines",
-     "names": [
-      {
-       "column": "co2_ppm",
-       "name": "CO₂, ppm"
-      }
-     ],
-     "colours": [
-      {
-       "name": "co2_ppm",
-       "colour": "orange"
-      }
-     ],
-     "axis_start": "data",
-     "chart_size": "medium",
-     "title": "CO₂ in the air on Mauna Loa, ppm, average per year"
-    }
-   },
-   {
     "id": "pace",
     "module": "data.window",
     "version": "1.0.0",
@@ -613,36 +582,6 @@
      "function": "change",
      "size": 1,
      "into": "rise"
-    }
-   },
-   {
-    "id": "c_pace",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Rise per year",
-    "inputs": {
-     "data": "pace.data"
-    },
-    "params": {
-     "x": "year",
-     "primary": [
-      "rise"
-     ],
-     "type": "lines",
-     "names": [
-      {
-       "column": "rise",
-       "name": "Rise, ppm"
-      }
-     ],
-     "colours": [
-      {
-       "name": "rise",
-       "colour": "grey"
-      }
-     ],
-     "chart_size": "medium",
-     "title": "How many ppm more than the year before"
     }
    },
    {
@@ -827,66 +766,6 @@
     }
    },
    {
-    "id": "c_curve",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "CO₂, ppm",
-    "inputs": {
-     "data": "ahead.data"
-    },
-    "params": {
-     "x": "year",
-     "primary": [
-      "curve"
-     ],
-     "type": "line",
-     "names": [
-      {
-       "column": "curve",
-       "name": "CO₂, ppm"
-      }
-     ],
-     "colours": [
-      {
-       "name": "curve",
-       "colour": "grey"
-      }
-     ],
-     "chart_size": "medium",
-     "title": "If the curve simply went on as it has since 1959, ppm"
-    }
-   },
-   {
-    "id": "c_ahead",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "CO₂, ppm",
-    "inputs": {
-     "data": "ahead.data"
-    },
-    "params": {
-     "x": "year",
-     "primary": [
-      "yours"
-     ],
-     "type": "line",
-     "names": [
-      {
-       "column": "yours",
-       "name": "CO₂, ppm"
-      }
-     ],
-     "colours": [
-      {
-       "name": "yours",
-       "colour": "blue"
-      }
-     ],
-     "chart_size": "medium",
-     "title": "Your future: CO₂ in the air from 2025 to 2100, ppm"
-    }
-   },
-   {
     "id": "limit_mark",
     "module": "data.compute",
     "version": "1.0.0",
@@ -972,6 +851,127 @@
       "co2_ppm"
      ],
      "type": "line"
+    }
+   },
+   {
+    "id": "c_all",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "CO₂ in the air",
+    "inputs": {
+     "data": "src.data"
+    },
+    "params": {
+     "x": "year",
+     "primary": [
+      "co2_ppm"
+     ],
+     "type": "lines",
+     "names": [
+      {
+       "column": "co2_ppm",
+       "name": "CO₂, ppm"
+      }
+     ],
+     "colours": [
+      {
+       "name": "co2_ppm",
+       "colour": "orange"
+      }
+     ],
+     "axis_start": "data",
+     "chart_size": "medium",
+     "title": "CO₂ in the air on Mauna Loa, ppm, average per year"
+    }
+   },
+   {
+    "id": "c_pace",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Rise per year",
+    "inputs": {
+     "data": "pace.data"
+    },
+    "params": {
+     "x": "year",
+     "primary": [
+      "rise"
+     ],
+     "type": "lines",
+     "names": [
+      {
+       "column": "rise",
+       "name": "Rise, ppm"
+      }
+     ],
+     "colours": [
+      {
+       "name": "rise",
+       "colour": "grey"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "How many ppm more than the year before"
+    }
+   },
+   {
+    "id": "c_curve",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "CO₂, ppm",
+    "inputs": {
+     "data": "ahead.data"
+    },
+    "params": {
+     "x": "year",
+     "primary": [
+      "curve"
+     ],
+     "type": "line",
+     "names": [
+      {
+       "column": "curve",
+       "name": "CO₂, ppm"
+      }
+     ],
+     "colours": [
+      {
+       "name": "curve",
+       "colour": "grey"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "If the curve simply went on as it has since 1959, ppm"
+    }
+   },
+   {
+    "id": "c_ahead",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "CO₂, ppm",
+    "inputs": {
+     "data": "ahead.data"
+    },
+    "params": {
+     "x": "year",
+     "primary": [
+      "yours"
+     ],
+     "type": "line",
+     "names": [
+      {
+       "column": "yours",
+       "name": "CO₂, ppm"
+      }
+     ],
+     "colours": [
+      {
+       "name": "yours",
+       "colour": "blue"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Your future: CO₂ in the air from 2025 to 2100, ppm"
     }
    }
   ]
@@ -1149,5 +1149,8 @@
     }
    ]
   }
+ },
+ "assistant": {
+  "main_result": "forecast.forecast"
  }
 }

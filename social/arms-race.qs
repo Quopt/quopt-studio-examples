@@ -271,46 +271,6 @@
     }
    },
    {
-    "id": "c_arms",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Weapons of X and Y",
-    "inputs": {
-     "data": "sim.data",
-     "labels": "sim.structure"
-    },
-    "params": {
-     "x": "time",
-     "primary": [
-      "arms_x",
-      "arms_y"
-     ],
-     "type": "lines",
-     "names": [
-      {
-       "column": "arms_x",
-       "name": "Country X"
-      },
-      {
-       "column": "arms_y",
-       "name": "Country Y"
-      }
-     ],
-     "colours": [
-      {
-       "name": "arms_x",
-       "colour": "blue"
-      },
-      {
-       "name": "arms_y",
-       "colour": "orange"
-      }
-     ],
-     "chart_size": "medium",
-     "title": "Spending on weapons, billion euros a year"
-    }
-   },
-   {
     "id": "sum",
     "module": "data.compute",
     "version": "1.0.0",
@@ -321,36 +281,6 @@
     "params": {
      "name": "both",
      "expr": "arms_x + arms_y"
-    }
-   },
-   {
-    "id": "c_both",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Together",
-    "inputs": {
-     "data": "sum.data"
-    },
-    "params": {
-     "x": "time",
-     "primary": [
-      "both"
-     ],
-     "type": "line",
-     "names": [
-      {
-       "column": "both",
-       "name": "Together"
-      }
-     ],
-     "colours": [
-      {
-       "name": "both",
-       "colour": "purple"
-      }
-     ],
-     "chart_size": "medium",
-     "title": "The two countries together, billion euros a year"
     }
    },
    {
@@ -447,6 +377,76 @@
       "arms_y",
       "stability"
      ]
+    }
+   },
+   {
+    "id": "c_arms",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Weapons of X and Y",
+    "inputs": {
+     "data": "sim.data",
+     "labels": "sim.structure"
+    },
+    "params": {
+     "x": "time",
+     "primary": [
+      "arms_x",
+      "arms_y"
+     ],
+     "type": "lines",
+     "names": [
+      {
+       "column": "arms_x",
+       "name": "Country X"
+      },
+      {
+       "column": "arms_y",
+       "name": "Country Y"
+      }
+     ],
+     "colours": [
+      {
+       "name": "arms_x",
+       "colour": "blue"
+      },
+      {
+       "name": "arms_y",
+       "colour": "orange"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Spending on weapons, billion euros a year"
+    }
+   },
+   {
+    "id": "c_both",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Together",
+    "inputs": {
+     "data": "sum.data"
+    },
+    "params": {
+     "x": "time",
+     "primary": [
+      "both"
+     ],
+     "type": "line",
+     "names": [
+      {
+       "column": "both",
+       "name": "Together"
+      }
+     ],
+     "colours": [
+      {
+       "name": "both",
+       "colour": "purple"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "The two countries together, billion euros a year"
     }
    }
   ]

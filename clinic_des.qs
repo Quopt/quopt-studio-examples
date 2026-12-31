@@ -474,6 +474,25 @@
     }
    },
    {
+    "id": "chart",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "inputs": {
+     "data": "des.timeline",
+     "labels": "des.labels"
+    },
+    "params": {
+     "x": "time",
+     "primary": [
+      "in_system",
+      "doctor_queue",
+      "nurse_queue",
+      "doctor_busy"
+     ],
+     "title": "Patients and queues over the day"
+    }
+   },
+   {
     "id": "c_day",
     "module": "viz.chart",
     "version": "1.0.0",
@@ -510,25 +529,6 @@
      ],
      "chart_size": "medium",
      "title": "People waiting during one day, by the minute since opening"
-    }
-   },
-   {
-    "id": "chart",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "inputs": {
-     "data": "des.timeline",
-     "labels": "des.labels"
-    },
-    "params": {
-     "x": "time",
-     "primary": [
-      "in_system",
-      "doctor_queue",
-      "nurse_queue",
-      "doctor_busy"
-     ],
-     "title": "Patients and queues over the day"
     }
    },
    {

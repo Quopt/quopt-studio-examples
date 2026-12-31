@@ -475,6 +475,196 @@
     }
    },
    {
+    "id": "m34",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Town with 34%",
+    "inputs": {
+     "data": "abm.data"
+    },
+    "params": {
+     "name": "limit",
+     "expr": "34"
+    }
+   },
+   {
+    "id": "towns_1",
+    "module": "data.stack",
+    "version": "1.0.0",
+    "title": "The first four towns together",
+    "inputs": {
+     "data": "m14.data",
+     "data2": "m24.data",
+     "data3": "m34.data",
+     "data4": "m44.data"
+    },
+    "params": {}
+   },
+   {
+    "id": "towns",
+    "module": "data.stack",
+    "version": "1.0.0",
+    "title": "All towns together",
+    "inputs": {
+     "data": "towns_1.data",
+     "data2": "m54.data",
+     "data3": "m64.data",
+     "data4": "m74.data"
+    },
+    "params": {}
+   },
+   {
+    "id": "towns_p",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "In per cent",
+    "inputs": {
+     "data": "towns.data"
+    },
+    "params": {
+     "name": "pct",
+     "expr": "100 * similarity"
+    }
+   },
+   {
+    "id": "mine_c",
+    "module": "data.join",
+    "version": "1.0.0",
+    "title": "All towns and your choice",
+    "inputs": {
+     "left": "towns_p.data",
+     "right": "choice_row.data"
+    },
+    "params": {
+     "how": "cross"
+    }
+   },
+   {
+    "id": "mine_d",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Distance to your choice",
+    "inputs": {
+     "data": "mine_c.data"
+    },
+    "params": {
+     "name": "apart",
+     "expr": "abs(limit - wanted)"
+    }
+   },
+   {
+    "id": "mine_f",
+    "module": "data.filter",
+    "version": "1.0.1",
+    "title": "Your town",
+    "inputs": {
+     "data": "mine_d.data"
+    },
+    "params": {
+     "where": [
+      {
+       "column": "apart",
+       "op": "<",
+       "value": 0.5
+      }
+     ]
+    }
+   },
+   {
+    "id": "mine",
+    "module": "data.sort",
+    "version": "1.0.0",
+    "title": "Your town in order of time",
+    "inputs": {
+     "data": "mine_f.data"
+    },
+    "params": {
+     "by": [
+      {
+       "column": "time"
+      }
+     ]
+    }
+   },
+   {
+    "id": "mine_start",
+    "module": "data.top_n",
+    "version": "1.0.0",
+    "title": "Your town at the start",
+    "inputs": {
+     "data": "mine.data"
+    },
+    "params": {
+     "order_by": "time",
+     "n": 1,
+     "largest": false
+    }
+   },
+   {
+    "id": "mine_end",
+    "module": "data.top_n",
+    "version": "1.0.0",
+    "title": "Your town at the end",
+    "inputs": {
+     "data": "mine.data"
+    },
+    "params": {
+     "order_by": "time",
+     "n": 1
+    }
+   },
+   {
+    "id": "ends",
+    "module": "data.filter",
+    "version": "1.0.1",
+    "title": "Every town at the end",
+    "inputs": {
+     "data": "towns_p.data"
+    },
+    "params": {
+     "where": [
+      {
+       "column": "time",
+       "op": "==",
+       "value": 60
+      }
+     ]
+    }
+   },
+   {
+    "id": "ends_s",
+    "module": "data.sort",
+    "version": "1.0.0",
+    "title": "In order of the wish",
+    "inputs": {
+     "data": "ends.data"
+    },
+    "params": {
+     "by": [
+      {
+       "column": "limit"
+      }
+     ]
+    }
+   },
+   {
+    "id": "chart",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Share of like neighbours over time",
+    "inputs": {
+     "data": "abm.data"
+    },
+    "params": {
+     "x": "time",
+     "primary": [
+      "similarity",
+      "red",
+      "blue"
+     ]
+    }
+   },
+   {
     "id": "c_map",
     "module": "viz.chart",
     "version": "1.0.0",
@@ -619,118 +809,6 @@
     }
    },
    {
-    "id": "m34",
-    "module": "data.compute",
-    "version": "1.0.0",
-    "title": "Town with 34%",
-    "inputs": {
-     "data": "abm.data"
-    },
-    "params": {
-     "name": "limit",
-     "expr": "34"
-    }
-   },
-   {
-    "id": "towns_1",
-    "module": "data.stack",
-    "version": "1.0.0",
-    "title": "The first four towns together",
-    "inputs": {
-     "data": "m14.data",
-     "data2": "m24.data",
-     "data3": "m34.data",
-     "data4": "m44.data"
-    },
-    "params": {}
-   },
-   {
-    "id": "towns",
-    "module": "data.stack",
-    "version": "1.0.0",
-    "title": "All towns together",
-    "inputs": {
-     "data": "towns_1.data",
-     "data2": "m54.data",
-     "data3": "m64.data",
-     "data4": "m74.data"
-    },
-    "params": {}
-   },
-   {
-    "id": "towns_p",
-    "module": "data.compute",
-    "version": "1.0.0",
-    "title": "In per cent",
-    "inputs": {
-     "data": "towns.data"
-    },
-    "params": {
-     "name": "pct",
-     "expr": "100 * similarity"
-    }
-   },
-   {
-    "id": "mine_c",
-    "module": "data.join",
-    "version": "1.0.0",
-    "title": "All towns and your choice",
-    "inputs": {
-     "left": "towns_p.data",
-     "right": "choice_row.data"
-    },
-    "params": {
-     "how": "cross"
-    }
-   },
-   {
-    "id": "mine_d",
-    "module": "data.compute",
-    "version": "1.0.0",
-    "title": "Distance to your choice",
-    "inputs": {
-     "data": "mine_c.data"
-    },
-    "params": {
-     "name": "apart",
-     "expr": "abs(limit - wanted)"
-    }
-   },
-   {
-    "id": "mine_f",
-    "module": "data.filter",
-    "version": "1.0.1",
-    "title": "Your town",
-    "inputs": {
-     "data": "mine_d.data"
-    },
-    "params": {
-     "where": [
-      {
-       "column": "apart",
-       "op": "<",
-       "value": 0.5
-      }
-     ]
-    }
-   },
-   {
-    "id": "mine",
-    "module": "data.sort",
-    "version": "1.0.0",
-    "title": "Your town in order of time",
-    "inputs": {
-     "data": "mine_f.data"
-    },
-    "params": {
-     "by": [
-      {
-       "column": "time"
-      }
-     ]
-    }
-   },
-   {
     "id": "c_time",
     "module": "viz.chart",
     "version": "1.0.0",
@@ -761,67 +839,6 @@
     }
    },
    {
-    "id": "mine_start",
-    "module": "data.top_n",
-    "version": "1.0.0",
-    "title": "Your town at the start",
-    "inputs": {
-     "data": "mine.data"
-    },
-    "params": {
-     "order_by": "time",
-     "n": 1,
-     "largest": false
-    }
-   },
-   {
-    "id": "mine_end",
-    "module": "data.top_n",
-    "version": "1.0.0",
-    "title": "Your town at the end",
-    "inputs": {
-     "data": "mine.data"
-    },
-    "params": {
-     "order_by": "time",
-     "n": 1
-    }
-   },
-   {
-    "id": "ends",
-    "module": "data.filter",
-    "version": "1.0.1",
-    "title": "Every town at the end",
-    "inputs": {
-     "data": "towns_p.data"
-    },
-    "params": {
-     "where": [
-      {
-       "column": "time",
-       "op": "==",
-       "value": 60
-      }
-     ]
-    }
-   },
-   {
-    "id": "ends_s",
-    "module": "data.sort",
-    "version": "1.0.0",
-    "title": "In order of the wish",
-    "inputs": {
-     "data": "ends.data"
-    },
-    "params": {
-     "by": [
-      {
-       "column": "limit"
-      }
-     ]
-    }
-   },
-   {
     "id": "c_limit",
     "module": "viz.chart",
     "version": "1.0.0",
@@ -849,23 +866,6 @@
      ],
      "chart_size": "medium",
      "title": "Neighbours of one's own group in the end, %, by what people want at least, %"
-    }
-   },
-   {
-    "id": "chart",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Share of like neighbours over time",
-    "inputs": {
-     "data": "abm.data"
-    },
-    "params": {
-     "x": "time",
-     "primary": [
-      "similarity",
-      "red",
-      "blue"
-     ]
     }
    }
   ]

@@ -303,37 +303,6 @@
     }
    },
    {
-    "id": "c_i",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Memory of the controller, m",
-    "inputs": {
-     "data": "sim.data",
-     "labels": "sim.structure"
-    },
-    "params": {
-     "x": "time",
-     "primary": [
-      "integral"
-     ],
-     "type": "area",
-     "names": [
-      {
-       "column": "integral",
-       "name": "Memory of the controller, m"
-      }
-     ],
-     "colours": [
-      {
-       "name": "integral",
-       "colour": "purple"
-      }
-     ],
-     "chart_size": "medium",
-     "title": "Memory of the controller: all errors added up, metres"
-    }
-   },
-   {
     "id": "car_1",
     "module": "data.compute",
     "version": "1.0.0",
@@ -370,66 +339,6 @@
     "params": {
      "name": "power",
      "expr": "engine_force"
-    }
-   },
-   {
-    "id": "c_f",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Push of the engine, N",
-    "inputs": {
-     "data": "car.data"
-    },
-    "params": {
-     "x": "time",
-     "primary": [
-      "power"
-     ],
-     "type": "line",
-     "names": [
-      {
-       "column": "power",
-       "name": "Push of the engine, N"
-      }
-     ],
-     "colours": [
-      {
-       "name": "power",
-       "colour": "orange"
-      }
-     ],
-     "chart_size": "medium",
-     "title": "Push of the engine, newtons, per second"
-    }
-   },
-   {
-    "id": "c_v",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Faster or slower than 90, km/h",
-    "inputs": {
-     "data": "car.data"
-    },
-    "params": {
-     "x": "time",
-     "primary": [
-      "off"
-     ],
-     "type": "line",
-     "names": [
-      {
-       "column": "off",
-       "name": "Faster or slower than 90, km/h"
-      }
-     ],
-     "colours": [
-      {
-       "name": "off",
-       "colour": "blue"
-      }
-     ],
-     "chart_size": "medium",
-     "title": "How much faster or slower than 90 km/h, per second"
     }
    },
    {
@@ -502,6 +411,97 @@
       "engine_force",
       "error"
      ]
+    }
+   },
+   {
+    "id": "c_i",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Memory of the controller, m",
+    "inputs": {
+     "data": "sim.data",
+     "labels": "sim.structure"
+    },
+    "params": {
+     "x": "time",
+     "primary": [
+      "integral"
+     ],
+     "type": "area",
+     "names": [
+      {
+       "column": "integral",
+       "name": "Memory of the controller, m"
+      }
+     ],
+     "colours": [
+      {
+       "name": "integral",
+       "colour": "purple"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Memory of the controller: all errors added up, metres"
+    }
+   },
+   {
+    "id": "c_f",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Push of the engine, N",
+    "inputs": {
+     "data": "car.data"
+    },
+    "params": {
+     "x": "time",
+     "primary": [
+      "power"
+     ],
+     "type": "line",
+     "names": [
+      {
+       "column": "power",
+       "name": "Push of the engine, N"
+      }
+     ],
+     "colours": [
+      {
+       "name": "power",
+       "colour": "orange"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Push of the engine, newtons, per second"
+    }
+   },
+   {
+    "id": "c_v",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Faster or slower than 90, km/h",
+    "inputs": {
+     "data": "car.data"
+    },
+    "params": {
+     "x": "time",
+     "primary": [
+      "off"
+     ],
+     "type": "line",
+     "names": [
+      {
+       "column": "off",
+       "name": "Faster or slower than 90, km/h"
+      }
+     ],
+     "colours": [
+      {
+       "name": "off",
+       "colour": "blue"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "How much faster or slower than 90 km/h, per second"
     }
    }
   ]

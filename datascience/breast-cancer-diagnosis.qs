@@ -7746,45 +7746,6 @@
     }
    },
    {
-    "id": "c_dents",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Women, by how dented the nuclei are",
-    "inputs": {
-     "data": "c_dents_h.data"
-    },
-    "params": {
-     "x": "concave_points_mean",
-     "primary": [
-      "healthy",
-      "sick"
-     ],
-     "type": "stacked_bar",
-     "names": [
-      {
-       "column": "healthy",
-       "name": "Benign"
-      },
-      {
-       "column": "sick",
-       "name": "Malignant"
-      }
-     ],
-     "colours": [
-      {
-       "name": "healthy",
-       "colour": "blue"
-      },
-      {
-       "name": "sick",
-       "colour": "orange"
-      }
-     ],
-     "chart_size": "medium",
-     "title": "Women, by how dented the nuclei are"
-    }
-   },
-   {
     "id": "logit",
     "module": "stats.logistic_regression",
     "version": "1.0.0",
@@ -7997,45 +7958,6 @@
     "params": {
      "name": "calm_pct",
      "expr": "100 * quiet / fine"
-    }
-   },
-   {
-    "id": "c_trade",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "The trade-off",
-    "inputs": {
-     "data": "curve.data"
-    },
-    "params": {
-     "x": "border",
-     "primary": [
-      "found_pct",
-      "calm_pct"
-     ],
-     "type": "lines",
-     "names": [
-      {
-       "column": "found_pct",
-       "name": "Cancers found, %"
-      },
-      {
-       "column": "calm_pct",
-       "name": "Healthy women reassured, %"
-      }
-     ],
-     "colours": [
-      {
-       "name": "found_pct",
-       "colour": "orange"
-      },
-      {
-       "name": "calm_pct",
-       "colour": "blue"
-      }
-     ],
-     "chart_size": "medium",
-     "title": "What each border gives, %, by the chance from which you raise the alarm"
     }
    },
    {
@@ -8313,36 +8235,6 @@
     }
    },
    {
-    "id": "c_boxes",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Women",
-    "inputs": {
-     "data": "boxes.data"
-    },
-    "params": {
-     "x": "what",
-     "primary": [
-      "women"
-     ],
-     "type": "column",
-     "names": [
-      {
-       "column": "women",
-       "name": "Women"
-      }
-     ],
-     "colours": [
-      {
-       "name": "women",
-       "colour": "purple"
-      }
-     ],
-     "chart_size": "medium",
-     "title": "Out of 1,000 women: cancers found, cancers missed, false alarms"
-    }
-   },
-   {
     "id": "train",
     "module": "ml.train",
     "version": "1.0.0",
@@ -8395,6 +8287,114 @@
       "concave_points_mean"
      ],
      "type": "scatter"
+    }
+   },
+   {
+    "id": "c_dents",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Women, by how dented the nuclei are",
+    "inputs": {
+     "data": "c_dents_h.data"
+    },
+    "params": {
+     "x": "concave_points_mean",
+     "primary": [
+      "healthy",
+      "sick"
+     ],
+     "type": "stacked_bar",
+     "names": [
+      {
+       "column": "healthy",
+       "name": "Benign"
+      },
+      {
+       "column": "sick",
+       "name": "Malignant"
+      }
+     ],
+     "colours": [
+      {
+       "name": "healthy",
+       "colour": "blue"
+      },
+      {
+       "name": "sick",
+       "colour": "orange"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Women, by how dented the nuclei are"
+    }
+   },
+   {
+    "id": "c_trade",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "The trade-off",
+    "inputs": {
+     "data": "curve.data"
+    },
+    "params": {
+     "x": "border",
+     "primary": [
+      "found_pct",
+      "calm_pct"
+     ],
+     "type": "lines",
+     "names": [
+      {
+       "column": "found_pct",
+       "name": "Cancers found, %"
+      },
+      {
+       "column": "calm_pct",
+       "name": "Healthy women reassured, %"
+      }
+     ],
+     "colours": [
+      {
+       "name": "found_pct",
+       "colour": "orange"
+      },
+      {
+       "name": "calm_pct",
+       "colour": "blue"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "What each border gives, %, by the chance from which you raise the alarm"
+    }
+   },
+   {
+    "id": "c_boxes",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Women",
+    "inputs": {
+     "data": "boxes.data"
+    },
+    "params": {
+     "x": "what",
+     "primary": [
+      "women"
+     ],
+     "type": "column",
+     "names": [
+      {
+       "column": "women",
+       "name": "Women"
+      }
+     ],
+     "colours": [
+      {
+       "name": "women",
+       "colour": "purple"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Out of 1,000 women: cancers found, cancers missed, false alarms"
     }
    }
   ]
@@ -8572,5 +8572,8 @@
     }
    ]
   }
+ },
+ "assistant": {
+  "main_result": "eval.metrics"
  }
 }

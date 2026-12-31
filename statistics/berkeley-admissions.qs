@@ -311,45 +311,6 @@
     }
    },
    {
-    "id": "c_applied",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Where they applied",
-    "inputs": {
-     "data": "applied_side.data"
-    },
-    "params": {
-     "x": "department",
-     "primary": [
-      "men",
-      "women"
-     ],
-     "type": "column",
-     "title": "Applicants per department",
-     "names": [
-      {
-       "column": "men",
-       "name": "Men"
-      },
-      {
-       "column": "women",
-       "name": "Women"
-      }
-     ],
-     "colours": [
-      {
-       "name": "men",
-       "colour": "blue"
-      },
-      {
-       "name": "women",
-       "colour": "orange"
-      }
-     ],
-     "chart_size": "medium"
-    }
-   },
-   {
     "id": "totals",
     "module": "stats.aggregate",
     "version": "1.0.0",
@@ -386,30 +347,6 @@
     "params": {
      "name": "admitted_percent",
      "expr": "100 * admitted / (admitted + rejected)"
-    }
-   },
-   {
-    "id": "c_overall",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "All departments together",
-    "inputs": {
-     "data": "overall_rate.data"
-    },
-    "params": {
-     "x": "sex",
-     "primary": [
-      "admitted_percent"
-     ],
-     "type": "bar",
-     "names": [
-      {
-       "column": "admitted_percent",
-       "name": "Admitted, %"
-      }
-     ],
-     "chart_size": "medium",
-     "title": "Admitted, % of all applicants"
     }
    },
    {
@@ -523,36 +460,6 @@
     }
    },
    {
-    "id": "c_moved",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Women per department, with your choice",
-    "inputs": {
-     "data": "moved.data"
-    },
-    "params": {
-     "x": "department",
-     "primary": [
-      "women_then"
-     ],
-     "type": "column",
-     "names": [
-      {
-       "column": "women_then",
-       "name": "Women who apply"
-      }
-     ],
-     "colours": [
-      {
-       "name": "women_then",
-       "colour": "orange"
-      }
-     ],
-     "title": "Women who apply, per department",
-     "chart_size": "medium"
-    }
-   },
-   {
     "id": "admitted_then",
     "module": "data.compute",
     "version": "1.0.0",
@@ -654,6 +561,99 @@
        "colour": "orange"
       }
      ],
+     "chart_size": "medium"
+    }
+   },
+   {
+    "id": "c_applied",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Where they applied",
+    "inputs": {
+     "data": "applied_side.data"
+    },
+    "params": {
+     "x": "department",
+     "primary": [
+      "men",
+      "women"
+     ],
+     "type": "column",
+     "title": "Applicants per department",
+     "names": [
+      {
+       "column": "men",
+       "name": "Men"
+      },
+      {
+       "column": "women",
+       "name": "Women"
+      }
+     ],
+     "colours": [
+      {
+       "name": "men",
+       "colour": "blue"
+      },
+      {
+       "name": "women",
+       "colour": "orange"
+      }
+     ],
+     "chart_size": "medium"
+    }
+   },
+   {
+    "id": "c_overall",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "All departments together",
+    "inputs": {
+     "data": "overall_rate.data"
+    },
+    "params": {
+     "x": "sex",
+     "primary": [
+      "admitted_percent"
+     ],
+     "type": "bar",
+     "names": [
+      {
+       "column": "admitted_percent",
+       "name": "Admitted, %"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Admitted, % of all applicants"
+    }
+   },
+   {
+    "id": "c_moved",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Women per department, with your choice",
+    "inputs": {
+     "data": "moved.data"
+    },
+    "params": {
+     "x": "department",
+     "primary": [
+      "women_then"
+     ],
+     "type": "column",
+     "names": [
+      {
+       "column": "women_then",
+       "name": "Women who apply"
+      }
+     ],
+     "colours": [
+      {
+       "name": "women_then",
+       "colour": "orange"
+      }
+     ],
+     "title": "Women who apply, per department",
      "chart_size": "medium"
     }
    }
@@ -827,5 +827,8 @@
     }
    ]
   }
+ },
+ "assistant": {
+  "main_result": "rate.data"
  }
 }

@@ -140,36 +140,6 @@
     }
    },
    {
-    "id": "c_deaths",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Deaths",
-    "inputs": {
-     "data": "both.data"
-    },
-    "params": {
-     "x": "supply",
-     "primary": [
-      "deaths_then"
-     ],
-     "type": "bar",
-     "names": [
-      {
-       "column": "deaths_then",
-       "name": "Deaths"
-      }
-     ],
-     "colours": [
-      {
-       "name": "deaths_then",
-       "colour": "orange"
-      }
-     ],
-     "chart_size": "medium",
-     "title": "Deaths per company"
-    }
-   },
-   {
     "id": "sum",
     "module": "stats.aggregate",
     "version": "1.0.0",
@@ -214,6 +184,52 @@
     }
    },
    {
+    "id": "chart",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Cholera deaths per 10,000 houses",
+    "inputs": {
+     "data": "rr.data"
+    },
+    "params": {
+     "x": "supply",
+     "primary": [
+      "deaths_per_10000"
+     ],
+     "type": "bar"
+    }
+   },
+   {
+    "id": "c_deaths",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Deaths",
+    "inputs": {
+     "data": "both.data"
+    },
+    "params": {
+     "x": "supply",
+     "primary": [
+      "deaths_then"
+     ],
+     "type": "bar",
+     "names": [
+      {
+       "column": "deaths_then",
+       "name": "Deaths"
+      }
+     ],
+     "colours": [
+      {
+       "name": "deaths_then",
+       "colour": "orange"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Deaths per company"
+    }
+   },
+   {
     "id": "c_rate",
     "module": "viz.chart",
     "version": "1.0.0",
@@ -241,22 +257,6 @@
      ],
      "chart_size": "medium",
      "title": "Deaths from cholera per 10,000 houses, first seven weeks of the epidemic"
-    }
-   },
-   {
-    "id": "chart",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Cholera deaths per 10,000 houses",
-    "inputs": {
-     "data": "rr.data"
-    },
-    "params": {
-     "x": "supply",
-     "primary": [
-      "deaths_per_10000"
-     ],
-     "type": "bar"
     }
    }
   ]
@@ -410,5 +410,8 @@
     }
    ]
   }
+ },
+ "assistant": {
+  "main_result": "rr.data"
  }
 }

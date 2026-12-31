@@ -367,6 +367,81 @@
     }
    },
    {
+    "id": "most",
+    "module": "stats.aggregate",
+    "version": "1.0.0",
+    "title": "The most deer in one year",
+    "inputs": {
+     "data": "sim.data"
+    },
+    "params": {
+     "aggregates": [
+      {
+       "fn": "max",
+       "column": "deer",
+       "name": "deer"
+      }
+     ]
+    }
+   },
+   {
+    "id": "top",
+    "module": "data.top_n",
+    "version": "1.0.0",
+    "title": "The year with the most deer",
+    "inputs": {
+     "data": "sim.data"
+    },
+    "params": {
+     "order_by": "deer",
+     "n": 1
+    }
+   },
+   {
+    "id": "at_end",
+    "module": "data.top_n",
+    "version": "1.0.0",
+    "title": "The last moment",
+    "inputs": {
+     "data": "sim.data"
+    },
+    "params": {
+     "order_by": "time",
+     "n": 1
+    }
+   },
+   {
+    "id": "food_left",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Food left, % of the start",
+    "inputs": {
+     "data": "at_end.data"
+    },
+    "params": {
+     "name": "left",
+     "expr": "100 * vegetation / 355000"
+    }
+   },
+   {
+    "id": "chart",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Deer, vegetation and predators",
+    "inputs": {
+     "data": "sim.data",
+     "labels": "sim.structure"
+    },
+    "params": {
+     "x": "time",
+     "primary": [
+      "deer",
+      "vegetation",
+      "predators"
+     ]
+    }
+   },
+   {
     "id": "c_pred",
     "module": "viz.chart",
     "version": "1.0.0",
@@ -457,81 +532,6 @@
      ],
      "chart_size": "medium",
      "title": "Deer on the plateau"
-    }
-   },
-   {
-    "id": "most",
-    "module": "stats.aggregate",
-    "version": "1.0.0",
-    "title": "The most deer in one year",
-    "inputs": {
-     "data": "sim.data"
-    },
-    "params": {
-     "aggregates": [
-      {
-       "fn": "max",
-       "column": "deer",
-       "name": "deer"
-      }
-     ]
-    }
-   },
-   {
-    "id": "top",
-    "module": "data.top_n",
-    "version": "1.0.0",
-    "title": "The year with the most deer",
-    "inputs": {
-     "data": "sim.data"
-    },
-    "params": {
-     "order_by": "deer",
-     "n": 1
-    }
-   },
-   {
-    "id": "at_end",
-    "module": "data.top_n",
-    "version": "1.0.0",
-    "title": "The last moment",
-    "inputs": {
-     "data": "sim.data"
-    },
-    "params": {
-     "order_by": "time",
-     "n": 1
-    }
-   },
-   {
-    "id": "food_left",
-    "module": "data.compute",
-    "version": "1.0.0",
-    "title": "Food left, % of the start",
-    "inputs": {
-     "data": "at_end.data"
-    },
-    "params": {
-     "name": "left",
-     "expr": "100 * vegetation / 355000"
-    }
-   },
-   {
-    "id": "chart",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Deer, vegetation and predators",
-    "inputs": {
-     "data": "sim.data",
-     "labels": "sim.structure"
-    },
-    "params": {
-     "x": "time",
-     "primary": [
-      "deer",
-      "vegetation",
-      "predators"
-     ]
     }
    }
   ]

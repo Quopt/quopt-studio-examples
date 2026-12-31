@@ -366,75 +366,6 @@
     }
    },
    {
-    "id": "c_pairs",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Pairs of people",
-    "inputs": {
-     "data": "own.data"
-    },
-    "params": {
-     "x": "people",
-     "primary": [
-      "pairs"
-     ],
-     "type": "line",
-     "names": [
-      {
-       "column": "pairs",
-       "name": "Pairs of people"
-      }
-     ],
-     "colours": [
-      {
-       "name": "pairs",
-       "colour": "green"
-      }
-     ],
-     "chart_size": "medium",
-     "title": "Pairs you can make, by the number of people"
-    }
-   },
-   {
-    "id": "c_chance",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "The chance of a match",
-    "inputs": {
-     "data": "own.data"
-    },
-    "params": {
-     "x": "people",
-     "primary": [
-      "shared_pct",
-      "mine_pct"
-     ],
-     "type": "lines",
-     "names": [
-      {
-       "column": "shared_pct",
-       "name": "Any two people share a birthday"
-      },
-      {
-       "column": "mine_pct",
-       "name": "Somebody shares yours"
-      }
-     ],
-     "colours": [
-      {
-       "name": "shared_pct",
-       "colour": "blue"
-      },
-      {
-       "name": "mine_pct",
-       "colour": "orange"
-      }
-     ],
-     "chart_size": "medium",
-     "title": "The chance of a match, %, by the number of people"
-    }
-   },
-   {
     "id": "group",
     "module": "stats.aggregate",
     "version": "1.0.0",
@@ -526,6 +457,75 @@
       "shared",
       "all_different"
      ]
+    }
+   },
+   {
+    "id": "c_pairs",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Pairs of people",
+    "inputs": {
+     "data": "own.data"
+    },
+    "params": {
+     "x": "people",
+     "primary": [
+      "pairs"
+     ],
+     "type": "line",
+     "names": [
+      {
+       "column": "pairs",
+       "name": "Pairs of people"
+      }
+     ],
+     "colours": [
+      {
+       "name": "pairs",
+       "colour": "green"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Pairs you can make, by the number of people"
+    }
+   },
+   {
+    "id": "c_chance",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "The chance of a match",
+    "inputs": {
+     "data": "own.data"
+    },
+    "params": {
+     "x": "people",
+     "primary": [
+      "shared_pct",
+      "mine_pct"
+     ],
+     "type": "lines",
+     "names": [
+      {
+       "column": "shared_pct",
+       "name": "Any two people share a birthday"
+      },
+      {
+       "column": "mine_pct",
+       "name": "Somebody shares yours"
+      }
+     ],
+     "colours": [
+      {
+       "name": "shared_pct",
+       "colour": "blue"
+      },
+      {
+       "name": "mine_pct",
+       "colour": "orange"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "The chance of a match, %, by the number of people"
     }
    }
   ]

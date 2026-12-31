@@ -228,68 +228,6 @@
     }
    },
    {
-    "id": "c_people",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Population, million",
-    "inputs": {
-     "data": "sim.data",
-     "labels": "sim.structure"
-    },
-    "params": {
-     "x": "time",
-     "primary": [
-      "people"
-     ],
-     "type": "line",
-     "names": [
-      {
-       "column": "people",
-       "name": "Population, million"
-      }
-     ],
-     "colours": [
-      {
-       "name": "people",
-       "colour": "green"
-      }
-     ],
-     "chart_size": "medium",
-     "title": "Your future: population, million"
-    }
-   },
-   {
-    "id": "c_share_sim",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Born overseas, %",
-    "inputs": {
-     "data": "sim.data",
-     "labels": "sim.structure"
-    },
-    "params": {
-     "x": "time",
-     "primary": [
-      "share"
-     ],
-     "type": "line",
-     "names": [
-      {
-       "column": "share",
-       "name": "Born overseas, %"
-      }
-     ],
-     "colours": [
-      {
-       "name": "share",
-       "colour": "blue"
-      }
-     ],
-     "chart_size": "medium",
-     "title": "Your future: share born overseas, %"
-    }
-   },
-   {
     "id": "birth",
     "module": "io.sdmx_source",
     "version": "1.0.0",
@@ -420,36 +358,6 @@
     }
    },
    {
-    "id": "c_pct",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Born overseas, %",
-    "inputs": {
-     "data": "share.data"
-    },
-    "params": {
-     "x": "year",
-     "primary": [
-      "born_overseas_pct"
-     ],
-     "type": "line",
-     "names": [
-      {
-       "column": "born_overseas_pct",
-       "name": "Born overseas, %"
-      }
-     ],
-     "colours": [
-      {
-       "name": "born_overseas_pct",
-       "colour": "blue"
-      }
-     ],
-     "chart_size": "medium",
-     "title": "People born outside Australia, % of the population"
-    }
-   },
-   {
     "id": "now_s",
     "module": "data.top_n",
     "version": "1.0.0",
@@ -494,6 +402,98 @@
       "born_overseas_pct"
      ],
      "type": "line",
+     "title": "People born outside Australia, % of the population"
+    }
+   },
+   {
+    "id": "c_people",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Population, million",
+    "inputs": {
+     "data": "sim.data",
+     "labels": "sim.structure"
+    },
+    "params": {
+     "x": "time",
+     "primary": [
+      "people"
+     ],
+     "type": "line",
+     "names": [
+      {
+       "column": "people",
+       "name": "Population, million"
+      }
+     ],
+     "colours": [
+      {
+       "name": "people",
+       "colour": "green"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Your future: population, million"
+    }
+   },
+   {
+    "id": "c_share_sim",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Born overseas, %",
+    "inputs": {
+     "data": "sim.data",
+     "labels": "sim.structure"
+    },
+    "params": {
+     "x": "time",
+     "primary": [
+      "share"
+     ],
+     "type": "line",
+     "names": [
+      {
+       "column": "share",
+       "name": "Born overseas, %"
+      }
+     ],
+     "colours": [
+      {
+       "name": "share",
+       "colour": "blue"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Your future: share born overseas, %"
+    }
+   },
+   {
+    "id": "c_pct",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Born overseas, %",
+    "inputs": {
+     "data": "share.data"
+    },
+    "params": {
+     "x": "year",
+     "primary": [
+      "born_overseas_pct"
+     ],
+     "type": "line",
+     "names": [
+      {
+       "column": "born_overseas_pct",
+       "name": "Born overseas, %"
+      }
+     ],
+     "colours": [
+      {
+       "name": "born_overseas_pct",
+       "colour": "blue"
+      }
+     ],
+     "chart_size": "medium",
      "title": "People born outside Australia, % of the population"
     }
    },

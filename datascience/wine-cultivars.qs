@@ -3360,54 +3360,6 @@
     }
    },
    {
-    "id": "c_proline",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Wines by the amount of proline",
-    "inputs": {
-     "data": "c_proline_h.data"
-    },
-    "params": {
-     "x": "proline",
-     "primary": [
-      "grape_1",
-      "grape_2",
-      "grape_3"
-     ],
-     "type": "stacked_bar",
-     "names": [
-      {
-       "column": "grape_1",
-       "name": "Grape 1"
-      },
-      {
-       "column": "grape_2",
-       "name": "Grape 2"
-      },
-      {
-       "column": "grape_3",
-       "name": "Grape 3"
-      }
-     ],
-     "colours": [
-      {
-       "name": "grape_1",
-       "colour": "blue"
-      },
-      {
-       "name": "grape_2",
-       "colour": "orange"
-      },
-      {
-       "name": "grape_3",
-       "colour": "green"
-      }
-     ],
-     "chart_size": "medium",
-     "title": "Wines by the amount of proline"
-    }
-   },
-   {
     "id": "c_flavan_v_1",
     "module": "data.compute",
     "version": "1.0.0",
@@ -3552,54 +3504,6 @@
     "params": {
      "name": "grape_3",
      "expr": "coalesce(grape_3, 0)"
-    }
-   },
-   {
-    "id": "c_flavan",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Wines by the amount of flavanoids",
-    "inputs": {
-     "data": "c_flavan_h.data"
-    },
-    "params": {
-     "x": "flavanoids",
-     "primary": [
-      "grape_1",
-      "grape_2",
-      "grape_3"
-     ],
-     "type": "stacked_bar",
-     "names": [
-      {
-       "column": "grape_1",
-       "name": "Grape 1"
-      },
-      {
-       "column": "grape_2",
-       "name": "Grape 2"
-      },
-      {
-       "column": "grape_3",
-       "name": "Grape 3"
-      }
-     ],
-     "colours": [
-      {
-       "name": "grape_1",
-       "colour": "blue"
-      },
-      {
-       "name": "grape_2",
-       "colour": "orange"
-      },
-      {
-       "name": "grape_3",
-       "colour": "green"
-      }
-     ],
-     "chart_size": "medium",
-     "title": "Wines by the amount of flavanoids"
     }
    },
    {
@@ -3750,54 +3654,6 @@
     }
    },
    {
-    "id": "c_colour",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Wines by the strength of the colour",
-    "inputs": {
-     "data": "c_colour_h.data"
-    },
-    "params": {
-     "x": "colour_intensity",
-     "primary": [
-      "grape_1",
-      "grape_2",
-      "grape_3"
-     ],
-     "type": "stacked_bar",
-     "names": [
-      {
-       "column": "grape_1",
-       "name": "Grape 1"
-      },
-      {
-       "column": "grape_2",
-       "name": "Grape 2"
-      },
-      {
-       "column": "grape_3",
-       "name": "Grape 3"
-      }
-     ],
-     "colours": [
-      {
-       "name": "grape_1",
-       "colour": "blue"
-      },
-      {
-       "name": "grape_2",
-       "colour": "orange"
-      },
-      {
-       "name": "grape_3",
-       "colour": "green"
-      }
-     ],
-     "chart_size": "medium",
-     "title": "Wines by the strength of the colour"
-    }
-   },
-   {
     "id": "choices",
     "module": "io.embedded_source",
     "version": "1.0.0",
@@ -3937,36 +3793,6 @@
     }
    },
    {
-    "id": "c_score",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Good, %",
-    "inputs": {
-     "data": "per.data"
-    },
-    "params": {
-     "x": "grape",
-     "primary": [
-      "share"
-     ],
-     "type": "column",
-     "names": [
-      {
-       "column": "share",
-       "name": "Good, %"
-      }
-     ],
-     "colours": [
-      {
-       "name": "share",
-       "colour": "purple"
-      }
-     ],
-     "chart_size": "medium",
-     "title": "Wines that your tree gets right, % per grape"
-    }
-   },
-   {
     "id": "score",
     "module": "stats.aggregate",
     "version": "1.0.0",
@@ -4088,6 +3914,207 @@
     }
    },
    {
+    "id": "eval",
+    "module": "ml.evaluate",
+    "version": "1.0.0",
+    "title": "Measured on all wines",
+    "inputs": {
+     "model": "train.model",
+     "data": "src.data"
+    },
+    "params": {}
+   },
+   {
+    "id": "chart",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Proline against flavanoids",
+    "inputs": {
+     "data": "src.data"
+    },
+    "params": {
+     "x": "flavanoids",
+     "primary": [
+      "proline"
+     ],
+     "type": "scatter"
+    }
+   },
+   {
+    "id": "c_proline",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Wines by the amount of proline",
+    "inputs": {
+     "data": "c_proline_h.data"
+    },
+    "params": {
+     "x": "proline",
+     "primary": [
+      "grape_1",
+      "grape_2",
+      "grape_3"
+     ],
+     "type": "stacked_bar",
+     "names": [
+      {
+       "column": "grape_1",
+       "name": "Grape 1"
+      },
+      {
+       "column": "grape_2",
+       "name": "Grape 2"
+      },
+      {
+       "column": "grape_3",
+       "name": "Grape 3"
+      }
+     ],
+     "colours": [
+      {
+       "name": "grape_1",
+       "colour": "blue"
+      },
+      {
+       "name": "grape_2",
+       "colour": "orange"
+      },
+      {
+       "name": "grape_3",
+       "colour": "green"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Wines by the amount of proline"
+    }
+   },
+   {
+    "id": "c_flavan",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Wines by the amount of flavanoids",
+    "inputs": {
+     "data": "c_flavan_h.data"
+    },
+    "params": {
+     "x": "flavanoids",
+     "primary": [
+      "grape_1",
+      "grape_2",
+      "grape_3"
+     ],
+     "type": "stacked_bar",
+     "names": [
+      {
+       "column": "grape_1",
+       "name": "Grape 1"
+      },
+      {
+       "column": "grape_2",
+       "name": "Grape 2"
+      },
+      {
+       "column": "grape_3",
+       "name": "Grape 3"
+      }
+     ],
+     "colours": [
+      {
+       "name": "grape_1",
+       "colour": "blue"
+      },
+      {
+       "name": "grape_2",
+       "colour": "orange"
+      },
+      {
+       "name": "grape_3",
+       "colour": "green"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Wines by the amount of flavanoids"
+    }
+   },
+   {
+    "id": "c_colour",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Wines by the strength of the colour",
+    "inputs": {
+     "data": "c_colour_h.data"
+    },
+    "params": {
+     "x": "colour_intensity",
+     "primary": [
+      "grape_1",
+      "grape_2",
+      "grape_3"
+     ],
+     "type": "stacked_bar",
+     "names": [
+      {
+       "column": "grape_1",
+       "name": "Grape 1"
+      },
+      {
+       "column": "grape_2",
+       "name": "Grape 2"
+      },
+      {
+       "column": "grape_3",
+       "name": "Grape 3"
+      }
+     ],
+     "colours": [
+      {
+       "name": "grape_1",
+       "colour": "blue"
+      },
+      {
+       "name": "grape_2",
+       "colour": "orange"
+      },
+      {
+       "name": "grape_3",
+       "colour": "green"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Wines by the strength of the colour"
+    }
+   },
+   {
+    "id": "c_score",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Good, %",
+    "inputs": {
+     "data": "per.data"
+    },
+    "params": {
+     "x": "grape",
+     "primary": [
+      "share"
+     ],
+     "type": "column",
+     "names": [
+      {
+       "column": "share",
+       "name": "Good, %"
+      }
+     ],
+     "colours": [
+      {
+       "name": "share",
+       "colour": "purple"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Wines that your tree gets right, % per grape"
+    }
+   },
+   {
     "id": "c_imp",
     "module": "viz.chart",
     "version": "1.0.0",
@@ -4115,33 +4142,6 @@
      ],
      "chart_size": "medium",
      "title": "What the forest looks at most, %"
-    }
-   },
-   {
-    "id": "eval",
-    "module": "ml.evaluate",
-    "version": "1.0.0",
-    "title": "Measured on all wines",
-    "inputs": {
-     "model": "train.model",
-     "data": "src.data"
-    },
-    "params": {}
-   },
-   {
-    "id": "chart",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Proline against flavanoids",
-    "inputs": {
-     "data": "src.data"
-    },
-    "params": {
-     "x": "flavanoids",
-     "primary": [
-      "proline"
-     ],
-     "type": "scatter"
     }
    }
   ]
@@ -4351,5 +4351,8 @@
     }
    ]
   }
+ },
+ "assistant": {
+  "main_result": "eval.metrics"
  }
 }

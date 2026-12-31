@@ -694,45 +694,6 @@
     }
    },
    {
-    "id": "c_bells",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Load and strength",
-    "inputs": {
-     "data": "bells.data"
-    },
-    "params": {
-     "x": "kn",
-     "primary": [
-      "load_share",
-      "strength_share"
-     ],
-     "type": "lines",
-     "names": [
-      {
-       "column": "load_share",
-       "name": "Load"
-      },
-      {
-       "column": "strength_share",
-       "name": "Strength"
-      }
-     ],
-     "colours": [
-      {
-       "name": "load_share",
-       "colour": "orange"
-      },
-      {
-       "name": "strength_share",
-       "colour": "blue"
-      }
-     ],
-     "chart_size": "medium",
-     "title": "How often each force occurs, % per kN (to the right: kN)"
-    }
-   },
-   {
     "id": "lk",
     "module": "io.embedded_source",
     "version": "1.0.0",
@@ -771,6 +732,45 @@
       "margin",
       "failure"
      ]
+    }
+   },
+   {
+    "id": "c_bells",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Load and strength",
+    "inputs": {
+     "data": "bells.data"
+    },
+    "params": {
+     "x": "kn",
+     "primary": [
+      "load_share",
+      "strength_share"
+     ],
+     "type": "lines",
+     "names": [
+      {
+       "column": "load_share",
+       "name": "Load"
+      },
+      {
+       "column": "strength_share",
+       "name": "Strength"
+      }
+     ],
+     "colours": [
+      {
+       "name": "load_share",
+       "colour": "orange"
+      },
+      {
+       "name": "strength_share",
+       "colour": "blue"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "How often each force occurs, % per kN (to the right: kN)"
     }
    },
    {

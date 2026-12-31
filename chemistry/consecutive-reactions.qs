@@ -270,6 +270,51 @@
     }
    },
    {
+    "id": "top_b",
+    "module": "data.top_n",
+    "version": "1.0.0",
+    "title": "The most product",
+    "inputs": {
+     "data": "sim.data"
+    },
+    "params": {
+     "order_by": "b",
+     "n": 1
+    }
+   },
+   {
+    "id": "at_end",
+    "module": "data.top_n",
+    "version": "1.0.0",
+    "title": "The last moment",
+    "inputs": {
+     "data": "sim.data"
+    },
+    "params": {
+     "order_by": "time",
+     "n": 1
+    }
+   },
+   {
+    "id": "chart",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Raw material, product and by-product",
+    "inputs": {
+     "data": "sim.data",
+     "labels": "sim.structure"
+    },
+    "params": {
+     "x": "time",
+     "primary": [
+      "a",
+      "b",
+      "c",
+      "yield_b"
+     ]
+    }
+   },
+   {
     "id": "c_c",
     "module": "viz.chart",
     "version": "1.0.0",
@@ -378,51 +423,6 @@
      ],
      "chart_size": "medium",
      "title": "Concentration, mol/L, per minute"
-    }
-   },
-   {
-    "id": "top_b",
-    "module": "data.top_n",
-    "version": "1.0.0",
-    "title": "The most product",
-    "inputs": {
-     "data": "sim.data"
-    },
-    "params": {
-     "order_by": "b",
-     "n": 1
-    }
-   },
-   {
-    "id": "at_end",
-    "module": "data.top_n",
-    "version": "1.0.0",
-    "title": "The last moment",
-    "inputs": {
-     "data": "sim.data"
-    },
-    "params": {
-     "order_by": "time",
-     "n": 1
-    }
-   },
-   {
-    "id": "chart",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Raw material, product and by-product",
-    "inputs": {
-     "data": "sim.data",
-     "labels": "sim.structure"
-    },
-    "params": {
-     "x": "time",
-     "primary": [
-      "a",
-      "b",
-      "c",
-      "yield_b"
-     ]
     }
    }
   ]

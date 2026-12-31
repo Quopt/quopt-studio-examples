@@ -228,6 +228,92 @@
     }
    },
    {
+    "id": "counted",
+    "module": "data.filter",
+    "version": "1.0.1",
+    "title": "Without the first ten days",
+    "inputs": {
+     "data": "days_shop.data"
+    },
+    "params": {
+     "where": [
+      {
+       "column": "time",
+       "op": ">",
+       "value": 10
+      }
+     ]
+    }
+   },
+   {
+    "id": "sum",
+    "module": "stats.aggregate",
+    "version": "1.0.0",
+    "title": "The whole year",
+    "inputs": {
+     "data": "counted.data"
+    },
+    "params": {
+     "aggregates": [
+      {
+       "fn": "sum",
+       "column": "served",
+       "name": "served"
+      },
+      {
+       "fn": "sum",
+       "column": "demand",
+       "name": "demand"
+      },
+      {
+       "fn": "mean",
+       "column": "stock",
+       "name": "stock"
+      },
+      {
+       "fn": "sum",
+       "column": "ordered",
+       "name": "orders"
+      },
+      {
+       "fn": "sum",
+       "column": "short",
+       "name": "short"
+      }
+     ]
+    }
+   },
+   {
+    "id": "result",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Share sold straight from the shelf",
+    "inputs": {
+     "data": "sum.data"
+    },
+    "params": {
+     "name": "good",
+     "expr": "served / demand"
+    }
+   },
+   {
+    "id": "chart",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Stock, backorders and orders at the shop",
+    "inputs": {
+     "data": "shop.data"
+    },
+    "params": {
+     "x": "time",
+     "primary": [
+      "stock",
+      "backlog",
+      "order"
+     ]
+    }
+   },
+   {
     "id": "c_demand",
     "module": "viz.chart",
     "version": "1.0.0",
@@ -315,92 +401,6 @@
      ],
      "chart_size": "medium",
      "title": "Units on the shelf, the first 60 days. Below zero customers are waiting"
-    }
-   },
-   {
-    "id": "counted",
-    "module": "data.filter",
-    "version": "1.0.1",
-    "title": "Without the first ten days",
-    "inputs": {
-     "data": "days_shop.data"
-    },
-    "params": {
-     "where": [
-      {
-       "column": "time",
-       "op": ">",
-       "value": 10
-      }
-     ]
-    }
-   },
-   {
-    "id": "sum",
-    "module": "stats.aggregate",
-    "version": "1.0.0",
-    "title": "The whole year",
-    "inputs": {
-     "data": "counted.data"
-    },
-    "params": {
-     "aggregates": [
-      {
-       "fn": "sum",
-       "column": "served",
-       "name": "served"
-      },
-      {
-       "fn": "sum",
-       "column": "demand",
-       "name": "demand"
-      },
-      {
-       "fn": "mean",
-       "column": "stock",
-       "name": "stock"
-      },
-      {
-       "fn": "sum",
-       "column": "ordered",
-       "name": "orders"
-      },
-      {
-       "fn": "sum",
-       "column": "short",
-       "name": "short"
-      }
-     ]
-    }
-   },
-   {
-    "id": "result",
-    "module": "data.compute",
-    "version": "1.0.0",
-    "title": "Share sold straight from the shelf",
-    "inputs": {
-     "data": "sum.data"
-    },
-    "params": {
-     "name": "good",
-     "expr": "served / demand"
-    }
-   },
-   {
-    "id": "chart",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Stock, backorders and orders at the shop",
-    "inputs": {
-     "data": "shop.data"
-    },
-    "params": {
-     "x": "time",
-     "primary": [
-      "stock",
-      "backlog",
-      "order"
-     ]
     }
    }
   ]

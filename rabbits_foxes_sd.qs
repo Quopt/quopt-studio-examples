@@ -316,6 +316,66 @@
     }
    },
    {
+    "id": "range",
+    "module": "stats.aggregate",
+    "version": "1.0.0",
+    "title": "Lowest, highest and average",
+    "inputs": {
+     "data": "sim.data"
+    },
+    "params": {
+     "aggregates": [
+      {
+       "fn": "min",
+       "column": "rabbits",
+       "name": "low_rabbits"
+      },
+      {
+       "fn": "max",
+       "column": "rabbits",
+       "name": "high_rabbits"
+      },
+      {
+       "fn": "mean",
+       "column": "rabbits",
+       "name": "mean_rabbits"
+      },
+      {
+       "fn": "min",
+       "column": "foxes",
+       "name": "low_foxes"
+      },
+      {
+       "fn": "max",
+       "column": "foxes",
+       "name": "high_foxes"
+      },
+      {
+       "fn": "mean",
+       "column": "foxes",
+       "name": "mean_foxes"
+      }
+     ]
+    }
+   },
+   {
+    "id": "chart",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "inputs": {
+     "data": "sim.data",
+     "labels": "sim.structure"
+    },
+    "params": {
+     "x": "time",
+     "primary": [
+      "rabbits",
+      "foxes"
+     ],
+     "title": "Rabbits and foxes"
+    }
+   },
+   {
     "id": "c_round",
     "module": "viz.chart",
     "version": "1.0.0",
@@ -449,66 +509,6 @@
      ],
      "chart_size": "medium",
      "title": "Rabbits, by the number of years"
-    }
-   },
-   {
-    "id": "range",
-    "module": "stats.aggregate",
-    "version": "1.0.0",
-    "title": "Lowest, highest and average",
-    "inputs": {
-     "data": "sim.data"
-    },
-    "params": {
-     "aggregates": [
-      {
-       "fn": "min",
-       "column": "rabbits",
-       "name": "low_rabbits"
-      },
-      {
-       "fn": "max",
-       "column": "rabbits",
-       "name": "high_rabbits"
-      },
-      {
-       "fn": "mean",
-       "column": "rabbits",
-       "name": "mean_rabbits"
-      },
-      {
-       "fn": "min",
-       "column": "foxes",
-       "name": "low_foxes"
-      },
-      {
-       "fn": "max",
-       "column": "foxes",
-       "name": "high_foxes"
-      },
-      {
-       "fn": "mean",
-       "column": "foxes",
-       "name": "mean_foxes"
-      }
-     ]
-    }
-   },
-   {
-    "id": "chart",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "inputs": {
-     "data": "sim.data",
-     "labels": "sim.structure"
-    },
-    "params": {
-     "x": "time",
-     "primary": [
-      "rabbits",
-      "foxes"
-     ],
-     "title": "Rabbits and foxes"
     }
    }
   ]

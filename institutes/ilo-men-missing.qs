@@ -1413,6 +1413,23 @@
     }
    },
    {
+    "id": "c_most",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Highest shares",
+    "inputs": {
+     "data": "most.data"
+    },
+    "params": {
+     "x": "country",
+     "primary": [
+      "out"
+     ],
+     "type": "bar",
+     "title": "Men aged 25–54 who neither work nor look for work, %: the twelve highest, 2025"
+    }
+   },
+   {
     "id": "c_high",
     "module": "viz.chart",
     "version": "1.0.0",
@@ -1440,23 +1457,6 @@
      ],
      "chart_size": "medium",
      "title": "Men who do not work or look for work: the twelve highest, %"
-    }
-   },
-   {
-    "id": "c_most",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Highest shares",
-    "inputs": {
-     "data": "most.data"
-    },
-    "params": {
-     "x": "country",
-     "primary": [
-      "out"
-     ],
-     "type": "bar",
-     "title": "Men aged 25–54 who neither work nor look for work, %: the twelve highest, 2025"
     }
    },
    {

@@ -671,31 +671,6 @@
     }
    },
    {
-    "id": "c_bub",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Income and life",
-    "inputs": {
-     "data": "log.data"
-    },
-    "params": {
-     "x": "income_log10",
-     "primary": [
-      "life_expectancy"
-     ],
-     "type": "bubble",
-     "size": "population",
-     "names": [
-      {
-       "column": "life_expectancy",
-       "name": "Life expectancy"
-      }
-     ],
-     "chart_size": "medium",
-     "title": "Income (3 is 1,000 dollars, 4 is 10,000, 5 is 100,000) and life expectancy"
-    }
-   },
-   {
     "id": "usa",
     "module": "data.filter",
     "version": "1.0.1",
@@ -747,6 +722,31 @@
      "type": "bubble",
      "size": "population",
      "title": "Income per person (log10 of dollars, across) and life expectancy (years, up), 2023; bubbles: population"
+    }
+   },
+   {
+    "id": "c_bub",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Income and life",
+    "inputs": {
+     "data": "log.data"
+    },
+    "params": {
+     "x": "income_log10",
+     "primary": [
+      "life_expectancy"
+     ],
+     "type": "bubble",
+     "size": "population",
+     "names": [
+      {
+       "column": "life_expectancy",
+       "name": "Life expectancy"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Income (3 is 1,000 dollars, 4 is 10,000, 5 is 100,000) and life expectancy"
     }
    },
    {

@@ -260,6 +260,37 @@
     }
    },
    {
+    "id": "at_end",
+    "module": "data.top_n",
+    "version": "1.0.0",
+    "title": "The last moment",
+    "inputs": {
+     "data": "sim.data"
+    },
+    "params": {
+     "order_by": "time",
+     "n": 1
+    }
+   },
+   {
+    "id": "chart",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Phosphorus as the inflow rises and falls",
+    "inputs": {
+     "data": "sim.data",
+     "labels": "sim.structure"
+    },
+    "params": {
+     "x": "time",
+     "primary": [
+      "phosphorus",
+      "inflow",
+      "recycling"
+     ]
+    }
+   },
+   {
     "id": "c_rec",
     "module": "viz.chart",
     "version": "1.0.0",
@@ -350,37 +381,6 @@
      ],
      "chart_size": "medium",
      "title": "Phosphorus that washes in, grams per cubic metre a year"
-    }
-   },
-   {
-    "id": "at_end",
-    "module": "data.top_n",
-    "version": "1.0.0",
-    "title": "The last moment",
-    "inputs": {
-     "data": "sim.data"
-    },
-    "params": {
-     "order_by": "time",
-     "n": 1
-    }
-   },
-   {
-    "id": "chart",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Phosphorus as the inflow rises and falls",
-    "inputs": {
-     "data": "sim.data",
-     "labels": "sim.structure"
-    },
-    "params": {
-     "x": "time",
-     "primary": [
-      "phosphorus",
-      "inflow",
-      "recycling"
-     ]
     }
    }
   ]

@@ -362,6 +362,83 @@
     }
    },
    {
+    "id": "pay",
+    "module": "stats.aggregate",
+    "version": "1.0.0",
+    "title": "Highest and lowest wage share",
+    "inputs": {
+     "data": "pc.data"
+    },
+    "params": {
+     "aggregates": [
+      {
+       "fn": "max",
+       "column": "wage_pct",
+       "name": "top"
+      },
+      {
+       "fn": "min",
+       "column": "wage_pct",
+       "name": "low"
+      }
+     ]
+    }
+   },
+   {
+    "id": "jobs",
+    "module": "stats.aggregate",
+    "version": "1.0.0",
+    "title": "Highest and lowest employment",
+    "inputs": {
+     "data": "pc.data"
+    },
+    "params": {
+     "aggregates": [
+      {
+       "fn": "max",
+       "column": "work_pct",
+       "name": "top"
+      },
+      {
+       "fn": "min",
+       "column": "work_pct",
+       "name": "low"
+      }
+     ]
+    }
+   },
+   {
+    "id": "at_end",
+    "module": "data.top_n",
+    "version": "1.0.0",
+    "title": "The last moment",
+    "inputs": {
+     "data": "sim.data"
+    },
+    "params": {
+     "order_by": "time",
+     "n": 1
+    }
+   },
+   {
+    "id": "chart",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Employment and the wage share",
+    "inputs": {
+     "data": "sim.data",
+     "labels": "sim.structure"
+    },
+    "params": {
+     "x": "time",
+     "primary": [
+      "employment",
+      "wage_share",
+      "profit_share"
+     ]
+    }
+   },
+   {
     "id": "c_loop",
     "module": "viz.chart",
     "version": "1.0.0",
@@ -492,83 +569,6 @@
      ],
      "chart_size": "medium",
      "title": "Employment and the share of wages in the national income, %"
-    }
-   },
-   {
-    "id": "pay",
-    "module": "stats.aggregate",
-    "version": "1.0.0",
-    "title": "Highest and lowest wage share",
-    "inputs": {
-     "data": "pc.data"
-    },
-    "params": {
-     "aggregates": [
-      {
-       "fn": "max",
-       "column": "wage_pct",
-       "name": "top"
-      },
-      {
-       "fn": "min",
-       "column": "wage_pct",
-       "name": "low"
-      }
-     ]
-    }
-   },
-   {
-    "id": "jobs",
-    "module": "stats.aggregate",
-    "version": "1.0.0",
-    "title": "Highest and lowest employment",
-    "inputs": {
-     "data": "pc.data"
-    },
-    "params": {
-     "aggregates": [
-      {
-       "fn": "max",
-       "column": "work_pct",
-       "name": "top"
-      },
-      {
-       "fn": "min",
-       "column": "work_pct",
-       "name": "low"
-      }
-     ]
-    }
-   },
-   {
-    "id": "at_end",
-    "module": "data.top_n",
-    "version": "1.0.0",
-    "title": "The last moment",
-    "inputs": {
-     "data": "sim.data"
-    },
-    "params": {
-     "order_by": "time",
-     "n": 1
-    }
-   },
-   {
-    "id": "chart",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Employment and the wage share",
-    "inputs": {
-     "data": "sim.data",
-     "labels": "sim.structure"
-    },
-    "params": {
-     "x": "time",
-     "primary": [
-      "employment",
-      "wage_share",
-      "profit_share"
-     ]
     }
    }
   ]

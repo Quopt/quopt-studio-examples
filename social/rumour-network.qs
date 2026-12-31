@@ -345,36 +345,6 @@
     }
    },
    {
-    "id": "c_ring",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Heard it, only neighbours, %",
-    "inputs": {
-     "data": "ring_h.data"
-    },
-    "params": {
-     "x": "time",
-     "primary": [
-      "heard"
-     ],
-     "type": "line",
-     "names": [
-      {
-       "column": "heard",
-       "name": "Heard it, only neighbours, %"
-      }
-     ],
-     "colours": [
-      {
-       "name": "heard",
-       "colour": "green"
-      }
-     ],
-     "chart_size": "medium",
-     "title": "Heard it, %, when everyone knows only neighbours"
-    }
-   },
-   {
     "id": "ring_end",
     "module": "data.top_n",
     "version": "1.0.0",
@@ -406,54 +376,6 @@
     }
    },
    {
-    "id": "c_who",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Who knows it",
-    "inputs": {
-     "data": "abm.data"
-    },
-    "params": {
-     "x": "time",
-     "primary": [
-      "ignorant",
-      "spreader",
-      "stifler"
-     ],
-     "type": "lines",
-     "names": [
-      {
-       "column": "ignorant",
-       "name": "Has not heard it"
-      },
-      {
-       "column": "spreader",
-       "name": "Passes it on"
-      },
-      {
-       "column": "stifler",
-       "name": "Knows it, tells nobody"
-      }
-     ],
-     "colours": [
-      {
-       "name": "ignorant",
-       "colour": "grey"
-      },
-      {
-       "name": "spreader",
-       "colour": "orange"
-      },
-      {
-       "name": "stifler",
-       "colour": "blue"
-      }
-     ],
-     "chart_size": "medium",
-     "title": "People per round, out of 1,000"
-    }
-   },
-   {
     "id": "base_h",
     "module": "data.compute",
     "version": "1.0.0",
@@ -464,36 +386,6 @@
     "params": {
      "name": "heard",
      "expr": "(1000 - ignorant) / 10"
-    }
-   },
-   {
-    "id": "c_small",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Heard it, small world, %",
-    "inputs": {
-     "data": "base_h.data"
-    },
-    "params": {
-     "x": "time",
-     "primary": [
-      "heard"
-     ],
-     "type": "line",
-     "names": [
-      {
-       "column": "heard",
-       "name": "Heard it, small world, %"
-      }
-     ],
-     "colours": [
-      {
-       "name": "heard",
-       "colour": "blue"
-      }
-     ],
-     "chart_size": "medium",
-     "title": "Heard it, %, when 1 in 10 links goes far away"
     }
    },
    {
@@ -572,6 +464,114 @@
       "ignorant",
       "stifler"
      ]
+    }
+   },
+   {
+    "id": "c_ring",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Heard it, only neighbours, %",
+    "inputs": {
+     "data": "ring_h.data"
+    },
+    "params": {
+     "x": "time",
+     "primary": [
+      "heard"
+     ],
+     "type": "line",
+     "names": [
+      {
+       "column": "heard",
+       "name": "Heard it, only neighbours, %"
+      }
+     ],
+     "colours": [
+      {
+       "name": "heard",
+       "colour": "green"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Heard it, %, when everyone knows only neighbours"
+    }
+   },
+   {
+    "id": "c_who",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Who knows it",
+    "inputs": {
+     "data": "abm.data"
+    },
+    "params": {
+     "x": "time",
+     "primary": [
+      "ignorant",
+      "spreader",
+      "stifler"
+     ],
+     "type": "lines",
+     "names": [
+      {
+       "column": "ignorant",
+       "name": "Has not heard it"
+      },
+      {
+       "column": "spreader",
+       "name": "Passes it on"
+      },
+      {
+       "column": "stifler",
+       "name": "Knows it, tells nobody"
+      }
+     ],
+     "colours": [
+      {
+       "name": "ignorant",
+       "colour": "grey"
+      },
+      {
+       "name": "spreader",
+       "colour": "orange"
+      },
+      {
+       "name": "stifler",
+       "colour": "blue"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "People per round, out of 1,000"
+    }
+   },
+   {
+    "id": "c_small",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Heard it, small world, %",
+    "inputs": {
+     "data": "base_h.data"
+    },
+    "params": {
+     "x": "time",
+     "primary": [
+      "heard"
+     ],
+     "type": "line",
+     "names": [
+      {
+       "column": "heard",
+       "name": "Heard it, small world, %"
+      }
+     ],
+     "colours": [
+      {
+       "name": "heard",
+       "colour": "blue"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Heard it, %, when 1 in 10 links goes far away"
     }
    }
   ]

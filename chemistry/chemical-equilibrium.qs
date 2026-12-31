@@ -246,6 +246,77 @@
     }
    },
    {
+    "id": "rate_k",
+    "module": "data.join",
+    "version": "1.0.0",
+    "title": "With the constants",
+    "inputs": {
+     "left": "sim.data",
+     "right": "k_row.data"
+    },
+    "params": {
+     "how": "cross",
+     "suffix": "_constant"
+    }
+   },
+   {
+    "id": "rates_1",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Both directions apart",
+    "inputs": {
+     "data": "rate_k.data"
+    },
+    "params": {
+     "name": "there",
+     "expr": "kf * a"
+    }
+   },
+   {
+    "id": "rates",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Both directions apart",
+    "inputs": {
+     "data": "rates_1.data"
+    },
+    "params": {
+     "name": "back",
+     "expr": "kb * b"
+    }
+   },
+   {
+    "id": "at_end",
+    "module": "data.top_n",
+    "version": "1.0.0",
+    "title": "The last moment",
+    "inputs": {
+     "data": "sim.data"
+    },
+    "params": {
+     "order_by": "time",
+     "n": 1
+    }
+   },
+   {
+    "id": "chart",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Equilibrium, disturbed at minute 30",
+    "inputs": {
+     "data": "sim.data",
+     "labels": "sim.structure"
+    },
+    "params": {
+     "x": "time",
+     "primary": [
+      "a",
+      "b",
+      "ratio"
+     ]
+    }
+   },
+   {
     "id": "c_ratio",
     "module": "viz.chart",
     "version": "1.0.0",
@@ -379,46 +450,6 @@
     }
    },
    {
-    "id": "rate_k",
-    "module": "data.join",
-    "version": "1.0.0",
-    "title": "With the constants",
-    "inputs": {
-     "left": "sim.data",
-     "right": "k_row.data"
-    },
-    "params": {
-     "how": "cross",
-     "suffix": "_constant"
-    }
-   },
-   {
-    "id": "rates_1",
-    "module": "data.compute",
-    "version": "1.0.0",
-    "title": "Both directions apart",
-    "inputs": {
-     "data": "rate_k.data"
-    },
-    "params": {
-     "name": "there",
-     "expr": "kf * a"
-    }
-   },
-   {
-    "id": "rates",
-    "module": "data.compute",
-    "version": "1.0.0",
-    "title": "Both directions apart",
-    "inputs": {
-     "data": "rates_1.data"
-    },
-    "params": {
-     "name": "back",
-     "expr": "kb * b"
-    }
-   },
-   {
     "id": "c_rates",
     "module": "viz.chart",
     "version": "1.0.0",
@@ -455,37 +486,6 @@
      ],
      "chart_size": "medium",
      "title": "Speed of the reaction, mol/L a minute"
-    }
-   },
-   {
-    "id": "at_end",
-    "module": "data.top_n",
-    "version": "1.0.0",
-    "title": "The last moment",
-    "inputs": {
-     "data": "sim.data"
-    },
-    "params": {
-     "order_by": "time",
-     "n": 1
-    }
-   },
-   {
-    "id": "chart",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Equilibrium, disturbed at minute 30",
-    "inputs": {
-     "data": "sim.data",
-     "labels": "sim.structure"
-    },
-    "params": {
-     "x": "time",
-     "primary": [
-      "a",
-      "b",
-      "ratio"
-     ]
     }
    }
   ]

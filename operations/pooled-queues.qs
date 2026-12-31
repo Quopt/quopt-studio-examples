@@ -396,45 +396,6 @@
     }
    },
    {
-    "id": "c_curve",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Waiting by how busy it is",
-    "inputs": {
-     "data": "curve.data"
-    },
-    "params": {
-     "x": "pct",
-     "primary": [
-      "separate",
-      "pooled"
-     ],
-     "type": "lines",
-     "names": [
-      {
-       "column": "separate",
-       "name": "Own queue per counter"
-      },
-      {
-       "column": "pooled",
-       "name": "One shared queue"
-      }
-     ],
-     "colours": [
-      {
-       "name": "separate",
-       "colour": "orange"
-      },
-      {
-       "name": "pooled",
-       "colour": "blue"
-      }
-     ],
-     "chart_size": "medium",
-     "title": "Average wait, minutes, by how busy the counters are, %"
-    }
-   },
-   {
     "id": "theory_1",
     "module": "data.compute",
     "version": "1.0.0",
@@ -664,6 +625,63 @@
     }
    },
    {
+    "id": "chart",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Separate queues against one shared queue",
+    "inputs": {
+     "data": "des.timeline",
+     "labels": "des.labels"
+    },
+    "params": {
+     "x": "time",
+     "primary": [
+      "counter_a_queue",
+      "counter_b_queue",
+      "shared_queue"
+     ]
+    }
+   },
+   {
+    "id": "c_curve",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Waiting by how busy it is",
+    "inputs": {
+     "data": "curve.data"
+    },
+    "params": {
+     "x": "pct",
+     "primary": [
+      "separate",
+      "pooled"
+     ],
+     "type": "lines",
+     "names": [
+      {
+       "column": "separate",
+       "name": "Own queue per counter"
+      },
+      {
+       "column": "pooled",
+       "name": "One shared queue"
+      }
+     ],
+     "colours": [
+      {
+       "name": "separate",
+       "colour": "orange"
+      },
+      {
+       "name": "pooled",
+       "colour": "blue"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Average wait, minutes, by how busy the counters are, %"
+    }
+   },
+   {
     "id": "c_shared",
     "module": "viz.chart",
     "version": "1.0.0",
@@ -760,24 +778,6 @@
      ],
      "chart_size": "medium",
      "title": "People waiting, one day, per 5 minutes"
-    }
-   },
-   {
-    "id": "chart",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Separate queues against one shared queue",
-    "inputs": {
-     "data": "des.timeline",
-     "labels": "des.labels"
-    },
-    "params": {
-     "x": "time",
-     "primary": [
-      "counter_a_queue",
-      "counter_b_queue",
-      "shared_queue"
-     ]
     }
    },
    {

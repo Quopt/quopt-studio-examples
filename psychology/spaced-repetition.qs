@@ -344,68 +344,6 @@
     }
    },
    {
-    "id": "c_strong",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Strength of the memory, days",
-    "inputs": {
-     "data": "sim.data",
-     "labels": "sim.structure"
-    },
-    "params": {
-     "x": "time",
-     "primary": [
-      "stability"
-     ],
-     "type": "line",
-     "names": [
-      {
-       "column": "stability",
-       "name": "Strength of the memory, days"
-      }
-     ],
-     "colours": [
-      {
-       "name": "stability",
-       "colour": "green"
-      }
-     ],
-     "chart_size": "medium",
-     "title": "How long a word stays with you, days, per day"
-    }
-   },
-   {
-    "id": "c_words",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Words you still know",
-    "inputs": {
-     "data": "sim.data",
-     "labels": "sim.structure"
-    },
-    "params": {
-     "x": "time",
-     "primary": [
-      "retention"
-     ],
-     "type": "line",
-     "names": [
-      {
-       "column": "retention",
-       "name": "Words you still know"
-      }
-     ],
-     "colours": [
-      {
-       "name": "retention",
-       "colour": "blue"
-      }
-     ],
-     "chart_size": "medium",
-     "title": "Words you still know, out of 100, per day"
-    }
-   },
-   {
     "id": "after",
     "module": "data.filter",
     "version": "1.0.1",
@@ -479,6 +417,68 @@
       "retention",
       "stability"
      ]
+    }
+   },
+   {
+    "id": "c_strong",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Strength of the memory, days",
+    "inputs": {
+     "data": "sim.data",
+     "labels": "sim.structure"
+    },
+    "params": {
+     "x": "time",
+     "primary": [
+      "stability"
+     ],
+     "type": "line",
+     "names": [
+      {
+       "column": "stability",
+       "name": "Strength of the memory, days"
+      }
+     ],
+     "colours": [
+      {
+       "name": "stability",
+       "colour": "green"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "How long a word stays with you, days, per day"
+    }
+   },
+   {
+    "id": "c_words",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Words you still know",
+    "inputs": {
+     "data": "sim.data",
+     "labels": "sim.structure"
+    },
+    "params": {
+     "x": "time",
+     "primary": [
+      "retention"
+     ],
+     "type": "line",
+     "names": [
+      {
+       "column": "retention",
+       "name": "Words you still know"
+      }
+     ],
+     "colours": [
+      {
+       "name": "retention",
+       "colour": "blue"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Words you still know, out of 100, per day"
     }
    }
   ]

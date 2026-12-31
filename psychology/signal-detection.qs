@@ -811,66 +811,6 @@
     }
    },
    {
-    "id": "c_alarm",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "False alarms, %",
-    "inputs": {
-     "data": "roc_c.data"
-    },
-    "params": {
-     "x": "criterion",
-     "primary": [
-      "alarms"
-     ],
-     "type": "line",
-     "names": [
-      {
-       "column": "alarms",
-       "name": "False alarms, %"
-      }
-     ],
-     "colours": [
-      {
-       "name": "alarms",
-       "colour": "orange"
-      }
-     ],
-     "chart_size": "medium",
-     "title": "Healthy people with a false alarm, %, by how strict the line is"
-    }
-   },
-   {
-    "id": "c_hit",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Ill people found, %",
-    "inputs": {
-     "data": "roc_c.data"
-    },
-    "params": {
-     "x": "criterion",
-     "primary": [
-      "hits"
-     ],
-     "type": "line",
-     "names": [
-      {
-       "column": "hits",
-       "name": "Ill people found, %"
-      }
-     ],
-     "colours": [
-      {
-       "name": "hits",
-       "colour": "green"
-      }
-     ],
-     "chart_size": "medium",
-     "title": "Ill people found, %, by how strict the line is"
-    }
-   },
-   {
     "id": "roc",
     "module": "data.sort",
     "version": "1.0.0",
@@ -884,36 +824,6 @@
        "column": "alarms"
       }
      ]
-    }
-   },
-   {
-    "id": "c_roc",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Ill people found, %",
-    "inputs": {
-     "data": "roc.data"
-    },
-    "params": {
-     "x": "alarms",
-     "primary": [
-      "hits"
-     ],
-     "type": "line",
-     "names": [
-      {
-       "column": "hits",
-       "name": "Ill people found, %"
-      }
-     ],
-     "colours": [
-      {
-       "name": "hits",
-       "colour": "blue"
-      }
-     ],
-     "chart_size": "medium",
-     "title": "Ill people found, %, by the healthy people who get a false alarm, %"
     }
    },
    {
@@ -1074,6 +984,96 @@
       "false_alarm_rate",
       "area_under_roc"
      ]
+    }
+   },
+   {
+    "id": "c_alarm",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "False alarms, %",
+    "inputs": {
+     "data": "roc_c.data"
+    },
+    "params": {
+     "x": "criterion",
+     "primary": [
+      "alarms"
+     ],
+     "type": "line",
+     "names": [
+      {
+       "column": "alarms",
+       "name": "False alarms, %"
+      }
+     ],
+     "colours": [
+      {
+       "name": "alarms",
+       "colour": "orange"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Healthy people with a false alarm, %, by how strict the line is"
+    }
+   },
+   {
+    "id": "c_hit",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Ill people found, %",
+    "inputs": {
+     "data": "roc_c.data"
+    },
+    "params": {
+     "x": "criterion",
+     "primary": [
+      "hits"
+     ],
+     "type": "line",
+     "names": [
+      {
+       "column": "hits",
+       "name": "Ill people found, %"
+      }
+     ],
+     "colours": [
+      {
+       "name": "hits",
+       "colour": "green"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Ill people found, %, by how strict the line is"
+    }
+   },
+   {
+    "id": "c_roc",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Ill people found, %",
+    "inputs": {
+     "data": "roc.data"
+    },
+    "params": {
+     "x": "alarms",
+     "primary": [
+      "hits"
+     ],
+     "type": "line",
+     "names": [
+      {
+       "column": "hits",
+       "name": "Ill people found, %"
+      }
+     ],
+     "colours": [
+      {
+       "name": "hits",
+       "colour": "blue"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Ill people found, %, by the healthy people who get a false alarm, %"
     }
    }
   ]

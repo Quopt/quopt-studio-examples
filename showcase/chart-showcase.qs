@@ -2192,54 +2192,6 @@
     }
    },
    {
-    "id": "c_votes",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Votes",
-    "inputs": {
-     "data": "votes.data"
-    },
-    "params": {
-     "x": "party",
-     "primary": [
-      "votes"
-     ],
-     "type": "column",
-     "names": [
-      {
-       "column": "votes",
-       "name": "Votes"
-      }
-     ],
-     "colours": [
-      {
-       "name": "votes",
-       "colour": "blue"
-      }
-     ],
-     "chart_size": "medium",
-     "title": "The same votes as bars"
-    }
-   },
-   {
-    "id": "c_votes_pie",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "The votes as a pie",
-    "inputs": {
-     "data": "votes.data"
-    },
-    "params": {
-     "x": "party",
-     "primary": [
-      "votes"
-     ],
-     "type": "pie",
-     "chart_size": "medium",
-     "title": "The votes as a pie"
-    }
-   },
-   {
     "id": "votes_s",
     "module": "data.top_n",
     "version": "1.0.0",
@@ -2432,6 +2384,83 @@
     }
    },
    {
+    "id": "monthly",
+    "module": "io.embedded_source",
+    "version": "1.0.0",
+    "params": {
+     "data": "monthly"
+    },
+    "title": "Monthly sales"
+   },
+   {
+    "id": "c_line",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Line",
+    "inputs": {
+     "data": "monthly.data"
+    },
+    "params": {
+     "x": "month",
+     "primary": [
+      "north",
+      "south",
+      "west"
+     ],
+     "type": "line",
+     "title": "line: one small chart per column",
+     "chart_size": "medium"
+    }
+   },
+   {
+    "id": "c_votes",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Votes",
+    "inputs": {
+     "data": "votes.data"
+    },
+    "params": {
+     "x": "party",
+     "primary": [
+      "votes"
+     ],
+     "type": "column",
+     "names": [
+      {
+       "column": "votes",
+       "name": "Votes"
+      }
+     ],
+     "colours": [
+      {
+       "name": "votes",
+       "colour": "blue"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "The same votes as bars"
+    }
+   },
+   {
+    "id": "c_votes_pie",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "The votes as a pie",
+    "inputs": {
+     "data": "votes.data"
+    },
+    "params": {
+     "x": "party",
+     "primary": [
+      "votes"
+     ],
+     "type": "pie",
+     "chart_size": "medium",
+     "title": "The votes as a pie"
+    }
+   },
+   {
     "id": "c_cut",
     "module": "viz.chart",
     "version": "1.0.0",
@@ -2459,35 +2488,6 @@
      ],
      "chart_size": "medium",
      "title": "Sales: how tall the bars are drawn"
-    }
-   },
-   {
-    "id": "monthly",
-    "module": "io.embedded_source",
-    "version": "1.0.0",
-    "params": {
-     "data": "monthly"
-    },
-    "title": "Monthly sales"
-   },
-   {
-    "id": "c_line",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Line",
-    "inputs": {
-     "data": "monthly.data"
-    },
-    "params": {
-     "x": "month",
-     "primary": [
-      "north",
-      "south",
-      "west"
-     ],
-     "type": "line",
-     "title": "line: one small chart per column",
-     "chart_size": "medium"
     }
    },
    {

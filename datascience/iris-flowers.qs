@@ -1201,36 +1201,6 @@
     }
    },
    {
-    "id": "c_dots",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Width of the petal, cm",
-    "inputs": {
-     "data": "src.data"
-    },
-    "params": {
-     "x": "petal_length",
-     "primary": [
-      "petal_width"
-     ],
-     "type": "scatter",
-     "names": [
-      {
-       "column": "petal_width",
-       "name": "Width of the petal, cm"
-      }
-     ],
-     "colours": [
-      {
-       "name": "petal_width",
-       "colour": "grey"
-      }
-     ],
-     "chart_size": "medium",
-     "title": "Width of the petal, by its length, in cm. Every dot is a flower"
-    }
-   },
-   {
     "id": "dots_1",
     "module": "data.compute",
     "version": "1.0.0",
@@ -1417,54 +1387,6 @@
     }
    },
    {
-    "id": "c_hist",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Width of the petal",
-    "inputs": {
-     "data": "hist.data"
-    },
-    "params": {
-     "x": "width",
-     "primary": [
-      "setosa",
-      "versicolor",
-      "virginica"
-     ],
-     "type": "stacked_bar",
-     "names": [
-      {
-       "column": "setosa",
-       "name": "Setosa"
-      },
-      {
-       "column": "versicolor",
-       "name": "Versicolor"
-      },
-      {
-       "column": "virginica",
-       "name": "Virginica"
-      }
-     ],
-     "colours": [
-      {
-       "name": "setosa",
-       "colour": "blue"
-      },
-      {
-       "name": "versicolor",
-       "colour": "orange"
-      },
-      {
-       "name": "virginica",
-       "colour": "green"
-      }
-     ],
-     "chart_size": "medium",
-     "title": "Flowers with each petal width, by the width in cm"
-    }
-   },
-   {
     "id": "choices",
     "module": "io.embedded_source",
     "version": "1.0.0",
@@ -1559,36 +1481,6 @@
        "name": "good"
       }
      ]
-    }
-   },
-   {
-    "id": "c_score",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Good, out of 50",
-    "inputs": {
-     "data": "per_kind.data"
-    },
-    "params": {
-     "x": "species",
-     "primary": [
-      "good"
-     ],
-     "type": "column",
-     "names": [
-      {
-       "column": "good",
-       "name": "Good, out of 50"
-      }
-     ],
-     "colours": [
-      {
-       "name": "good",
-       "colour": "purple"
-      }
-     ],
-     "chart_size": "medium",
-     "title": "Flowers of each species that your rule gets right, out of 50"
     }
    },
    {
@@ -1723,6 +1615,114 @@
       "petal_width"
      ],
      "type": "scatter"
+    }
+   },
+   {
+    "id": "c_dots",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Width of the petal, cm",
+    "inputs": {
+     "data": "src.data"
+    },
+    "params": {
+     "x": "petal_length",
+     "primary": [
+      "petal_width"
+     ],
+     "type": "scatter",
+     "names": [
+      {
+       "column": "petal_width",
+       "name": "Width of the petal, cm"
+      }
+     ],
+     "colours": [
+      {
+       "name": "petal_width",
+       "colour": "grey"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Width of the petal, by its length, in cm. Every dot is a flower"
+    }
+   },
+   {
+    "id": "c_hist",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Width of the petal",
+    "inputs": {
+     "data": "hist.data"
+    },
+    "params": {
+     "x": "width",
+     "primary": [
+      "setosa",
+      "versicolor",
+      "virginica"
+     ],
+     "type": "stacked_bar",
+     "names": [
+      {
+       "column": "setosa",
+       "name": "Setosa"
+      },
+      {
+       "column": "versicolor",
+       "name": "Versicolor"
+      },
+      {
+       "column": "virginica",
+       "name": "Virginica"
+      }
+     ],
+     "colours": [
+      {
+       "name": "setosa",
+       "colour": "blue"
+      },
+      {
+       "name": "versicolor",
+       "colour": "orange"
+      },
+      {
+       "name": "virginica",
+       "colour": "green"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Flowers with each petal width, by the width in cm"
+    }
+   },
+   {
+    "id": "c_score",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Good, out of 50",
+    "inputs": {
+     "data": "per_kind.data"
+    },
+    "params": {
+     "x": "species",
+     "primary": [
+      "good"
+     ],
+     "type": "column",
+     "names": [
+      {
+       "column": "good",
+       "name": "Good, out of 50"
+      }
+     ],
+     "colours": [
+      {
+       "name": "good",
+       "colour": "purple"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Flowers of each species that your rule gets right, out of 50"
     }
    }
   ]
@@ -1908,5 +1908,8 @@
     }
    ]
   }
+ },
+ "assistant": {
+  "main_result": "check.table"
  }
 }

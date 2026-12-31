@@ -262,6 +262,95 @@
     }
    },
    {
+    "id": "kmh",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Speed in kilometres an hour",
+    "inputs": {
+     "data": "sim.data"
+    },
+    "params": {
+     "name": "speed_kmh",
+     "expr": "speed * 3.6"
+    }
+   },
+   {
+    "id": "near",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Share of the final speed",
+    "inputs": {
+     "data": "kmh.data"
+    },
+    "params": {
+     "name": "share",
+     "expr": "speed / terminal_velocity"
+    }
+   },
+   {
+    "id": "nearly_at_mark",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "95% of the final speed",
+    "inputs": {
+     "data": "near.data"
+    },
+    "params": {
+     "name": "seconds",
+     "expr": "time if share >= 0.95 else 0 / 0"
+    }
+   },
+   {
+    "id": "nearly_at",
+    "module": "stats.aggregate",
+    "version": "1.0.0",
+    "title": "95% of the final speed: the first moment",
+    "inputs": {
+     "data": "nearly_at_mark.data"
+    },
+    "params": {
+     "aggregates": [
+      {
+       "fn": "min",
+       "column": "seconds",
+       "name": "seconds"
+      }
+     ]
+    }
+   },
+   {
+    "id": "at_end",
+    "module": "data.top_n",
+    "version": "1.0.0",
+    "title": "The last moment",
+    "inputs": {
+     "data": "sim.data"
+    },
+    "params": {
+     "order_by": "time",
+     "n": 1
+    }
+   },
+   {
+    "id": "chart",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Speed and distance in free fall",
+    "inputs": {
+     "data": "sim.data",
+     "labels": "sim.structure"
+    },
+    "params": {
+     "x": "time",
+     "primary": [
+      "speed",
+      "terminal_velocity",
+      "distance",
+      "drag"
+     ]
+    }
+   },
+   {
     "id": "c_distance",
     "module": "viz.chart",
     "version": "1.0.0",
@@ -361,95 +450,6 @@
      ],
      "chart_size": "medium",
      "title": "Forces on the skydiver, newton"
-    }
-   },
-   {
-    "id": "kmh",
-    "module": "data.compute",
-    "version": "1.0.0",
-    "title": "Speed in kilometres an hour",
-    "inputs": {
-     "data": "sim.data"
-    },
-    "params": {
-     "name": "speed_kmh",
-     "expr": "speed * 3.6"
-    }
-   },
-   {
-    "id": "near",
-    "module": "data.compute",
-    "version": "1.0.0",
-    "title": "Share of the final speed",
-    "inputs": {
-     "data": "kmh.data"
-    },
-    "params": {
-     "name": "share",
-     "expr": "speed / terminal_velocity"
-    }
-   },
-   {
-    "id": "nearly_at_mark",
-    "module": "data.compute",
-    "version": "1.0.0",
-    "title": "95% of the final speed",
-    "inputs": {
-     "data": "near.data"
-    },
-    "params": {
-     "name": "seconds",
-     "expr": "time if share >= 0.95 else 0 / 0"
-    }
-   },
-   {
-    "id": "nearly_at",
-    "module": "stats.aggregate",
-    "version": "1.0.0",
-    "title": "95% of the final speed: the first moment",
-    "inputs": {
-     "data": "nearly_at_mark.data"
-    },
-    "params": {
-     "aggregates": [
-      {
-       "fn": "min",
-       "column": "seconds",
-       "name": "seconds"
-      }
-     ]
-    }
-   },
-   {
-    "id": "at_end",
-    "module": "data.top_n",
-    "version": "1.0.0",
-    "title": "The last moment",
-    "inputs": {
-     "data": "sim.data"
-    },
-    "params": {
-     "order_by": "time",
-     "n": 1
-    }
-   },
-   {
-    "id": "chart",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Speed and distance in free fall",
-    "inputs": {
-     "data": "sim.data",
-     "labels": "sim.structure"
-    },
-    "params": {
-     "x": "time",
-     "primary": [
-      "speed",
-      "terminal_velocity",
-      "distance",
-      "drag"
-     ]
     }
    }
   ]

@@ -262,6 +262,104 @@
     }
    },
    {
+    "id": "last",
+    "module": "data.top_n",
+    "version": "1.0.0",
+    "title": "The last day",
+    "inputs": {
+     "data": "sim.data"
+    },
+    "params": {
+     "order_by": "time",
+     "n": 1
+    }
+   },
+   {
+    "id": "last_k",
+    "module": "data.join",
+    "version": "1.0.0",
+    "title": "With the constants",
+    "inputs": {
+     "left": "last.data",
+     "right": "k_row.data"
+    },
+    "params": {
+     "how": "cross",
+     "suffix": "_constant"
+    }
+   },
+   {
+    "id": "share_1",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Shares",
+    "inputs": {
+     "data": "last_k.data"
+    },
+    "params": {
+     "name": "had",
+     "expr": "recovered / population"
+    }
+   },
+   {
+    "id": "share",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Shares",
+    "inputs": {
+     "data": "share_1.data"
+    },
+    "params": {
+     "name": "never",
+     "expr": "susceptible / population"
+    }
+   },
+   {
+    "id": "top",
+    "module": "data.top_n",
+    "version": "1.0.0",
+    "title": "The top of the wave",
+    "inputs": {
+     "data": "sim.data"
+    },
+    "params": {
+     "order_by": "infected",
+     "n": 1
+    }
+   },
+   {
+    "id": "at_end",
+    "module": "data.top_n",
+    "version": "1.0.0",
+    "title": "The last moment",
+    "inputs": {
+     "data": "sim.data"
+    },
+    "params": {
+     "order_by": "time",
+     "n": 1
+    }
+   },
+   {
+    "id": "chart",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "SIR epidemic",
+    "inputs": {
+     "data": "sim.data",
+     "labels": "sim.structure"
+    },
+    "params": {
+     "x": "time",
+     "primary": [
+      "infected",
+      "susceptible",
+      "recovered",
+      "effective_r"
+     ]
+    }
+   },
+   {
     "id": "c_s",
     "module": "viz.chart",
     "version": "1.0.0",
@@ -401,104 +499,6 @@
      ],
      "chart_size": "medium",
      "title": "People, per day"
-    }
-   },
-   {
-    "id": "last",
-    "module": "data.top_n",
-    "version": "1.0.0",
-    "title": "The last day",
-    "inputs": {
-     "data": "sim.data"
-    },
-    "params": {
-     "order_by": "time",
-     "n": 1
-    }
-   },
-   {
-    "id": "last_k",
-    "module": "data.join",
-    "version": "1.0.0",
-    "title": "With the constants",
-    "inputs": {
-     "left": "last.data",
-     "right": "k_row.data"
-    },
-    "params": {
-     "how": "cross",
-     "suffix": "_constant"
-    }
-   },
-   {
-    "id": "share_1",
-    "module": "data.compute",
-    "version": "1.0.0",
-    "title": "Shares",
-    "inputs": {
-     "data": "last_k.data"
-    },
-    "params": {
-     "name": "had",
-     "expr": "recovered / population"
-    }
-   },
-   {
-    "id": "share",
-    "module": "data.compute",
-    "version": "1.0.0",
-    "title": "Shares",
-    "inputs": {
-     "data": "share_1.data"
-    },
-    "params": {
-     "name": "never",
-     "expr": "susceptible / population"
-    }
-   },
-   {
-    "id": "top",
-    "module": "data.top_n",
-    "version": "1.0.0",
-    "title": "The top of the wave",
-    "inputs": {
-     "data": "sim.data"
-    },
-    "params": {
-     "order_by": "infected",
-     "n": 1
-    }
-   },
-   {
-    "id": "at_end",
-    "module": "data.top_n",
-    "version": "1.0.0",
-    "title": "The last moment",
-    "inputs": {
-     "data": "sim.data"
-    },
-    "params": {
-     "order_by": "time",
-     "n": 1
-    }
-   },
-   {
-    "id": "chart",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "SIR epidemic",
-    "inputs": {
-     "data": "sim.data",
-     "labels": "sim.structure"
-    },
-    "params": {
-     "x": "time",
-     "primary": [
-      "infected",
-      "susceptible",
-      "recovered",
-      "effective_r"
-     ]
     }
    }
   ]

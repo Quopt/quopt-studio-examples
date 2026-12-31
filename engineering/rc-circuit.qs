@@ -248,37 +248,6 @@
     }
    },
    {
-    "id": "c_v",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Voltage, V",
-    "inputs": {
-     "data": "sim.data",
-     "labels": "sim.structure"
-    },
-    "params": {
-     "x": "time",
-     "primary": [
-      "capacitor_voltage"
-     ],
-     "type": "line",
-     "names": [
-      {
-       "column": "capacitor_voltage",
-       "name": "Voltage, V"
-      }
-     ],
-     "colours": [
-      {
-       "name": "capacitor_voltage",
-       "colour": "blue"
-      }
-     ],
-     "chart_size": "medium",
-     "title": "Voltage of the capacitor, volts, per second"
-    }
-   },
-   {
     "id": "ma",
     "module": "data.compute",
     "version": "1.0.0",
@@ -289,36 +258,6 @@
     "params": {
      "name": "milli",
      "expr": "current * 1000"
-    }
-   },
-   {
-    "id": "c_i",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Current, mA",
-    "inputs": {
-     "data": "ma.data"
-    },
-    "params": {
-     "x": "time",
-     "primary": [
-      "milli"
-     ],
-     "type": "line",
-     "names": [
-      {
-       "column": "milli",
-       "name": "Current, mA"
-      }
-     ],
-     "colours": [
-      {
-       "name": "milli",
-       "colour": "orange"
-      }
-     ],
-     "chart_size": "medium",
-     "title": "Current, milliamperes, per second (below zero: it flows back)"
     }
    },
    {
@@ -390,6 +329,67 @@
       "current",
       "source_voltage"
      ]
+    }
+   },
+   {
+    "id": "c_v",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Voltage, V",
+    "inputs": {
+     "data": "sim.data",
+     "labels": "sim.structure"
+    },
+    "params": {
+     "x": "time",
+     "primary": [
+      "capacitor_voltage"
+     ],
+     "type": "line",
+     "names": [
+      {
+       "column": "capacitor_voltage",
+       "name": "Voltage, V"
+      }
+     ],
+     "colours": [
+      {
+       "name": "capacitor_voltage",
+       "colour": "blue"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Voltage of the capacitor, volts, per second"
+    }
+   },
+   {
+    "id": "c_i",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Current, mA",
+    "inputs": {
+     "data": "ma.data"
+    },
+    "params": {
+     "x": "time",
+     "primary": [
+      "milli"
+     ],
+     "type": "line",
+     "names": [
+      {
+       "column": "milli",
+       "name": "Current, mA"
+      }
+     ],
+     "colours": [
+      {
+       "name": "milli",
+       "colour": "orange"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Current, milliamperes, per second (below zero: it flows back)"
     }
    }
   ]

@@ -288,6 +288,95 @@
     }
    },
    {
+    "id": "start",
+    "module": "data.filter",
+    "version": "1.0.1",
+    "title": "The start",
+    "inputs": {
+     "data": "sim.data"
+    },
+    "params": {
+     "where": [
+      {
+       "column": "time",
+       "op": "<=",
+       "value": 1849
+      }
+     ]
+    }
+   },
+   {
+    "id": "before",
+    "module": "data.top_n",
+    "version": "1.0.0",
+    "title": "Just before the CO₂ rises",
+    "inputs": {
+     "data": "start.data"
+    },
+    "params": {
+     "order_by": "time",
+     "n": 1
+    }
+   },
+   {
+    "id": "at_end",
+    "module": "data.top_n",
+    "version": "1.0.0",
+    "title": "The last moment",
+    "inputs": {
+     "data": "sim.data"
+    },
+    "params": {
+     "order_by": "time",
+     "n": 1
+    }
+   },
+   {
+    "id": "two",
+    "module": "data.join",
+    "version": "1.0.0",
+    "title": "Before and after",
+    "inputs": {
+     "left": "at_end.data",
+     "right": "before.data"
+    },
+    "params": {
+     "how": "cross",
+     "suffix": "_before"
+    }
+   },
+   {
+    "id": "warmer",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Warming by the CO₂",
+    "inputs": {
+     "data": "two.data"
+    },
+    "params": {
+     "name": "rise",
+     "expr": "celsius - celsius_before"
+    }
+   },
+   {
+    "id": "chart",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Temperature and CO₂",
+    "inputs": {
+     "data": "sim.data",
+     "labels": "sim.structure"
+    },
+    "params": {
+     "x": "time",
+     "primary": [
+      "celsius",
+      "co2",
+      "forcing"
+     ]
+    }
+   },
+   {
     "id": "c_flux",
     "module": "viz.chart",
     "version": "1.0.0",
@@ -387,95 +476,6 @@
      ],
      "chart_size": "medium",
      "title": "Average temperature of the Earth, °C, per year"
-    }
-   },
-   {
-    "id": "start",
-    "module": "data.filter",
-    "version": "1.0.1",
-    "title": "The start",
-    "inputs": {
-     "data": "sim.data"
-    },
-    "params": {
-     "where": [
-      {
-       "column": "time",
-       "op": "<=",
-       "value": 1849
-      }
-     ]
-    }
-   },
-   {
-    "id": "before",
-    "module": "data.top_n",
-    "version": "1.0.0",
-    "title": "Just before the CO₂ rises",
-    "inputs": {
-     "data": "start.data"
-    },
-    "params": {
-     "order_by": "time",
-     "n": 1
-    }
-   },
-   {
-    "id": "at_end",
-    "module": "data.top_n",
-    "version": "1.0.0",
-    "title": "The last moment",
-    "inputs": {
-     "data": "sim.data"
-    },
-    "params": {
-     "order_by": "time",
-     "n": 1
-    }
-   },
-   {
-    "id": "two",
-    "module": "data.join",
-    "version": "1.0.0",
-    "title": "Before and after",
-    "inputs": {
-     "left": "at_end.data",
-     "right": "before.data"
-    },
-    "params": {
-     "how": "cross",
-     "suffix": "_before"
-    }
-   },
-   {
-    "id": "warmer",
-    "module": "data.compute",
-    "version": "1.0.0",
-    "title": "Warming by the CO₂",
-    "inputs": {
-     "data": "two.data"
-    },
-    "params": {
-     "name": "rise",
-     "expr": "celsius - celsius_before"
-    }
-   },
-   {
-    "id": "chart",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Temperature and CO₂",
-    "inputs": {
-     "data": "sim.data",
-     "labels": "sim.structure"
-    },
-    "params": {
-     "x": "time",
-     "primary": [
-      "celsius",
-      "co2",
-      "forcing"
-     ]
     }
    }
   ]

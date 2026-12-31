@@ -411,6 +411,25 @@
     }
    },
    {
+    "id": "c_new",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "New cars",
+    "inputs": {
+     "data": "n3.data"
+    },
+    "params": {
+     "x": "year",
+     "primary": [
+      "electric_pct",
+      "hybrid_pct",
+      "petrol_diesel_pct"
+     ],
+     "type": "stacked_bar",
+     "title": "New private cars by fuel, % (2026: up to the latest month)"
+    }
+   },
+   {
     "id": "c_kind",
     "module": "viz.chart",
     "version": "1.0.0",
@@ -456,25 +475,6 @@
      ],
      "chart_size": "medium",
      "title": "New cars by fuel, %"
-    }
-   },
-   {
-    "id": "c_new",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "New cars",
-    "inputs": {
-     "data": "n3.data"
-    },
-    "params": {
-     "x": "year",
-     "primary": [
-      "electric_pct",
-      "hybrid_pct",
-      "petrol_diesel_pct"
-     ],
-     "type": "stacked_bar",
-     "title": "New private cars by fuel, % (2026: up to the latest month)"
     }
    },
    {

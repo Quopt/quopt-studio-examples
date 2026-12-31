@@ -282,6 +282,68 @@
     }
    },
    {
+    "id": "normal_mark",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Glucose is 120 or less",
+    "inputs": {
+     "data": "sim.data"
+    },
+    "params": {
+     "name": "minutes",
+     "expr": "time if glucose <= 120 else 0 / 0"
+    }
+   },
+   {
+    "id": "normal",
+    "module": "stats.aggregate",
+    "version": "1.0.0",
+    "title": "Glucose is 120 or less: the first moment",
+    "inputs": {
+     "data": "normal_mark.data"
+    },
+    "params": {
+     "aggregates": [
+      {
+       "fn": "min",
+       "column": "minutes",
+       "name": "minutes"
+      }
+     ]
+    }
+   },
+   {
+    "id": "at_end",
+    "module": "data.top_n",
+    "version": "1.0.0",
+    "title": "The last moment",
+    "inputs": {
+     "data": "sim.data"
+    },
+    "params": {
+     "order_by": "time",
+     "n": 1
+    }
+   },
+   {
+    "id": "chart",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Glucose tolerance test",
+    "inputs": {
+     "data": "sim.data",
+     "labels": "sim.structure"
+    },
+    "params": {
+     "x": "time",
+     "primary": [
+      "glucose",
+      "insulin",
+      "insulin_action"
+     ]
+    }
+   },
+   {
     "id": "c_x",
     "module": "viz.chart",
     "version": "1.0.0",
@@ -372,68 +434,6 @@
      ],
      "chart_size": "medium",
      "title": "Glucose in the blood, mg/dL, per minute"
-    }
-   },
-   {
-    "id": "normal_mark",
-    "module": "data.compute",
-    "version": "1.0.0",
-    "title": "Glucose is 120 or less",
-    "inputs": {
-     "data": "sim.data"
-    },
-    "params": {
-     "name": "minutes",
-     "expr": "time if glucose <= 120 else 0 / 0"
-    }
-   },
-   {
-    "id": "normal",
-    "module": "stats.aggregate",
-    "version": "1.0.0",
-    "title": "Glucose is 120 or less: the first moment",
-    "inputs": {
-     "data": "normal_mark.data"
-    },
-    "params": {
-     "aggregates": [
-      {
-       "fn": "min",
-       "column": "minutes",
-       "name": "minutes"
-      }
-     ]
-    }
-   },
-   {
-    "id": "at_end",
-    "module": "data.top_n",
-    "version": "1.0.0",
-    "title": "The last moment",
-    "inputs": {
-     "data": "sim.data"
-    },
-    "params": {
-     "order_by": "time",
-     "n": 1
-    }
-   },
-   {
-    "id": "chart",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Glucose tolerance test",
-    "inputs": {
-     "data": "sim.data",
-     "labels": "sim.structure"
-    },
-    "params": {
-     "x": "time",
-     "primary": [
-      "glucose",
-      "insulin",
-      "insulin_action"
-     ]
     }
    }
   ]

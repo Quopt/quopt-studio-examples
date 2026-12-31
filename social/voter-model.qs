@@ -381,6 +381,120 @@
     }
    },
    {
+    "id": "of_runs",
+    "module": "data.pivot",
+    "version": "1.0.0",
+    "title": "The three runs side by side",
+    "inputs": {
+     "data": "abm.runs"
+    },
+    "params": {
+     "rows": [
+      "time"
+     ],
+     "key": "replication",
+     "values": "yes",
+     "fn": "sum"
+    }
+   },
+   {
+    "id": "runs",
+    "module": "data.select",
+    "version": "1.0.0",
+    "title": "The three runs, named",
+    "inputs": {
+     "data": "of_runs.data"
+    },
+    "params": {
+     "others": "drop",
+     "columns": [
+      {
+       "column": "time"
+      },
+      {
+       "column": "1",
+       "rename": "run_1"
+      },
+      {
+       "column": "2",
+       "rename": "run_2"
+      },
+      {
+       "column": "3",
+       "rename": "run_3"
+      }
+     ]
+    }
+   },
+   {
+    "id": "runs_p_1",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "In per cent",
+    "inputs": {
+     "data": "runs.data"
+    },
+    "params": {
+     "name": "one",
+     "expr": "run_1 / 25"
+    }
+   },
+   {
+    "id": "runs_p_2",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "In per cent",
+    "inputs": {
+     "data": "runs_p_1.data"
+    },
+    "params": {
+     "name": "two",
+     "expr": "run_2 / 25"
+    }
+   },
+   {
+    "id": "runs_p",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "In per cent",
+    "inputs": {
+     "data": "runs_p_2.data"
+    },
+    "params": {
+     "name": "three",
+     "expr": "run_3 / 25"
+    }
+   },
+   {
+    "id": "last",
+    "module": "data.top_n",
+    "version": "1.0.0",
+    "title": "After 300 rounds",
+    "inputs": {
+     "data": "runs_p.data"
+    },
+    "params": {
+     "order_by": "time",
+     "n": 1
+    }
+   },
+   {
+    "id": "chart",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Opinions over time",
+    "inputs": {
+     "data": "abm.data"
+    },
+    "params": {
+     "x": "time",
+     "primary": [
+      "yes",
+      "no"
+     ]
+    }
+   },
+   {
     "id": "c_map",
     "module": "viz.chart",
     "version": "1.0.0",
@@ -525,91 +639,6 @@
     }
    },
    {
-    "id": "of_runs",
-    "module": "data.pivot",
-    "version": "1.0.0",
-    "title": "The three runs side by side",
-    "inputs": {
-     "data": "abm.runs"
-    },
-    "params": {
-     "rows": [
-      "time"
-     ],
-     "key": "replication",
-     "values": "yes",
-     "fn": "sum"
-    }
-   },
-   {
-    "id": "runs",
-    "module": "data.select",
-    "version": "1.0.0",
-    "title": "The three runs, named",
-    "inputs": {
-     "data": "of_runs.data"
-    },
-    "params": {
-     "others": "drop",
-     "columns": [
-      {
-       "column": "time"
-      },
-      {
-       "column": "1",
-       "rename": "run_1"
-      },
-      {
-       "column": "2",
-       "rename": "run_2"
-      },
-      {
-       "column": "3",
-       "rename": "run_3"
-      }
-     ]
-    }
-   },
-   {
-    "id": "runs_p_1",
-    "module": "data.compute",
-    "version": "1.0.0",
-    "title": "In per cent",
-    "inputs": {
-     "data": "runs.data"
-    },
-    "params": {
-     "name": "one",
-     "expr": "run_1 / 25"
-    }
-   },
-   {
-    "id": "runs_p_2",
-    "module": "data.compute",
-    "version": "1.0.0",
-    "title": "In per cent",
-    "inputs": {
-     "data": "runs_p_1.data"
-    },
-    "params": {
-     "name": "two",
-     "expr": "run_2 / 25"
-    }
-   },
-   {
-    "id": "runs_p",
-    "module": "data.compute",
-    "version": "1.0.0",
-    "title": "In per cent",
-    "inputs": {
-     "data": "runs_p_2.data"
-    },
-    "params": {
-     "name": "three",
-     "expr": "run_3 / 25"
-    }
-   },
-   {
     "id": "c_runs",
     "module": "viz.chart",
     "version": "1.0.0",
@@ -655,35 +684,6 @@
      ],
      "chart_size": "medium",
      "title": "Says yes, %, three times with the same start"
-    }
-   },
-   {
-    "id": "last",
-    "module": "data.top_n",
-    "version": "1.0.0",
-    "title": "After 300 rounds",
-    "inputs": {
-     "data": "runs_p.data"
-    },
-    "params": {
-     "order_by": "time",
-     "n": 1
-    }
-   },
-   {
-    "id": "chart",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Opinions over time",
-    "inputs": {
-     "data": "abm.data"
-    },
-    "params": {
-     "x": "time",
-     "primary": [
-      "yes",
-      "no"
-     ]
     }
    }
   ]

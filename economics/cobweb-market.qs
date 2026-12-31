@@ -281,108 +281,6 @@
     }
    },
    {
-    "id": "c_two",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Expected and real price",
-    "inputs": {
-     "data": "sim.data",
-     "labels": "sim.structure"
-    },
-    "params": {
-     "x": "time",
-     "primary": [
-      "expected_price",
-      "price"
-     ],
-     "type": "lines",
-     "names": [
-      {
-       "column": "expected_price",
-       "name": "What farmers expect"
-      },
-      {
-       "column": "price",
-       "name": "What they get"
-      }
-     ],
-     "colours": [
-      {
-       "name": "expected_price",
-       "colour": "blue"
-      },
-      {
-       "name": "price",
-       "colour": "orange"
-      }
-     ],
-     "chart_size": "medium",
-     "title": "Price, € a tonne, per year"
-    }
-   },
-   {
-    "id": "c_s",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Harvest, tonnes",
-    "inputs": {
-     "data": "sim.data",
-     "labels": "sim.structure"
-    },
-    "params": {
-     "x": "time",
-     "primary": [
-      "supply"
-     ],
-     "type": "line",
-     "names": [
-      {
-       "column": "supply",
-       "name": "Harvest, tonnes"
-      }
-     ],
-     "colours": [
-      {
-       "name": "supply",
-       "colour": "green"
-      }
-     ],
-     "chart_size": "medium",
-     "title": "Harvest, tonnes, per year"
-    }
-   },
-   {
-    "id": "c_p",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Price, € a tonne",
-    "inputs": {
-     "data": "sim.data",
-     "labels": "sim.structure"
-    },
-    "params": {
-     "x": "time",
-     "primary": [
-      "price"
-     ],
-     "type": "line",
-     "names": [
-      {
-       "column": "price",
-       "name": "Price, € a tonne"
-      }
-     ],
-     "colours": [
-      {
-       "name": "price",
-       "colour": "orange"
-      }
-     ],
-     "chart_size": "medium",
-     "title": "Price, € a tonne, per year"
-    }
-   },
-   {
     "id": "k2",
     "module": "data.join",
     "version": "1.0.0",
@@ -484,6 +382,108 @@
       "supply",
       "equilibrium_price"
      ]
+    }
+   },
+   {
+    "id": "c_two",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Expected and real price",
+    "inputs": {
+     "data": "sim.data",
+     "labels": "sim.structure"
+    },
+    "params": {
+     "x": "time",
+     "primary": [
+      "expected_price",
+      "price"
+     ],
+     "type": "lines",
+     "names": [
+      {
+       "column": "expected_price",
+       "name": "What farmers expect"
+      },
+      {
+       "column": "price",
+       "name": "What they get"
+      }
+     ],
+     "colours": [
+      {
+       "name": "expected_price",
+       "colour": "blue"
+      },
+      {
+       "name": "price",
+       "colour": "orange"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Price, € a tonne, per year"
+    }
+   },
+   {
+    "id": "c_s",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Harvest, tonnes",
+    "inputs": {
+     "data": "sim.data",
+     "labels": "sim.structure"
+    },
+    "params": {
+     "x": "time",
+     "primary": [
+      "supply"
+     ],
+     "type": "line",
+     "names": [
+      {
+       "column": "supply",
+       "name": "Harvest, tonnes"
+      }
+     ],
+     "colours": [
+      {
+       "name": "supply",
+       "colour": "green"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Harvest, tonnes, per year"
+    }
+   },
+   {
+    "id": "c_p",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Price, € a tonne",
+    "inputs": {
+     "data": "sim.data",
+     "labels": "sim.structure"
+    },
+    "params": {
+     "x": "time",
+     "primary": [
+      "price"
+     ],
+     "type": "line",
+     "names": [
+      {
+       "column": "price",
+       "name": "Price, € a tonne"
+      }
+     ],
+     "colours": [
+      {
+       "name": "price",
+       "colour": "orange"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Price, € a tonne, per year"
     }
    }
   ]

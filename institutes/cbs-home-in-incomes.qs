@@ -331,36 +331,6 @@
     }
    },
    {
-    "id": "c_pay",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Euros per month",
-    "inputs": {
-     "data": "curve.data"
-    },
-    "params": {
-     "x": "rate_x",
-     "primary": [
-      "pay"
-     ],
-     "type": "line",
-     "names": [
-      {
-       "column": "pay",
-       "name": "Euros per month"
-      }
-     ],
-     "colours": [
-      {
-       "name": "pay",
-       "colour": "blue"
-      }
-     ],
-     "chart_size": "medium",
-     "title": "What your loan costs per month, by the interest rate in %"
-    }
-   },
-   {
     "id": "own_h_1",
     "module": "data.compute",
     "version": "1.0.0",
@@ -648,6 +618,53 @@
     }
    },
    {
+    "id": "c_top",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Dearest municipalities",
+    "inputs": {
+     "data": "top.data"
+    },
+    "params": {
+     "x": "region",
+     "primary": [
+      "years_of_income"
+     ],
+     "type": "bar",
+     "title": "Dearest: years of income for an average home, 2024"
+    }
+   },
+   {
+    "id": "c_pay",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Euros per month",
+    "inputs": {
+     "data": "curve.data"
+    },
+    "params": {
+     "x": "rate_x",
+     "primary": [
+      "pay"
+     ],
+     "type": "line",
+     "names": [
+      {
+       "column": "pay",
+       "name": "Euros per month"
+      }
+     ],
+     "colours": [
+      {
+       "name": "pay",
+       "colour": "blue"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "What your loan costs per month, by the interest rate in %"
+    }
+   },
+   {
     "id": "c_high",
     "module": "viz.chart",
     "version": "1.0.0",
@@ -675,23 +692,6 @@
      ],
      "chart_size": "medium",
      "title": "The ten most expensive municipalities, in years of income"
-    }
-   },
-   {
-    "id": "c_top",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Dearest municipalities",
-    "inputs": {
-     "data": "top.data"
-    },
-    "params": {
-     "x": "region",
-     "primary": [
-      "years_of_income"
-     ],
-     "type": "bar",
-     "title": "Dearest: years of income for an average home, 2024"
     }
    },
    {

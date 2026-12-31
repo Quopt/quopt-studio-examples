@@ -213,36 +213,6 @@
     }
    },
    {
-    "id": "c_all",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Million people",
-    "inputs": {
-     "data": "millions.data"
-    },
-    "params": {
-     "x": "year",
-     "primary": [
-      "millions"
-     ],
-     "type": "line",
-     "names": [
-      {
-       "column": "millions",
-       "name": "Million people"
-      }
-     ],
-     "colours": [
-      {
-       "name": "millions",
-       "colour": "blue"
-      }
-     ],
-     "chart_size": "medium",
-     "title": "People in Ireland (26 counties), million"
-    }
-   },
-   {
     "id": "own_j",
     "module": "data.join",
     "version": "1.0.0",
@@ -297,36 +267,6 @@
     "params": {
      "name": "yours",
      "expr": "round(max((5.1116 - leaving / 1000 / g) * exp(g * (year - 1851)) + leaving / 1000 / g, 0), 3)"
-    }
-   },
-   {
-    "id": "c_yours",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Your Ireland, million",
-    "inputs": {
-     "data": "own.data"
-    },
-    "params": {
-     "x": "year",
-     "primary": [
-      "yours"
-     ],
-     "type": "line",
-     "names": [
-      {
-       "column": "yours",
-       "name": "Your Ireland, million"
-      }
-     ],
-     "colours": [
-      {
-       "name": "yours",
-       "colour": "purple"
-      }
-     ],
-     "chart_size": "medium",
-     "title": "Your Ireland after 1851, million"
     }
    },
    {
@@ -398,6 +338,66 @@
      ],
      "type": "column",
      "title": "Population of Ireland (the 26 counties) at each census, millions"
+    }
+   },
+   {
+    "id": "c_all",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Million people",
+    "inputs": {
+     "data": "millions.data"
+    },
+    "params": {
+     "x": "year",
+     "primary": [
+      "millions"
+     ],
+     "type": "line",
+     "names": [
+      {
+       "column": "millions",
+       "name": "Million people"
+      }
+     ],
+     "colours": [
+      {
+       "name": "millions",
+       "colour": "blue"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "People in Ireland (26 counties), million"
+    }
+   },
+   {
+    "id": "c_yours",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Your Ireland, million",
+    "inputs": {
+     "data": "own.data"
+    },
+    "params": {
+     "x": "year",
+     "primary": [
+      "yours"
+     ],
+     "type": "line",
+     "names": [
+      {
+       "column": "yours",
+       "name": "Your Ireland, million"
+      }
+     ],
+     "colours": [
+      {
+       "name": "yours",
+       "colour": "purple"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Your Ireland after 1851, million"
     }
    },
    {

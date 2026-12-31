@@ -439,6 +439,78 @@
     }
    },
    {
+    "id": "eq",
+    "module": "io.embedded_source",
+    "version": "1.0.0",
+    "params": {
+     "data": "equations"
+    }
+   },
+   {
+    "id": "k",
+    "module": "io.embedded_source",
+    "version": "1.0.0",
+    "params": {
+     "data": "constants"
+    }
+   },
+   {
+    "id": "k_row",
+    "module": "data.pivot",
+    "version": "1.0.0",
+    "title": "The constants in one row",
+    "inputs": {
+     "data": "k.data"
+    },
+    "params": {
+     "rows": [],
+     "key": "name",
+     "values": "value",
+     "fn": "first"
+    }
+   },
+   {
+    "id": "lk",
+    "module": "io.embedded_source",
+    "version": "1.0.0",
+    "params": {
+     "data": "tables"
+    }
+   },
+   {
+    "id": "sim",
+    "module": "sim.system_dynamics",
+    "version": "1.1.0",
+    "inputs": {
+     "equations": "eq.data",
+     "constants": "k.data",
+     "tables": "lk.data"
+    },
+    "params": {
+     "start": 0,
+     "stop": 35,
+     "dt": 0.08333333333333333,
+     "save_every": 2
+    }
+   },
+   {
+    "id": "chart",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Savings with the expected return",
+    "inputs": {
+     "data": "sim.data",
+     "labels": "sim.structure"
+    },
+    "params": {
+     "x": "time",
+     "primary": [
+      "balance",
+      "deposited"
+     ]
+    }
+   },
+   {
     "id": "c_low",
     "module": "viz.chart",
     "version": "1.0.0",
@@ -553,78 +625,6 @@
      ],
      "chart_size": "medium",
      "title": "Savings, euros, by the number of years"
-    }
-   },
-   {
-    "id": "eq",
-    "module": "io.embedded_source",
-    "version": "1.0.0",
-    "params": {
-     "data": "equations"
-    }
-   },
-   {
-    "id": "k",
-    "module": "io.embedded_source",
-    "version": "1.0.0",
-    "params": {
-     "data": "constants"
-    }
-   },
-   {
-    "id": "k_row",
-    "module": "data.pivot",
-    "version": "1.0.0",
-    "title": "The constants in one row",
-    "inputs": {
-     "data": "k.data"
-    },
-    "params": {
-     "rows": [],
-     "key": "name",
-     "values": "value",
-     "fn": "first"
-    }
-   },
-   {
-    "id": "lk",
-    "module": "io.embedded_source",
-    "version": "1.0.0",
-    "params": {
-     "data": "tables"
-    }
-   },
-   {
-    "id": "sim",
-    "module": "sim.system_dynamics",
-    "version": "1.1.0",
-    "inputs": {
-     "equations": "eq.data",
-     "constants": "k.data",
-     "tables": "lk.data"
-    },
-    "params": {
-     "start": 0,
-     "stop": 35,
-     "dt": 0.08333333333333333,
-     "save_every": 2
-    }
-   },
-   {
-    "id": "chart",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Savings with the expected return",
-    "inputs": {
-     "data": "sim.data",
-     "labels": "sim.structure"
-    },
-    "params": {
-     "x": "time",
-     "primary": [
-      "balance",
-      "deposited"
-     ]
     }
    },
    {

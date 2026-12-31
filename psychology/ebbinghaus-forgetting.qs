@@ -240,36 +240,6 @@
     }
    },
    {
-    "id": "c_drawn",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Saved according to your line, %",
-    "inputs": {
-     "data": "curve.data"
-    },
-    "params": {
-     "x": "day",
-     "primary": [
-      "drawn"
-     ],
-     "type": "line",
-     "names": [
-      {
-       "column": "drawn",
-       "name": "Saved according to your line, %"
-      }
-     ],
-     "colours": [
-      {
-       "name": "drawn",
-       "colour": "green"
-      }
-     ],
-     "chart_size": "medium",
-     "title": "Saved according to your line, %, by the number of days"
-    }
-   },
-   {
     "id": "later",
     "module": "data.compute",
     "version": "1.0.0",
@@ -288,36 +258,6 @@
     "version": "1.0.0",
     "params": {
      "data": "savings"
-    }
-   },
-   {
-    "id": "c_time",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Saved time",
-    "inputs": {
-     "data": "src.data"
-    },
-    "params": {
-     "x": "hours",
-     "primary": [
-      "savings_percent"
-     ],
-     "type": "lines",
-     "names": [
-      {
-       "column": "savings_percent",
-       "name": "Saved when learning again, %"
-      }
-     ],
-     "colours": [
-      {
-       "name": "savings_percent",
-       "colour": "blue"
-      }
-     ],
-     "chart_size": "medium",
-     "title": "Saved when learning again, %, by the number of hours"
     }
    },
    {
@@ -386,36 +326,6 @@
     }
    },
    {
-    "id": "c_miss",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Too low (+) or too high (−)",
-    "inputs": {
-     "data": "own.data"
-    },
-    "params": {
-     "x": "interval",
-     "primary": [
-      "miss"
-     ],
-     "type": "bar",
-     "names": [
-      {
-       "column": "miss",
-       "name": "Too low (+) or too high (−)"
-      }
-     ],
-     "colours": [
-      {
-       "name": "miss",
-       "colour": "orange"
-      }
-     ],
-     "chart_size": "medium",
-     "title": "How far the measurement is above your line, percentage points"
-    }
-   },
-   {
     "id": "own_log",
     "module": "data.compute",
     "version": "1.0.0",
@@ -426,45 +336,6 @@
     "params": {
      "name": "log_hours",
      "expr": "log(hours)"
-    }
-   },
-   {
-    "id": "c_log",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "On a stretched axis",
-    "inputs": {
-     "data": "own_log.data"
-    },
-    "params": {
-     "x": "log_hours",
-     "primary": [
-      "savings_percent",
-      "drawn"
-     ],
-     "type": "lines",
-     "names": [
-      {
-       "column": "savings_percent",
-       "name": "Measured"
-      },
-      {
-       "column": "drawn",
-       "name": "Your line"
-      }
-     ],
-     "colours": [
-      {
-       "name": "savings_percent",
-       "colour": "blue"
-      },
-      {
-       "name": "drawn",
-       "colour": "orange"
-      }
-     ],
-     "chart_size": "medium",
-     "title": "Measured and drawn, %, by the logarithm of the hours"
     }
    },
    {
@@ -563,6 +434,135 @@
      "primary": [
       "savings_percent"
      ]
+    }
+   },
+   {
+    "id": "c_drawn",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Saved according to your line, %",
+    "inputs": {
+     "data": "curve.data"
+    },
+    "params": {
+     "x": "day",
+     "primary": [
+      "drawn"
+     ],
+     "type": "line",
+     "names": [
+      {
+       "column": "drawn",
+       "name": "Saved according to your line, %"
+      }
+     ],
+     "colours": [
+      {
+       "name": "drawn",
+       "colour": "green"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Saved according to your line, %, by the number of days"
+    }
+   },
+   {
+    "id": "c_time",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Saved time",
+    "inputs": {
+     "data": "src.data"
+    },
+    "params": {
+     "x": "hours",
+     "primary": [
+      "savings_percent"
+     ],
+     "type": "lines",
+     "names": [
+      {
+       "column": "savings_percent",
+       "name": "Saved when learning again, %"
+      }
+     ],
+     "colours": [
+      {
+       "name": "savings_percent",
+       "colour": "blue"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Saved when learning again, %, by the number of hours"
+    }
+   },
+   {
+    "id": "c_miss",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Too low (+) or too high (−)",
+    "inputs": {
+     "data": "own.data"
+    },
+    "params": {
+     "x": "interval",
+     "primary": [
+      "miss"
+     ],
+     "type": "bar",
+     "names": [
+      {
+       "column": "miss",
+       "name": "Too low (+) or too high (−)"
+      }
+     ],
+     "colours": [
+      {
+       "name": "miss",
+       "colour": "orange"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "How far the measurement is above your line, percentage points"
+    }
+   },
+   {
+    "id": "c_log",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "On a stretched axis",
+    "inputs": {
+     "data": "own_log.data"
+    },
+    "params": {
+     "x": "log_hours",
+     "primary": [
+      "savings_percent",
+      "drawn"
+     ],
+     "type": "lines",
+     "names": [
+      {
+       "column": "savings_percent",
+       "name": "Measured"
+      },
+      {
+       "column": "drawn",
+       "name": "Your line"
+      }
+     ],
+     "colours": [
+      {
+       "name": "savings_percent",
+       "colour": "blue"
+      },
+      {
+       "name": "drawn",
+       "colour": "orange"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Measured and drawn, %, by the logarithm of the hours"
     }
    }
   ]
@@ -760,5 +760,8 @@
     }
    ]
   }
+ },
+ "assistant": {
+  "main_result": "fit.coefficients"
  }
 }

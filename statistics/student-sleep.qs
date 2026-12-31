@@ -107,45 +107,6 @@
     }
    },
    {
-    "id": "c_two",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Extra sleep",
-    "inputs": {
-     "data": "src.data"
-    },
-    "params": {
-     "x": "patient",
-     "primary": [
-      "drug_1",
-      "drug_2"
-     ],
-     "type": "column",
-     "names": [
-      {
-       "column": "drug_1",
-       "name": "Drug 1"
-      },
-      {
-       "column": "drug_2",
-       "name": "Drug 2"
-      }
-     ],
-     "colours": [
-      {
-       "name": "drug_1",
-       "colour": "blue"
-      },
-      {
-       "name": "drug_2",
-       "colour": "orange"
-      }
-     ],
-     "chart_size": "medium",
-     "title": "Extra hours of sleep compared with no drug, per patient"
-    }
-   },
-   {
     "id": "choices",
     "module": "io.embedded_source",
     "version": "1.0.0",
@@ -229,36 +190,6 @@
     "params": {
      "name": "gap",
      "expr": "drug_2 - drug_1"
-    }
-   },
-   {
-    "id": "c_gap",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Longer sleep with drug 2 than with drug 1",
-    "inputs": {
-     "data": "gap.data"
-    },
-    "params": {
-     "x": "patient",
-     "primary": [
-      "gap"
-     ],
-     "type": "column",
-     "names": [
-      {
-       "column": "gap",
-       "name": "Longer sleep with drug 2 than with drug 1"
-      }
-     ],
-     "colours": [
-      {
-       "name": "gap",
-       "colour": "green"
-      }
-     ],
-     "chart_size": "medium",
-     "title": "Hours longer with drug 2 than with drug 1, per patient"
     }
    },
    {
@@ -399,6 +330,75 @@
       "drug_2"
      ],
      "type": "bar"
+    }
+   },
+   {
+    "id": "c_two",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Extra sleep",
+    "inputs": {
+     "data": "src.data"
+    },
+    "params": {
+     "x": "patient",
+     "primary": [
+      "drug_1",
+      "drug_2"
+     ],
+     "type": "column",
+     "names": [
+      {
+       "column": "drug_1",
+       "name": "Drug 1"
+      },
+      {
+       "column": "drug_2",
+       "name": "Drug 2"
+      }
+     ],
+     "colours": [
+      {
+       "name": "drug_1",
+       "colour": "blue"
+      },
+      {
+       "name": "drug_2",
+       "colour": "orange"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Extra hours of sleep compared with no drug, per patient"
+    }
+   },
+   {
+    "id": "c_gap",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Longer sleep with drug 2 than with drug 1",
+    "inputs": {
+     "data": "gap.data"
+    },
+    "params": {
+     "x": "patient",
+     "primary": [
+      "gap"
+     ],
+     "type": "column",
+     "names": [
+      {
+       "column": "gap",
+       "name": "Longer sleep with drug 2 than with drug 1"
+      }
+     ],
+     "colours": [
+      {
+       "name": "gap",
+       "colour": "green"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Hours longer with drug 2 than with drug 1, per patient"
     }
    }
   ]
@@ -576,5 +576,8 @@
     }
    ]
   }
+ },
+ "assistant": {
+  "main_result": "wilcoxon.ranks"
  }
 }

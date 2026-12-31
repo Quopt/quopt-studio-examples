@@ -711,68 +711,6 @@
     }
    },
    {
-    "id": "c_left",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Loaves left over",
-    "inputs": {
-     "data": "sim.data",
-     "labels": "sim.structure"
-    },
-    "params": {
-     "x": "time",
-     "primary": [
-      "expected_leftover"
-     ],
-     "type": "line",
-     "names": [
-      {
-       "column": "expected_leftover",
-       "name": "Loaves left over"
-      }
-     ],
-     "colours": [
-      {
-       "name": "expected_leftover",
-       "colour": "grey"
-      }
-     ],
-     "chart_size": "medium",
-     "title": "Loaves left over on average, by the number of loaves baked"
-    }
-   },
-   {
-    "id": "c_profit",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Expected profit, €",
-    "inputs": {
-     "data": "sim.data",
-     "labels": "sim.structure"
-    },
-    "params": {
-     "x": "time",
-     "primary": [
-      "expected_profit"
-     ],
-     "type": "line",
-     "names": [
-      {
-       "column": "expected_profit",
-       "name": "Expected profit, €"
-      }
-     ],
-     "colours": [
-      {
-       "name": "expected_profit",
-       "colour": "green"
-      }
-     ],
-     "chart_size": "medium",
-     "title": "Expected profit a day, euros, by the number of loaves baked"
-    }
-   },
-   {
     "id": "pct",
     "module": "data.compute",
     "version": "1.0.0",
@@ -783,36 +721,6 @@
     "params": {
      "name": "out",
      "expr": "100 * stockout_chance"
-    }
-   },
-   {
-    "id": "c_out",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Chance of being sold out, %",
-    "inputs": {
-     "data": "pct.data"
-    },
-    "params": {
-     "x": "time",
-     "primary": [
-      "out"
-     ],
-     "type": "line",
-     "names": [
-      {
-       "column": "out",
-       "name": "Chance of being sold out, %"
-      }
-     ],
-     "colours": [
-      {
-       "name": "out",
-       "colour": "orange"
-      }
-     ],
-     "chart_size": "medium",
-     "title": "Chance of being sold out, %, by the number of loaves baked"
     }
    },
    {
@@ -989,6 +897,98 @@
       "stockout_chance",
       "critical_fractile"
      ]
+    }
+   },
+   {
+    "id": "c_left",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Loaves left over",
+    "inputs": {
+     "data": "sim.data",
+     "labels": "sim.structure"
+    },
+    "params": {
+     "x": "time",
+     "primary": [
+      "expected_leftover"
+     ],
+     "type": "line",
+     "names": [
+      {
+       "column": "expected_leftover",
+       "name": "Loaves left over"
+      }
+     ],
+     "colours": [
+      {
+       "name": "expected_leftover",
+       "colour": "grey"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Loaves left over on average, by the number of loaves baked"
+    }
+   },
+   {
+    "id": "c_profit",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Expected profit, €",
+    "inputs": {
+     "data": "sim.data",
+     "labels": "sim.structure"
+    },
+    "params": {
+     "x": "time",
+     "primary": [
+      "expected_profit"
+     ],
+     "type": "line",
+     "names": [
+      {
+       "column": "expected_profit",
+       "name": "Expected profit, €"
+      }
+     ],
+     "colours": [
+      {
+       "name": "expected_profit",
+       "colour": "green"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Expected profit a day, euros, by the number of loaves baked"
+    }
+   },
+   {
+    "id": "c_out",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Chance of being sold out, %",
+    "inputs": {
+     "data": "pct.data"
+    },
+    "params": {
+     "x": "time",
+     "primary": [
+      "out"
+     ],
+     "type": "line",
+     "names": [
+      {
+       "column": "out",
+       "name": "Chance of being sold out, %"
+      }
+     ],
+     "colours": [
+      {
+       "name": "out",
+       "colour": "orange"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Chance of being sold out, %, by the number of loaves baked"
     }
    }
   ]

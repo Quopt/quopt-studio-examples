@@ -419,36 +419,6 @@
     }
    },
    {
-    "id": "c_curve",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Chance to be ill after a positive test, %",
-    "inputs": {
-     "data": "curve.data"
-    },
-    "params": {
-     "x": "in_1000",
-     "primary": [
-      "chance"
-     ],
-     "type": "line",
-     "names": [
-      {
-       "column": "chance",
-       "name": "Chance to be ill after a positive test, %"
-      }
-     ],
-     "colours": [
-      {
-       "name": "chance",
-       "colour": "purple"
-      }
-     ],
-     "chart_size": "medium",
-     "title": "Chance to be ill after a positive test, in % (upwards), when so many in 1,000 have the disease (to the right)"
-    }
-   },
-   {
     "id": "lk",
     "module": "io.embedded_source",
     "version": "1.0.0",
@@ -521,6 +491,55 @@
     }
    },
    {
+    "id": "chart",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Positives after one screening round",
+    "inputs": {
+     "data": "sim.data",
+     "labels": "sim.structure"
+    },
+    "params": {
+     "x": "time",
+     "primary": [
+      "ppv",
+      "true_positives",
+      "false_positives",
+      "npv"
+     ]
+    }
+   },
+   {
+    "id": "c_curve",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Chance to be ill after a positive test, %",
+    "inputs": {
+     "data": "curve.data"
+    },
+    "params": {
+     "x": "in_1000",
+     "primary": [
+      "chance"
+     ],
+     "type": "line",
+     "names": [
+      {
+       "column": "chance",
+       "name": "Chance to be ill after a positive test, %"
+      }
+     ],
+     "colours": [
+      {
+       "name": "chance",
+       "colour": "purple"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Chance to be ill after a positive test, in % (upwards), when so many in 1,000 have the disease (to the right)"
+    }
+   },
+   {
     "id": "c_bars",
     "module": "viz.chart",
     "version": "1.0.0",
@@ -548,25 +567,6 @@
      ],
      "chart_size": "medium",
      "title": "Who gets which result, people out of everyone screened"
-    }
-   },
-   {
-    "id": "chart",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Positives after one screening round",
-    "inputs": {
-     "data": "sim.data",
-     "labels": "sim.structure"
-    },
-    "params": {
-     "x": "time",
-     "primary": [
-      "ppv",
-      "true_positives",
-      "false_positives",
-      "npv"
-     ]
     }
    }
   ]

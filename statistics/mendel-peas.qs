@@ -368,66 +368,6 @@
     }
    },
    {
-    "id": "c_chi",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Distance from your theory (chi-square)",
-    "inputs": {
-     "data": "own.data"
-    },
-    "params": {
-     "x": "short",
-     "primary": [
-      "part"
-     ],
-     "type": "column",
-     "names": [
-      {
-       "column": "part",
-       "name": "Distance from your theory (chi-square)"
-      }
-     ],
-     "colours": [
-      {
-       "name": "part",
-       "colour": "orange"
-      }
-     ],
-     "chart_size": "medium",
-     "title": "How badly each trait fits your theory. Above 3.84 it is doubtful"
-    }
-   },
-   {
-    "id": "c_share",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Dominant form, %",
-    "inputs": {
-     "data": "own.data"
-    },
-    "params": {
-     "x": "short",
-     "primary": [
-      "share"
-     ],
-     "type": "column",
-     "names": [
-      {
-       "column": "share",
-       "name": "Dominant form, %"
-      }
-     ],
-     "colours": [
-      {
-       "name": "share",
-       "colour": "green"
-      }
-     ],
-     "chart_size": "medium",
-     "title": "Plants with the dominant form, %"
-    }
-   },
-   {
     "id": "own_s",
     "module": "stats.aggregate",
     "version": "1.0.0",
@@ -544,6 +484,66 @@
       "chi_square"
      ],
      "type": "bar"
+    }
+   },
+   {
+    "id": "c_chi",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Distance from your theory (chi-square)",
+    "inputs": {
+     "data": "own.data"
+    },
+    "params": {
+     "x": "short",
+     "primary": [
+      "part"
+     ],
+     "type": "column",
+     "names": [
+      {
+       "column": "part",
+       "name": "Distance from your theory (chi-square)"
+      }
+     ],
+     "colours": [
+      {
+       "name": "part",
+       "colour": "orange"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "How badly each trait fits your theory. Above 3.84 it is doubtful"
+    }
+   },
+   {
+    "id": "c_share",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Dominant form, %",
+    "inputs": {
+     "data": "own.data"
+    },
+    "params": {
+     "x": "short",
+     "primary": [
+      "share"
+     ],
+     "type": "column",
+     "names": [
+      {
+       "column": "share",
+       "name": "Dominant form, %"
+      }
+     ],
+     "colours": [
+      {
+       "name": "share",
+       "colour": "green"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Plants with the dominant form, %"
     }
    }
   ]
@@ -717,5 +717,8 @@
     }
    ]
   }
+ },
+ "assistant": {
+  "main_result": "per_trait.data"
  }
 }

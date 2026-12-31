@@ -270,37 +270,6 @@
     }
    },
    {
-    "id": "c_l",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Still alive",
-    "inputs": {
-     "data": "sim.data",
-     "labels": "sim.structure"
-    },
-    "params": {
-     "x": "time",
-     "primary": [
-      "survivors"
-     ],
-     "type": "area",
-     "names": [
-      {
-       "column": "survivors",
-       "name": "Still alive"
-      }
-     ],
-     "colours": [
-      {
-       "name": "survivors",
-       "colour": "blue"
-      }
-     ],
-     "chart_size": "medium",
-     "title": "Still alive, out of 100,000, by age"
-    }
-   },
-   {
     "id": "halfway_mark",
     "module": "data.compute",
     "version": "1.0.0",
@@ -342,36 +311,6 @@
     "params": {
      "name": "deaths_pct",
      "expr": "deaths / 1000"
-    }
-   },
-   {
-    "id": "c_d",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Die at this age, %",
-    "inputs": {
-     "data": "per_age.data"
-    },
-    "params": {
-     "x": "time",
-     "primary": [
-      "deaths_pct"
-     ],
-     "type": "line",
-     "names": [
-      {
-       "column": "deaths_pct",
-       "name": "Die at this age, %"
-      }
-     ],
-     "colours": [
-      {
-       "name": "deaths_pct",
-       "colour": "orange"
-      }
-     ],
-     "chart_size": "medium",
-     "title": "Share of all people who die at this age, %"
     }
    },
    {
@@ -419,36 +358,6 @@
     }
    },
    {
-    "id": "c_r",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Risk of dying within a year, %",
-    "inputs": {
-     "data": "to90.data"
-    },
-    "params": {
-     "x": "time",
-     "primary": [
-      "risk_pct"
-     ],
-     "type": "line",
-     "names": [
-      {
-       "column": "risk_pct",
-       "name": "Risk of dying within a year, %"
-      }
-     ],
-     "colours": [
-      {
-       "name": "risk_pct",
-       "colour": "purple"
-      }
-     ],
-     "chart_size": "medium",
-     "title": "Risk of dying within a year, %, by age (up to 90)"
-    }
-   },
-   {
     "id": "at_end",
     "module": "data.top_n",
     "version": "1.0.0",
@@ -476,6 +385,97 @@
       "survival",
       "force_of_mortality"
      ]
+    }
+   },
+   {
+    "id": "c_l",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Still alive",
+    "inputs": {
+     "data": "sim.data",
+     "labels": "sim.structure"
+    },
+    "params": {
+     "x": "time",
+     "primary": [
+      "survivors"
+     ],
+     "type": "area",
+     "names": [
+      {
+       "column": "survivors",
+       "name": "Still alive"
+      }
+     ],
+     "colours": [
+      {
+       "name": "survivors",
+       "colour": "blue"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Still alive, out of 100,000, by age"
+    }
+   },
+   {
+    "id": "c_d",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Die at this age, %",
+    "inputs": {
+     "data": "per_age.data"
+    },
+    "params": {
+     "x": "time",
+     "primary": [
+      "deaths_pct"
+     ],
+     "type": "line",
+     "names": [
+      {
+       "column": "deaths_pct",
+       "name": "Die at this age, %"
+      }
+     ],
+     "colours": [
+      {
+       "name": "deaths_pct",
+       "colour": "orange"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Share of all people who die at this age, %"
+    }
+   },
+   {
+    "id": "c_r",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Risk of dying within a year, %",
+    "inputs": {
+     "data": "to90.data"
+    },
+    "params": {
+     "x": "time",
+     "primary": [
+      "risk_pct"
+     ],
+     "type": "line",
+     "names": [
+      {
+       "column": "risk_pct",
+       "name": "Risk of dying within a year, %"
+      }
+     ],
+     "colours": [
+      {
+       "name": "risk_pct",
+       "colour": "purple"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Risk of dying within a year, %, by age (up to 90)"
     }
    }
   ]

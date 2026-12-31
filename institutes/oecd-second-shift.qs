@@ -254,36 +254,6 @@
     }
    },
    {
-    "id": "c_day",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Minutes a day",
-    "inputs": {
-     "data": "own_n.data"
-    },
-    "params": {
-     "x": "what",
-     "primary": [
-      "minutes"
-     ],
-     "type": "column",
-     "names": [
-      {
-       "column": "minutes",
-       "name": "Minutes a day"
-      }
-     ],
-     "colours": [
-      {
-       "name": "minutes",
-       "colour": "purple"
-      }
-     ],
-     "chart_size": "medium",
-     "title": "Your couple: minutes a day"
-    }
-   },
-   {
     "id": "time",
     "module": "io.csv_source",
     "version": "1.0.1",
@@ -602,36 +572,6 @@
     }
    },
    {
-    "id": "c_large",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Minutes a day",
-    "inputs": {
-     "data": "most.data"
-    },
-    "params": {
-     "x": "country",
-     "primary": [
-      "extra_unpaid"
-     ],
-     "type": "bar",
-     "names": [
-      {
-       "column": "extra_unpaid",
-       "name": "Minutes a day"
-      }
-     ],
-     "colours": [
-      {
-       "name": "extra_unpaid",
-       "colour": "orange"
-      }
-     ],
-     "chart_size": "medium",
-     "title": "Unpaid work: how many minutes a day more women do"
-    }
-   },
-   {
     "id": "most_h",
     "module": "data.compute",
     "version": "1.0.0",
@@ -672,6 +612,66 @@
      ],
      "type": "bar",
      "title": "Minutes of unpaid work per day that women do more than men: the twelve largest gaps"
+    }
+   },
+   {
+    "id": "c_day",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Minutes a day",
+    "inputs": {
+     "data": "own_n.data"
+    },
+    "params": {
+     "x": "what",
+     "primary": [
+      "minutes"
+     ],
+     "type": "column",
+     "names": [
+      {
+       "column": "minutes",
+       "name": "Minutes a day"
+      }
+     ],
+     "colours": [
+      {
+       "name": "minutes",
+       "colour": "purple"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Your couple: minutes a day"
+    }
+   },
+   {
+    "id": "c_large",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Minutes a day",
+    "inputs": {
+     "data": "most.data"
+    },
+    "params": {
+     "x": "country",
+     "primary": [
+      "extra_unpaid"
+     ],
+     "type": "bar",
+     "names": [
+      {
+       "column": "extra_unpaid",
+       "name": "Minutes a day"
+      }
+     ],
+     "colours": [
+      {
+       "name": "extra_unpaid",
+       "colour": "orange"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Unpaid work: how many minutes a day more women do"
     }
    },
    {

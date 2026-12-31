@@ -4111,156 +4111,6 @@
     }
    },
    {
-    "id": "c_left",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Resources left, %",
-    "inputs": {
-     "data": "w.data"
-    },
-    "params": {
-     "x": "time",
-     "primary": [
-      "left"
-     ],
-     "type": "line",
-     "names": [
-      {
-       "column": "left",
-       "name": "Resources left, %"
-      }
-     ],
-     "colours": [
-      {
-       "name": "left",
-       "colour": "brown"
-      }
-     ],
-     "chart_size": "medium",
-     "title": "Raw materials left, % of 1900"
-    }
-   },
-   {
-    "id": "c_ppolx",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Pollution, 1970 is 1",
-    "inputs": {
-     "data": "w.data"
-    },
-    "params": {
-     "x": "time",
-     "primary": [
-      "ppolx"
-     ],
-     "type": "line",
-     "names": [
-      {
-       "column": "ppolx",
-       "name": "Pollution, 1970 is 1"
-      }
-     ],
-     "colours": [
-      {
-       "name": "ppolx",
-       "colour": "purple"
-      }
-     ],
-     "chart_size": "medium",
-     "title": "Lasting pollution, 1970 is 1"
-    }
-   },
-   {
-    "id": "c_fpc",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Food per person, kg",
-    "inputs": {
-     "data": "w.data"
-    },
-    "params": {
-     "x": "time",
-     "primary": [
-      "fpc"
-     ],
-     "type": "line",
-     "names": [
-      {
-       "column": "fpc",
-       "name": "Food per person, kg"
-      }
-     ],
-     "colours": [
-      {
-       "name": "fpc",
-       "colour": "green"
-      }
-     ],
-     "chart_size": "medium",
-     "title": "Food per person, kg of grain a year"
-    }
-   },
-   {
-    "id": "c_iopc",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Industrial output per person, dollars",
-    "inputs": {
-     "data": "w.data"
-    },
-    "params": {
-     "x": "time",
-     "primary": [
-      "iopc"
-     ],
-     "type": "line",
-     "names": [
-      {
-       "column": "iopc",
-       "name": "Industrial output per person, dollars"
-      }
-     ],
-     "colours": [
-      {
-       "name": "iopc",
-       "colour": "orange"
-      }
-     ],
-     "chart_size": "medium",
-     "title": "Industrial output per person, dollars of 1968"
-    }
-   },
-   {
-    "id": "c_pop_bn",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "People, billions",
-    "inputs": {
-     "data": "w.data"
-    },
-    "params": {
-     "x": "time",
-     "primary": [
-      "pop_bn"
-     ],
-     "type": "line",
-     "names": [
-      {
-       "column": "pop_bn",
-       "name": "People, billions"
-      }
-     ],
-     "colours": [
-      {
-       "name": "pop_bn",
-       "colour": "blue"
-      }
-     ],
-     "chart_size": "medium",
-     "title": "People in the world, billions"
-    }
-   },
-   {
     "id": "w_end",
     "module": "data.top_n",
     "version": "1.0.0",
@@ -4414,6 +4264,156 @@
      ],
      "max_points": 401,
      "title": "World3 standard run"
+    }
+   },
+   {
+    "id": "c_left",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Resources left, %",
+    "inputs": {
+     "data": "w.data"
+    },
+    "params": {
+     "x": "time",
+     "primary": [
+      "left"
+     ],
+     "type": "line",
+     "names": [
+      {
+       "column": "left",
+       "name": "Resources left, %"
+      }
+     ],
+     "colours": [
+      {
+       "name": "left",
+       "colour": "brown"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Raw materials left, % of 1900"
+    }
+   },
+   {
+    "id": "c_ppolx",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Pollution, 1970 is 1",
+    "inputs": {
+     "data": "w.data"
+    },
+    "params": {
+     "x": "time",
+     "primary": [
+      "ppolx"
+     ],
+     "type": "line",
+     "names": [
+      {
+       "column": "ppolx",
+       "name": "Pollution, 1970 is 1"
+      }
+     ],
+     "colours": [
+      {
+       "name": "ppolx",
+       "colour": "purple"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Lasting pollution, 1970 is 1"
+    }
+   },
+   {
+    "id": "c_fpc",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Food per person, kg",
+    "inputs": {
+     "data": "w.data"
+    },
+    "params": {
+     "x": "time",
+     "primary": [
+      "fpc"
+     ],
+     "type": "line",
+     "names": [
+      {
+       "column": "fpc",
+       "name": "Food per person, kg"
+      }
+     ],
+     "colours": [
+      {
+       "name": "fpc",
+       "colour": "green"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Food per person, kg of grain a year"
+    }
+   },
+   {
+    "id": "c_iopc",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Industrial output per person, dollars",
+    "inputs": {
+     "data": "w.data"
+    },
+    "params": {
+     "x": "time",
+     "primary": [
+      "iopc"
+     ],
+     "type": "line",
+     "names": [
+      {
+       "column": "iopc",
+       "name": "Industrial output per person, dollars"
+      }
+     ],
+     "colours": [
+      {
+       "name": "iopc",
+       "colour": "orange"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Industrial output per person, dollars of 1968"
+    }
+   },
+   {
+    "id": "c_pop_bn",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "People, billions",
+    "inputs": {
+     "data": "w.data"
+    },
+    "params": {
+     "x": "time",
+     "primary": [
+      "pop_bn"
+     ],
+     "type": "line",
+     "names": [
+      {
+       "column": "pop_bn",
+       "name": "People, billions"
+      }
+     ],
+     "colours": [
+      {
+       "name": "pop_bn",
+       "colour": "blue"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "People in the world, billions"
     }
    }
   ]

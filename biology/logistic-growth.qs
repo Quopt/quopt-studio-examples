@@ -240,6 +240,55 @@
     }
    },
    {
+    "id": "early",
+    "module": "data.filter",
+    "version": "1.0.1",
+    "title": "The first nine days",
+    "inputs": {
+     "data": "sim.data"
+    },
+    "params": {
+     "where": [
+      {
+       "column": "time",
+       "op": "<=",
+       "value": 9
+      }
+     ]
+    }
+   },
+   {
+    "id": "at_end",
+    "module": "data.top_n",
+    "version": "1.0.0",
+    "title": "The last moment",
+    "inputs": {
+     "data": "sim.data"
+    },
+    "params": {
+     "order_by": "time",
+     "n": 1
+    }
+   },
+   {
+    "id": "chart",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Exponential and logistic growth",
+    "inputs": {
+     "data": "sim.data",
+     "labels": "sim.structure"
+    },
+    "params": {
+     "x": "time",
+     "primary": [
+      "logistic",
+      "exponential",
+      "growth_logistic"
+     ]
+    }
+   },
+   {
     "id": "c_growth",
     "module": "viz.chart",
     "version": "1.0.0",
@@ -302,24 +351,6 @@
     }
    },
    {
-    "id": "early",
-    "module": "data.filter",
-    "version": "1.0.1",
-    "title": "The first nine days",
-    "inputs": {
-     "data": "sim.data"
-    },
-    "params": {
-     "where": [
-      {
-       "column": "time",
-       "op": "<=",
-       "value": 9
-      }
-     ]
-    }
-   },
-   {
     "id": "c_early",
     "module": "viz.chart",
     "version": "1.0.0",
@@ -356,37 +387,6 @@
      ],
      "chart_size": "medium",
      "title": "Individuals, the first nine days"
-    }
-   },
-   {
-    "id": "at_end",
-    "module": "data.top_n",
-    "version": "1.0.0",
-    "title": "The last moment",
-    "inputs": {
-     "data": "sim.data"
-    },
-    "params": {
-     "order_by": "time",
-     "n": 1
-    }
-   },
-   {
-    "id": "chart",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Exponential and logistic growth",
-    "inputs": {
-     "data": "sim.data",
-     "labels": "sim.structure"
-    },
-    "params": {
-     "x": "time",
-     "primary": [
-      "logistic",
-      "exponential",
-      "growth_logistic"
-     ]
     }
    }
   ]

@@ -433,30 +433,6 @@
     }
    },
    {
-    "id": "c_lasting",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Catch that lasts",
-    "inputs": {
-     "data": "lasting.data"
-    },
-    "params": {
-     "x": "boats",
-     "primary": [
-      "lasting_catch"
-     ],
-     "type": "line",
-     "names": [
-      {
-       "column": "lasting_catch",
-       "name": "Catch that lasts"
-      }
-     ],
-     "chart_size": "medium",
-     "title": "Catch a year that lasts, tonnes, by number of boats"
-    }
-   },
-   {
     "id": "lk",
     "module": "io.embedded_source",
     "version": "1.0.0",
@@ -499,6 +475,55 @@
     }
    },
    {
+    "id": "chart",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Catch a year",
+    "inputs": {
+     "data": "sim.data",
+     "labels": "sim.structure"
+    },
+    "params": {
+     "x": "time",
+     "primary": [
+      "catch"
+     ],
+     "type": "line",
+     "names": [
+      {
+       "column": "catch",
+       "name": "Catch a year"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Catch a year, tonnes"
+    }
+   },
+   {
+    "id": "c_lasting",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Catch that lasts",
+    "inputs": {
+     "data": "lasting.data"
+    },
+    "params": {
+     "x": "boats",
+     "primary": [
+      "lasting_catch"
+     ],
+     "type": "line",
+     "names": [
+      {
+       "column": "lasting_catch",
+       "name": "Catch that lasts"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Catch a year that lasts, tonnes, by number of boats"
+    }
+   },
+   {
     "id": "c_stock",
     "module": "viz.chart",
     "version": "1.0.0",
@@ -527,31 +552,6 @@
      ],
      "chart_size": "medium",
      "title": "Fish in the sea, tonnes"
-    }
-   },
-   {
-    "id": "chart",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Catch a year",
-    "inputs": {
-     "data": "sim.data",
-     "labels": "sim.structure"
-    },
-    "params": {
-     "x": "time",
-     "primary": [
-      "catch"
-     ],
-     "type": "line",
-     "names": [
-      {
-       "column": "catch",
-       "name": "Catch a year"
-      }
-     ],
-     "chart_size": "medium",
-     "title": "Catch a year, tonnes"
     }
    },
    {

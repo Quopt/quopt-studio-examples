@@ -439,36 +439,6 @@
     }
    },
    {
-    "id": "c_rule",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "To live on in the end",
-    "inputs": {
-     "data": "rule.data"
-    },
-    "params": {
-     "x": "s",
-     "primary": [
-      "use"
-     ],
-     "type": "line",
-     "names": [
-      {
-       "column": "use",
-       "name": "To live on in the end"
-      }
-     ],
-     "colours": [
-      {
-       "name": "use",
-       "colour": "purple"
-      }
-     ],
-     "chart_size": "medium",
-     "title": "What is left to live on in the end (upwards) for each share that is saved (to the right)"
-    }
-   },
-   {
     "id": "best",
     "module": "data.top_n",
     "version": "1.0.0",
@@ -503,6 +473,68 @@
      "stop": 150,
      "dt": 0.1,
      "save_every": 8
+    }
+   },
+   {
+    "id": "at_end",
+    "module": "data.top_n",
+    "version": "1.0.0",
+    "title": "The last moment",
+    "inputs": {
+     "data": "sim.data"
+    },
+    "params": {
+     "order_by": "time",
+     "n": 1
+    }
+   },
+   {
+    "id": "chart",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Capital and output per worker",
+    "inputs": {
+     "data": "sim.data",
+     "labels": "sim.structure"
+    },
+    "params": {
+     "x": "time",
+     "primary": [
+      "capital",
+      "steady_state",
+      "output",
+      "consumption"
+     ]
+    }
+   },
+   {
+    "id": "c_rule",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "To live on in the end",
+    "inputs": {
+     "data": "rule.data"
+    },
+    "params": {
+     "x": "s",
+     "primary": [
+      "use"
+     ],
+     "type": "line",
+     "names": [
+      {
+       "column": "use",
+       "name": "To live on in the end"
+      }
+     ],
+     "colours": [
+      {
+       "name": "use",
+       "colour": "purple"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "What is left to live on in the end (upwards) for each share that is saved (to the right)"
     }
    },
    {
@@ -636,38 +668,6 @@
      ],
      "chart_size": "medium",
      "title": "Machines per employee, a year"
-    }
-   },
-   {
-    "id": "at_end",
-    "module": "data.top_n",
-    "version": "1.0.0",
-    "title": "The last moment",
-    "inputs": {
-     "data": "sim.data"
-    },
-    "params": {
-     "order_by": "time",
-     "n": 1
-    }
-   },
-   {
-    "id": "chart",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Capital and output per worker",
-    "inputs": {
-     "data": "sim.data",
-     "labels": "sim.structure"
-    },
-    "params": {
-     "x": "time",
-     "primary": [
-      "capital",
-      "steady_state",
-      "output",
-      "consumption"
-     ]
     }
    }
   ]

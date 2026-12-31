@@ -456,6 +456,25 @@
     }
    },
    {
+    "id": "chart",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Queues in front of each station",
+    "inputs": {
+     "data": "des.timeline",
+     "labels": "des.labels"
+    },
+    "params": {
+     "x": "time",
+     "primary": [
+      "welder_queue",
+      "cutter_queue",
+      "painter_queue",
+      "in_system"
+     ]
+    }
+   },
+   {
     "id": "c_weld",
     "module": "viz.chart",
     "version": "1.0.0",
@@ -483,25 +502,6 @@
      ],
      "chart_size": "medium",
      "title": "Parts waiting in front of the welder, 40 hours, per 10 minutes"
-    }
-   },
-   {
-    "id": "chart",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Queues in front of each station",
-    "inputs": {
-     "data": "des.timeline",
-     "labels": "des.labels"
-    },
-    "params": {
-     "x": "time",
-     "primary": [
-      "welder_queue",
-      "cutter_queue",
-      "painter_queue",
-      "in_system"
-     ]
     }
    },
    {

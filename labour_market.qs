@@ -241,54 +241,6 @@
     }
    },
    {
-    "id": "c_groups",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Three groups",
-    "inputs": {
-     "data": "chain.series"
-    },
-    "params": {
-     "x": "period",
-     "primary": [
-      "employed",
-      "inactive",
-      "unemployed"
-     ],
-     "type": "stacked_area",
-     "names": [
-      {
-       "column": "employed",
-       "name": "Employed"
-      },
-      {
-       "column": "inactive",
-       "name": "Not looking for work"
-      },
-      {
-       "column": "unemployed",
-       "name": "Unemployed"
-      }
-     ],
-     "colours": [
-      {
-       "name": "employed",
-       "colour": "blue"
-      },
-      {
-       "name": "inactive",
-       "colour": "grey"
-      },
-      {
-       "name": "unemployed",
-       "colour": "orange"
-      }
-     ],
-     "chart_size": "medium",
-     "title": "Adults in three groups, thousands, by the month"
-    }
-   },
-   {
     "id": "rest_w",
     "module": "data.pivot",
     "version": "1.0.0",
@@ -340,6 +292,69 @@
     "params": {
      "name": "working",
      "expr": "100 * employed / (employed + unemployed + inactive)"
+    }
+   },
+   {
+    "id": "chart",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "inputs": {
+     "data": "chain.series"
+    },
+    "params": {
+     "x": "period",
+     "primary": [
+      "unemployed"
+     ],
+     "title": "Unemployed (thousands) over 10 years"
+    }
+   },
+   {
+    "id": "c_groups",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Three groups",
+    "inputs": {
+     "data": "chain.series"
+    },
+    "params": {
+     "x": "period",
+     "primary": [
+      "employed",
+      "inactive",
+      "unemployed"
+     ],
+     "type": "stacked_area",
+     "names": [
+      {
+       "column": "employed",
+       "name": "Employed"
+      },
+      {
+       "column": "inactive",
+       "name": "Not looking for work"
+      },
+      {
+       "column": "unemployed",
+       "name": "Unemployed"
+      }
+     ],
+     "colours": [
+      {
+       "name": "employed",
+       "colour": "blue"
+      },
+      {
+       "name": "inactive",
+       "colour": "grey"
+      },
+      {
+       "name": "unemployed",
+       "colour": "orange"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Adults in three groups, thousands, by the month"
     }
    },
    {
@@ -400,21 +415,6 @@
      ],
      "chart_size": "medium",
      "title": "Unemployed, % of those who work or look for work, by the month"
-    }
-   },
-   {
-    "id": "chart",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "inputs": {
-     "data": "chain.series"
-    },
-    "params": {
-     "x": "period",
-     "primary": [
-      "unemployed"
-     ],
-     "title": "Unemployed (thousands) over 10 years"
     }
    }
   ]

@@ -296,6 +296,25 @@
     }
    },
    {
+    "id": "chart",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Line chart",
+    "inputs": {
+     "data": "sim.data",
+     "labels": "sim.structure"
+    },
+    "params": {
+     "x": "time",
+     "primary": [
+      "customers",
+      "acquired",
+      "churned"
+     ],
+     "title": "Customers and flows"
+    }
+   },
+   {
     "id": "c_out",
     "module": "viz.chart",
     "version": "1.0.0",
@@ -386,25 +405,6 @@
      ],
      "chart_size": "medium",
      "title": "Customers, by month"
-    }
-   },
-   {
-    "id": "chart",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Line chart",
-    "inputs": {
-     "data": "sim.data",
-     "labels": "sim.structure"
-    },
-    "params": {
-     "x": "time",
-     "primary": [
-      "customers",
-      "acquired",
-      "churned"
-     ],
-     "title": "Customers and flows"
     }
    },
    {

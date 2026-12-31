@@ -370,6 +370,38 @@
     }
    },
    {
+    "id": "at_end",
+    "module": "data.top_n",
+    "version": "1.0.0",
+    "title": "The last moment",
+    "inputs": {
+     "data": "sim.data"
+    },
+    "params": {
+     "order_by": "time",
+     "n": 1
+    }
+   },
+   {
+    "id": "chart",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Planet temperature and daisy cover as the sun brightens",
+    "inputs": {
+     "data": "sim.data",
+     "labels": "sim.structure"
+    },
+    "params": {
+     "x": "time",
+     "primary": [
+      "planet_temp",
+      "bare_planet_temp",
+      "black",
+      "white"
+     ]
+    }
+   },
+   {
     "id": "c_w",
     "module": "viz.chart",
     "version": "1.0.0",
@@ -540,38 +572,6 @@
      ],
      "chart_size": "medium",
      "title": "Temperature of the planet, °C"
-    }
-   },
-   {
-    "id": "at_end",
-    "module": "data.top_n",
-    "version": "1.0.0",
-    "title": "The last moment",
-    "inputs": {
-     "data": "sim.data"
-    },
-    "params": {
-     "order_by": "time",
-     "n": 1
-    }
-   },
-   {
-    "id": "chart",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Planet temperature and daisy cover as the sun brightens",
-    "inputs": {
-     "data": "sim.data",
-     "labels": "sim.structure"
-    },
-    "params": {
-     "x": "time",
-     "primary": [
-      "planet_temp",
-      "bare_planet_temp",
-      "black",
-      "white"
-     ]
     }
    }
   ]

@@ -836,5 +836,8 @@
     }
    ]
   }
+ },
+ "assistant": {
+  "main_result": "lp.solution"
  }
 }

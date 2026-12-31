@@ -174,6 +174,118 @@
     }
    },
    {
+    "id": "year",
+    "module": "data.filter",
+    "version": "1.0.1",
+    "title": "After a year",
+    "inputs": {
+     "data": "left.data"
+    },
+    "params": {
+     "where": [
+      {
+       "column": "period",
+       "op": "==",
+       "value": 12
+      }
+     ]
+    }
+   },
+   {
+    "id": "choices",
+    "module": "io.embedded_source",
+    "version": "1.0.0",
+    "title": "Your choices",
+    "params": {
+     "data": "choices"
+    }
+   },
+   {
+    "id": "choice_row",
+    "module": "data.pivot",
+    "version": "1.0.0",
+    "title": "Your choices, in one row",
+    "inputs": {
+     "data": "choices.data"
+    },
+    "params": {
+     "rows": [],
+     "key": "name",
+     "values": "value",
+     "fn": "first"
+    }
+   },
+   {
+    "id": "life",
+    "module": "data.join",
+    "version": "1.0.0",
+    "title": "How long customers stay, with what they yield",
+    "inputs": {
+     "left": "chain.absorption",
+     "right": "choice_row.data"
+    },
+    "params": {
+     "how": "cross"
+    }
+   },
+   {
+    "id": "worth",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "What a customer is worth",
+    "inputs": {
+     "data": "life.data"
+    },
+    "params": {
+     "name": "euros",
+     "expr": "expected_periods * margin"
+    }
+   },
+   {
+    "id": "worth_n",
+    "module": "data.recode",
+    "version": "1.0.0",
+    "title": "Readable names",
+    "inputs": {
+     "data": "worth.data"
+    },
+    "params": {
+     "column": "from",
+     "mapping": [
+      {
+       "from": "new",
+       "to": "New"
+      },
+      {
+       "from": "loyal",
+       "to": "Loyal"
+      },
+      {
+       "from": "at_risk",
+       "to": "At risk"
+      }
+     ],
+     "into": "customer"
+    }
+   },
+   {
+    "id": "chart",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Where the customers are",
+    "inputs": {
+     "data": "chain.series"
+    },
+    "params": {
+     "x": "period",
+     "primary": [
+      "loyal",
+      "at_risk",
+      "churned"
+     ]
+    }
+   },
+   {
     "id": "c_risk",
     "module": "viz.chart",
     "version": "1.0.0",
@@ -282,101 +394,6 @@
     }
    },
    {
-    "id": "year",
-    "module": "data.filter",
-    "version": "1.0.1",
-    "title": "After a year",
-    "inputs": {
-     "data": "left.data"
-    },
-    "params": {
-     "where": [
-      {
-       "column": "period",
-       "op": "==",
-       "value": 12
-      }
-     ]
-    }
-   },
-   {
-    "id": "choices",
-    "module": "io.embedded_source",
-    "version": "1.0.0",
-    "title": "Your choices",
-    "params": {
-     "data": "choices"
-    }
-   },
-   {
-    "id": "choice_row",
-    "module": "data.pivot",
-    "version": "1.0.0",
-    "title": "Your choices, in one row",
-    "inputs": {
-     "data": "choices.data"
-    },
-    "params": {
-     "rows": [],
-     "key": "name",
-     "values": "value",
-     "fn": "first"
-    }
-   },
-   {
-    "id": "life",
-    "module": "data.join",
-    "version": "1.0.0",
-    "title": "How long customers stay, with what they yield",
-    "inputs": {
-     "left": "chain.absorption",
-     "right": "choice_row.data"
-    },
-    "params": {
-     "how": "cross"
-    }
-   },
-   {
-    "id": "worth",
-    "module": "data.compute",
-    "version": "1.0.0",
-    "title": "What a customer is worth",
-    "inputs": {
-     "data": "life.data"
-    },
-    "params": {
-     "name": "euros",
-     "expr": "expected_periods * margin"
-    }
-   },
-   {
-    "id": "worth_n",
-    "module": "data.recode",
-    "version": "1.0.0",
-    "title": "Readable names",
-    "inputs": {
-     "data": "worth.data"
-    },
-    "params": {
-     "column": "from",
-     "mapping": [
-      {
-       "from": "new",
-       "to": "New"
-      },
-      {
-       "from": "loyal",
-       "to": "Loyal"
-      },
-      {
-       "from": "at_risk",
-       "to": "At risk"
-      }
-     ],
-     "into": "customer"
-    }
-   },
-   {
     "id": "c_worth",
     "module": "viz.chart",
     "version": "1.0.0",
@@ -404,23 +421,6 @@
      ],
      "chart_size": "medium",
      "title": "What a customer is still worth, euros"
-    }
-   },
-   {
-    "id": "chart",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Where the customers are",
-    "inputs": {
-     "data": "chain.series"
-    },
-    "params": {
-     "x": "period",
-     "primary": [
-      "loyal",
-      "at_risk",
-      "churned"
-     ]
     }
    }
   ]

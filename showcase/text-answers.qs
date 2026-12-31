@@ -1167,36 +1167,6 @@
     }
    },
    {
-    "id": "c_bike",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "How typical",
-    "inputs": {
-     "data": "s_bike.data"
-    },
-    "params": {
-     "x": "term",
-     "primary": [
-      "score"
-     ],
-     "type": "bar",
-     "names": [
-      {
-       "column": "score",
-       "name": "How typical"
-      }
-     ],
-     "colours": [
-      {
-       "name": "score",
-       "colour": "green"
-      }
-     ],
-     "chart_size": "medium",
-     "title": "Typical of people who cycle"
-    }
-   },
-   {
     "id": "k_car",
     "module": "data.filter",
     "version": "1.0.1",
@@ -1233,36 +1203,6 @@
     }
    },
    {
-    "id": "c_car",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "How typical",
-    "inputs": {
-     "data": "s_car.data"
-    },
-    "params": {
-     "x": "term",
-     "primary": [
-      "score"
-     ],
-     "type": "bar",
-     "names": [
-      {
-       "column": "score",
-       "name": "How typical"
-      }
-     ],
-     "colours": [
-      {
-       "name": "score",
-       "colour": "orange"
-      }
-     ],
-     "chart_size": "medium",
-     "title": "Typical of people who drive"
-    }
-   },
-   {
     "id": "k_train",
     "module": "data.filter",
     "version": "1.0.1",
@@ -1296,36 +1236,6 @@
     "params": {
      "name": "score",
      "expr": "tf_idf * 100"
-    }
-   },
-   {
-    "id": "c_train",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "How typical",
-    "inputs": {
-     "data": "s_train.data"
-    },
-    "params": {
-     "x": "term",
-     "primary": [
-      "score"
-     ],
-     "type": "bar",
-     "names": [
-      {
-       "column": "score",
-       "name": "How typical"
-      }
-     ],
-     "colours": [
-      {
-       "name": "score",
-       "colour": "teal"
-      }
-     ],
-     "chart_size": "medium",
-     "title": "Typical of people who take the train"
     }
    },
    {
@@ -1378,6 +1288,96 @@
      ],
      "type": "stacked_bar",
      "title": "The five most written terms per group"
+    }
+   },
+   {
+    "id": "c_bike",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "How typical",
+    "inputs": {
+     "data": "s_bike.data"
+    },
+    "params": {
+     "x": "term",
+     "primary": [
+      "score"
+     ],
+     "type": "bar",
+     "names": [
+      {
+       "column": "score",
+       "name": "How typical"
+      }
+     ],
+     "colours": [
+      {
+       "name": "score",
+       "colour": "green"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Typical of people who cycle"
+    }
+   },
+   {
+    "id": "c_car",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "How typical",
+    "inputs": {
+     "data": "s_car.data"
+    },
+    "params": {
+     "x": "term",
+     "primary": [
+      "score"
+     ],
+     "type": "bar",
+     "names": [
+      {
+       "column": "score",
+       "name": "How typical"
+      }
+     ],
+     "colours": [
+      {
+       "name": "score",
+       "colour": "orange"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Typical of people who drive"
+    }
+   },
+   {
+    "id": "c_train",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "How typical",
+    "inputs": {
+     "data": "s_train.data"
+    },
+    "params": {
+     "x": "term",
+     "primary": [
+      "score"
+     ],
+     "type": "bar",
+     "names": [
+      {
+       "column": "score",
+       "name": "How typical"
+      }
+     ],
+     "colours": [
+      {
+       "name": "score",
+       "colour": "teal"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Typical of people who take the train"
     }
    }
   ]
@@ -1570,5 +1570,8 @@
     }
    ]
   }
+ },
+ "assistant": {
+  "main_result": "wide.data"
  }
 }

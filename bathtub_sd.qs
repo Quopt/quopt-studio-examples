@@ -227,77 +227,6 @@
     }
    },
    {
-    "id": "c_flows",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "In and out",
-    "inputs": {
-     "data": "sim.data",
-     "labels": "sim.structure"
-    },
-    "params": {
-     "x": "time",
-     "primary": [
-      "tap",
-      "drain"
-     ],
-     "type": "lines",
-     "names": [
-      {
-       "column": "tap",
-       "name": "In: tap"
-      },
-      {
-       "column": "drain",
-       "name": "Out: drain"
-      }
-     ],
-     "colours": [
-      {
-       "name": "tap",
-       "colour": "blue"
-      },
-      {
-       "name": "drain",
-       "colour": "orange"
-      }
-     ],
-     "chart_size": "medium",
-     "title": "Water in and out, litres a minute"
-    }
-   },
-   {
-    "id": "c_water",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Water in the bath, litres",
-    "inputs": {
-     "data": "sim.data",
-     "labels": "sim.structure"
-    },
-    "params": {
-     "x": "time",
-     "primary": [
-      "water"
-     ],
-     "type": "line",
-     "names": [
-      {
-       "column": "water",
-       "name": "Water in the bath, litres"
-      }
-     ],
-     "colours": [
-      {
-       "name": "water",
-       "colour": "blue"
-      }
-     ],
-     "chart_size": "medium",
-     "title": "Water in the bath, litres, by the number of minutes"
-    }
-   },
-   {
     "id": "with_k",
     "module": "data.join",
     "version": "1.0.0",
@@ -369,6 +298,77 @@
       "room_left"
      ],
      "title": "Water in the bath"
+    }
+   },
+   {
+    "id": "c_flows",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "In and out",
+    "inputs": {
+     "data": "sim.data",
+     "labels": "sim.structure"
+    },
+    "params": {
+     "x": "time",
+     "primary": [
+      "tap",
+      "drain"
+     ],
+     "type": "lines",
+     "names": [
+      {
+       "column": "tap",
+       "name": "In: tap"
+      },
+      {
+       "column": "drain",
+       "name": "Out: drain"
+      }
+     ],
+     "colours": [
+      {
+       "name": "tap",
+       "colour": "blue"
+      },
+      {
+       "name": "drain",
+       "colour": "orange"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Water in and out, litres a minute"
+    }
+   },
+   {
+    "id": "c_water",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Water in the bath, litres",
+    "inputs": {
+     "data": "sim.data",
+     "labels": "sim.structure"
+    },
+    "params": {
+     "x": "time",
+     "primary": [
+      "water"
+     ],
+     "type": "line",
+     "names": [
+      {
+       "column": "water",
+       "name": "Water in the bath, litres"
+      }
+     ],
+     "colours": [
+      {
+       "name": "water",
+       "colour": "blue"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Water in the bath, litres, by the number of minutes"
     }
    }
   ]

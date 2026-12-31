@@ -322,36 +322,6 @@
     }
    },
    {
-    "id": "c_curve",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Euros per month",
-    "inputs": {
-     "data": "curve.data"
-    },
-    "params": {
-     "x": "rate_x",
-     "primary": [
-      "pay"
-     ],
-     "type": "line",
-     "names": [
-      {
-       "column": "pay",
-       "name": "Euros per month"
-      }
-     ],
-     "colours": [
-      {
-       "name": "pay",
-       "colour": "blue"
-      }
-     ],
-     "chart_size": "medium",
-     "title": "Your loan: euros per month, by the interest rate in %"
-    }
-   },
-   {
     "id": "own_1",
     "module": "data.compute",
     "version": "1.0.0",
@@ -588,6 +558,55 @@
     }
    },
    {
+    "id": "c_lands",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Per country",
+    "inputs": {
+     "data": "lands_time.data"
+    },
+    "params": {
+     "x": "time",
+     "primary": [
+      "Germany",
+      "Netherlands",
+      "euro_area"
+     ],
+     "type": "lines",
+     "title": "Interest rate on a new mortgage in Germany, the Netherlands and the euro area, %"
+    }
+   },
+   {
+    "id": "c_curve",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Euros per month",
+    "inputs": {
+     "data": "curve.data"
+    },
+    "params": {
+     "x": "rate_x",
+     "primary": [
+      "pay"
+     ],
+     "type": "line",
+     "names": [
+      {
+       "column": "pay",
+       "name": "Euros per month"
+      }
+     ],
+     "colours": [
+      {
+       "name": "pay",
+       "colour": "blue"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Your loan: euros per month, by the interest rate in %"
+    }
+   },
+   {
     "id": "c_places",
     "module": "viz.chart",
     "version": "1.0.0",
@@ -633,25 +652,6 @@
      ],
      "chart_size": "medium",
      "title": "Interest on a new mortgage, %"
-    }
-   },
-   {
-    "id": "c_lands",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Per country",
-    "inputs": {
-     "data": "lands_time.data"
-    },
-    "params": {
-     "x": "time",
-     "primary": [
-      "Germany",
-      "Netherlands",
-      "euro_area"
-     ],
-     "type": "lines",
-     "title": "Interest rate on a new mortgage in Germany, the Netherlands and the euro area, %"
     }
    },
    {

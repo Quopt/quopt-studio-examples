@@ -7788,5 +7788,8 @@
     }
    ]
   }
+ },
+ "assistant": {
+  "main_result": "irt.items"
  }
 }

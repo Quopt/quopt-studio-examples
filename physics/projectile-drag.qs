@@ -545,37 +545,6 @@
     }
    },
    {
-    "id": "c_speed",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Speed, m/s",
-    "inputs": {
-     "data": "sim.data",
-     "labels": "sim.structure"
-    },
-    "params": {
-     "x": "time",
-     "primary": [
-      "speed"
-     ],
-     "type": "line",
-     "names": [
-      {
-       "column": "speed",
-       "name": "Speed, m/s"
-      }
-     ],
-     "colours": [
-      {
-       "name": "speed",
-       "colour": "orange"
-      }
-     ],
-     "chart_size": "medium",
-     "title": "Speed of the ball, metres a second, per second"
-    }
-   },
-   {
     "id": "c_path_small",
     "module": "data.compute",
     "version": "1.0.0",
@@ -637,40 +606,6 @@
     "params": {
      "how": "cross",
      "suffix": "_constant"
-    }
-   },
-   {
-    "id": "c_path",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Height, m",
-    "inputs": {
-     "data": "c_path_const.data"
-    },
-    "params": {
-     "x": "x",
-     "primary": [
-      "y"
-     ],
-     "type": "bubble",
-     "size": "size",
-     "moment": "v0",
-     "axis_start": "data",
-     "legend": "hide",
-     "chart_size": "medium",
-     "colours": [
-      {
-       "name": "y",
-       "colour": "blue"
-      }
-     ],
-     "names": [
-      {
-       "column": "y",
-       "name": "Height, m"
-      }
-     ],
-     "title": "Path of the ball, metres, launch speed in m/s"
     }
    },
    {
@@ -738,6 +673,71 @@
       "x",
       "speed"
      ]
+    }
+   },
+   {
+    "id": "c_speed",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Speed, m/s",
+    "inputs": {
+     "data": "sim.data",
+     "labels": "sim.structure"
+    },
+    "params": {
+     "x": "time",
+     "primary": [
+      "speed"
+     ],
+     "type": "line",
+     "names": [
+      {
+       "column": "speed",
+       "name": "Speed, m/s"
+      }
+     ],
+     "colours": [
+      {
+       "name": "speed",
+       "colour": "orange"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Speed of the ball, metres a second, per second"
+    }
+   },
+   {
+    "id": "c_path",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Height, m",
+    "inputs": {
+     "data": "c_path_const.data"
+    },
+    "params": {
+     "x": "x",
+     "primary": [
+      "y"
+     ],
+     "type": "bubble",
+     "size": "size",
+     "moment": "v0",
+     "axis_start": "data",
+     "legend": "hide",
+     "chart_size": "medium",
+     "colours": [
+      {
+       "name": "y",
+       "colour": "blue"
+      }
+     ],
+     "names": [
+      {
+       "column": "y",
+       "name": "Height, m"
+      }
+     ],
+     "title": "Path of the ball, metres, launch speed in m/s"
     }
    }
   ]

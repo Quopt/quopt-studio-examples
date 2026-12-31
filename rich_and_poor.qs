@@ -3550,36 +3550,6 @@
     }
    },
    {
-    "id": "c_street",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Income",
-    "inputs": {
-     "data": "short.data"
-    },
-    "params": {
-     "x": "nr",
-     "primary": [
-      "income"
-     ],
-     "type": "column",
-     "names": [
-      {
-       "column": "income",
-       "name": "Income"
-      }
-     ],
-     "colours": [
-      {
-       "name": "income",
-       "colour": "green"
-      }
-     ],
-     "chart_size": "medium",
-     "title": "Income per house in the street, thousands of euros a year"
-    }
-   },
-   {
     "id": "middle",
     "module": "stats.aggregate",
     "version": "1.0.0",
@@ -3727,36 +3697,6 @@
     }
    },
    {
-    "id": "c_prov",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Mean income, thousands of euros",
-    "inputs": {
-     "data": "rank.data"
-    },
-    "params": {
-     "x": "region",
-     "primary": [
-      "mean_income_k"
-     ],
-     "type": "bar",
-     "names": [
-      {
-       "column": "mean_income_k",
-       "name": "Mean income, thousands of euros"
-      }
-     ],
-     "colours": [
-      {
-       "name": "mean_income_k",
-       "colour": "blue"
-      }
-     ],
-     "chart_size": "medium",
-     "title": "Mean income per household by province, 2024, thousands of euros"
-    }
-   },
-   {
     "id": "table",
     "module": "data.select",
     "version": "1.0.0",
@@ -3889,6 +3829,114 @@
     }
    },
    {
+    "id": "nl",
+    "module": "data.filter",
+    "version": "1.0.1",
+    "title": "The Netherlands",
+    "inputs": {
+     "data": "src.data"
+    },
+    "params": {
+     "where": [
+      {
+       "column": "level",
+       "op": "==",
+       "value": "country"
+      }
+     ]
+    }
+   },
+   {
+    "id": "last",
+    "module": "data.top_n",
+    "version": "1.0.0",
+    "title": "The last year",
+    "inputs": {
+     "data": "nl.data"
+    },
+    "params": {
+     "order_by": "year",
+     "n": 1
+    }
+   },
+   {
+    "id": "chart",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Income over time",
+    "inputs": {
+     "data": "nl.data"
+    },
+    "params": {
+     "x": "year",
+     "primary": [
+      "mean_income_k",
+      "median_income_k"
+     ],
+     "title": "Mean and median household income, the Netherlands"
+    }
+   },
+   {
+    "id": "c_street",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Income",
+    "inputs": {
+     "data": "short.data"
+    },
+    "params": {
+     "x": "nr",
+     "primary": [
+      "income"
+     ],
+     "type": "column",
+     "names": [
+      {
+       "column": "income",
+       "name": "Income"
+      }
+     ],
+     "colours": [
+      {
+       "name": "income",
+       "colour": "green"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Income per house in the street, thousands of euros a year"
+    }
+   },
+   {
+    "id": "c_prov",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Mean income, thousands of euros",
+    "inputs": {
+     "data": "rank.data"
+    },
+    "params": {
+     "x": "region",
+     "primary": [
+      "mean_income_k"
+     ],
+     "type": "bar",
+     "names": [
+      {
+       "column": "mean_income_k",
+       "name": "Mean income, thousands of euros"
+      }
+     ],
+     "colours": [
+      {
+       "name": "mean_income_k",
+       "colour": "blue"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Mean income per household by province, 2024, thousands of euros"
+    }
+   },
+   {
     "id": "c_city",
     "module": "viz.chart",
     "version": "1.0.0",
@@ -3916,24 +3964,6 @@
      ],
      "chart_size": "medium",
      "title": "Mean divided by median, 2024. The higher, the further apart rich and poor"
-    }
-   },
-   {
-    "id": "nl",
-    "module": "data.filter",
-    "version": "1.0.1",
-    "title": "The Netherlands",
-    "inputs": {
-     "data": "src.data"
-    },
-    "params": {
-     "where": [
-      {
-       "column": "level",
-       "op": "==",
-       "value": "country"
-      }
-     ]
     }
    },
    {
@@ -3973,36 +4003,6 @@
      ],
      "chart_size": "medium",
      "title": "To spend per household, the Netherlands, thousands of euros a year"
-    }
-   },
-   {
-    "id": "last",
-    "module": "data.top_n",
-    "version": "1.0.0",
-    "title": "The last year",
-    "inputs": {
-     "data": "nl.data"
-    },
-    "params": {
-     "order_by": "year",
-     "n": 1
-    }
-   },
-   {
-    "id": "chart",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Income over time",
-    "inputs": {
-     "data": "nl.data"
-    },
-    "params": {
-     "x": "year",
-     "primary": [
-      "mean_income_k",
-      "median_income_k"
-     ],
-     "title": "Mean and median household income, the Netherlands"
     }
    }
   ]

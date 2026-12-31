@@ -125,114 +125,6 @@
     }
    },
    {
-    "id": "c_i",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Ill",
-    "inputs": {
-     "data": "chain.series"
-    },
-    "params": {
-     "x": "period",
-     "primary": [
-      "ill"
-     ],
-     "type": "line",
-     "names": [
-      {
-       "column": "ill",
-       "name": "Ill"
-      }
-     ],
-     "colours": [
-      {
-       "name": "ill",
-       "colour": "orange"
-      }
-     ],
-     "chart_size": "medium",
-     "title": "People who are ill, by age"
-    }
-   },
-   {
-    "id": "c_h",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "Healthy",
-    "inputs": {
-     "data": "chain.series"
-    },
-    "params": {
-     "x": "period",
-     "primary": [
-      "healthy"
-     ],
-     "type": "line",
-     "names": [
-      {
-       "column": "healthy",
-       "name": "Healthy"
-      }
-     ],
-     "colours": [
-      {
-       "name": "healthy",
-       "colour": "green"
-      }
-     ],
-     "chart_size": "medium",
-     "title": "Healthy people, by age"
-    }
-   },
-   {
-    "id": "c_all",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "The three boxes",
-    "inputs": {
-     "data": "chain.series"
-    },
-    "params": {
-     "x": "period",
-     "primary": [
-      "healthy",
-      "ill",
-      "dead"
-     ],
-     "type": "lines",
-     "names": [
-      {
-       "column": "healthy",
-       "name": "Healthy"
-      },
-      {
-       "column": "ill",
-       "name": "Ill"
-      },
-      {
-       "column": "dead",
-       "name": "Died"
-      }
-     ],
-     "colours": [
-      {
-       "name": "healthy",
-       "colour": "green"
-      },
-      {
-       "name": "ill",
-       "colour": "orange"
-      },
-      {
-       "name": "dead",
-       "colour": "grey"
-      }
-     ],
-     "chart_size": "medium",
-     "title": "People, by age"
-    }
-   },
-   {
     "id": "quality",
     "module": "io.embedded_source",
     "version": "1.0.0",
@@ -351,6 +243,114 @@
       "ill",
       "dead"
      ]
+    }
+   },
+   {
+    "id": "c_i",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Ill",
+    "inputs": {
+     "data": "chain.series"
+    },
+    "params": {
+     "x": "period",
+     "primary": [
+      "ill"
+     ],
+     "type": "line",
+     "names": [
+      {
+       "column": "ill",
+       "name": "Ill"
+      }
+     ],
+     "colours": [
+      {
+       "name": "ill",
+       "colour": "orange"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "People who are ill, by age"
+    }
+   },
+   {
+    "id": "c_h",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Healthy",
+    "inputs": {
+     "data": "chain.series"
+    },
+    "params": {
+     "x": "period",
+     "primary": [
+      "healthy"
+     ],
+     "type": "line",
+     "names": [
+      {
+       "column": "healthy",
+       "name": "Healthy"
+      }
+     ],
+     "colours": [
+      {
+       "name": "healthy",
+       "colour": "green"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Healthy people, by age"
+    }
+   },
+   {
+    "id": "c_all",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "The three boxes",
+    "inputs": {
+     "data": "chain.series"
+    },
+    "params": {
+     "x": "period",
+     "primary": [
+      "healthy",
+      "ill",
+      "dead"
+     ],
+     "type": "lines",
+     "names": [
+      {
+       "column": "healthy",
+       "name": "Healthy"
+      },
+      {
+       "column": "ill",
+       "name": "Ill"
+      },
+      {
+       "column": "dead",
+       "name": "Died"
+      }
+     ],
+     "colours": [
+      {
+       "name": "healthy",
+       "colour": "green"
+      },
+      {
+       "name": "ill",
+       "colour": "orange"
+      },
+      {
+       "name": "dead",
+       "colour": "grey"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "People, by age"
     }
    }
   ]
