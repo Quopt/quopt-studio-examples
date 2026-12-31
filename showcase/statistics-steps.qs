@@ -5,7 +5,7 @@
  "title": "Statistics steps: describe, check, test and model",
  "version": 1,
  "field": "showcase",
- "description": "120 students taught in three ways (lectures, a flipped classroom, projects) with their study hours, their earlier grade and their exam score. The steps describe the groups, look at the distribution, check normality and outliers, compare two and then three groups, and end in a regression that separates the teaching method from the earlier grade.",
+ "description": "120 students taught in three ways (lectures, a flipped classroom, projects) with their study hours, their earlier grade and their exam score. The steps describe the groups, look at the distribution, check normality and outliers, compare two and then three groups, and end in a regression that separates the teaching method from the earlier grade. This example was made with AI. It is for educational purposes only.",
  "data": {
   "students": {
    "title": "Students",
@@ -863,6 +863,162 @@
      ]
     ]
    }
+  },
+  "choices": {
+   "title": "Your choices",
+   "description": "One student, and the size of a class.",
+   "embedded": {
+    "columns": [
+     "name",
+     "value"
+    ],
+    "rows": [
+     [
+      "grade",
+      6.4
+     ],
+     [
+      "hours",
+      6
+     ],
+     [
+      "students",
+      40
+     ],
+     [
+      "difference",
+      0.6
+     ]
+    ]
+   }
+  },
+  "sizes": {
+   "title": "Students per class",
+   "description": "The values of n_x along the curve. One row per value.",
+   "embedded": {
+    "columns": [
+     "n_x"
+    ],
+    "rows": [
+     [
+      10
+     ],
+     [
+      15
+     ],
+     [
+      20
+     ],
+     [
+      25
+     ],
+     [
+      30
+     ],
+     [
+      35
+     ],
+     [
+      40
+     ],
+     [
+      45
+     ],
+     [
+      50
+     ],
+     [
+      55
+     ],
+     [
+      60
+     ],
+     [
+      65
+     ],
+     [
+      70
+     ],
+     [
+      75
+     ],
+     [
+      80
+     ],
+     [
+      85
+     ],
+     [
+      90
+     ],
+     [
+      95
+     ],
+     [
+      100
+     ],
+     [
+      105
+     ],
+     [
+      110
+     ],
+     [
+      115
+     ],
+     [
+      120
+     ],
+     [
+      125
+     ],
+     [
+      130
+     ],
+     [
+      135
+     ],
+     [
+      140
+     ],
+     [
+      145
+     ],
+     [
+      150
+     ],
+     [
+      155
+     ],
+     [
+      160
+     ],
+     [
+      165
+     ],
+     [
+      170
+     ],
+     [
+      175
+     ],
+     [
+      180
+     ],
+     [
+      185
+     ],
+     [
+      190
+     ],
+     [
+      195
+     ],
+     [
+      200
+     ]
+    ]
+   }
   }
  },
  "variants": {},
@@ -872,6 +1028,160 @@
   "id": "statistics-steps",
   "title": "Statistics steps: describe, check, test and model",
   "steps": [
+   {
+    "id": "sizes",
+    "module": "io.embedded_source",
+    "version": "1.0.0",
+    "title": "Students per class",
+    "params": {
+     "data": "sizes"
+    }
+   },
+   {
+    "id": "choices",
+    "module": "io.embedded_source",
+    "version": "1.0.0",
+    "title": "Your choices",
+    "params": {
+     "data": "choices"
+    }
+   },
+   {
+    "id": "choice_row",
+    "module": "data.pivot",
+    "version": "1.0.0",
+    "title": "Your choices, in one row",
+    "inputs": {
+     "data": "choices.data"
+    },
+    "params": {
+     "rows": [],
+     "key": "name",
+     "values": "value",
+     "fn": "first"
+    }
+   },
+   {
+    "id": "sizes_k",
+    "module": "data.join",
+    "version": "1.0.0",
+    "title": "Students per class, with the constants",
+    "inputs": {
+     "left": "sizes.data",
+     "right": "choice_row.data"
+    },
+    "params": {
+     "how": "cross"
+    }
+   },
+   {
+    "id": "size_m",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "The smallest difference you can prove",
+    "inputs": {
+     "data": "sizes_k.data"
+    },
+    "params": {
+     "name": "least",
+     "expr": "1.99 * 0.95 * sqrt(2 / n_x)"
+    }
+   },
+   {
+    "id": "size_d",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Lower end of the margin",
+    "inputs": {
+     "data": "size_m.data"
+    },
+    "params": {
+     "name": "low_x",
+     "expr": "difference - least"
+    }
+   },
+   {
+    "id": "c_low",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Lower end of the margin",
+    "inputs": {
+     "data": "size_d.data"
+    },
+    "params": {
+     "x": "n_x",
+     "primary": [
+      "low_x"
+     ],
+     "type": "line",
+     "names": [
+      {
+       "column": "low_x",
+       "name": "Lower end of the margin"
+      }
+     ],
+     "colours": [
+      {
+       "name": "low_x",
+       "colour": "orange"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Lower end of the margin, by students per class. Above 0: proven"
+    }
+   },
+   {
+    "id": "exp_1",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Your experiment",
+    "inputs": {
+     "data": "choice_row.data"
+    },
+    "params": {
+     "name": "margin",
+     "expr": "1.99 * 0.95 * sqrt(2 / students)"
+    }
+   },
+   {
+    "id": "exp_2",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Your experiment",
+    "inputs": {
+     "data": "exp_1.data"
+    },
+    "params": {
+     "name": "low",
+     "expr": "difference - margin"
+    }
+   },
+   {
+    "id": "exp_3",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Your experiment",
+    "inputs": {
+     "data": "exp_2.data"
+    },
+    "params": {
+     "name": "high",
+     "expr": "difference + margin"
+    }
+   },
+   {
+    "id": "exp",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Your experiment",
+    "inputs": {
+     "data": "exp_3.data"
+    },
+    "params": {
+     "name": "verdict",
+     "expr": "'proven' if low > 0 else 'not proven'"
+    }
+   },
    {
     "id": "src",
     "module": "io.embedded_source",
@@ -910,6 +1220,59 @@
      "column": "exam",
      "type": "box",
      "group_by": "method"
+    }
+   },
+   {
+    "id": "box_n",
+    "module": "data.recode",
+    "version": "1.0.0",
+    "title": "With capitals",
+    "inputs": {
+     "data": "dist.box"
+    },
+    "params": {
+     "column": "group",
+     "mapping": [
+      {
+       "from": "flipped",
+       "to": "Flipped"
+      },
+      {
+       "from": "lecture",
+       "to": "Lecture"
+      },
+      {
+       "from": "project",
+       "to": "Project"
+      }
+     ],
+     "into": "method"
+    }
+   },
+   {
+    "id": "c_spread",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Exam marks per method",
+    "inputs": {
+     "data": "box_n.data"
+    },
+    "params": {
+     "x": "method",
+     "primary": [
+      "median"
+     ],
+     "type": "floating_bar",
+     "low": "q1",
+     "high": "q3",
+     "names": [
+      {
+       "column": "median",
+       "name": "Middle half of the students"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Exam marks: the middle half of each group"
     }
    },
    {
@@ -976,6 +1339,19 @@
     }
    },
    {
+    "id": "gap",
+    "module": "data.top_n",
+    "version": "1.0.0",
+    "title": "Flipped and lecture",
+    "inputs": {
+     "data": "t.result"
+    },
+    "params": {
+     "order_by": "df",
+     "n": 1
+    }
+   },
+   {
     "id": "mw",
     "module": "stats.nonparametric",
     "version": "1.0.0",
@@ -1006,6 +1382,24 @@
     }
    },
    {
+    "id": "an_m",
+    "module": "data.filter",
+    "version": "1.0.1",
+    "title": "The three methods",
+    "inputs": {
+     "data": "anova.anova"
+    },
+    "params": {
+     "where": [
+      {
+       "column": "source",
+       "op": "==",
+       "value": "method"
+      }
+     ]
+    }
+   },
+   {
     "id": "reg",
     "module": "stats.linear_regression",
     "version": "1.0.0",
@@ -1026,6 +1420,223 @@
      "reference": {
       "method": "lecture"
      }
+    }
+   },
+   {
+    "id": "co_f",
+    "module": "data.filter",
+    "version": "1.0.1",
+    "title": "Flipped, fairly compared",
+    "inputs": {
+     "data": "reg.coefficients"
+    },
+    "params": {
+     "where": [
+      {
+       "column": "term",
+       "op": "==",
+       "value": "method=flipped"
+      }
+     ]
+    }
+   },
+   {
+    "id": "fit2",
+    "module": "data.filter",
+    "version": "1.0.1",
+    "title": "How much is explained",
+    "inputs": {
+     "data": "reg.fit"
+    },
+    "params": {
+     "where": [
+      {
+       "column": "statistic",
+       "op": "==",
+       "value": "R²"
+      }
+     ]
+    }
+   },
+   {
+    "id": "co",
+    "module": "data.pivot",
+    "version": "1.0.0",
+    "title": "The formula in one row",
+    "inputs": {
+     "data": "reg.coefficients"
+    },
+    "params": {
+     "rows": [],
+     "key": "term",
+     "values": "coefficient",
+     "fn": "first"
+    }
+   },
+   {
+    "id": "co_n_1",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Short names",
+    "inputs": {
+     "data": "co.data"
+    },
+    "params": {
+     "name": "b0",
+     "expr": "`(constant)`"
+    }
+   },
+   {
+    "id": "co_n_2",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Short names",
+    "inputs": {
+     "data": "co_n_1.data"
+    },
+    "params": {
+     "name": "b_flip",
+     "expr": "`method=flipped`"
+    }
+   },
+   {
+    "id": "co_n_3",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Short names",
+    "inputs": {
+     "data": "co_n_2.data"
+    },
+    "params": {
+     "name": "b_proj",
+     "expr": "`method=project`"
+    }
+   },
+   {
+    "id": "co_n_4",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Short names",
+    "inputs": {
+     "data": "co_n_3.data"
+    },
+    "params": {
+     "name": "b_grade",
+     "expr": "earlier_grade"
+    }
+   },
+   {
+    "id": "co_n",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Short names",
+    "inputs": {
+     "data": "co_n_4.data"
+    },
+    "params": {
+     "name": "b_hours",
+     "expr": "study_hours"
+    }
+   },
+   {
+    "id": "one_j",
+    "module": "data.join",
+    "version": "1.0.0",
+    "title": "With your choices",
+    "inputs": {
+     "left": "co_n.data",
+     "right": "choice_row.data"
+    },
+    "params": {
+     "how": "cross"
+    }
+   },
+   {
+    "id": "one_1",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "One student",
+    "inputs": {
+     "data": "one_j.data"
+    },
+    "params": {
+     "name": "Lecture",
+     "expr": "b0 + b_grade * grade + b_hours * hours"
+    }
+   },
+   {
+    "id": "one_2",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "One student",
+    "inputs": {
+     "data": "one_1.data"
+    },
+    "params": {
+     "name": "Flipped",
+     "expr": "Lecture + b_flip"
+    }
+   },
+   {
+    "id": "one",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "One student",
+    "inputs": {
+     "data": "one_2.data"
+    },
+    "params": {
+     "name": "Project",
+     "expr": "Lecture + b_proj"
+    }
+   },
+   {
+    "id": "one_u",
+    "module": "data.unpivot",
+    "version": "1.0.0",
+    "title": "A row per method",
+    "inputs": {
+     "data": "one.data"
+    },
+    "params": {
+     "keep": [],
+     "columns": [
+      "Lecture",
+      "Flipped",
+      "Project"
+     ],
+     "key_name": "method",
+     "value_name": "mark"
+    }
+   },
+   {
+    "id": "c_one",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Expected mark",
+    "inputs": {
+     "data": "one_u.data"
+    },
+    "params": {
+     "x": "method",
+     "primary": [
+      "mark"
+     ],
+     "type": "column",
+     "names": [
+      {
+       "column": "mark",
+       "name": "Expected mark"
+      }
+     ],
+     "colours": [
+      {
+       "name": "mark",
+       "colour": "blue"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "The expected mark of your student"
     }
    },
    {
@@ -1084,6 +1695,150 @@
  },
  "notebook": {
   "cells": [],
+  "view": {
+   "open": true
+  },
+  "sliders": [
+   {
+    "id": "grade",
+    "label": "Your student: earlier grade",
+    "cell": {
+     "data": "choices",
+     "row": {
+      "name": "grade"
+     },
+     "column": "value"
+    },
+    "min": 4,
+    "max": 9,
+    "step": 0.1,
+    "unit": "",
+    "note": "Start value 6.4."
+   },
+   {
+    "id": "hours",
+    "label": "Your student: study hours a week",
+    "cell": {
+     "data": "choices",
+     "row": {
+      "name": "hours"
+     },
+     "column": "value"
+    },
+    "min": 0,
+    "max": 11,
+    "step": 0.5,
+    "unit": "hours",
+    "note": "Start value 6."
+   },
+   {
+    "id": "difference",
+    "label": "Your trial: difference between two classes",
+    "cell": {
+     "data": "choices",
+     "row": {
+      "name": "difference"
+     },
+     "column": "value"
+    },
+    "min": 0,
+    "max": 1.5,
+    "step": 0.1,
+    "unit": "points",
+    "note": "Start value 0.6."
+   },
+   {
+    "id": "students",
+    "label": "Your trial: students per class",
+    "cell": {
+     "data": "choices",
+     "row": {
+      "name": "students"
+     },
+     "column": "value"
+    },
+    "min": 10,
+    "max": 200,
+    "step": 5,
+    "unit": "",
+    "note": "Start value 40."
+   }
+  ],
+  "story": [
+   {
+    "type": "text",
+    "text": "# Which lesson works best?\n\n*This example was made with AI. It is for educational purposes only.*\n\n120 students, three ways of teaching: a lecture, a *flipped classroom* (watch at home, practise in class) and projects. The flipped group scores {{gap.mean_difference | decimals 1 | thousands}} points higher than the lecture group. Is that the method? Or chance, or simply better students?\n\n**What you learn here:** how to go from looking, to testing, to a fair comparison."
+   },
+   {
+    "type": "chart",
+    "step": "c_spread"
+   },
+   {
+    "type": "text",
+    "text": "Look first. The bars overlap a great deal: many students in the lecture group beat students in the flipped group. But the flipped bar as a whole lies higher."
+   },
+   {
+    "type": "text",
+    "text": "## How the model works\n\n1. **Describe.** Averages: flipped 6.4, projects 6.1, lecture 5.7.\n2. **Test two groups.** The *t-test* gives p = {{gap.p | decimals 3 | thousands}}. If the method made no difference, a gap this large would be rare. The *Mann–Whitney test*, which only looks at the order, says the same.\n3. **Test three groups.** Not with three t-tests, because each has its own risk of a false alarm. The *analysis of variance* does them at once (p = {{an_m.p | decimals 3 | thousands}}), and *Tukey's test* then tells which pairs differ: only flipped and lecture.\n4. **Compare fairly.** With *regression* you compare students with the **same** earlier grade and the same study hours. The lead of the flipped group is then {{co_f.coefficient | decimals 1 | thousands}} instead of {{gap.mean_difference | decimals 1 | thousands}} points. Together the three things explain {{fit2.value | percent | decimals 0 | thousands}} of the differences."
+   },
+   {
+    "type": "text",
+    "text": "## Two experiments\n\nPredict first, then move the sliders.\n\n1. What brings more: another way of teaching or three more study hours a week?\n2. Your trial finds a difference of 0.6 points. How many students do you need per class before zero is outside the margin?\n3. Now a difference of 0.2, with 200 students per class. Proven or not? And is it worth the trouble?"
+   },
+   {
+    "type": "sliders",
+    "text": "**Your student gets, with lectures:** {{one.Lecture | decimals 1 | thousands}}, with your choices **{{one.Lecture | choices | decimals 1 | thousands}}**\n\n**With a flipped classroom:** {{one.Flipped | decimals 1 | thousands}}, with your choices **{{one.Flipped | choices | decimals 1 | thousands}}**\n\n**Your trial: the true difference lies between:** {{exp.low | decimals 2 | thousands}} and {{exp.high | decimals 2 | thousands}}, with your choices **{{exp.low | choices | decimals 2 | thousands}} and {{exp.high | choices | decimals 2 | thousands}}**\n\n**So the difference is:** {{exp.verdict | decimals 0 | thousands}}, with your choices **{{exp.verdict | choices | decimals 0 | thousands}}**"
+   },
+   {
+    "type": "chart",
+    "step": "c_one"
+   },
+   {
+    "type": "chart",
+    "step": "c_low"
+   },
+   {
+    "type": "text",
+    "text": "## What you have seen\n\nThree study hours a week (about 0.6 points) bring a little more than the flipped classroom (0.5). With small classes you miss real differences, and with very large ones even a trifle is 'significant'. So always report **how large** the difference is, and not only that it was proven."
+   },
+   {
+    "type": "text",
+    "text": "## Questions\n\nThink of your own answer first. Then open the question."
+   },
+   {
+    "type": "questions"
+   },
+   {
+    "type": "text",
+    "text": "## Work it out yourself\n\n1. **By hand:** marks 5, 6 and 7 against 6, 7 and 8. What is the difference in averages? *(1 point.)*\n2. **By hand:** four times as many students. What happens to the margin? *(It halves.)*\n3. **Design:** think of a trial for your own school. Who goes in which group, and who decides that?"
+   },
+   {
+    "type": "calculation",
+    "notes": {}
+   },
+   {
+    "type": "text",
+    "text": "## What this model leaves out\n\nThe students are made up. For the margin we take a spread of 0.95 points, as in these data. Students in one class influence each other, and then you need more classes, not just more students."
+   },
+   {
+    "type": "text",
+    "text": "## Read more\n\n**The source**\n\n- Made-up marks of 120 students.\n\n**The theory**\n\n- Poldrack, R. A. [Statistical Thinking for the 21st Century](https://statsthinking21.github.io/statsthinking21/). Free, and written for students.\n- Diez, D., Çetinkaya-Rundel, M., & Barr, C. [OpenIntro Statistics](https://www.openintro.org/book/os/). A free textbook.\n\n**Going further**\n\n- Wasserstein, R. L., & Lazar, N. A. (2016). [The ASA's statement on p-values](https://tandfonline.com/doi/full/10.1080/00031305.2016.1154108). *The American Statistician*, 70(2), 129–133. What a p-value does and does not say."
+   }
+  ],
+  "questions": [
+   {
+    "question": "What does p = 0.004 mean?",
+    "answer": "If the method did not matter, you would find such a difference in 4 out of 1,000 trials. It is **not** the chance that the method does not work."
+   },
+   {
+    "question": "May you now say that the flipped classroom works?",
+    "answer": "Only if students were assigned by lot. If they chose themselves, the keenest may have chosen it. Regression only corrects for what you measured."
+   },
+   {
+    "question": "When do you use a test that looks at the order?",
+    "answer": "With small groups and skewed data or outliers. Here the marks are neatly spread, so both tests agree."
+   }
+  ],
   "tour": {
    "title": "Statistics steps: describe, check, test and model: a short tour",
    "steps": [

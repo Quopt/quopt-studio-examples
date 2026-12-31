@@ -5,7 +5,7 @@
  "title": "Psychometric steps: from item answers to a fair score",
  "version": 1,
  "field": "showcase",
- "description": "500 people answered 12 right-or-wrong items of a reasoning test. The steps check each item, the reliability of the scale, fit an item response model, look for items that are harder for one group at the same ability (DIF), and turn the sum score into norm scores.",
+ "description": "500 people answered 12 right-or-wrong items of a reasoning test. The steps check each item, the reliability of the scale, fit an item response model, look for items that are harder for one group at the same ability (DIF), and turn the sum score into norm scores. This example was made with AI. It is for educational purposes only.",
  "data": {
   "answers": {
    "title": "Answers",
@@ -8533,6 +8533,228 @@
      ]
     ]
    }
+  },
+  "choices": {
+   "title": "Your choices",
+   "description": "Your own test question, and somebody who answers it.",
+   "embedded": {
+    "columns": [
+     "name",
+     "value"
+    ],
+    "rows": [
+     [
+      "hard",
+      0.7
+     ],
+     [
+      "sharp",
+      1.2
+     ],
+     [
+      "extra",
+      1.2
+     ],
+     [
+      "ability",
+      0
+     ]
+    ]
+   }
+  },
+  "people": {
+   "title": "Ability",
+   "description": "The values of ability_x along the curve. One row per value.",
+   "embedded": {
+    "columns": [
+     "ability_x"
+    ],
+    "rows": [
+     [
+      -3.0
+     ],
+     [
+      -2.9
+     ],
+     [
+      -2.8
+     ],
+     [
+      -2.7
+     ],
+     [
+      -2.6
+     ],
+     [
+      -2.5
+     ],
+     [
+      -2.4
+     ],
+     [
+      -2.3
+     ],
+     [
+      -2.2
+     ],
+     [
+      -2.1
+     ],
+     [
+      -2.0
+     ],
+     [
+      -1.9
+     ],
+     [
+      -1.8
+     ],
+     [
+      -1.7
+     ],
+     [
+      -1.6
+     ],
+     [
+      -1.5
+     ],
+     [
+      -1.4
+     ],
+     [
+      -1.3
+     ],
+     [
+      -1.2
+     ],
+     [
+      -1.1
+     ],
+     [
+      -1.0
+     ],
+     [
+      -0.9
+     ],
+     [
+      -0.8
+     ],
+     [
+      -0.7
+     ],
+     [
+      -0.6
+     ],
+     [
+      -0.5
+     ],
+     [
+      -0.4
+     ],
+     [
+      -0.3
+     ],
+     [
+      -0.2
+     ],
+     [
+      -0.1
+     ],
+     [
+      0.0
+     ],
+     [
+      0.1
+     ],
+     [
+      0.2
+     ],
+     [
+      0.3
+     ],
+     [
+      0.4
+     ],
+     [
+      0.5
+     ],
+     [
+      0.6
+     ],
+     [
+      0.7
+     ],
+     [
+      0.8
+     ],
+     [
+      0.9
+     ],
+     [
+      1.0
+     ],
+     [
+      1.1
+     ],
+     [
+      1.2
+     ],
+     [
+      1.3
+     ],
+     [
+      1.4
+     ],
+     [
+      1.5
+     ],
+     [
+      1.6
+     ],
+     [
+      1.7
+     ],
+     [
+      1.8
+     ],
+     [
+      1.9
+     ],
+     [
+      2.0
+     ],
+     [
+      2.1
+     ],
+     [
+      2.2
+     ],
+     [
+      2.3
+     ],
+     [
+      2.4
+     ],
+     [
+      2.5
+     ],
+     [
+      2.6
+     ],
+     [
+      2.7
+     ],
+     [
+      2.8
+     ],
+     [
+      2.9
+     ],
+     [
+      3.0
+     ]
+    ]
+   }
   }
  },
  "variants": {},
@@ -8542,6 +8764,190 @@
   "id": "psychometrics",
   "title": "Psychometric steps: from item answers to a fair score",
   "steps": [
+   {
+    "id": "people",
+    "module": "io.embedded_source",
+    "version": "1.0.0",
+    "title": "Ability",
+    "params": {
+     "data": "people"
+    }
+   },
+   {
+    "id": "choices",
+    "module": "io.embedded_source",
+    "version": "1.0.0",
+    "title": "Your choices",
+    "params": {
+     "data": "choices"
+    }
+   },
+   {
+    "id": "choice_row",
+    "module": "data.pivot",
+    "version": "1.0.0",
+    "title": "Your choices, in one row",
+    "inputs": {
+     "data": "choices.data"
+    },
+    "params": {
+     "rows": [],
+     "key": "name",
+     "values": "value",
+     "fn": "first"
+    }
+   },
+   {
+    "id": "one_1",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "One person",
+    "inputs": {
+     "data": "choice_row.data"
+    },
+    "params": {
+     "name": "chance_a",
+     "expr": "100 / (1 + exp(-sharp * (ability - hard)))"
+    }
+   },
+   {
+    "id": "one_2",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "One person",
+    "inputs": {
+     "data": "one_1.data"
+    },
+    "params": {
+     "name": "chance_b",
+     "expr": "100 / (1 + exp(-sharp * (ability - hard - extra)))"
+    }
+   },
+   {
+    "id": "one_3",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "One person",
+    "inputs": {
+     "data": "one_2.data"
+    },
+    "params": {
+     "name": "gap",
+     "expr": "chance_a - chance_b"
+    }
+   },
+   {
+    "id": "one",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "One person",
+    "inputs": {
+     "data": "one_3.data"
+    },
+    "params": {
+     "name": "info",
+     "expr": "sharp * sharp * chance_a / 100 * (1 - chance_a / 100)"
+    }
+   },
+   {
+    "id": "people_k",
+    "module": "data.join",
+    "version": "1.0.0",
+    "title": "Ability, with the constants",
+    "inputs": {
+     "left": "people.data",
+     "right": "choice_row.data"
+    },
+    "params": {
+     "how": "cross"
+    }
+   },
+   {
+    "id": "curve_1",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "The chance of a right answer",
+    "inputs": {
+     "data": "people_k.data"
+    },
+    "params": {
+     "name": "group_a",
+     "expr": "100 / (1 + exp(-sharp * (ability_x - hard)))"
+    }
+   },
+   {
+    "id": "curve",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "The chance of a right answer",
+    "inputs": {
+     "data": "curve_1.data"
+    },
+    "params": {
+     "name": "group_b",
+     "expr": "100 / (1 + exp(-sharp * (ability_x - hard - extra)))"
+    }
+   },
+   {
+    "id": "c_b",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Group B, chance in %",
+    "inputs": {
+     "data": "curve.data"
+    },
+    "params": {
+     "x": "ability_x",
+     "primary": [
+      "group_b"
+     ],
+     "type": "line",
+     "names": [
+      {
+       "column": "group_b",
+       "name": "Group B, chance in %"
+      }
+     ],
+     "colours": [
+      {
+       "name": "group_b",
+       "colour": "orange"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "The same question for group B"
+    }
+   },
+   {
+    "id": "c_a",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Group A, chance in %",
+    "inputs": {
+     "data": "curve.data"
+    },
+    "params": {
+     "x": "ability_x",
+     "primary": [
+      "group_a"
+     ],
+     "type": "line",
+     "names": [
+      {
+       "column": "group_a",
+       "name": "Group A, chance in %"
+      }
+     ],
+     "colours": [
+      {
+       "name": "group_a",
+       "colour": "blue"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Your question: the chance of a right answer by ability, group A"
+    }
+   },
    {
     "id": "src",
     "module": "io.embedded_source",
@@ -8577,6 +8983,85 @@
     }
    },
    {
+    "id": "strong",
+    "module": "data.filter",
+    "version": "1.0.1",
+    "title": "The strongest question",
+    "inputs": {
+     "data": "items.items"
+    },
+    "params": {
+     "where": [
+      {
+       "column": "item",
+       "op": "==",
+       "value": "q08"
+      }
+     ]
+    }
+   },
+   {
+    "id": "weak",
+    "module": "data.filter",
+    "version": "1.0.1",
+    "title": "The weakest question",
+    "inputs": {
+     "data": "items.items"
+    },
+    "params": {
+     "where": [
+      {
+       "column": "item",
+       "op": "==",
+       "value": "q05"
+      }
+     ]
+    }
+   },
+   {
+    "id": "item_p",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "In percent",
+    "inputs": {
+     "data": "items.items"
+    },
+    "params": {
+     "name": "right",
+     "expr": "p * 100"
+    }
+   },
+   {
+    "id": "c_right",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Right, %",
+    "inputs": {
+     "data": "item_p.data"
+    },
+    "params": {
+     "x": "item",
+     "primary": [
+      "right"
+     ],
+     "type": "column",
+     "names": [
+      {
+       "column": "right",
+       "name": "Right, %"
+      }
+     ],
+     "colours": [
+      {
+       "name": "right",
+       "colour": "blue"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "How many people have each question right, %"
+    }
+   },
+   {
     "id": "alpha",
     "module": "stats.reliability",
     "version": "1.0.0",
@@ -8598,6 +9083,24 @@
       "q10",
       "q11",
       "q12"
+     ]
+    }
+   },
+   {
+    "id": "alpha_v",
+    "module": "data.filter",
+    "version": "1.0.1",
+    "title": "The reliability",
+    "inputs": {
+     "data": "alpha.summary"
+    },
+    "params": {
+     "where": [
+      {
+       "column": "statistic",
+       "op": "==",
+       "value": "Cronbach's alpha"
+      }
      ]
     }
    },
@@ -8627,6 +9130,24 @@
      "model": "2pl",
      "id": "person",
      "group": "group"
+    }
+   },
+   {
+    "id": "dif7",
+    "module": "data.filter",
+    "version": "1.0.1",
+    "title": "Question 7",
+    "inputs": {
+     "data": "irt.dif"
+    },
+    "params": {
+     "where": [
+      {
+       "column": "item",
+       "op": "==",
+       "value": "q07"
+      }
+     ]
     }
    },
    {
@@ -8692,6 +9213,157 @@
     }
    },
    {
+    "id": "t_mean",
+    "module": "stats.aggregate",
+    "version": "1.0.0",
+    "title": "The average score",
+    "inputs": {
+     "data": "score.data"
+    },
+    "params": {
+     "aggregates": [
+      {
+       "fn": "mean",
+       "column": "reasoning",
+       "name": "score"
+      }
+     ]
+    }
+   },
+   {
+    "id": "rest_1",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Score on the other questions",
+    "inputs": {
+     "data": "score.data"
+    },
+    "params": {
+     "name": "others",
+     "expr": "reasoning - q07"
+    }
+   },
+   {
+    "id": "rest_2",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Score on the other questions",
+    "inputs": {
+     "data": "rest_1.data"
+    },
+    "params": {
+     "name": "level",
+     "expr": "3 * floor(others / 3) + 1"
+    }
+   },
+   {
+    "id": "rest_3",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Score on the other questions",
+    "inputs": {
+     "data": "rest_2.data"
+    },
+    "params": {
+     "name": "a",
+     "expr": "q07 * 100 if group == 'A' else 0 / 0"
+    }
+   },
+   {
+    "id": "rest",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Score on the other questions",
+    "inputs": {
+     "data": "rest_3.data"
+    },
+    "params": {
+     "name": "b",
+     "expr": "q07 * 100 if group == 'B' else 0 / 0"
+    }
+   },
+   {
+    "id": "bias",
+    "module": "stats.aggregate",
+    "version": "1.0.0",
+    "title": "Question 7 by level",
+    "inputs": {
+     "data": "rest.data"
+    },
+    "params": {
+     "group_by": [
+      "level"
+     ],
+     "aggregates": [
+      {
+       "fn": "mean",
+       "column": "a",
+       "name": "a"
+      },
+      {
+       "fn": "mean",
+       "column": "b",
+       "name": "b"
+      }
+     ]
+    }
+   },
+   {
+    "id": "bias_s",
+    "module": "data.sort",
+    "version": "1.0.0",
+    "title": "In order",
+    "inputs": {
+     "data": "bias.data"
+    },
+    "params": {
+     "by": [
+      {
+       "column": "level"
+      }
+     ]
+    }
+   },
+   {
+    "id": "c_bias",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Question 7",
+    "inputs": {
+     "data": "bias_s.data"
+    },
+    "params": {
+     "x": "level",
+     "primary": [
+      "a",
+      "b"
+     ],
+     "type": "lines",
+     "names": [
+      {
+       "column": "a",
+       "name": "Group A"
+      },
+      {
+       "column": "b",
+       "name": "Group B"
+      }
+     ],
+     "colours": [
+      {
+       "name": "a",
+       "colour": "blue"
+      },
+      {
+       "name": "b",
+       "colour": "orange"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Question 7 right in %, by the score on the other questions"
+    }
+   },
+   {
     "id": "norms",
     "module": "psy.norm_table",
     "version": "1.0.0",
@@ -8703,6 +9375,24 @@
      "score": "reasoning",
      "transform": "normalised",
      "min_group": 100
+    }
+   },
+   {
+    "id": "raw6",
+    "module": "data.filter",
+    "version": "1.0.1",
+    "title": "Somebody with 6 right",
+    "inputs": {
+     "data": "norms.norms"
+    },
+    "params": {
+     "where": [
+      {
+       "column": "raw_score",
+       "op": "==",
+       "value": 6
+      }
+     ]
     }
    },
    {
@@ -8776,6 +9466,174 @@
  },
  "notebook": {
   "cells": [],
+  "view": {
+   "open": true
+  },
+  "sliders": [
+   {
+    "id": "hard",
+    "label": "Difficulty",
+    "cell": {
+     "data": "choices",
+     "row": {
+      "name": "hard"
+     },
+     "column": "value"
+    },
+    "min": -3,
+    "max": 3,
+    "step": 0.1,
+    "unit": "",
+    "note": "Start value 0.7: rather hard."
+   },
+   {
+    "id": "sharp",
+    "label": "Sharpness: how well it separates people",
+    "cell": {
+     "data": "choices",
+     "row": {
+      "name": "sharp"
+     },
+     "column": "value"
+    },
+    "min": 0.2,
+    "max": 3,
+    "step": 0.1,
+    "unit": "",
+    "note": "Start value 1.2."
+   },
+   {
+    "id": "extra",
+    "label": "Extra difficulty for group B",
+    "cell": {
+     "data": "choices",
+     "row": {
+      "name": "extra"
+     },
+     "column": "value"
+    },
+    "min": 0,
+    "max": 2,
+    "step": 0.1,
+    "unit": "",
+    "note": "Start value 1.2. At 0 the question is fair."
+   },
+   {
+    "id": "ability",
+    "label": "Ability of the person",
+    "cell": {
+     "data": "choices",
+     "row": {
+      "name": "ability"
+     },
+     "column": "value"
+    },
+    "min": -3,
+    "max": 3,
+    "step": 0.1,
+    "unit": "",
+    "note": "Start value 0: average."
+   }
+  ],
+  "story": [
+   {
+    "type": "text",
+    "text": "# Is this test fair?\n\n*This example was made with AI. It is for educational purposes only.*\n\n500 people take a reasoning test of 12 questions. One question looks fine: 35% get it right. But for people from group B it turns out to be much harder than for people from group A **who are just as good**. How do you find such a question?\n\n**What you learn here:** what makes a good question, how sure a test score is, and how to trace an unfair question."
+   },
+   {
+    "type": "chart",
+    "step": "c_right"
+   },
+   {
+    "type": "text",
+    "text": "From easy to hard. That is how you build a test: something for everyone."
+   },
+   {
+    "type": "chart",
+    "step": "c_bias"
+   },
+   {
+    "type": "text",
+    "text": "Now question 7. Compare people with the **same** score on the other questions. Group B still does worse, at every level. So it is not about ability. The question itself favours group A."
+   },
+   {
+    "type": "text",
+    "text": "## How the model works\n\n**Is a question any good?** Look whether people who do well on the rest also get this one right. For question 8 that link is strong ({{strong.item_rest_r | decimals 2 | thousands}}), for question 5 weak ({{weak.item_rest_r | decimals 2 | thousands}}). A weak question measures something else.\n\n**Is the test reliable?** Cronbach's alpha is {{alpha_v.value | decimals 2 | thousands}}. Above 0.7 is enough for research. For a decision about one person you want 0.9.\n\n**How hard is a question?** *Item response theory* puts people and questions on one ladder. If you stand level with the question, your chance is 50%:\n\n**chance = 1 ÷ (1 + e^(−sharpness × (ability − difficulty)))**\n\nAbility 0 is average, and nearly everybody is between −3 and 3.\n\n**Is it fair?** If a question is harder for one group at the same ability, that is called *differential item functioning*. Of the 12 questions one gets the heaviest warning (class {{dif7.ets_class | decimals 0 | thousands}}): question 7."
+   },
+   {
+    "type": "text",
+    "text": "## Make your own question\n\nPredict first, then move the sliders.\n\n1. Set the ability equal to the difficulty. What is the chance for group A? Is that always so?\n2. Make the question fair. Then make it unfair again and look at a very good person (3). Do they notice?\n3. You want to select the best 10% (ability 1.3 and up). How hard and how sharp must your question be?"
+   },
+   {
+    "type": "sliders",
+    "text": "**Chance for somebody from group A:** {{one.chance_a | decimals 0 | thousands}}%, with your choices **{{one.chance_a | choices | decimals 0 | thousands}}%**\n\n**Chance for somebody just as good from group B:** {{one.chance_b | decimals 0 | thousands}}%, with your choices **{{one.chance_b | choices | decimals 0 | thousands}}%**\n\n**What the question tells you about group A here:** {{one.info | decimals 2 | thousands}}, with your choices **{{one.info | choices | decimals 2 | thousands}}**"
+   },
+   {
+    "type": "chart",
+    "step": "c_a"
+   },
+   {
+    "type": "chart",
+    "step": "c_b"
+   },
+   {
+    "type": "text",
+    "text": "## What you have seen\n\nA question tells you most about people whose ability is close to its difficulty. For somebody very good, an easy question says nothing. That is why a test on the computer often adapts: a harder one after a right answer. And an unfair question does the most damage in the middle."
+   },
+   {
+    "type": "text",
+    "text": "**What does a score mean?** Somebody has 6 of the 12 right. Is that good? Compare it with the other people: 6 is higher than about {{raw6.percentile | decimals 0 | thousands}}% of them. A *norm table* makes that translation, for school tests as well as for IQ tests."
+   },
+   {
+    "type": "chart",
+    "step": "c_norms"
+   },
+   {
+    "type": "chart",
+    "step": "c_info"
+   },
+   {
+    "type": "text",
+    "text": "Here the test as a whole measures most precisely: around the middle and just above it. About very weak and very strong people it says little."
+   },
+   {
+    "type": "text",
+    "text": "## Questions\n\nThink of your own answer first. Then open the question."
+   },
+   {
+    "type": "questions"
+   },
+   {
+    "type": "text",
+    "text": "## Work it out yourself\n\n1. **By hand:** ability 1, difficulty 1, any sharpness. What is the chance? *(50%.)*\n2. **By hand:** the sharpness is 1 and you are 1 above the difficulty. What is the chance? *(1 ÷ (1 + 0.37) = 73%.)*\n3. **Do it:** look at your last test. For which question did the best students do no better than the rest? What was wrong with it?"
+   },
+   {
+    "type": "calculation",
+    "notes": {}
+   },
+   {
+    "type": "text",
+    "text": "## What this model leaves out\n\nThe answers were made with a computer, and question 7 was made unfair on purpose, so we know that the method finds the right one. People do not guess here. With multiple choice even somebody who knows nothing has a chance."
+   },
+   {
+    "type": "text",
+    "text": "## Read more\n\n**The source**\n\n- Made-up answers of 500 people.\n\n**The theory**\n\n- Baker, F. B. (2001). *The Basics of Item Response Theory* (2nd ed.). ERIC. Short, with exercises.\n- Embretson, S. E., & Reise, S. P. (2000). *Item Response Theory for Psychologists*. Erlbaum.\n\n**Going further**\n\n- Zwick, R. / ETS. [A primer on differential item functioning](https://praxis.ets.org/on/demandware.static/-/Library-Sites-ets-praxisLibrary/default/dwa6eb7332/pdfs/dif-primer.pdf). How a large test maker checks every question.\n- The example 'Six questions, one answer?': more on Cronbach's alpha."
+   }
+  ],
+  "questions": [
+   {
+    "question": "Is a question unfair when one group scores lower on it?",
+    "answer": "Not by itself. The groups may really differ, for instance because one had more lessons. You must compare people with the same ability."
+   },
+   {
+    "question": "What makes a question unfair?",
+    "answer": "Often the words around it. A sum about a yacht race is harder if you have never heard of one, even if you can do the sum."
+   },
+   {
+    "question": "What do you do with question 7?",
+    "answer": "Have experts look at it, then rewrite or remove it. Statistics finds the question, but does not tell you the reason."
+   }
+  ],
   "tour": {
    "title": "Psychometric steps: from item answers to a fair score: a short tour",
    "steps": [

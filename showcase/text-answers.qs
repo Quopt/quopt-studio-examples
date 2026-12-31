@@ -5,7 +5,7 @@
  "title": "Text steps: what do people write in an open question?",
  "version": 1,
  "field": "showcase",
- "description": "180 open answers to the question “What would make your daily trip better?”, from people who mostly travel by train, car or bike. The step counts words and word pairs per group and finds the words that set each group apart.",
+ "description": "180 open answers to the question “What would make your daily trip better?”, from people who mostly travel by train, car or bike. The step counts words and word pairs per group and finds the words that set each group apart. This example was made with AI. It is for educational purposes only.",
  "data": {
   "answers": {
    "title": "Open answers",
@@ -921,6 +921,30 @@
      ]
     ]
    }
+  },
+  "choices": {
+   "title": "Your choices",
+   "description": "A word, and how often it is used.",
+   "embedded": {
+    "columns": [
+     "name",
+     "value"
+    ],
+    "rows": [
+     [
+      "times",
+      33
+     ],
+     [
+      "words",
+      300
+     ],
+     [
+      "groups",
+      1
+     ]
+    ]
+   }
   }
  },
  "variants": {},
@@ -931,6 +955,69 @@
   "title": "Text steps: what do people write in an open question?",
   "steps": [
    {
+    "id": "choices",
+    "module": "io.embedded_source",
+    "version": "1.0.0",
+    "title": "Your choices",
+    "params": {
+     "data": "choices"
+    }
+   },
+   {
+    "id": "choice_row",
+    "module": "data.pivot",
+    "version": "1.0.0",
+    "title": "Your choices, in one row",
+    "inputs": {
+     "data": "choices.data"
+    },
+    "params": {
+     "rows": [],
+     "key": "name",
+     "values": "value",
+     "fn": "first"
+    }
+   },
+   {
+    "id": "own_1",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "How typical is your word?",
+    "inputs": {
+     "data": "choice_row.data"
+    },
+    "params": {
+     "name": "share",
+     "expr": "100 * times / words"
+    }
+   },
+   {
+    "id": "own_2",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "How typical is your word?",
+    "inputs": {
+     "data": "own_1.data"
+    },
+    "params": {
+     "name": "rarity",
+     "expr": "log((1 + 3) / (1 + groups)) + 1"
+    }
+   },
+   {
+    "id": "own",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "How typical is your word?",
+    "inputs": {
+     "data": "own_2.data"
+    },
+    "params": {
+     "name": "score",
+     "expr": "share * rarity"
+    }
+   },
+   {
     "id": "src",
     "module": "io.embedded_source",
     "version": "1.0.0",
@@ -938,6 +1025,88 @@
      "data": "answers"
     },
     "title": "Answers"
+   },
+   {
+    "id": "late_m_1",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Which answers contain a word",
+    "inputs": {
+     "data": "src.data"
+    },
+    "params": {
+     "name": "late",
+     "expr": "1 if contains(answer, 'late') else 0"
+    }
+   },
+   {
+    "id": "late_m",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Which answers contain a word",
+    "inputs": {
+     "data": "late_m_1.data"
+    },
+    "params": {
+     "name": "bike",
+     "expr": "1 if contains(answer, 'bike') else 0"
+    }
+   },
+   {
+    "id": "late_t",
+    "module": "stats.aggregate",
+    "version": "1.0.0",
+    "title": "Counted per group",
+    "inputs": {
+     "data": "late_m.data"
+    },
+    "params": {
+     "group_by": [
+      "main_mode"
+     ],
+     "aggregates": [
+      {
+       "fn": "sum",
+       "column": "late",
+       "name": "late"
+      },
+      {
+       "fn": "sum",
+       "column": "bike",
+       "name": "bike"
+      }
+     ]
+    }
+   },
+   {
+    "id": "bike_w",
+    "module": "data.pivot",
+    "version": "1.0.0",
+    "title": "Bike, in one row",
+    "inputs": {
+     "data": "late_t.data"
+    },
+    "params": {
+     "rows": [],
+     "key": "main_mode",
+     "values": "bike",
+     "fn": "first"
+    }
+   },
+   {
+    "id": "late_w",
+    "module": "data.pivot",
+    "version": "1.0.0",
+    "title": "Late, in one row",
+    "inputs": {
+     "data": "late_t.data"
+    },
+    "params": {
+     "rows": [],
+     "key": "main_mode",
+     "values": "late",
+     "fn": "first"
+    }
    },
    {
     "id": "terms",
@@ -957,6 +1126,204 @@
      ],
      "min_count": 3,
      "top": 15
+    }
+   },
+   {
+    "id": "k_bike",
+    "module": "data.filter",
+    "version": "1.0.1",
+    "title": "Typical of the bike",
+    "inputs": {
+     "data": "terms.keywords"
+    },
+    "params": {
+     "where": [
+      {
+       "column": "main_mode",
+       "op": "==",
+       "value": "bike"
+      },
+      {
+       "column": "rank",
+       "op": "<=",
+       "value": 6
+      }
+     ]
+    }
+   },
+   {
+    "id": "s_bike",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Easier to read",
+    "inputs": {
+     "data": "k_bike.data"
+    },
+    "params": {
+     "name": "score",
+     "expr": "tf_idf * 100"
+    }
+   },
+   {
+    "id": "c_bike",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "How typical",
+    "inputs": {
+     "data": "s_bike.data"
+    },
+    "params": {
+     "x": "term",
+     "primary": [
+      "score"
+     ],
+     "type": "bar",
+     "names": [
+      {
+       "column": "score",
+       "name": "How typical"
+      }
+     ],
+     "colours": [
+      {
+       "name": "score",
+       "colour": "green"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Typical of people who cycle"
+    }
+   },
+   {
+    "id": "k_car",
+    "module": "data.filter",
+    "version": "1.0.1",
+    "title": "Typical of the car",
+    "inputs": {
+     "data": "terms.keywords"
+    },
+    "params": {
+     "where": [
+      {
+       "column": "main_mode",
+       "op": "==",
+       "value": "car"
+      },
+      {
+       "column": "rank",
+       "op": "<=",
+       "value": 6
+      }
+     ]
+    }
+   },
+   {
+    "id": "s_car",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Easier to read",
+    "inputs": {
+     "data": "k_car.data"
+    },
+    "params": {
+     "name": "score",
+     "expr": "tf_idf * 100"
+    }
+   },
+   {
+    "id": "c_car",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "How typical",
+    "inputs": {
+     "data": "s_car.data"
+    },
+    "params": {
+     "x": "term",
+     "primary": [
+      "score"
+     ],
+     "type": "bar",
+     "names": [
+      {
+       "column": "score",
+       "name": "How typical"
+      }
+     ],
+     "colours": [
+      {
+       "name": "score",
+       "colour": "orange"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Typical of people who drive"
+    }
+   },
+   {
+    "id": "k_train",
+    "module": "data.filter",
+    "version": "1.0.1",
+    "title": "Typical of the train",
+    "inputs": {
+     "data": "terms.keywords"
+    },
+    "params": {
+     "where": [
+      {
+       "column": "main_mode",
+       "op": "==",
+       "value": "train"
+      },
+      {
+       "column": "rank",
+       "op": "<=",
+       "value": 6
+      }
+     ]
+    }
+   },
+   {
+    "id": "s_train",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Easier to read",
+    "inputs": {
+     "data": "k_train.data"
+    },
+    "params": {
+     "name": "score",
+     "expr": "tf_idf * 100"
+    }
+   },
+   {
+    "id": "c_train",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "How typical",
+    "inputs": {
+     "data": "s_train.data"
+    },
+    "params": {
+     "x": "term",
+     "primary": [
+      "score"
+     ],
+     "type": "bar",
+     "names": [
+      {
+       "column": "score",
+       "name": "How typical"
+      }
+     ],
+     "colours": [
+      {
+       "name": "score",
+       "colour": "teal"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Typical of people who take the train"
     }
    },
    {
@@ -1030,6 +1397,138 @@
  },
  "notebook": {
   "cells": [],
+  "view": {
+   "open": true
+  },
+  "sliders": [
+   {
+    "id": "times",
+    "label": "Your word occurs",
+    "cell": {
+     "data": "choices",
+     "row": {
+      "name": "times"
+     },
+     "column": "value"
+    },
+    "min": 1,
+    "max": 100,
+    "step": 1,
+    "unit": "times",
+    "note": "Start value 33."
+   },
+   {
+    "id": "words",
+    "label": "All words in this group",
+    "cell": {
+     "data": "choices",
+     "row": {
+      "name": "words"
+     },
+     "column": "value"
+    },
+    "min": 100,
+    "max": 1000,
+    "step": 10,
+    "unit": "",
+    "note": "Start value 300."
+   },
+   {
+    "id": "groups",
+    "label": "Groups that use the word",
+    "cell": {
+     "data": "choices",
+     "row": {
+      "name": "groups"
+     },
+     "column": "value"
+    },
+    "min": 1,
+    "max": 3,
+    "step": 1,
+    "unit": "of the 3",
+    "note": "Start value 1: only this group."
+   }
+  ],
+  "story": [
+   {
+    "type": "text",
+    "text": "# 180 answers, one minute\n\n*This example was made with AI. It is for educational purposes only.*\n\n'What would make your daily trip better?' 180 people answered in their own words. Reading them all takes an hour, and with 10,000 answers a month. A computer counts them in a second. But does it understand what it reads?\n\n**What you learn here:** how a computer finds the topics in open answers, and where it goes wrong."
+   },
+   {
+    "type": "chart",
+    "step": "c_train"
+   },
+   {
+    "type": "chart",
+    "step": "c_car"
+   },
+   {
+    "type": "chart",
+    "step": "c_bike"
+   },
+   {
+    "type": "text",
+    "text": "Without reading one answer you know what it is about: late trains, traffic jams, safe bike lanes."
+   },
+   {
+    "type": "text",
+    "text": "## How the model works\n\n1. **Cut up.** Every answer falls apart into words.\n2. **Leave out.** Words such as *the*, *is* and *more* are in every sentence and say nothing. They are called *stop words*.\n3. **Count.** Single words, and pairs such as *traffic jams*, that only mean something together.\n4. **Compare.** The word *bike* is used by cyclists, but also by {{bike_w.train | decimals 0 | thousands}} of the 60 train travellers, who mean the bike shed at the station. A word that only one group uses says more. So:\n\n**score = how often × how rare in the other groups**\n\nThis is called **tf-idf** (*term frequency, inverse document frequency*). Search engines have used it for decades."
+   },
+   {
+    "type": "text",
+    "text": "## Work out the score of a word\n\nPredict first, then move the sliders.\n\n1. Let all three groups use the word. How much of the score is left?\n2. How often must a word that everyone uses occur to be just as typical as one that occurs 33 times in one group only?\n3. The word *the* occurs 60 times in all groups. Work out its score. What does that say about leaving out stop words?"
+   },
+   {
+    "type": "sliders",
+    "text": "**Share of all words:** {{own.share | decimals 1 | thousands}}%, with your choices **{{own.share | choices | decimals 1 | thousands}}%**\n\n**Rarity:** {{own.rarity | decimals 2 | thousands}} ×, with your choices **{{own.rarity | choices | decimals 2 | thousands}} ×**\n\n**Score:** {{own.score | decimals 1 | thousands}}, with your choices **{{own.score | choices | decimals 1 | thousands}}**"
+   },
+   {
+    "type": "text",
+    "text": "## What you have seen\n\nA word that everybody uses drops in value, but not to zero. The word *the* still gets a high score if it occurs often enough. That is why you leave it out beforehand."
+   },
+   {
+    "type": "text",
+    "text": "**Counting is not understanding.** {{late_w.train | decimals 0 | thousands}} of the 60 train travellers write *late*. But a computer that counts would also count 'never late'. And 'the car is comfortable' is no answer to the question at all. So always read twenty answers with every important word."
+   },
+   {
+    "type": "text",
+    "text": "## Questions\n\nThink of your own answer first. Then open the question."
+   },
+   {
+    "type": "questions"
+   },
+   {
+    "type": "text",
+    "text": "## Work it out yourself\n\n1. **By hand:** your word occurs 10 times among 200 words. What is its share? *(5%.)*\n2. **Think:** which sentence contains the words *late* and *train* but is a compliment?\n3. **Do it:** ask your class an open question. Everybody sorts the answers on their own. How often do you agree?"
+   },
+   {
+    "type": "calculation",
+    "notes": {}
+   },
+   {
+    "type": "text",
+    "text": "## What this model leaves out\n\nThe answers were put together from a limited number of sentences, so words come back more often than in real life. Typing errors, irony and other languages are missing."
+   },
+   {
+    "type": "text",
+    "text": "## Read more\n\n**The source**\n\n- Made-up answers.\n\n**The theory**\n\n- Silge, J., & Robinson, D. [Text Mining with R: tf-idf](https://www.tidytextmining.com/tfidf). Free, with books by Jane Austen as the example.\n- Manning, C. D., Raghavan, P., & Schütze, H. (2008). *Introduction to Information Retrieval*. Cambridge University Press.\n\n**Going further**\n\n- Grimmer, J., & Stewart, B. M. (2013). [Text as data](https://www.cambridge.org/core/journals/political-analysis/article/text-as-data-the-promise-and-pitfalls-of-automatic-content-analysis-methods-for-political-texts/F7AAC8B2909441603FEB25C156448F20). *Political Analysis*, 21(3), 267–297. The promise and the pitfalls."
+   }
+  ],
+  "questions": [
+   {
+    "question": "Can a language model such as ChatGPT not do this better?",
+    "answer": "It understands sentences better, and can also sort answers into topics. But it can make things up, and you cannot easily check how it came to its answer. Counting can be checked. Use both, and compare."
+   },
+   {
+    "question": "Do three groups of 60 people say something about everyone?",
+    "answer": "Only if they were drawn by lot. People who fill in an open question often have something to complain about."
+   },
+   {
+    "question": "May you just publish the answers?",
+    "answer": "Be careful. In open answers people write names, illnesses and addresses. Remove those first."
+   }
+  ],
   "tour": {
    "title": "Text steps: what do people write in an open question?: a short tour",
    "steps": [

@@ -5,7 +5,7 @@
  "title": "Chart showcase: every chart type",
  "version": 1,
  "field": "showcase",
- "description": "Every chart type of the Chart step, each with the data it suits: lines, steps and areas over time, bars and columns, stacks, floating bars and bands, scatter and bubbles, a heatmap of correlations, a radar profile, pie, doughnut and polar charts, a population pyramid, a waterfall and the band of a Monte Carlo run.",
+ "description": "Every chart type of the Chart step, each with the data it suits: lines, steps and areas over time, bars and columns, stacks, floating bars and bands, scatter and bubbles, a heatmap of correlations, a radar profile, pie, doughnut and polar charts, a population pyramid, a waterfall and the band of a Monte Carlo run. This example was made with AI. It is for educational purposes only.",
  "data": {
   "monthly": {
    "title": "Sales per month by region",
@@ -2117,6 +2117,58 @@
      ]
     ]
    }
+  },
+  "choices": {
+   "title": "Your choices",
+   "description": "Sales of two years, and where the axis begins.",
+   "embedded": {
+    "columns": [
+     "name",
+     "value"
+    ],
+    "rows": [
+     [
+      "last_year",
+      100
+     ],
+     [
+      "this_year",
+      103
+     ],
+     [
+      "cut",
+      0
+     ]
+    ]
+   }
+  },
+  "votes": {
+   "title": "Votes",
+   "description": "Votes for four parties, moved by the sliders.",
+   "embedded": {
+    "columns": [
+     "party",
+     "votes"
+    ],
+    "rows": [
+     [
+      "A",
+      26
+     ],
+     [
+      "B",
+      24
+     ],
+     [
+      "C",
+      23
+     ],
+     [
+      "D",
+      27
+     ]
+    ]
+   }
   }
  },
  "variants": {},
@@ -2126,6 +2178,285 @@
   "id": "chart-showcase",
   "title": "Chart showcase: every chart type",
   "steps": [
+   {
+    "id": "votes",
+    "module": "io.embedded_source",
+    "version": "1.0.0",
+    "title": "Votes",
+    "params": {
+     "data": "votes"
+    }
+   },
+   {
+    "id": "c_votes",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Votes",
+    "inputs": {
+     "data": "votes.data"
+    },
+    "params": {
+     "x": "party",
+     "primary": [
+      "votes"
+     ],
+     "type": "column",
+     "names": [
+      {
+       "column": "votes",
+       "name": "Votes"
+      }
+     ],
+     "colours": [
+      {
+       "name": "votes",
+       "colour": "blue"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "The same votes as bars"
+    }
+   },
+   {
+    "id": "c_votes_pie",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "The votes as a pie",
+    "inputs": {
+     "data": "votes.data"
+    },
+    "params": {
+     "x": "party",
+     "primary": [
+      "votes"
+     ],
+     "type": "pie",
+     "chart_size": "medium",
+     "title": "The votes as a pie"
+    }
+   },
+   {
+    "id": "votes_s",
+    "module": "data.top_n",
+    "version": "1.0.0",
+    "title": "The largest and the second",
+    "inputs": {
+     "data": "votes.data"
+    },
+    "params": {
+     "order_by": "votes",
+     "n": 2
+    }
+   },
+   {
+    "id": "gap_2",
+    "module": "stats.aggregate",
+    "version": "1.0.0",
+    "title": "The second",
+    "inputs": {
+     "data": "votes_s.data"
+    },
+    "params": {
+     "aggregates": [
+      {
+       "fn": "min",
+       "column": "votes",
+       "name": "second"
+      }
+     ]
+    }
+   },
+   {
+    "id": "gap",
+    "module": "stats.aggregate",
+    "version": "1.0.0",
+    "title": "The lead of the winner",
+    "inputs": {
+     "data": "votes_s.data"
+    },
+    "params": {
+     "aggregates": [
+      {
+       "fn": "max",
+       "column": "votes",
+       "name": "first"
+      }
+     ]
+    }
+   },
+   {
+    "id": "lead_j",
+    "module": "data.join",
+    "version": "1.0.0",
+    "title": "Winner and second",
+    "inputs": {
+     "left": "gap.data",
+     "right": "gap_2.data"
+    },
+    "params": {
+     "how": "cross"
+    }
+   },
+   {
+    "id": "lead",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "The lead",
+    "inputs": {
+     "data": "lead_j.data"
+    },
+    "params": {
+     "name": "lead",
+     "expr": "first - second"
+    }
+   },
+   {
+    "id": "choices",
+    "module": "io.embedded_source",
+    "version": "1.0.0",
+    "title": "Your choices",
+    "params": {
+     "data": "choices"
+    }
+   },
+   {
+    "id": "choice_row",
+    "module": "data.pivot",
+    "version": "1.0.0",
+    "title": "Your choices, in one row",
+    "inputs": {
+     "data": "choices.data"
+    },
+    "params": {
+     "rows": [],
+     "key": "name",
+     "values": "value",
+     "fn": "first"
+    }
+   },
+   {
+    "id": "cut_n_1",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "How the bars are drawn",
+    "inputs": {
+     "data": "choice_row.data"
+    },
+    "params": {
+     "name": "bar_last",
+     "expr": "last_year - cut"
+    }
+   },
+   {
+    "id": "cut_n_2",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "How the bars are drawn",
+    "inputs": {
+     "data": "cut_n_1.data"
+    },
+    "params": {
+     "name": "bar_this",
+     "expr": "this_year - cut"
+    }
+   },
+   {
+    "id": "cut_n_3",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "How the bars are drawn",
+    "inputs": {
+     "data": "cut_n_2.data"
+    },
+    "params": {
+     "name": "real",
+     "expr": "(this_year / last_year - 1) * 100"
+    }
+   },
+   {
+    "id": "cut_n",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "How the bars are drawn",
+    "inputs": {
+     "data": "cut_n_3.data"
+    },
+    "params": {
+     "name": "looks",
+     "expr": "bar_this / bar_last"
+    }
+   },
+   {
+    "id": "cut_r",
+    "module": "data.unpivot",
+    "version": "1.0.0",
+    "title": "Two bars",
+    "inputs": {
+     "data": "cut_n.data"
+    },
+    "params": {
+     "keep": [],
+     "columns": [
+      "bar_last",
+      "bar_this"
+     ],
+     "key_name": "bar",
+     "value_name": "height"
+    }
+   },
+   {
+    "id": "cut_t",
+    "module": "data.recode",
+    "version": "1.0.0",
+    "title": "With their names",
+    "inputs": {
+     "data": "cut_r.data"
+    },
+    "params": {
+     "column": "bar",
+     "mapping": [
+      {
+       "from": "bar_last",
+       "to": "Last year"
+      },
+      {
+       "from": "bar_this",
+       "to": "This year"
+      }
+     ],
+     "into": "year"
+    }
+   },
+   {
+    "id": "c_cut",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "How tall the bar is drawn",
+    "inputs": {
+     "data": "cut_t.data"
+    },
+    "params": {
+     "x": "year",
+     "primary": [
+      "height"
+     ],
+     "type": "column",
+     "names": [
+      {
+       "column": "height",
+       "name": "How tall the bar is drawn"
+      }
+     ],
+     "colours": [
+      {
+       "name": "height",
+       "colour": "teal"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Sales: how tall the bars are drawn"
+    }
+   },
    {
     "id": "monthly",
     "module": "io.embedded_source",
@@ -2649,6 +2980,21 @@
     "title": "Constants"
    },
    {
+    "id": "k_row",
+    "module": "data.pivot",
+    "version": "1.0.0",
+    "title": "The constants in one row",
+    "inputs": {
+     "data": "k.data"
+    },
+    "params": {
+     "rows": [],
+     "key": "name",
+     "values": "value",
+     "fn": "first"
+    }
+   },
+   {
     "id": "lk",
     "module": "io.embedded_source",
     "version": "1.0.0",
@@ -2813,6 +3159,374 @@
  },
  "notebook": {
   "cells": [],
+  "view": {
+   "open": true
+  },
+  "sliders": [
+   {
+    "id": "A",
+    "label": "Party A",
+    "cell": {
+     "data": "votes",
+     "row": {
+      "party": "A"
+     },
+     "column": "votes"
+    },
+    "min": 5,
+    "max": 60,
+    "step": 1,
+    "unit": "votes",
+    "note": "Start value 26."
+   },
+   {
+    "id": "B",
+    "label": "Party B",
+    "cell": {
+     "data": "votes",
+     "row": {
+      "party": "B"
+     },
+     "column": "votes"
+    },
+    "min": 5,
+    "max": 60,
+    "step": 1,
+    "unit": "votes",
+    "note": "Start value 24."
+   },
+   {
+    "id": "C",
+    "label": "Party C",
+    "cell": {
+     "data": "votes",
+     "row": {
+      "party": "C"
+     },
+     "column": "votes"
+    },
+    "min": 5,
+    "max": 60,
+    "step": 1,
+    "unit": "votes",
+    "note": "Start value 23."
+   },
+   {
+    "id": "D",
+    "label": "Party D",
+    "cell": {
+     "data": "votes",
+     "row": {
+      "party": "D"
+     },
+     "column": "votes"
+    },
+    "min": 5,
+    "max": 60,
+    "step": 1,
+    "unit": "votes",
+    "note": "Start value 27."
+   },
+   {
+    "id": "this_year",
+    "label": "Sales this year (last year was 100)",
+    "cell": {
+     "data": "choices",
+     "row": {
+      "name": "this_year"
+     },
+     "column": "value"
+    },
+    "min": 80,
+    "max": 150,
+    "step": 1,
+    "unit": "",
+    "note": "Start value 103."
+   },
+   {
+    "id": "cut",
+    "label": "The axis begins at",
+    "cell": {
+     "data": "choices",
+     "row": {
+      "name": "cut"
+     },
+     "column": "value"
+    },
+    "min": 0,
+    "max": 75,
+    "step": 5,
+    "unit": "",
+    "note": "Start value 0, as it should be with bars."
+   }
+  ],
+  "story": [
+   {
+    "type": "text",
+    "text": "# Which chart tells your story?\n\n*This example was made with AI. It is for educational purposes only.*\n\nFour parties get 26, 24, 23 and 27 votes. Who has won? In a pie you have to search. In a bar chart you see it at once. The numbers are the same. The chart decides what somebody sees.\n\n**What you learn here:** which chart fits which question, and how the same numbers can look honest or misleading."
+   },
+   {
+    "type": "chart",
+    "step": "c_votes_pie"
+   },
+   {
+    "type": "chart",
+    "step": "c_votes"
+   },
+   {
+    "type": "text",
+    "text": "Look at the pie first. Who is second? Only the bars settle it. Our eye is good at comparing **lengths**, and poor at comparing **angles**."
+   },
+   {
+    "type": "text",
+    "text": "## How the model works\n\nChoose the chart by your question:\n\n1. **How does it change over time?** A line, an area, or steps if the level jumps.\n2. **Which is larger?** Columns, or lying bars if the names are long.\n3. **What is it made of?** Stacked bars. A pie only with a few parts that differ clearly.\n4. **Do two things go together?** A scatter plot, or a heatmap if there are many pairs.\n5. **How sure are we?** A band around the line.\n6. **Where is it?** A map.\n\nBelow the experiment you find an example of each, in this order. Click the button **How is this calculated?** to see how little a chart step asks: a table, a column for the axis, and the columns to draw."
+   },
+   {
+    "type": "text",
+    "text": "## See it with your own eyes\n\nPredict first, then move the sliders.\n\n1. Change the votes of the parties a little, by one or two. In which chart do you still see who wins?\n2. Give one party 60 votes and the others 5 to 10. Is the pie any good now?\n3. Sales rose by 3%. Let the axis begin at 75. How much larger does the second bar look?"
+   },
+   {
+    "type": "sliders",
+    "text": "**Lead of the winner:** {{lead.lead | decimals 0 | thousands}} votes, with your choices **{{lead.lead | choices | decimals 0 | thousands}} votes**\n\n**Sales really rose by:** {{cut_n.real | decimals 0 | thousands}}%, with your choices **{{cut_n.real | choices | decimals 0 | thousands}}%**\n\n**The second bar looks:** {{cut_n.looks | decimals 2 | thousands}} times as tall, with your choices **{{cut_n.looks | choices | decimals 2 | thousands}} times as tall**"
+   },
+   {
+    "type": "chart",
+    "step": "c_votes_pie"
+   },
+   {
+    "type": "chart",
+    "step": "c_votes"
+   },
+   {
+    "type": "chart",
+    "step": "c_cut"
+   },
+   {
+    "type": "text",
+    "text": "## What you have seen\n\nA pie works for one large part against the rest, not for small differences. And a bar chart whose axis does not begin at zero exaggerates: at 75 the second bar is 12% taller while sales rose only 3%. A **line** may begin higher, because there you look at the slope and not at the length."
+   },
+   {
+    "type": "text",
+    "text": "## The gallery\n\nOne example of every chart type.\n\n### Change over time"
+   },
+   {
+    "type": "chart",
+    "step": "c_line"
+   },
+   {
+    "type": "text",
+    "text": "Three regions, each in its own small chart. Easy to compare the shape."
+   },
+   {
+    "type": "chart",
+    "step": "c_lines"
+   },
+   {
+    "type": "text",
+    "text": "All in one chart. The visitors have another unit and get an axis on the right. Use that sparingly: with two axes you can suggest almost anything."
+   },
+   {
+    "type": "chart",
+    "step": "c_area"
+   },
+   {
+    "type": "text",
+    "text": "An area stresses the amount."
+   },
+   {
+    "type": "chart",
+    "step": "c_stacked_area"
+   },
+   {
+    "type": "text",
+    "text": "Stacked areas show the total and its parts. Only the lowest part has a flat floor, so only that one can be read well."
+   },
+   {
+    "type": "chart",
+    "step": "c_step"
+   },
+   {
+    "type": "text",
+    "text": "A stock does not slide, it jumps. Then draw steps."
+   },
+   {
+    "type": "text",
+    "text": "### Which is larger?"
+   },
+   {
+    "type": "chart",
+    "step": "c_column"
+   },
+   {
+    "type": "chart",
+    "step": "c_bar"
+   },
+   {
+    "type": "text",
+    "text": "Upright or lying: the same information. Lying leaves more room for names."
+   },
+   {
+    "type": "chart",
+    "step": "c_combo"
+   },
+   {
+    "type": "text",
+    "text": "Amounts as columns and a percentage as a line."
+   },
+   {
+    "type": "text",
+    "text": "### What is it made of?"
+   },
+   {
+    "type": "chart",
+    "step": "c_stacked_bar"
+   },
+   {
+    "type": "chart",
+    "step": "c_pie"
+   },
+   {
+    "type": "text",
+    "text": "Eight parts are too many for a pie. Try to rank gas and wind without the numbers."
+   },
+   {
+    "type": "chart",
+    "step": "c_doughnut"
+   },
+   {
+    "type": "chart",
+    "step": "c_polar"
+   },
+   {
+    "type": "chart",
+    "step": "c_waterfall"
+   },
+   {
+    "type": "text",
+    "text": "From revenue to profit, step by step: a waterfall shows where the money goes."
+   },
+   {
+    "type": "text",
+    "text": "### Do two things go together?"
+   },
+   {
+    "type": "chart",
+    "step": "c_scatter"
+   },
+   {
+    "type": "text",
+    "text": "Ten made-up countries. Every dot is one country. The richer, the older people become, but with less and less gain."
+   },
+   {
+    "type": "chart",
+    "step": "c_bubble"
+   },
+   {
+    "type": "text",
+    "text": "The same, with the population as the size of the dot."
+   },
+   {
+    "type": "chart",
+    "step": "c_heatmap"
+   },
+   {
+    "type": "text",
+    "text": "All pairs at once. A number near 1 or −1 means that two columns go together."
+   },
+   {
+    "type": "chart",
+    "step": "c_radar"
+   },
+   {
+    "type": "text",
+    "text": "A radar shows a profile. Fun for a few teams, hard to read with more."
+   },
+   {
+    "type": "text",
+    "text": "### How far does it reach, and how sure are we?"
+   },
+   {
+    "type": "chart",
+    "step": "c_floating"
+   },
+   {
+    "type": "chart",
+    "step": "c_band"
+   },
+   {
+    "type": "text",
+    "text": "The coldest and warmest temperature per month, as bars and as a band."
+   },
+   {
+    "type": "chart",
+    "step": "c_band_mc"
+   },
+   {
+    "type": "text",
+    "text": "Saving for thirty years with an uncertain return. The line is the middle, and in 9 out of 10 calculations you end up in the band."
+   },
+   {
+    "type": "chart",
+    "step": "c_pyramid"
+   },
+   {
+    "type": "text",
+    "text": "Men and women back to back: the shape of a population."
+   },
+   {
+    "type": "text",
+    "text": "### Where is it?"
+   },
+   {
+    "type": "chart",
+    "step": "map_eu"
+   },
+   {
+    "type": "chart",
+    "step": "map_world"
+   },
+   {
+    "type": "text",
+    "text": "Colour a map by a **share** or an average, never by a count: otherwise you mainly draw where many people live."
+   },
+   {
+    "type": "text",
+    "text": "## Questions\n\nThink of your own answer first. Then open the question."
+   },
+   {
+    "type": "questions"
+   },
+   {
+    "type": "text",
+    "text": "## Work it out yourself\n\n1. **By hand:** the values are 100 and 110, the axis begins at 90. How many times as tall does the second bar look? *(Twice.)*\n2. **Find it:** look for a chart in the news. Which question does it answer? Does the axis begin at zero?\n3. **Do it:** make two charts of the same numbers, one that calms and one that alarms. Let a classmate guess which is which."
+   },
+   {
+    "type": "calculation",
+    "notes": {}
+   },
+   {
+    "type": "text",
+    "text": "## What this model leaves out\n\nThe small tables were made up to suit each chart. The two maps show real figures. A good chart also needs a good title: write in it what the reader should see."
+   },
+   {
+    "type": "text",
+    "text": "## Read more\n\n**The source**\n\n- Eurostat, share of renewable energy (nrg_ind_ren), and World Bank, life expectancy (SP.DYN.LE00.IN): the two maps, both CC BY 4.0.\n- All other tables: made-up numbers.\n\n**The theory**\n\n- Wilke, C. O. (2019). [Fundamentals of Data Visualization](https://clauswilke.com/dataviz/). A free book with many good and bad examples.\n- Cleveland, W. S., & McGill, R. (1984). Graphical perception. *Journal of the American Statistical Association*, 79(387), 531–554. The experiments with lengths and angles.\n\n**Going further**\n\n- Financial Times, [Visual Vocabulary](https://github.com/Financial-Times/chart-doctor/blob/main/visual-vocabulary/README.md). A poster to choose a chart by your question."
+   }
+  ],
+  "questions": [
+   {
+    "question": "How many colours may a chart have?",
+    "answer": "As few as possible. Give the thing you are talking about a colour and make the rest grey. With more than five colours the reader keeps going back to the legend."
+   },
+   {
+    "question": "What about people who are colour-blind?",
+    "answer": "About one in twelve men have trouble with red and green. Blue and orange are safe. And write the names next to the lines if you can."
+   },
+   {
+    "question": "Why not make it three-dimensional?",
+    "answer": "Depth adds nothing and distorts sizes. The part in front looks larger than it is."
+   }
+  ],
   "tour": {
    "title": "Chart showcase: every chart type: a short tour",
    "steps": [

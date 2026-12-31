@@ -5,7 +5,7 @@
  "title": "Machine learning steps: predict who leaves, and why",
  "version": 1,
  "field": "showcase",
- "description": "400 customers of a phone company with their tenure, calls to the help desk, monthly bill and contract. The steps split the data, train a random forest and a simple logistic model, evaluate both on customers they never saw, explain what drives the forecast, group the customers and flag odd ones.",
+ "description": "400 customers of a phone company with their tenure, calls to the help desk, monthly bill and contract. The steps split the data, train a random forest and a simple logistic model, evaluate both on customers they never saw, explain what drives the forecast, group the customers and flag odd ones. This example was made with AI. It is for educational purposes only.",
  "data": {
   "customers": {
    "title": "Customers",
@@ -3625,6 +3625,98 @@
      ]
     ]
    }
+  },
+  "choices": {
+   "title": "Your choices",
+   "description": "When you call, and what it brings in.",
+   "embedded": {
+    "columns": [
+     "name",
+     "value"
+    ],
+    "rows": [
+     [
+      "threshold",
+      50
+     ],
+     [
+      "cost",
+      20
+     ],
+     [
+      "value",
+      200
+     ]
+    ]
+   }
+  },
+  "tries": {
+   "title": "Thresholds to try",
+   "description": "The values of limit along the curve. One row per value.",
+   "embedded": {
+    "columns": [
+     "limit"
+    ],
+    "rows": [
+     [
+      0.05
+     ],
+     [
+      0.1
+     ],
+     [
+      0.15
+     ],
+     [
+      0.2
+     ],
+     [
+      0.25
+     ],
+     [
+      0.3
+     ],
+     [
+      0.35
+     ],
+     [
+      0.4
+     ],
+     [
+      0.45
+     ],
+     [
+      0.5
+     ],
+     [
+      0.55
+     ],
+     [
+      0.6
+     ],
+     [
+      0.65
+     ],
+     [
+      0.7
+     ],
+     [
+      0.75
+     ],
+     [
+      0.8
+     ],
+     [
+      0.85
+     ],
+     [
+      0.9
+     ],
+     [
+      0.95
+     ]
+    ]
+   }
   }
  },
  "variants": {},
@@ -3634,6 +3726,52 @@
   "id": "machine-learning",
   "title": "Machine learning steps: predict who leaves, and why",
   "steps": [
+   {
+    "id": "tries",
+    "module": "io.embedded_source",
+    "version": "1.0.0",
+    "title": "Thresholds to try",
+    "params": {
+     "data": "tries"
+    }
+   },
+   {
+    "id": "choices",
+    "module": "io.embedded_source",
+    "version": "1.0.0",
+    "title": "Your choices",
+    "params": {
+     "data": "choices"
+    }
+   },
+   {
+    "id": "choice_row",
+    "module": "data.pivot",
+    "version": "1.0.0",
+    "title": "Your choices, in one row",
+    "inputs": {
+     "data": "choices.data"
+    },
+    "params": {
+     "rows": [],
+     "key": "name",
+     "values": "value",
+     "fn": "first"
+    }
+   },
+   {
+    "id": "tries_k",
+    "module": "data.join",
+    "version": "1.0.0",
+    "title": "Thresholds to try, with the constants",
+    "inputs": {
+     "left": "tries.data",
+     "right": "choice_row.data"
+    },
+    "params": {
+     "how": "cross"
+    }
+   },
    {
     "id": "src",
     "module": "io.embedded_source",
@@ -3683,6 +3821,353 @@
     }
    },
    {
+    "id": "fo_tr",
+    "module": "data.filter",
+    "version": "1.0.1",
+    "title": "The forest at home",
+    "inputs": {
+     "data": "forest.metrics"
+    },
+    "params": {
+     "where": [
+      {
+       "column": "set",
+       "op": "==",
+       "value": "train"
+      },
+      {
+       "column": "metric",
+       "op": "==",
+       "value": "accuracy"
+      }
+     ]
+    }
+   },
+   {
+    "id": "seen",
+    "module": "data.filter",
+    "version": "1.0.1",
+    "title": "Customers that it never saw",
+    "inputs": {
+     "data": "forest.predictions"
+    },
+    "params": {
+     "where": [
+      {
+       "column": "split",
+       "op": "==",
+       "value": "test"
+      }
+     ]
+    }
+   },
+   {
+    "id": "own_j",
+    "module": "data.join",
+    "version": "1.0.0",
+    "title": "With your choices",
+    "inputs": {
+     "left": "seen.data",
+     "right": "choice_row.data"
+    },
+    "params": {
+     "how": "cross"
+    }
+   },
+   {
+    "id": "own_1",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Your threshold",
+    "inputs": {
+     "data": "own_j.data"
+    },
+    "params": {
+     "name": "leaver",
+     "expr": "1 if left == 'yes' else 0"
+    }
+   },
+   {
+    "id": "own_2",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Your threshold",
+    "inputs": {
+     "data": "own_1.data"
+    },
+    "params": {
+     "name": "called",
+     "expr": "1 if probability_yes >= threshold / 100 else 0"
+    }
+   },
+   {
+    "id": "own_3",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Your threshold",
+    "inputs": {
+     "data": "own_2.data"
+    },
+    "params": {
+     "name": "hit",
+     "expr": "called * leaver"
+    }
+   },
+   {
+    "id": "own_4",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Your threshold",
+    "inputs": {
+     "data": "own_3.data"
+    },
+    "params": {
+     "name": "vain",
+     "expr": "called - hit"
+    }
+   },
+   {
+    "id": "own_5",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Your threshold",
+    "inputs": {
+     "data": "own_4.data"
+    },
+    "params": {
+     "name": "missed",
+     "expr": "leaver - hit"
+    }
+   },
+   {
+    "id": "own",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Your threshold",
+    "inputs": {
+     "data": "own_5.data"
+    },
+    "params": {
+     "name": "gain",
+     "expr": "hit * 0.3 * value - called * cost"
+    }
+   },
+   {
+    "id": "sums",
+    "module": "stats.aggregate",
+    "version": "1.0.0",
+    "title": "All together",
+    "inputs": {
+     "data": "own.data"
+    },
+    "params": {
+     "aggregates": [
+      {
+       "fn": "sum",
+       "column": "leaver",
+       "name": "leavers"
+      },
+      {
+       "fn": "sum",
+       "column": "called",
+       "name": "called"
+      },
+      {
+       "fn": "sum",
+       "column": "hit",
+       "name": "hit"
+      },
+      {
+       "fn": "sum",
+       "column": "vain",
+       "name": "vain"
+      },
+      {
+       "fn": "sum",
+       "column": "missed",
+       "name": "missed"
+      },
+      {
+       "fn": "sum",
+       "column": "gain",
+       "name": "gain"
+      }
+     ]
+    }
+   },
+   {
+    "id": "pair_j",
+    "module": "data.join",
+    "version": "1.0.0",
+    "title": "Every customer with every threshold",
+    "inputs": {
+     "left": "seen.data",
+     "right": "tries_k.data"
+    },
+    "params": {
+     "how": "cross"
+    }
+   },
+   {
+    "id": "pair_1",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Would you call?",
+    "inputs": {
+     "data": "pair_j.data"
+    },
+    "params": {
+     "name": "called",
+     "expr": "1 if probability_yes >= limit else 0"
+    }
+   },
+   {
+    "id": "pair_2",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Would you call?",
+    "inputs": {
+     "data": "pair_1.data"
+    },
+    "params": {
+     "name": "hit",
+     "expr": "1 if called == 1 and left == 'yes' else 0"
+    }
+   },
+   {
+    "id": "pair_3",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Would you call?",
+    "inputs": {
+     "data": "pair_2.data"
+    },
+    "params": {
+     "name": "gain",
+     "expr": "hit * 0.3 * value - called * cost"
+    }
+   },
+   {
+    "id": "pair",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Would you call?",
+    "inputs": {
+     "data": "pair_3.data"
+    },
+    "params": {
+     "name": "limit_pct",
+     "expr": "round(limit * 100)"
+    }
+   },
+   {
+    "id": "curve",
+    "module": "stats.aggregate",
+    "version": "1.0.0",
+    "title": "Per threshold",
+    "inputs": {
+     "data": "pair.data"
+    },
+    "params": {
+     "group_by": [
+      "limit_pct"
+     ],
+     "aggregates": [
+      {
+       "fn": "sum",
+       "column": "called",
+       "name": "called"
+      },
+      {
+       "fn": "sum",
+       "column": "hit",
+       "name": "hit"
+      },
+      {
+       "fn": "sum",
+       "column": "gain",
+       "name": "gain"
+      }
+     ]
+    }
+   },
+   {
+    "id": "curve_s",
+    "module": "data.sort",
+    "version": "1.0.0",
+    "title": "In order",
+    "inputs": {
+     "data": "curve.data"
+    },
+    "params": {
+     "by": [
+      {
+       "column": "limit_pct"
+      }
+     ]
+    }
+   },
+   {
+    "id": "c_hit",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Leavers called",
+    "inputs": {
+     "data": "curve_s.data"
+    },
+    "params": {
+     "x": "limit_pct",
+     "primary": [
+      "hit"
+     ],
+     "type": "line",
+     "names": [
+      {
+       "column": "hit",
+       "name": "Leavers called"
+      }
+     ],
+     "colours": [
+      {
+       "name": "hit",
+       "colour": "blue"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Leavers that you call, by the threshold in %"
+    }
+   },
+   {
+    "id": "c_gain",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Profit, euros",
+    "inputs": {
+     "data": "curve_s.data"
+    },
+    "params": {
+     "x": "limit_pct",
+     "primary": [
+      "gain"
+     ],
+     "type": "line",
+     "names": [
+      {
+       "column": "gain",
+       "name": "Profit, euros"
+      }
+     ],
+     "colours": [
+      {
+       "name": "gain",
+       "colour": "green"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "What the calls bring in, by the threshold in %"
+    }
+   },
+   {
     "id": "linear",
     "module": "ml.train",
     "version": "1.0.0",
@@ -3702,6 +4187,52 @@
       "monthly_bill",
       "monthly_contract",
       "two_year_contract"
+     ]
+    }
+   },
+   {
+    "id": "li_te",
+    "module": "data.filter",
+    "version": "1.0.1",
+    "title": "The simple model on the test",
+    "inputs": {
+     "data": "linear.metrics"
+    },
+    "params": {
+     "where": [
+      {
+       "column": "set",
+       "op": "==",
+       "value": "test"
+      },
+      {
+       "column": "metric",
+       "op": "==",
+       "value": "accuracy"
+      }
+     ]
+    }
+   },
+   {
+    "id": "li_tr",
+    "module": "data.filter",
+    "version": "1.0.1",
+    "title": "The simple model at home",
+    "inputs": {
+     "data": "linear.metrics"
+    },
+    "params": {
+     "where": [
+      {
+       "column": "set",
+       "op": "==",
+       "value": "train"
+      },
+      {
+       "column": "metric",
+       "op": "==",
+       "value": "accuracy"
+      }
      ]
     }
    },
@@ -3735,6 +4266,24 @@
     "params": {}
    },
    {
+    "id": "ev_acc",
+    "module": "data.filter",
+    "version": "1.0.1",
+    "title": "Share right on the test",
+    "inputs": {
+     "data": "eval.metrics"
+    },
+    "params": {
+     "where": [
+      {
+       "column": "metric",
+       "op": "==",
+       "value": "accuracy"
+      }
+     ]
+    }
+   },
+   {
     "id": "why",
     "module": "ml.explain",
     "version": "1.0.0",
@@ -3745,6 +4294,84 @@
     },
     "params": {
      "seed": 1
+    }
+   },
+   {
+    "id": "why_n",
+    "module": "data.recode",
+    "version": "1.0.0",
+    "title": "In plain words",
+    "inputs": {
+     "data": "why.importance"
+    },
+    "params": {
+     "column": "feature",
+     "mapping": [
+      {
+       "from": "tenure_months",
+       "to": "Time"
+      },
+      {
+       "from": "monthly_bill",
+       "to": "Bill"
+      },
+      {
+       "from": "monthly_contract",
+       "to": "Contract"
+      },
+      {
+       "from": "helpdesk_calls",
+       "to": "Calls"
+      },
+      {
+       "from": "two_year_contract",
+       "to": "2 years"
+      }
+     ],
+     "into": "what"
+    }
+   },
+   {
+    "id": "why_p",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "In percentage points",
+    "inputs": {
+     "data": "why_n.data"
+    },
+    "params": {
+     "name": "points",
+     "expr": "importance * 100"
+    }
+   },
+   {
+    "id": "c_why",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Fewer right, percentage points",
+    "inputs": {
+     "data": "why_p.data"
+    },
+    "params": {
+     "x": "what",
+     "primary": [
+      "points"
+     ],
+     "type": "bar",
+     "names": [
+      {
+       "column": "points",
+       "name": "Fewer right, percentage points"
+      }
+     ],
+     "colours": [
+      {
+       "name": "points",
+       "colour": "purple"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "How much worse the guess gets if you shuffle one property"
     }
    },
    {
@@ -3839,6 +4466,142 @@
  },
  "notebook": {
   "cells": [],
+  "view": {
+   "open": true
+  },
+  "sliders": [
+   {
+    "id": "threshold",
+    "label": "Call from a probability of",
+    "cell": {
+     "data": "choices",
+     "row": {
+      "name": "threshold"
+     },
+     "column": "value"
+    },
+    "min": 5,
+    "max": 95,
+    "step": 5,
+    "unit": "%",
+    "note": "Start value 50."
+   },
+   {
+    "id": "cost",
+    "label": "What a call and the offer cost",
+    "cell": {
+     "data": "choices",
+     "row": {
+      "name": "cost"
+     },
+     "column": "value"
+    },
+    "min": 5,
+    "max": 60,
+    "step": 5,
+    "unit": "euros",
+    "note": "Start value 20."
+   },
+   {
+    "id": "value",
+    "label": "What a customer who stays is worth",
+    "cell": {
+     "data": "choices",
+     "row": {
+      "name": "value"
+     },
+     "column": "value"
+    },
+    "min": 50,
+    "max": 500,
+    "step": 10,
+    "unit": "euros",
+    "note": "Start value 200."
+   }
+  ],
+  "story": [
+   {
+    "type": "text",
+    "text": "# Who is about to leave?\n\n*This example was made with AI. It is for educational purposes only.*\n\nA phone company loses customers. Calling somebody with a good offer helps, but you cannot call everyone. So let a computer guess who will leave. It gets {{ev_acc.value | percent | decimals 0 | thousands}} right. Is that good? And whom do you call?\n\n**What you learn here:** how a computer learns from examples, why you test it on people it has never seen, and that a forecast is not yet a decision."
+   },
+   {
+    "type": "chart",
+    "step": "c_why"
+   },
+   {
+    "type": "text",
+    "text": "What does it look at? How long somebody has been a customer matters most, then the bill. *Contract* means: can be ended every month."
+   },
+   {
+    "type": "text",
+    "text": "## How the model works\n\nThe computer gets 300 customers of whom it knows whether they left. It makes 200 **decision trees**: rows of questions such as 'customer for less than a year? called the help desk three times?' Each tree sees slightly different customers. Together they vote. That is a **random forest**. The share of trees that says 'leaves' is the probability.\n\nThe other 100 customers were kept apart. That is the **test**. See why it is needed:\n\n| Model | Right on what it learned from | Right on new customers |\n|---|---|---|\n| Forest | {{fo_tr.value | percent | decimals 0 | thousands}} | {{ev_acc.value | percent | decimals 0 | thousands}} |\n| Simple formula | {{li_tr.value | percent | decimals 0 | thousands}} | {{li_te.value | percent | decimals 0 | thousands}} |\n\nThe forest has learned its examples by heart. That is called **overfitting**. On new customers the simple formula does about as well."
+   },
+   {
+    "type": "text",
+    "text": "## Whom do you call?\n\nPredict first, then move the sliders.\n\n1. At 50% you miss some leavers. Lower the threshold until you miss at most 5. How many calls are in vain?\n2. Which threshold earns the most? Is that also the one with the most right guesses?\n3. Make calling expensive (50 euros). Where does the best threshold go now?"
+   },
+   {
+    "type": "sliders",
+    "text": "**You call:** {{sums.called | decimals 0 | thousands}} of the 100 customers, with your choices **{{sums.called | choices | decimals 0 | thousands}} of the 100 customers**\n\n**Leavers you reach:** {{sums.hit | decimals 0 | thousands}} of {{sums.leavers | decimals 0 | thousands}}, with your choices **{{sums.hit | choices | decimals 0 | thousands}} of {{sums.leavers | decimals 0 | thousands}}**\n\n**Called in vain:** {{sums.vain | decimals 0 | thousands}}, with your choices **{{sums.vain | choices | decimals 0 | thousands}}**\n\n**Profit:** {{sums.gain | decimals 0 | thousands}} euros, with your choices **{{sums.gain | choices | decimals 0 | thousands}} euros**"
+   },
+   {
+    "type": "chart",
+    "step": "c_gain"
+   },
+   {
+    "type": "chart",
+    "step": "c_hit"
+   },
+   {
+    "type": "text",
+    "text": "## What you have seen\n\nThe computer gives a probability. **You** decide what to do with it. If a missed leaver is expensive, call sooner. If calling is expensive, call later. The best threshold follows from the euros, not from the model. We assume that 3 out of 10 leavers stay after a call."
+   },
+   {
+    "type": "text",
+    "text": "**Groups without a teacher.** You can also let the computer make groups without saying what they are for. Here it finds three: customers who have been there for years, new ones with a small bill, and new ones with a large bill. Which offer would you make each group?"
+   },
+   {
+    "type": "chart",
+    "step": "c_groups"
+   },
+   {
+    "type": "text",
+    "text": "## Questions\n\nThink of your own answer first. Then open the question."
+   },
+   {
+    "type": "questions"
+   },
+   {
+    "type": "text",
+    "text": "## Work it out yourself\n\n1. **By hand:** you call 40 people for 20 euros each, 25 of them wanted to leave, 3 in 10 stay, each worth 200 euros. What is the profit? *(1,500 − 800 = 700 euros.)*\n2. **By hand:** 100 customers, 46 leave. Somebody always says 'stays'. How often is that right? *(54%.)*\n3. **Do it:** write down three yes-or-no questions that predict who in class cycles to school. Test them on another class."
+   },
+   {
+    "type": "calculation",
+    "notes": {}
+   },
+   {
+    "type": "text",
+    "text": "## What this model leaves out\n\nThe customers are made up. A test with 100 people is small: another 100 could easily give 5 percentage points more or less. Real models are also tested again after some months, because customers change."
+   },
+   {
+    "type": "text",
+    "text": "## Read more\n\n**The source**\n\n- Made-up customers.\n\n**The theory**\n\n- James, G., Witten, D., Hastie, T., & Tibshirani, R. [An Introduction to Statistical Learning](https://www.statlearning.com/). A free textbook.\n- Breiman, L. (2001). Random forests. *Machine Learning*, 45(1), 5–32.\n\n**Going further**\n\n- R2D3, [A visual introduction to machine learning](https://r2d3.us/visual-intro-to-machine-learning-part-1/). A decision tree that grows while you scroll."
+   }
+  ],
+  "questions": [
+   {
+    "question": "Why not simply take the model with the most right guesses?",
+    "answer": "If only 1 in 100 people leaves, 'nobody leaves' is right 99% of the time, and useless. Look at whom you miss and whom you bother."
+   },
+   {
+    "question": "Does a long time as a customer make people stay?",
+    "answer": "Not necessarily. Whoever was unhappy has already gone. The model sees that things go together, not why."
+   },
+   {
+    "question": "Is this fair to customers?",
+    "answer": "A good question to ask. If only people who threaten to leave get a discount, the loyal customer pays more. And some properties, such as origin, you may not use at all."
+   }
+  ],
   "tour": {
    "title": "Machine learning steps: predict who leaves, and why: a short tour",
    "steps": [
