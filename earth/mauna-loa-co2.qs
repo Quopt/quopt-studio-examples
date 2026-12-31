@@ -1093,7 +1093,7 @@
    },
    {
     "type": "text",
-    "text": "## Read more\n\n**The source**\n\n- Keeling, C. D. (1960). The concentration and isotopic abundances of carbon dioxide in the atmosphere. *Tellus*, 12(2), 200–203.\n- NOAA Global Monitoring Laboratory, [Trends in CO₂](https://gml.noaa.gov/ccgg/trends/data.html). The latest figures.\n\n**The theory**\n\n- Scripps, [Keeling curve lessons](https://scrippsco2.ucsd.edu/history_legacy/keeling_curve_lessons). What the shape tells us.\n\n**Going further**\n\n- Sundquist, E. T., & Keeling, R. F. (2009). [The Mauna Loa carbon dioxide record](https://pubs.usgs.gov/publication/70046069): lessons for long-term Earth observations. How hard it was to keep on measuring."
+    "text": "## Read more\n\n**The source**\n\n- Keeling, C. D. (1960). The concentration and isotopic abundances of carbon dioxide in the atmosphere. *Tellus*, 12(2), 200–203.\n- NOAA Global Monitoring Laboratory, [Trends in CO₂](https://gml.noaa.gov/ccgg/trends/data.html). The latest figures.\n\n**The theory**\n\n- Scripps, [The history of the Keeling Curve](https://keelingcurve.ucsd.edu/2013/04/03/the-history-of-the-keeling-curve/). What the shape tells us.\n\n**Going further**\n\n- Sundquist, E. T., & Keeling, R. F. (2009). [The Mauna Loa carbon dioxide record](https://pubs.usgs.gov/publication/70046069): lessons for long-term Earth observations. How hard it was to keep on measuring."
    }
   ],
   "questions": [

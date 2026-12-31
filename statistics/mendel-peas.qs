@@ -661,7 +661,7 @@
    },
    {
     "type": "text",
-    "text": "## Read more\n\n**The source**\n\n- Mendel, G. (1866). Versuche über Pflanzen-Hybriden. *Verhandlungen des naturforschenden Vereines in Brünn*, 4, 3–47. In English, with notes, at [MendelWeb](https://cs.brown.edu/people/rblumber/MendelWeb/MWNotes.html).\n\n**The theory**\n\n- Fisher, R. A. (1936). [Has Mendel's work been rediscovered?](https://eres.library.adelaide.edu.au/dspace/bitstream/2440/15123/1/144.pdf) *Annals of Science*, 1(2), 115–137. He shows that the figures are too good.\n\n**Going further**\n\n- Pires, A. M., & Branco, J. A. (2010). [A statistical model to explain the Mendel–Fisher controversy](https://arxiv.org/pdf/1104.2975). *Statistical Science*, 25(4), 545–565.\n- Franklin, A., et al. (2008). *Ending the Mendel–Fisher Controversy*. University of Pittsburgh Press."
+    "text": "## Read more\n\n**The source**\n\n- Mendel, G. (1866). Versuche über Pflanzen-Hybriden. *Verhandlungen des naturforschenden Vereines in Brünn*, 4, 3–47. In English, with notes, at [MendelWeb](https://cs.brown.edu/people/rblumber/MendelWeb/MWNotes.html).\n\n**The theory**\n\n- Fisher, R. A. (1936). [Has Mendel's work been rediscovered?](https://digital.library.adelaide.edu.au/items/787ddc2c-d9fc-4c10-826a-fb19d852176d) *Annals of Science*, 1(2), 115–137. He shows that the figures are too good.\n\n**Going further**\n\n- Pires, A. M., & Branco, J. A. (2010). [A statistical model to explain the Mendel–Fisher controversy](https://arxiv.org/pdf/1104.2975). *Statistical Science*, 25(4), 545–565.\n- Franklin, A., et al. (2008). *Ending the Mendel–Fisher Controversy*. University of Pittsburgh Press."
    }
   ],
   "questions": [

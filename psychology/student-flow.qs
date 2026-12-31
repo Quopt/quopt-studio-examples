@@ -564,7 +564,7 @@
    },
    {
     "type": "text",
-    "text": "## Read more\n\n**The source**\n\n- Bartholomew, D. J. (1982). *Stochastic Models for Social Processes* (3rd ed.), chapters 2–3. Wiley.\n\n**The theory**\n\n- UNESCO Institute for Statistics, [Survival rate by grade](https://uis.unesco.org/sites/default/files/opri/en/Survival_rate_by_grade_final.pdf). The official way to calculate it.\n\n**Going further**\n\n- OECD (2014). [Are disadvantaged students more likely to repeat grades?](https://www.oecd.org/en/publications/are-disadvantaged-students-more-likely-to-repeat-grades_5jxwwfp1ngr7-en.html) *PISA in Focus*, 43."
+    "text": "## Read more\n\n**The source**\n\n- Bartholomew, D. J. (1982). *Stochastic Models for Social Processes* (3rd ed.), chapters 2–3. Wiley.\n\n**The theory**\n\n- UNESCO Institute for Statistics, [Survival rate by grade](https://www.uis.unesco.org/sites/default/files/medias/fichiers/2025/07/Survival_rate_by_grade_final.pdf). The official way to calculate it.\n\n**Going further**\n\n- OECD (2014). [Are disadvantaged students more likely to repeat grades?](https://www.oecd.org/en/publications/are-disadvantaged-students-more-likely-to-repeat-grades_5jxwwfp1ngr7-en.html) *PISA in Focus*, 43."
    }
   ],
   "questions": [

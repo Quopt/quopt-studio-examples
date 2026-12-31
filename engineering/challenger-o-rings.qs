@@ -10,7 +10,7 @@
   "flights": {
    "title": "O-rings per flight by damage",
    "description": "Per flight before the accident: launch temperature (°F) and the number of the six O-rings with (damaged = 1) and without thermal distress.",
-   "attribution": "Draper, D. (1993). Challenger USA Space Shuttle O-Ring [dataset]. UCI Machine Learning Repository, https://doi.org/10.24432/C5XW2T (CC BY 4.0)",
+   "attribution": "Draper, D. (1993). Challenger USA Space Shuttle O-Ring [dataset]. UCI Machine Learning Repository, https://doi.org/10.24432/C5PW2T (CC BY 4.0)",
    "licence": "CC-BY-4.0",
    "embedded": {
     "columns": [

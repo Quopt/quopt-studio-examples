@@ -1483,7 +1483,7 @@
    },
    {
     "type": "text",
-    "text": "## Read more\n\n**The source**\n\n- OECD, Time use database and Gender wage gap, CC BY 4.0.\n\n**The theory**\n\n- Hochschild, A. R., & Machung, A. (1989). *The Second Shift*. Viking.\n- OECD Development Centre, [Unpaid care work](https://search.oecd.org/dev/development-gender/Unpaid_care_work.pdf). The missing link in the gaps between women and men.\n\n**Going further**\n\n- Our World in Data, [Time women and men spend on unpaid work](https://ourworldindata.org/grapher/time-spent-in-domestic-work-female-vs-male). For many more countries."
+    "text": "## Read more\n\n**The source**\n\n- OECD, Time use database and Gender wage gap, CC BY 4.0.\n\n**The theory**\n\n- Hochschild, A. R., & Machung, A. (1989). *The Second Shift*. Viking.\n- OECD Development Centre, [Unpaid care work](https://www.oecd.org/en/publications/unpaid-care-work-the-missing-link-in-the-analysis-of-gender-gaps-in-labour-outcomes_1f3fd03f-en.html). The missing link in the gaps between women and men.\n\n**Going further**\n\n- Our World in Data, [Time women and men spend on unpaid work](https://ourworldindata.org/grapher/time-spent-in-domestic-work-female-vs-male). For many more countries."
    }
   ],
   "questions": [

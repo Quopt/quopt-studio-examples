@@ -740,7 +740,7 @@
    },
    {
     "type": "text",
-    "text": "## Read more\n\n**The source**\n\n- Metropolis, N., & Ulam, S. (1949). [The Monte Carlo method](https://wucj.lab.westlake.edu.cn/Others/MetropolisUlam49.pdf). *Journal of the American Statistical Association*, 44(247), 335–341.\n\n**The theory**\n\n- [Seeing Theory](https://seeing-theory.brown.edu/), Brown University. Probability in moving pictures.\n\n**Going further**\n\n- Los Alamos National Laboratory (2023). [Hitting the jackpot: the birth of the Monte Carlo method](https://discover.lanl.gov/publications/actinide-research-quarterly/first-quarter-2023/hitting-the-jackpot-the-birth-of-the-monte-carlo-method/).\n- Kroese, D. P., Taimre, T., & Botev, Z. I. (2011). *Handbook of Monte Carlo Methods*, chapter 1. Wiley."
+    "text": "## Read more\n\n**The source**\n\n- Metropolis, N., & Ulam, S. (1949). [The Monte Carlo method](https://wucj.lab.westlake.edu.cn/Others/MetropolisUlam49.pdf). *Journal of the American Statistical Association*, 44(247), 335–341.\n\n**The theory**\n\n- [Seeing Theory](https://seeing-theory.brown.edu/), Brown University. Probability in moving pictures.\n\n**Going further**\n\n- Los Alamos National Laboratory (2023). [Hitting the jackpot: the birth of the Monte Carlo method](https://www.lanl.gov/media/publications/actinide-research-quarterly/1123-hitting-the-jackpot-the-birth-of-the-monte-carlo-method).\n- Kroese, D. P., Taimre, T., & Botev, Z. I. (2011). *Handbook of Monte Carlo Methods*, chapter 1. Wiley."
    }
   ],
   "questions": [

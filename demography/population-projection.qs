@@ -3265,7 +3265,7 @@
    },
    {
     "type": "text",
-    "text": "## Read more\n\n**The source**\n\n- Whelpton, P. K. (1936). An empirical method of calculating future population. *Journal of the American Statistical Association*, 31(195), 457–473. An early use of this method.\n\n**The theory**\n\n- Eurostat, [Population projections: methodology](https://ec.europa.eu/eurostat/statistics-explained/index.php/Population_projections_in_the_EU_-_methodology).\n- United Nations (2024). [World Population Prospects: methodology](https://population.un.org/WPP/Publications/Files/WPP2024_Methodology.pdf).\n\n**Going further**\n\n- Lee, R., & Mason, A. (2011). *Population Aging and the Generational Economy*. Edward Elgar. What ageing does to money."
+    "text": "## Read more\n\n**The source**\n\n- Whelpton, P. K. (1936). An empirical method of calculating future population. *Journal of the American Statistical Association*, 31(195), 457–473. An early use of this method.\n\n**The theory**\n\n- Eurostat, [Population projections: methodology](https://ec.europa.eu/eurostat/statistics-explained/index.php/Population_projections_in_the_EU_-_methodology).\n- United Nations (2024). [World Population Prospects: methodology](https://www.un.org/development/desa/pd/content/world-population-prospects-2024-methodology-report).\n\n**Going further**\n\n- Lee, R., & Mason, A. (2011). *Population Aging and the Generational Economy*. Edward Elgar. What ageing does to money."
    }
   ],
   "questions": [
