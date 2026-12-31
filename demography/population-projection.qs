@@ -5,7 +5,7 @@
  "title": "Population projection: an ageing country",
  "version": 1,
  "field": "demography",
- "description": "A stylised Western European country with large baby-boom cohorts and fertility of 1.6 children per woman. The cohort-component method projects 40 years ahead: as the baby boomers retire, the share of 65+ and the dependency ratio climb for fifteen years.",
+ "description": "A stylised Western European country with large baby-boom cohorts and fertility of 1.6 children per woman. The cohort-component method projects 40 years ahead: as the baby boomers retire, the share of 65+ and the dependency ratio climb for fifteen years. This example was made with AI. It is for educational purposes only.",
  "data": {
   "population": {
    "title": "Starting population",
@@ -2628,6 +2628,30 @@
      ]
     ]
    }
+  },
+  "choices": {
+   "title": "Your choices",
+   "description": "The number of children, the migration and the age at which people stop working.",
+   "embedded": {
+    "columns": [
+     "name",
+     "value"
+    ],
+    "rows": [
+     [
+      "children",
+      1.6
+     ],
+     [
+      "migrants",
+      33
+     ],
+     [
+      "retire",
+      65
+     ]
+    ]
+   }
   }
  },
  "variants": {},
@@ -2638,11 +2662,102 @@
   "title": "Population projection: an ageing country",
   "steps": [
    {
+    "id": "choices",
+    "module": "io.embedded_source",
+    "version": "1.0.0",
+    "title": "Your choices",
+    "params": {
+     "data": "choices"
+    }
+   },
+   {
+    "id": "choice_row",
+    "module": "data.pivot",
+    "version": "1.0.0",
+    "title": "Your choices, in one row",
+    "inputs": {
+     "data": "choices.data"
+    },
+    "params": {
+     "rows": [],
+     "key": "name",
+     "values": "value",
+     "fn": "first"
+    }
+   },
+   {
     "id": "pop",
     "module": "io.embedded_source",
     "version": "1.0.0",
     "params": {
      "data": "population"
+    }
+   },
+   {
+    "id": "sexes",
+    "module": "stats.aggregate",
+    "version": "1.0.0",
+    "title": "Men and women together",
+    "inputs": {
+     "data": "pop.data"
+    },
+    "params": {
+     "group_by": [
+      "age"
+     ],
+     "aggregates": [
+      {
+       "fn": "sum",
+       "column": "count",
+       "name": "people"
+      }
+     ]
+    }
+   },
+   {
+    "id": "sexes_sorted",
+    "module": "data.sort",
+    "version": "1.0.0",
+    "title": "In order of age",
+    "inputs": {
+     "data": "sexes.data"
+    },
+    "params": {
+     "by": [
+      {
+       "column": "age"
+      }
+     ]
+    }
+   },
+   {
+    "id": "c_ages",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "People, thousands",
+    "inputs": {
+     "data": "sexes_sorted.data"
+    },
+    "params": {
+     "x": "age",
+     "primary": [
+      "people"
+     ],
+     "type": "area",
+     "names": [
+      {
+       "column": "people",
+       "name": "People, thousands"
+      }
+     ],
+     "colours": [
+      {
+       "name": "people",
+       "colour": "purple"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "How many people there are now of each age, thousands"
     }
    },
    {
@@ -2662,6 +2777,52 @@
     }
    },
    {
+    "id": "fert_c",
+    "module": "data.join",
+    "version": "1.0.0",
+    "title": "Births with your choices",
+    "inputs": {
+     "left": "fert.data",
+     "right": "choice_row.data"
+    },
+    "params": {
+     "how": "cross"
+    }
+   },
+   {
+    "id": "fert_n",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Children per woman of each age",
+    "inputs": {
+     "data": "fert_c.data"
+    },
+    "params": {
+     "name": "rate",
+     "expr": "rate * children / 1.6"
+    }
+   },
+   {
+    "id": "fert_ready",
+    "module": "data.select",
+    "version": "1.0.0",
+    "title": "Births for the projection",
+    "inputs": {
+     "data": "fert_n.data"
+    },
+    "params": {
+     "others": "drop",
+     "columns": [
+      {
+       "column": "age"
+      },
+      {
+       "column": "rate"
+      }
+     ]
+    }
+   },
+   {
     "id": "mig",
     "module": "io.embedded_source",
     "version": "1.0.0",
@@ -2670,20 +2831,281 @@
     }
    },
    {
+    "id": "mig_c",
+    "module": "data.join",
+    "version": "1.0.0",
+    "title": "Migration with your choices",
+    "inputs": {
+     "left": "mig.data",
+     "right": "choice_row.data"
+    },
+    "params": {
+     "how": "cross"
+    }
+   },
+   {
+    "id": "mig_n",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Migrants of each age",
+    "inputs": {
+     "data": "mig_c.data"
+    },
+    "params": {
+     "name": "net",
+     "expr": "net * migrants / 33"
+    }
+   },
+   {
+    "id": "mig_ready",
+    "module": "data.select",
+    "version": "1.0.0",
+    "title": "Migration for the projection",
+    "inputs": {
+     "data": "mig_n.data"
+    },
+    "params": {
+     "others": "drop",
+     "columns": [
+      {
+       "column": "age"
+      },
+      {
+       "column": "net"
+      }
+     ]
+    }
+   },
+   {
     "id": "proj",
     "module": "sim.cohort",
     "version": "1.0.0",
-    "title": "40 years ahead",
+    "title": "Forty years ahead",
     "inputs": {
      "population": "pop.data",
      "mortality": "mort.data",
-     "fertility": "fert.data",
-     "migration": "mig.data"
+     "fertility": "fert_ready.data",
+     "migration": "mig_ready.data"
     },
     "params": {
      "start_year": 2025,
      "horizon": 40,
      "max_age": 100
+    }
+   },
+   {
+    "id": "c_old",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Older than 65, %",
+    "inputs": {
+     "data": "proj.totals"
+    },
+    "params": {
+     "x": "year",
+     "primary": [
+      "pct_65_plus"
+     ],
+     "type": "line",
+     "names": [
+      {
+       "column": "pct_65_plus",
+       "name": "Older than 65, %"
+      }
+     ],
+     "colours": [
+      {
+       "name": "pct_65_plus",
+       "colour": "orange"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "People of 65 and older, % of the population"
+    }
+   },
+   {
+    "id": "ages",
+    "module": "data.join",
+    "version": "1.0.0",
+    "title": "Every age with your choices",
+    "inputs": {
+     "left": "proj.population",
+     "right": "choice_row.data"
+    },
+    "params": {
+     "how": "cross"
+    }
+   },
+   {
+    "id": "groups_1",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Working and retired",
+    "inputs": {
+     "data": "ages.data"
+    },
+    "params": {
+     "name": "work",
+     "expr": "count if age >= 20 and age < retire else 0"
+    }
+   },
+   {
+    "id": "groups",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Working and retired",
+    "inputs": {
+     "data": "groups_1.data"
+    },
+    "params": {
+     "name": "old",
+     "expr": "count if age >= retire else 0"
+    }
+   },
+   {
+    "id": "per_year",
+    "module": "stats.aggregate",
+    "version": "1.0.0",
+    "title": "Per year",
+    "inputs": {
+     "data": "groups.data"
+    },
+    "params": {
+     "group_by": [
+      "year"
+     ],
+     "aggregates": [
+      {
+       "fn": "sum",
+       "column": "work",
+       "name": "work"
+      },
+      {
+       "fn": "sum",
+       "column": "old",
+       "name": "old"
+      },
+      {
+       "fn": "sum",
+       "column": "count",
+       "name": "people"
+      }
+     ]
+    }
+   },
+   {
+    "id": "ratio_1",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "People of working age per retired person",
+    "inputs": {
+     "data": "per_year.data"
+    },
+    "params": {
+     "name": "per_old",
+     "expr": "work / old"
+    }
+   },
+   {
+    "id": "ratio",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "People of working age per retired person",
+    "inputs": {
+     "data": "ratio_1.data"
+    },
+    "params": {
+     "name": "million",
+     "expr": "people / 1000"
+    }
+   },
+   {
+    "id": "now",
+    "module": "data.sort",
+    "version": "1.0.0",
+    "title": "In order of the years",
+    "inputs": {
+     "data": "ratio.data"
+    },
+    "params": {
+     "by": [
+      {
+       "column": "year"
+      }
+     ]
+    }
+   },
+   {
+    "id": "c_people",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Inhabitants, millions",
+    "inputs": {
+     "data": "now.data"
+    },
+    "params": {
+     "x": "year",
+     "primary": [
+      "million"
+     ],
+     "type": "line",
+     "names": [
+      {
+       "column": "million",
+       "name": "Inhabitants, millions"
+      }
+     ],
+     "colours": [
+      {
+       "name": "million",
+       "colour": "green"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Inhabitants, millions"
+    }
+   },
+   {
+    "id": "c_ratio",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "People of working age per retired person",
+    "inputs": {
+     "data": "now.data"
+    },
+    "params": {
+     "x": "year",
+     "primary": [
+      "per_old"
+     ],
+     "type": "line",
+     "names": [
+      {
+       "column": "per_old",
+       "name": "People of working age per retired person"
+      }
+     ],
+     "colours": [
+      {
+       "name": "per_old",
+       "colour": "blue"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "People of working age for every retired person"
+    }
+   },
+   {
+    "id": "last",
+    "module": "data.top_n",
+    "version": "1.0.0",
+    "title": "The last year",
+    "inputs": {
+     "data": "now.data"
+    },
+    "params": {
+     "order_by": "year",
+     "n": 1
     }
    },
    {
@@ -2722,6 +3144,142 @@
  },
  "notebook": {
   "cells": [],
+  "view": {
+   "open": true
+  },
+  "sliders": [
+   {
+    "id": "children",
+    "label": "Children per woman",
+    "cell": {
+     "data": "choices",
+     "row": {
+      "name": "children"
+     },
+     "column": "value"
+    },
+    "min": 1,
+    "max": 3,
+    "step": 0.1,
+    "unit": "",
+    "note": "About 2.1 is needed to keep a population stable without migration."
+   },
+   {
+    "id": "migrants",
+    "label": "More people who come than leave, a year",
+    "cell": {
+     "data": "choices",
+     "row": {
+      "name": "migrants"
+     },
+     "column": "value"
+    },
+    "min": -20,
+    "max": 150,
+    "step": 1,
+    "unit": "thousand",
+    "note": "Start value 33. The country has about 17.6 million inhabitants."
+   },
+   {
+    "id": "retire",
+    "label": "Age at which people stop working",
+    "cell": {
+     "data": "choices",
+     "row": {
+      "name": "retire"
+     },
+     "column": "value"
+    },
+    "min": 60,
+    "max": 72,
+    "step": 1,
+    "unit": "years",
+    "note": "Start value 65."
+   }
+  ],
+  "story": [
+   {
+    "type": "text",
+    "text": "# Who will pay for all those pensions?\n\n*This example was made with AI. It is for educational purposes only.*\n\nBetween about 1946 and 1965 very many children were born in Western Europe. They now stop working one after the other. In this invented country there are now {{now.per_old | year = 2025 | decimals 1 | thousands}} people of working age for every older person. In 2040 that will be {{now.per_old | year = 2040 | decimals 1 | thousands}}. You can know that now, because everyone involved has already been born.\n\n**What you learn here:** how statistical offices look forty years ahead, and which knob helps against ageing: children, migrants or working longer."
+   },
+   {
+    "type": "chart",
+    "step": "c_ages"
+   },
+   {
+    "type": "text",
+    "text": "This is the country now, by age. The large bulge is the baby boom. It moves to the right by one place every year."
+   },
+   {
+    "type": "chart",
+    "step": "c_ratio"
+   },
+   {
+    "type": "text",
+    "text": "## How the model works\n\nYou cannot predict the weather in 2065, but you can say a good deal about the population. You need only four things:\n\n1. **How many people there are now**, by age and sex.\n2. **Ageing:** next year everyone is a year older. Part of them die.\n3. **Births:** how many children women have at each age, together {{choice_row.children | decimals 1 | thousands}} per woman here.\n4. **Migration:** {{choice_row.migrants | decimals 0 | thousands}} thousand more come in than leave each year.\n\nThe computer repeats this forty times. It is called the **cohort-component method**, and statistical offices all over the world use it."
+   },
+   {
+    "type": "text",
+    "text": "## Turn the three knobs\n\nPredict first, then move the sliders.\n\n1. Raise the number of children to 2.1. How much does it help in 2040? And in 2065? Why so late?\n2. Try to keep the number of working people per retired person at today's level with migration alone. What do you notice?\n3. Now do it with the retirement age. What do you need?"
+   },
+   {
+    "type": "sliders",
+    "text": "**Working age per retired person in 2040:** {{now.per_old | year = 2040 | decimals 1 | thousands}}, with your choices **{{now.per_old | year = 2040 | choices | decimals 1 | thousands}}**\n\n**In 2065:** {{last.per_old | decimals 1 | thousands}}, with your choices **{{last.per_old | choices | decimals 1 | thousands}}**\n\n**Inhabitants in 2065:** {{last.million | decimals 1 | thousands}} million, with your choices **{{last.million | choices | decimals 1 | thousands}} million**"
+   },
+   {
+    "type": "chart",
+    "step": "c_ratio"
+   },
+   {
+    "type": "chart",
+    "step": "c_people"
+   },
+   {
+    "type": "chart",
+    "step": "c_old"
+   },
+   {
+    "type": "text",
+    "text": "## What you have seen\n\nChildren help only after twenty years; until then they too have to be supported. Migrants help at once, but to keep today's level in 2040 you need more than three times as many as now, and the country keeps growing. Working longer works on both sides: more people who pay and fewer who receive. Three years are enough. Every knob has its price, and which one to turn is a choice, not a sum."
+   },
+   {
+    "type": "text",
+    "text": "## Questions\n\nThink of your own answer first. Then open the question."
+   },
+   {
+    "type": "questions"
+   },
+   {
+    "type": "text",
+    "text": "## Work it out yourself\n\n1. **By hand:** 10 million people of working age and 4 million retired. How many per retired person? *(2.5.)*\n2. **By hand:** everyone works two years longer. That moves 0.5 million people. *(10.5 ÷ 3.5 = 3.)*\n3. **Look it up:** the forecast of your own statistical office. Which number of children do they assume?"
+   },
+   {
+    "type": "calculation",
+    "notes": {}
+   },
+   {
+    "type": "text",
+    "text": "## What this model leaves out\n\nNot everyone between 20 and the retirement age works. The risks of dying stay the same here for forty years, while people will probably live longer. The country is invented, with numbers that resemble the Netherlands."
+   },
+   {
+    "type": "text",
+    "text": "## Read more\n\n**The source**\n\n- Whelpton, P. K. (1936). An empirical method of calculating future population. *Journal of the American Statistical Association*, 31(195), 457–473. An early use of this method.\n\n**The theory**\n\n- Eurostat, [Population projections: methodology](https://ec.europa.eu/eurostat/statistics-explained/index.php/Population_projections_in_the_EU_-_methodology).\n- United Nations (2024). [World Population Prospects: methodology](https://population.un.org/WPP/Publications/Files/WPP2024_Methodology.pdf).\n\n**Going further**\n\n- Lee, R., & Mason, A. (2011). *Population Aging and the Generational Economy*. Edward Elgar. What ageing does to money."
+   }
+  ],
+  "questions": [
+   {
+    "question": "How reliable is such a forecast?",
+    "answer": "For the older people good, because they have already been born. For children and migration poor. Offices therefore publish not one line but a range."
+   },
+   {
+    "question": "Is ageing bad?",
+    "answer": "It is mostly the result of good things: fewer children die and people live longer. But pensions and care were set up when there were six workers for each older person."
+   },
+   {
+    "question": "Will robots solve it?",
+    "answer": "If each worker makes more, fewer of them can support more people. That has been going on for a hundred years already. Care is the hardest: that is work with people."
+   }
+  ],
   "tour": {
    "title": "Population projection: an ageing country: a short tour",
    "steps": [

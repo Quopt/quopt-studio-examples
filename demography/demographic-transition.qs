@@ -5,7 +5,7 @@
  "title": "The demographic transition",
  "version": 1,
  "field": "demography",
- "description": "First death rates fall, thanks to food, hygiene and medicine; birth rates fall a few decades later, as children survive and families choose to have fewer. In between the population booms. The model follows a country through the four stages.",
+ "description": "First death rates fall, thanks to food, hygiene and medicine; birth rates fall a few decades later, as children survive and families choose to have fewer. In between the population booms. The model follows a country through the four stages. This example was made with AI. It is for educational purposes only.",
  "assistant": {
   "main_variable": "population"
  },
@@ -260,6 +260,21 @@
     }
    },
    {
+    "id": "k_row",
+    "module": "data.pivot",
+    "version": "1.0.0",
+    "title": "The constants in one row",
+    "inputs": {
+     "data": "k.data"
+    },
+    "params": {
+     "rows": [],
+     "key": "name",
+     "values": "value",
+     "fn": "first"
+    }
+   },
+   {
     "id": "lk",
     "module": "io.embedded_source",
     "version": "1.0.0",
@@ -281,6 +296,178 @@
      "stop": 2050,
      "dt": 0.25,
      "save_every": 6
+    }
+   },
+   {
+    "id": "c_b",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Births per 1,000",
+    "inputs": {
+     "data": "sim.data",
+     "labels": "sim.structure"
+    },
+    "params": {
+     "x": "time",
+     "primary": [
+      "birth_rate"
+     ],
+     "type": "line",
+     "names": [
+      {
+       "column": "birth_rate",
+       "name": "Births per 1,000"
+      }
+     ],
+     "colours": [
+      {
+       "name": "birth_rate",
+       "colour": "green"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Births a year per 1,000 people"
+    }
+   },
+   {
+    "id": "c_g",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Growth, % a year",
+    "inputs": {
+     "data": "sim.data",
+     "labels": "sim.structure"
+    },
+    "params": {
+     "x": "time",
+     "primary": [
+      "natural_growth"
+     ],
+     "type": "line",
+     "names": [
+      {
+       "column": "natural_growth",
+       "name": "Growth, % a year"
+      }
+     ],
+     "colours": [
+      {
+       "name": "natural_growth",
+       "colour": "orange"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Growth of the population, % a year"
+    }
+   },
+   {
+    "id": "c_pop",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Inhabitants, millions",
+    "inputs": {
+     "data": "sim.data",
+     "labels": "sim.structure"
+    },
+    "params": {
+     "x": "time",
+     "primary": [
+      "population"
+     ],
+     "type": "area",
+     "names": [
+      {
+       "column": "population",
+       "name": "Inhabitants, millions"
+      }
+     ],
+     "colours": [
+      {
+       "name": "population",
+       "colour": "blue"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Inhabitants, millions, per year"
+    }
+   },
+   {
+    "id": "c_rates",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Births and deaths",
+    "inputs": {
+     "data": "sim.data",
+     "labels": "sim.structure"
+    },
+    "params": {
+     "x": "time",
+     "primary": [
+      "birth_rate",
+      "death_rate"
+     ],
+     "type": "lines",
+     "names": [
+      {
+       "column": "birth_rate",
+       "name": "Births"
+      },
+      {
+       "column": "death_rate",
+       "name": "Deaths"
+      }
+     ],
+     "colours": [
+      {
+       "name": "birth_rate",
+       "colour": "green"
+      },
+      {
+       "name": "death_rate",
+       "colour": "grey"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Births and deaths a year, per 1,000 people"
+    }
+   },
+   {
+    "id": "deathk",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Births minus deaths",
+    "inputs": {
+     "data": "sim.data"
+    },
+    "params": {
+     "name": "gap",
+     "expr": "birth_rate - death_rate"
+    }
+   },
+   {
+    "id": "top",
+    "module": "data.top_n",
+    "version": "1.0.0",
+    "title": "The fastest growth",
+    "inputs": {
+     "data": "sim.data"
+    },
+    "params": {
+     "order_by": "natural_growth",
+     "n": 1
+    }
+   },
+   {
+    "id": "at_end",
+    "module": "data.top_n",
+    "version": "1.0.0",
+    "title": "The last moment",
+    "inputs": {
+     "data": "sim.data"
+    },
+    "params": {
+     "order_by": "time",
+     "n": 1
     }
    },
    {
@@ -321,6 +508,142 @@
  },
  "notebook": {
   "cells": [],
+  "view": {
+   "open": true
+  },
+  "sliders": [
+   {
+    "id": "adjustment_time",
+    "label": "Years until parents have fewer children",
+    "cell": {
+     "data": "constants",
+     "row": {
+      "name": "adjustment_time"
+     },
+     "column": "value"
+    },
+    "min": 10,
+    "max": 80,
+    "step": 5,
+    "unit": "years",
+    "note": "Shorter when girls go to school longer and contraception is available."
+   },
+   {
+    "id": "progress_rate",
+    "label": "Speed of the development",
+    "cell": {
+     "data": "constants",
+     "row": {
+      "name": "progress_rate"
+     },
+     "column": "value"
+    },
+    "min": 0.02,
+    "max": 0.1,
+    "step": 0.005,
+    "unit": "",
+    "note": "Europe took a century and a half, South Korea forty years. Start value 0.05."
+   },
+   {
+    "id": "low_birth",
+    "label": "Births in the end, per 1,000 people",
+    "cell": {
+     "data": "constants",
+     "row": {
+      "name": "low_birth"
+     },
+     "column": "value"
+    },
+    "min": 6,
+    "max": 20,
+    "step": 1,
+    "unit": "",
+    "note": "10 is about a stable population. Start value 10."
+   }
+  ],
+  "story": [
+   {
+    "type": "text",
+    "text": "# Why the world is filling up, and why that will end\n\n*This example was made with AI. It is for educational purposes only.*\n\nIn 1750 this country has {{sim.data.population | time = 1750 | decimals 0 | thousands}} million inhabitants. Children die often and parents have many. Then come clean water, better food and vaccines. Fewer children die, but for a long time parents go on having as many. By 2050 there are {{sim.data.population | time = last | decimals 0 | thousands}} million people. Hardly anyone had more children than before.\n\n**What you learn here:** how a population can explode without more births, why that stops by itself, and what decides how large it becomes."
+   },
+   {
+    "type": "chart",
+    "step": "c_rates"
+   },
+   {
+    "type": "chart",
+    "step": "c_pop"
+   },
+   {
+    "type": "text",
+    "text": "The space between the two lines is the growth. First the deaths fall, decades later the births. In between the population multiplies."
+   },
+   {
+    "type": "text",
+    "text": "## How the model works\n\nThe country develops along an S: slowly at first, then fast, and then there is not much left to gain. Two things follow from that:\n\n- **Deaths** fall at once, from {{k_row.high_death | decimals 0 | thousands}} to {{k_row.low_death | decimals 0 | thousands}} per 1,000 people a year.\n- **Births** fall too, but later. Parents only have fewer children when they trust that their children will live. In the model that takes about {{k_row.adjustment_time | decimals 0 | thousands}} years.\n\nEvery year births are added and deaths taken off. That is all. Demographers see four stages: both high, only deaths falling, births falling too, both low."
+   },
+   {
+    "type": "text",
+    "text": "## Steer the country through it\n\nPredict first, then move the sliders.\n\n1. Let the parents follow sooner: 10 years. How many people are there in 2050?\n2. Let the development go twice as fast, but leave the parents as they are. Is the growth higher? And the final number?\n3. Set the births in the end to 6, as in Japan or Italy now. What happens to the country after 2000?"
+   },
+   {
+    "type": "sliders",
+    "text": "**Inhabitants in 2050:** {{sim.data.population | time = last | decimals 0 | thousands}} million, with your choices **{{sim.data.population | time = last | choices | decimals 0 | thousands}} million**\n\n**Fastest growth, % a year:** {{top.natural_growth | decimals 1 | thousands}}, with your choices **{{top.natural_growth | choices | decimals 1 | thousands}}**\n\n**In the year:** {{top.time | decimals 0}}, with your choices **{{top.time | choices | decimals 0}}**"
+   },
+   {
+    "type": "chart",
+    "step": "c_pop"
+   },
+   {
+    "type": "chart",
+    "step": "c_g"
+   },
+   {
+    "type": "chart",
+    "step": "c_b"
+   },
+   {
+    "type": "text",
+    "text": "## What you have seen\n\nThe delay decides. If parents follow within ten years, the population doubles; if it takes seventy years, it becomes eleven times as large. That is why schooling for girls is seen as one of the strongest ways to slow population growth."
+   },
+   {
+    "type": "text",
+    "text": "## Questions\n\nThink of your own answer first. Then open the question."
+   },
+   {
+    "type": "questions"
+   },
+   {
+    "type": "text",
+    "text": "## Work it out yourself\n\n1. **By hand:** births 38 and deaths 20 per 1,000. By how much does the population grow? *(18 per 1,000, 1.8% a year.)*\n2. **By hand:** in how many years does it double then? Divide 70 by the percentage. *(39 years.)*\n3. **Look it up:** births and deaths in Niger, India and Germany. In which stage is each of them?"
+   },
+   {
+    "type": "calculation",
+    "notes": {}
+   },
+   {
+    "type": "text",
+    "text": "## What this model leaves out\n\nNobody moves in or out here. The model counts people but not their ages. So population momentum is missing, and in a real country with many old people the deaths would rise again. The numbers are invented."
+   },
+   {
+    "type": "text",
+    "text": "## Read more\n\n**The source**\n\n- Notestein, F. W. (1945). Population: the long view. In T. W. Schultz (Ed.), *Food for the World* (pp. 36–57). University of Chicago Press.\n\n**The theory**\n\n- Our World in Data, [Demographic transition](https://ourworldindata.org/demographic-transition). With the curves of real countries.\n\n**Going further**\n\n- Our World in Data, [Population momentum](https://ourworldindata.org/population-momentum).\n- Lee, R. (2003). The demographic transition: three centuries of fundamental change. *Journal of Economic Perspectives*, 17(4), 167–190."
+   }
+  ],
+  "questions": [
+   {
+    "question": "Where in this story is the world now?",
+    "answer": "In stages three and four. The average number of children per woman has gone from five in 1960 to about 2.3 now. The growth was fastest around 1965, at more than 2% a year, and is now below 1%."
+   },
+   {
+    "question": "Then why are there still more people every year?",
+    "answer": "Because there are many young people. Even if every couple has only two children, the population goes on growing until those large groups are old. That is called **population momentum**."
+   },
+   {
+    "question": "Does the birth rate stop falling at two children?",
+    "answer": "No. In many countries it is now well below that, in South Korea below one. The theory of the four stages did not foresee that."
+   }
+  ],
   "tour": {
    "title": "The demographic transition: a short tour",
    "steps": [

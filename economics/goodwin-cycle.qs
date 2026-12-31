@@ -605,7 +605,7 @@
      },
      "column": "value"
     },
-    "min": 3.5,
+    "min": 4,
     "max": 6,
     "step": 0.5,
     "unit": "euros",
@@ -622,7 +622,7 @@
      "column": "value"
     },
     "min": 0.72,
-    "max": 0.8,
+    "max": 0.78,
     "step": 0.01,
     "unit": "",
     "note": "Start value 0.75. Strong trade unions make it larger."
@@ -637,7 +637,7 @@
      },
      "column": "value"
     },
-    "min": 0.02,
+    "min": 0.03,
     "max": 0.05,
     "step": 0.005,
     "unit": "a year",
