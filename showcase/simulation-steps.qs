@@ -580,7 +580,8 @@
       "customers_p50"
      ],
      "type": "band",
-     "title": "Customers: median and 5–95 %"
+     "title": "Customers: median and 5–95 %",
+     "chart_size": "medium"
     }
    },
    {

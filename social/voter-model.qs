@@ -86,27 +86,19 @@
  },
  "variants": {
   "minority": {
-   "of": "agents",
+   "of": "choices",
    "title": "Yes starts as a minority (30 %)",
    "key": [
-    "state"
+    "name"
    ],
    "changes": [
     {
      "match": {
-      "state": "yes"
+      "name": "yes"
      },
-     "column": "count",
-     "value": 750,
-     "was": 1250
-    },
-    {
-     "match": {
-      "state": "no"
-     },
-     "column": "count",
-     "value": 1750,
-     "was": 1250
+     "column": "value",
+     "value": 30,
+     "was": 50
     }
    ]
   }

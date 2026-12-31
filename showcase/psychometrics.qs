@@ -9420,7 +9420,7 @@
     "id": "c_info",
     "module": "viz.chart",
     "version": "1.0.0",
-    "title": "Area chart",
+    "title": "Information",
     "inputs": {
      "data": "irt.information"
     },
@@ -9430,6 +9430,19 @@
       "test_information"
      ],
      "type": "area",
+     "names": [
+      {
+       "column": "test_information",
+       "name": "Information"
+      }
+     ],
+     "colours": [
+      {
+       "name": "test_information",
+       "colour": "teal"
+      }
+     ],
+     "chart_size": "medium",
      "title": "Where the test measures precisely: test information"
     }
    },
@@ -9437,7 +9450,7 @@
     "id": "c_norms",
     "module": "viz.chart",
     "version": "1.0.0",
-    "title": "Step chart",
+    "title": "Percentile",
     "inputs": {
      "data": "norms.norms"
     },
@@ -9447,6 +9460,19 @@
       "percentile"
      ],
      "type": "step",
+     "names": [
+      {
+       "column": "percentile",
+       "name": "Percentile"
+      }
+     ],
+     "colours": [
+      {
+       "name": "percentile",
+       "colour": "teal"
+      }
+     ],
+     "chart_size": "medium",
      "title": "Percentile per raw score"
     }
    }

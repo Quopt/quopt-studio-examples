@@ -4447,7 +4447,8 @@
       "monthly_bill"
      ],
      "type": "column",
-     "title": "The customer groups: mean per feature"
+     "title": "The customer groups: mean per feature",
+     "chart_size": "medium"
     }
    }
   ]

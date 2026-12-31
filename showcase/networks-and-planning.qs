@@ -843,11 +843,11 @@
    },
    {
     "type": "text",
-    "text": "Of all shortest routes between two cities, {{mid_1.share | percent | decimals 0 | thousands}} run through **{{mid_1.node | decimals 0 | thousands}}**. If things go wrong there, the whole country notices."
+    "text": "Of all shortest routes between two cities, {{mid_1.share | decimals 0 | thousands}}% run through **{{mid_1.node | decimals 0 | thousands}}**. If things go wrong there, the whole country notices."
    },
    {
     "type": "text",
-    "text": "## How the model works\n\nThree tools.\n\n1. **Distance.** With longitude and latitude the step works out the distance over the globe, and picks the nearest depot. Over the road it is further.\n2. **Network.** Cities are dots, roads are lines. For each pair of cities the step looks for the shortest route. How often a city lies on such a route is its *betweenness*.\n3. **Plan.** *Linear programming* tries to make the costs as low as possible within the rules:\n   - together at least 1,500 pallets,\n   - at least 300 from Zwolle (the north) and 350 from Eindhoven (the south),\n   - no depot above its maximum.\n\nUtrecht costs 1.0 per pallet, Eindhoven 1.1 and Zwolle 1.3. So: as much as the rules allow from Utrecht."
+    "text": "## How the model works\n\nThree tools.\n\n1. **Distance.** With longitude and latitude the step works out the distance over the globe, and picks the nearest depot. Over the road it is further.\n2. **Network.** Cities are dots, roads are lines. For each pair of cities the step looks for the shortest route. How often a city lies on such a route is its *betweenness*.\n3. **Plan.** *Linear programming* tries to make the costs as low as possible within the rules: together at least 1,500 pallets, at least 300 from Zwolle (the north) and 350 from Eindhoven (the south), and no depot above its maximum.\n\nUtrecht costs 1.0 per pallet, Eindhoven 1.1 and Zwolle 1.3. So: as much as the rules allow from Utrecht."
    },
    {
     "type": "text",

@@ -369,7 +369,8 @@
        "name": "women",
        "colour": "orange"
       }
-     ]
+     ],
+     "chart_size": "medium"
     }
    },
    {
@@ -547,7 +548,8 @@
        "colour": "orange"
       }
      ],
-     "title": "Women who apply, per department"
+     "title": "Women who apply, per department",
+     "chart_size": "medium"
     }
    },
    {
@@ -651,7 +653,8 @@
        "name": "women",
        "colour": "orange"
       }
-     ]
+     ],
+     "chart_size": "medium"
     }
    }
   ]
