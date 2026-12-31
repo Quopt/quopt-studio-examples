@@ -5,7 +5,7 @@
  "title": "Daisyworld: life that regulates its planet",
  "version": 1,
  "field": "earth",
- "description": "A planet is covered by black and white daisies. As its sun grows brighter, the daisies change the planet's colour and keep its temperature almost constant for a long time. Lovelock and Watson's parable of planetary self-regulation.",
+ "description": "A planet is covered by black and white daisies. As its sun grows brighter, the daisies change the planet's colour and keep its temperature almost constant for a long time. Lovelock and Watson's parable of planetary self-regulation. This example was made with AI. It is for educational purposes only.",
  "assistant": {
   "main_variable": "planet_temp"
  },
@@ -282,6 +282,21 @@
     }
    },
    {
+    "id": "k_row",
+    "module": "data.pivot",
+    "version": "1.0.0",
+    "title": "The constants in one row",
+    "inputs": {
+     "data": "k.data"
+    },
+    "params": {
+     "rows": [],
+     "key": "name",
+     "values": "value",
+     "fn": "first"
+    }
+   },
+   {
     "id": "lk",
     "module": "io.embedded_source",
     "version": "1.0.0",
@@ -303,6 +318,241 @@
      "stop": 1000,
      "dt": 0.1,
      "save_every": 50
+    }
+   },
+   {
+    "id": "ok",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Moments between 15 and 30 °C",
+    "inputs": {
+     "data": "sim.data"
+    },
+    "params": {
+     "name": "mild",
+     "expr": "5 if planet_temp >= 15 and planet_temp <= 30 else 0"
+    }
+   },
+   {
+    "id": "ok_bare",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "The same without daisies",
+    "inputs": {
+     "data": "ok.data"
+    },
+    "params": {
+     "name": "mild_bare",
+     "expr": "5 if bare_planet_temp >= 15 and bare_planet_temp <= 30 else 0"
+    }
+   },
+   {
+    "id": "mild",
+    "module": "stats.aggregate",
+    "version": "1.0.0",
+    "title": "Time with a mild temperature",
+    "inputs": {
+     "data": "ok_bare.data"
+    },
+    "params": {
+     "aggregates": [
+      {
+       "fn": "sum",
+       "column": "mild",
+       "name": "with"
+      },
+      {
+       "fn": "sum",
+       "column": "mild_bare",
+       "name": "without"
+      }
+     ]
+    }
+   },
+   {
+    "id": "c_w",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "White daisies",
+    "inputs": {
+     "data": "sim.data",
+     "labels": "sim.structure"
+    },
+    "params": {
+     "x": "time",
+     "primary": [
+      "white"
+     ],
+     "type": "area",
+     "names": [
+      {
+       "column": "white",
+       "name": "White daisies"
+      }
+     ],
+     "colours": [
+      {
+       "name": "white",
+       "colour": "orange"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Share with white daisies"
+    }
+   },
+   {
+    "id": "c_b",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Black daisies",
+    "inputs": {
+     "data": "sim.data",
+     "labels": "sim.structure"
+    },
+    "params": {
+     "x": "time",
+     "primary": [
+      "black"
+     ],
+     "type": "area",
+     "names": [
+      {
+       "column": "black",
+       "name": "Black daisies"
+      }
+     ],
+     "colours": [
+      {
+       "name": "black",
+       "colour": "purple"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Share with black daisies"
+    }
+   },
+   {
+    "id": "c_temp",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Temperature, °C",
+    "inputs": {
+     "data": "sim.data",
+     "labels": "sim.structure"
+    },
+    "params": {
+     "x": "time",
+     "primary": [
+      "planet_temp"
+     ],
+     "type": "line",
+     "names": [
+      {
+       "column": "planet_temp",
+       "name": "Temperature, °C"
+      }
+     ],
+     "colours": [
+      {
+       "name": "planet_temp",
+       "colour": "green"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Temperature of the planet with daisies, °C"
+    }
+   },
+   {
+    "id": "c_d",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Daisies",
+    "inputs": {
+     "data": "sim.data",
+     "labels": "sim.structure"
+    },
+    "params": {
+     "x": "time",
+     "primary": [
+      "black",
+      "white"
+     ],
+     "type": "lines",
+     "names": [
+      {
+       "column": "black",
+       "name": "Black daisies"
+      },
+      {
+       "column": "white",
+       "name": "White daisies"
+      }
+     ],
+     "colours": [
+      {
+       "name": "black",
+       "colour": "purple"
+      },
+      {
+       "name": "white",
+       "colour": "orange"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Share of the planet with black and with white daisies"
+    }
+   },
+   {
+    "id": "c_t",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Temperature",
+    "inputs": {
+     "data": "sim.data",
+     "labels": "sim.structure"
+    },
+    "params": {
+     "x": "time",
+     "primary": [
+      "planet_temp",
+      "bare_planet_temp"
+     ],
+     "type": "lines",
+     "names": [
+      {
+       "column": "planet_temp",
+       "name": "With daisies"
+      },
+      {
+       "column": "bare_planet_temp",
+       "name": "Bare planet"
+      }
+     ],
+     "colours": [
+      {
+       "name": "planet_temp",
+       "colour": "green"
+      },
+      {
+       "name": "bare_planet_temp",
+       "colour": "grey"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Temperature of the planet, °C"
+    }
+   },
+   {
+    "id": "at_end",
+    "module": "data.top_n",
+    "version": "1.0.0",
+    "title": "The last moment",
+    "inputs": {
+     "data": "sim.data"
+    },
+    "params": {
+     "order_by": "time",
+     "n": 1
     }
    },
    {
@@ -344,6 +594,142 @@
  },
  "notebook": {
   "cells": [],
+  "view": {
+   "open": true
+  },
+  "sliders": [
+   {
+    "id": "lum_rate",
+    "label": "How fast the sun gets brighter",
+    "cell": {
+     "data": "constants",
+     "row": {
+      "name": "lum_rate"
+     },
+     "column": "value"
+    },
+    "min": 0.0003,
+    "max": 0.003,
+    "step": 0.0001,
+    "unit": "",
+    "note": "Start value 0.0012."
+   },
+   {
+    "id": "death",
+    "label": "Share of the daisies that dies each time",
+    "cell": {
+     "data": "constants",
+     "row": {
+      "name": "death"
+     },
+     "column": "value"
+    },
+    "min": 0.05,
+    "max": 0.6,
+    "step": 0.05,
+    "unit": "",
+    "note": "Start value 0.3."
+   },
+   {
+    "id": "q",
+    "label": "Difference in warmth between black and white",
+    "cell": {
+     "data": "constants",
+     "row": {
+      "name": "q"
+     },
+     "column": "value"
+    },
+    "min": 0,
+    "max": 40,
+    "step": 5,
+    "unit": "°C",
+    "note": "Start value 20. At 0 every daisy has the temperature of the planet."
+   }
+  ],
+  "story": [
+   {
+    "type": "text",
+    "text": "# A planet that cools itself with flowers\n\n*This example was made with AI. It is for educational purposes only.*\n\nAn empty planet with only daisies: black ones and white ones. The sun slowly gets brighter. On a bare planet it would become warmer all the time. But here the temperature stays around 22 °C for ages, while no daisy knows what a temperature is. Who is at the controls?\n\n**What you learn here:** how something can stay in balance without anyone in charge, and that such a balance can also suddenly end."
+   },
+   {
+    "type": "chart",
+    "step": "c_t"
+   },
+   {
+    "type": "chart",
+    "step": "c_d"
+   },
+   {
+    "type": "text",
+    "text": "First come the black daisies, later the white ones. Look at the temperature in the meantime. It even falls a little, while the sun gets brighter all the time. Until it goes wrong."
+   },
+   {
+    "type": "text",
+    "text": "## How the model works\n\nBlack absorbs light and gets warm, white reflects light and stays cool. Everyone knows that from a T-shirt in summer. That is all you need:\n\n- When it is **cold**, black daisies do better, because they are a bit warmer than the rest. So there will be more of them. They make the whole planet warmer.\n- When it is **hot**, white daisies do better. There will be more of them, and they make the planet cooler.\n\nSo the temperature is pushed back each time. Nobody plans that. Each daisy only grows where it does well, best at 22.5 °C."
+   },
+   {
+    "type": "text",
+    "text": "## Change the rules of the planet\n\nPredict first, then move the sliders.\n\n1. Let more daisies die, 0.5. How long does the planet hold out now?\n2. Set the difference in warmth to 0. Do black and white still have a different task? What does the temperature do?\n3. What happens at the end, when the white daisies cannot keep up? Does it go slowly or all at once?"
+   },
+   {
+    "type": "sliders",
+    "text": "**Time with a mild temperature (15 to 30 °C):** {{mild.with | decimals 0 | thousands}}, with your choices **{{mild.with | choices | decimals 0 | thousands}}**\n\n**On a bare planet:** {{mild.without | decimals 0 | thousands}}, with your choices **{{mild.without | choices | decimals 0 | thousands}}**\n\n**Temperature at the end:** {{sim.data.planet_temp | time = last | decimals 0 | thousands}} °C, with your choices **{{sim.data.planet_temp | time = last | choices | decimals 0 | thousands}} °C**"
+   },
+   {
+    "type": "chart",
+    "step": "c_temp"
+   },
+   {
+    "type": "chart",
+    "step": "c_b"
+   },
+   {
+    "type": "chart",
+    "step": "c_w"
+   },
+   {
+    "type": "text",
+    "text": "## What you have seen\n\nThe daisies keep the planet mild for much longer than the sun alone would. But the balance has a limit. If the white ones have the whole planet and it still gets warmer, there is nothing left to push back. Then they die, the ground becomes dark, it gets warmer still, and it is over in no time."
+   },
+   {
+    "type": "text",
+    "text": "## Questions\n\nThink of your own answer first. Then open the question."
+   },
+   {
+    "type": "questions"
+   },
+   {
+    "type": "text",
+    "text": "## Work it out yourself\n\n1. **By hand:** half the planet is white (reflects 75%), a quarter black (25%), a quarter bare (50%). How much light is reflected? *(0.5 × 0.75 + 0.25 × 0.25 + 0.25 × 0.5 = 56%.)*\n2. **Draw it:** make the two loops with arrows: warm, more white daisies, more reflection, cooler.\n3. **Measure it:** put a black and a white sheet of paper in the sun and feel them after ten minutes."
+   },
+   {
+    "type": "calculation",
+    "notes": {}
+   },
+   {
+    "type": "text",
+    "text": "## What this model leaves out\n\nAnimals that eat daisies, oceans, clouds, an atmosphere: nothing of the kind. And the daisies cannot adapt to a higher temperature. With evolution the outcome is less neat."
+   },
+   {
+    "type": "text",
+    "text": "## Read more\n\n**The source**\n\n- Watson, A. J., & Lovelock, J. E. (1983). [Biological homeostasis of the global environment: the parable of Daisyworld](https://www.iai.ga.a.u-tokyo.ac.jp/mizo/iwata/edumaterial/Biological%20homeostasis%20of.pdf). *Tellus B*, 35(4), 284–289.\n\n**The theory**\n\n- Wood, A. J. and others (2008). [Daisyworld: a review](https://research-portal.uea.ac.uk/en/publications/daisyworld-a-review/). *Reviews of Geophysics*, 46(1). All variants since then.\n\n**Going further**\n\n- Lenton, T. M., & Lovelock, J. E. (2001). [Daisyworld revisited](https://courses.seas.harvard.edu/climate/eli/Courses/EPS281r/Sources/Gaia/more/Lenton-Lovelock-2001.pdf). *Tellus B*, 53(3), 288–305."
+   }
+  ],
+  "questions": [
+   {
+    "question": "Do the daisies want to save the planet?",
+    "answer": "No, they want nothing at all. That was the point of James Lovelock. People accused him of making the Earth into a being with a will. With this model he showed that you do not need a will for it."
+   },
+   {
+    "question": "Does the real Earth work like this?",
+    "answer": "Partly. There are processes that push back, such as rocks that bind more CO₂ when it gets warmer. That takes hundreds of thousands of years. And there are processes that push further, such as ice that melts and makes the Earth darker."
+   },
+   {
+    "question": "What do scientists think of the Gaia idea?",
+    "answer": "That life influences the climate a great deal is no longer in dispute. Whether life in general also makes the Earth suitable for itself is. Most see no reason why that should always work out well."
+   }
+  ],
   "tour": {
    "title": "Daisyworld: life that regulates its planet: a short tour",
    "steps": [

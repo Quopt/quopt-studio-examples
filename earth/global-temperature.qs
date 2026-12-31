@@ -5,7 +5,7 @@
  "title": "Global temperature since 1880 (NASA GISTEMP)",
  "version": 1,
  "field": "earth",
- "description": "NASA's GISS surface temperature analysis combines thousands of weather stations and sea-surface measurements into a global mean. Relative to 1951–1980, the Earth was about 0.2 °C cooler around 1900 and over 1.1 °C warmer in recent years.",
+ "description": "NASA's GISS surface temperature analysis combines thousands of weather stations and sea-surface measurements into a global mean. Relative to 1951–1980, the Earth was about 0.2 °C cooler around 1900 and over 1.1 °C warmer in recent years. This example was made with AI. It is for educational purposes only.",
  "data": {
   "temp": {
    "title": "Global annual temperature anomaly",
@@ -604,6 +604,26 @@
      ]
     ]
    }
+  },
+  "choices": {
+   "title": "Your choices",
+   "description": "The first and the last year for the trend.",
+   "embedded": {
+    "columns": [
+     "name",
+     "value"
+    ],
+    "rows": [
+     [
+      "first",
+      1975
+     ],
+     [
+      "last",
+      2025
+     ]
+    ]
+   }
   }
  },
  "variants": {},
@@ -614,11 +634,276 @@
   "title": "Global temperature since 1880 (NASA GISTEMP)",
   "steps": [
    {
+    "id": "choices",
+    "module": "io.embedded_source",
+    "version": "1.0.0",
+    "title": "Your choices",
+    "params": {
+     "data": "choices"
+    }
+   },
+   {
+    "id": "choice_row",
+    "module": "data.pivot",
+    "version": "1.0.0",
+    "title": "Your choices in one row",
+    "inputs": {
+     "data": "choices.data"
+    },
+    "params": {
+     "rows": [],
+     "key": "name",
+     "values": "value",
+     "fn": "first"
+    }
+   },
+   {
     "id": "src",
     "module": "io.embedded_source",
     "version": "1.0.0",
     "params": {
      "data": "temp"
+    }
+   },
+   {
+    "id": "c_all",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Temperature",
+    "inputs": {
+     "data": "src.data"
+    },
+    "params": {
+     "x": "year",
+     "primary": [
+      "anomaly_c"
+     ],
+     "type": "lines",
+     "names": [
+      {
+       "column": "anomaly_c",
+       "name": "Degrees above or below 1951–1980"
+      }
+     ],
+     "colours": [
+      {
+       "name": "anomaly_c",
+       "colour": "orange"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Global temperature, °C above or below the average of 1951–1980"
+    }
+   },
+   {
+    "id": "src2",
+    "module": "data.join",
+    "version": "1.0.0",
+    "title": "The years with your choices",
+    "inputs": {
+     "left": "src.data",
+     "right": "choice_row.data"
+    },
+    "params": {
+     "how": "cross"
+    }
+   },
+   {
+    "id": "parts_1",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "What the trend needs, for the years you chose",
+    "inputs": {
+     "data": "src2.data"
+    },
+    "params": {
+     "name": "n",
+     "expr": "1 if year >= first and year <= last else 0"
+    }
+   },
+   {
+    "id": "parts_2",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "What the trend needs, for the years you chose",
+    "inputs": {
+     "data": "parts_1.data"
+    },
+    "params": {
+     "name": "sx",
+     "expr": "n * (year - 1950)"
+    }
+   },
+   {
+    "id": "parts_3",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "What the trend needs, for the years you chose",
+    "inputs": {
+     "data": "parts_2.data"
+    },
+    "params": {
+     "name": "sy",
+     "expr": "n * anomaly_c"
+    }
+   },
+   {
+    "id": "parts_4",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "What the trend needs, for the years you chose",
+    "inputs": {
+     "data": "parts_3.data"
+    },
+    "params": {
+     "name": "sxx",
+     "expr": "n * (year - 1950) ** 2"
+    }
+   },
+   {
+    "id": "parts",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "What the trend needs, for the years you chose",
+    "inputs": {
+     "data": "parts_4.data"
+    },
+    "params": {
+     "name": "sxy",
+     "expr": "n * (year - 1950) * anomaly_c"
+    }
+   },
+   {
+    "id": "sums",
+    "module": "stats.aggregate",
+    "version": "1.0.0",
+    "title": "Added up",
+    "inputs": {
+     "data": "parts.data"
+    },
+    "params": {
+     "aggregates": [
+      {
+       "fn": "sum",
+       "column": "n",
+       "name": "n"
+      },
+      {
+       "fn": "sum",
+       "column": "sx",
+       "name": "sx"
+      },
+      {
+       "fn": "sum",
+       "column": "sy",
+       "name": "sy"
+      },
+      {
+       "fn": "sum",
+       "column": "sxx",
+       "name": "sxx"
+      },
+      {
+       "fn": "sum",
+       "column": "sxy",
+       "name": "sxy"
+      }
+     ]
+    }
+   },
+   {
+    "id": "trend_own_1",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "The straight line that fits best (least squares)",
+    "inputs": {
+     "data": "sums.data"
+    },
+    "params": {
+     "name": "slope",
+     "expr": "(n * sxy - sx * sy) / (n * sxx - sx * sx)"
+    }
+   },
+   {
+    "id": "trend_own_2",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "The straight line that fits best (least squares)",
+    "inputs": {
+     "data": "trend_own_1.data"
+    },
+    "params": {
+     "name": "start",
+     "expr": "(sy - slope * sx) / n"
+    }
+   },
+   {
+    "id": "trend_own",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "The straight line that fits best (least squares)",
+    "inputs": {
+     "data": "trend_own_2.data"
+    },
+    "params": {
+     "name": "decade",
+     "expr": "10 * slope"
+    }
+   },
+   {
+    "id": "years_all",
+    "module": "data.join",
+    "version": "1.0.0",
+    "title": "Every year with your trend",
+    "inputs": {
+     "left": "src2.data",
+     "right": "trend_own.data"
+    },
+    "params": {
+     "how": "cross"
+    }
+   },
+   {
+    "id": "fitted",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Your trend line",
+    "inputs": {
+     "data": "years_all.data"
+    },
+    "params": {
+     "name": "trend_line",
+     "expr": "start + slope * (year - 1950) if year >= first and year <= last else 0 / 0"
+    }
+   },
+   {
+    "id": "c_trend",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Your trend",
+    "inputs": {
+     "data": "fitted.data"
+    },
+    "params": {
+     "x": "year",
+     "primary": [
+      "trend_line"
+     ],
+     "type": "lines",
+     "names": [
+      {
+       "column": "trend_line",
+       "name": "Trend, °C"
+      }
+     ],
+     "colours": [
+      {
+       "name": "trend_line",
+       "colour": "blue"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "The trend in the years you chose, °C above or below 1951–1980"
     }
    },
    {
@@ -690,6 +975,114 @@
  },
  "notebook": {
   "cells": [],
+  "view": {
+   "open": true
+  },
+  "sliders": [
+   {
+    "id": "first",
+    "label": "First year",
+    "cell": {
+     "data": "choices",
+     "row": {
+      "name": "first"
+     },
+     "column": "value"
+    },
+    "min": 1880,
+    "max": 2015,
+    "step": 1,
+    "unit": "",
+    "note": "Start value 1975."
+   },
+   {
+    "id": "last",
+    "label": "Last year",
+    "cell": {
+     "data": "choices",
+     "row": {
+      "name": "last"
+     },
+     "column": "value"
+    },
+    "min": 1890,
+    "max": 2025,
+    "step": 1,
+    "unit": "",
+    "note": "Choose a year after the first year."
+   }
+  ],
+  "story": [
+   {
+    "type": "text",
+    "text": "# Is it getting warmer? Pick your years\n\n*This example was made with AI. It is for educational purposes only.*\n\nSince 1880 there have been enough thermometers to say something about the whole Earth. The average of 1951–1980 counts as zero. In 1880 it was {{src2.data.anomaly_c | year = 1880 | decimals 2 | thousands}} °C, in 2025 {{src2.data.anomaly_c | year = 2025 | decimals 2 | thousands}} °C. But it goes up and down. So you can always find a stretch of years in which it hardly got warmer. How do you deal with that honestly?\n\n**What you learn here:** how to find a trend in data that go up and down, and how you can mislead with an honest chart."
+   },
+   {
+    "type": "chart",
+    "step": "c_all"
+   },
+   {
+    "type": "text",
+    "text": "Every point is one year, averaged over the whole Earth. You see years that stand out. 1998 and 2016 had a strong El Niño, when much heat comes out of the Pacific Ocean. After a large volcanic eruption, such as Pinatubo in 1991, it is a bit cooler for a while."
+   },
+   {
+    "type": "text",
+    "text": "## How the model works\n\nNobody asks how warm it is on Earth in degrees. A station on a mountain is always colder than one in the valley. So each station is compared with **itself**: how many degrees is it above or below what is normal there? You can average such differences. They are called **anomalies**.\n\nA **trend** is the straight line that fits the points best. The computer looks for the line for which the sum of all squared distances to the points is as small as possible.\n\nSince 1975 that line has gone up by {{trend_own.decade | decimals 2 | thousands}} °C every ten years."
+   },
+   {
+    "type": "text",
+    "text": "## Choose the years\n\nPredict first, then move the sliders.\n\n1. Take 2002 to 2012. Has the warming stopped? Now choose 1992 to 2022, the same middle but thirty years.\n2. Take 1940 to 1970. What happened then?\n3. From which length do you get about the same answer, whichever year you start with?"
+   },
+   {
+    "type": "sliders",
+    "text": "**Trend, °C per ten years:** {{trend_own.decade | decimals 2 | thousands}}, with your choices **{{trend_own.decade | choices | decimals 2 | thousands}}**"
+   },
+   {
+    "type": "chart",
+    "step": "c_trend"
+   },
+   {
+    "type": "text",
+    "text": "## What you have seen\n\nIn the ten years after 2002 it hardly seemed to get warmer. That was in the news for years. But ten years are too short: the ups and downs are as large as the rise itself. Choosing years that suit you is called **cherry-picking**. With thirty years or more it hardly matters where you start."
+   },
+   {
+    "type": "text",
+    "text": "## Questions\n\nThink of your own answer first. Then open the question."
+   },
+   {
+    "type": "questions"
+   },
+   {
+    "type": "text",
+    "text": "## Work it out yourself\n\n1. **By hand:** 0.2 °C in ten years. How much is that in a human life of eighty years? *(1.6 °C.)*\n2. **By hand:** the difference with 1880–1900 is about 0.2 larger than with 1951–1980. How warm is the last year compared with the time before industry?\n3. **Do it:** draw a line by eye through the points from 1998 to 2012. Then cover up 1998, an extremely warm year, and draw it again."
+   },
+   {
+    "type": "calculation",
+    "notes": {}
+   },
+   {
+    "type": "text",
+    "text": "## What this model leaves out\n\nThe average hides a lot. Land warms up faster than sea, and the Arctic three to four times as fast as the rest. A trend says nothing about the cause either. The example with the energy balance is about that."
+   },
+   {
+    "type": "text",
+    "text": "## Read more\n\n**The source**\n\n- GISTEMP Team. [GISS Surface Temperature Analysis, version 4](https://data.giss.nasa.gov/gistemp/). NASA Goddard Institute for Space Studies.\n- Lenssen, N. and others (2019). Improvements in the GISTEMP uncertainty model. *Journal of Geophysical Research: Atmospheres*, 124(12), 6307–6326.\n\n**The theory**\n\n- NOAA, [Why use anomalies?](https://ncei.noaa.gov/access/monitoring/faq/anomalies.php).\n\n**Going further**\n\n- Hansen, J., Ruedy, R., Sato, M., & Lo, K. (2010). Global surface temperature change. *Reviews of Geophysics*, 48(4), RG4004."
+   }
+  ],
+  "questions": [
+   {
+    "question": "How can they know a hundredth of a degree with thermometers from 1880?",
+    "answer": "Not for one station. But errors in different places partly cancel out when you average thousands of them. For 1880 the uncertainty is about 0.1 °C or more, for now about 0.05."
+   },
+   {
+    "question": "Were the old measurements changed?",
+    "answer": "They are corrected, and openly. If a station moves from the town to the airport, you see a jump that has nothing to do with the weather. For the Earth as a whole the corrections make the warming over the whole period a little smaller, not larger."
+   },
+   {
+    "question": "Why did it not get warmer between 1940 and 1970?",
+    "answer": "Probably because of soot and sulphur from factories and power stations, which reflect sunlight. When the air became cleaner that brake was released."
+   }
+  ],
   "tour": {
    "title": "Global temperature since 1880 (NASA GISTEMP): a short tour",
    "steps": [

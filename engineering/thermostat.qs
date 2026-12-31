@@ -5,7 +5,7 @@
  "title": "Thermostat: on-off and proportional control",
  "version": 1,
  "field": "engineering",
- "description": "A house loses heat to the cold outside and a heater keeps it warm. An on-off thermostat makes the temperature saw around the setpoint; a proportional controller is smooth but settles below it.",
+ "description": "A house loses heat to the cold outside and a heater keeps it warm. An on-off thermostat makes the temperature saw around the setpoint; a proportional controller is smooth but settles below it. This example was made with AI. It is for educational purposes only.",
  "assistant": {
   "main_variable": "temperature"
  },
@@ -361,6 +361,21 @@
     }
    },
    {
+    "id": "k_row",
+    "module": "data.pivot",
+    "version": "1.0.0",
+    "title": "The constants in one row",
+    "inputs": {
+     "data": "k.data"
+    },
+    "params": {
+     "rows": [],
+     "key": "name",
+     "values": "value",
+     "fn": "first"
+    }
+   },
+   {
     "id": "lk",
     "module": "io.embedded_source",
     "version": "1.0.0",
@@ -382,6 +397,201 @@
      "stop": 48,
      "dt": 0.01,
      "save_every": 24
+    }
+   },
+   {
+    "id": "c_o",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Outside, °C",
+    "inputs": {
+     "data": "sim.data",
+     "labels": "sim.structure"
+    },
+    "params": {
+     "x": "time",
+     "primary": [
+      "outside"
+     ],
+     "type": "line",
+     "names": [
+      {
+       "column": "outside",
+       "name": "Outside, °C"
+      }
+     ],
+     "colours": [
+      {
+       "name": "outside",
+       "colour": "grey"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Temperature outside, °C, per hour"
+    }
+   },
+   {
+    "id": "c_h",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Heating, kW",
+    "inputs": {
+     "data": "sim.data",
+     "labels": "sim.structure"
+    },
+    "params": {
+     "x": "time",
+     "primary": [
+      "heater"
+     ],
+     "type": "area",
+     "names": [
+      {
+       "column": "heater",
+       "name": "Heating, kW"
+      }
+     ],
+     "colours": [
+      {
+       "name": "heater",
+       "colour": "blue"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Power of the heating, kW, per hour"
+    }
+   },
+   {
+    "id": "off",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Degrees above or below 20",
+    "inputs": {
+     "data": "sim.data"
+    },
+    "params": {
+     "name": "off",
+     "expr": "temperature - 20"
+    }
+   },
+   {
+    "id": "c_t",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Warmer or colder than 20 °C",
+    "inputs": {
+     "data": "off.data"
+    },
+    "params": {
+     "x": "time",
+     "primary": [
+      "off"
+     ],
+     "type": "line",
+     "names": [
+      {
+       "column": "off",
+       "name": "Warmer or colder than 20 °C"
+      }
+     ],
+     "colours": [
+      {
+       "name": "off",
+       "colour": "orange"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Indoors: how many degrees warmer or colder than 20 °C, per hour"
+    }
+   },
+   {
+    "id": "mean",
+    "module": "stats.aggregate",
+    "version": "1.0.0",
+    "title": "Averages over two days",
+    "inputs": {
+     "data": "sim.data"
+    },
+    "params": {
+     "aggregates": [
+      {
+       "fn": "mean",
+       "column": "heater",
+       "name": "kw"
+      }
+     ]
+    }
+   },
+   {
+    "id": "used",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Energy in two days",
+    "inputs": {
+     "data": "mean.data"
+    },
+    "params": {
+     "name": "kwh",
+     "expr": "kw * 48"
+    }
+   },
+   {
+    "id": "late",
+    "module": "data.filter",
+    "version": "1.0.1",
+    "title": "After the warming up",
+    "inputs": {
+     "data": "sim.data"
+    },
+    "params": {
+     "where": [
+      {
+       "column": "time",
+       "op": ">=",
+       "value": 12
+      },
+      {
+       "column": "time",
+       "op": "<=",
+       "value": 48
+      }
+     ]
+    }
+   },
+   {
+    "id": "steady",
+    "module": "stats.aggregate",
+    "version": "1.0.0",
+    "title": "Highest and lowest after the warming up",
+    "inputs": {
+     "data": "late.data"
+    },
+    "params": {
+     "aggregates": [
+      {
+       "fn": "max",
+       "column": "temperature",
+       "name": "top"
+      },
+      {
+       "fn": "min",
+       "column": "temperature",
+       "name": "low"
+      }
+     ]
+    }
+   },
+   {
+    "id": "at_end",
+    "module": "data.top_n",
+    "version": "1.0.0",
+    "title": "The last moment",
+    "inputs": {
+     "data": "sim.data"
+    },
+    "params": {
+     "order_by": "time",
+     "n": 1
     }
    },
    {
@@ -421,6 +631,176 @@
  },
  "notebook": {
   "cells": [],
+  "view": {
+   "open": true
+  },
+  "sliders": [
+   {
+    "id": "mode",
+    "label": "1 = switching, 2 = regulating",
+    "cell": {
+     "data": "constants",
+     "row": {
+      "name": "mode"
+     },
+     "column": "value"
+    },
+    "min": 1,
+    "max": 2,
+    "step": 1,
+    "unit": "",
+    "note": "An old thermostat switches. A modern boiler regulates.",
+    "min_text": "switching",
+    "max_text": "regulating"
+   },
+   {
+    "id": "setpoint",
+    "label": "Temperature you want",
+    "cell": {
+     "data": "constants",
+     "row": {
+      "name": "setpoint"
+     },
+     "column": "value"
+    },
+    "min": 15,
+    "max": 24,
+    "step": 0.5,
+    "unit": "°C",
+    "note": "Start value 20."
+   },
+   {
+    "id": "band",
+    "label": "Gap for switching",
+    "cell": {
+     "data": "constants",
+     "row": {
+      "name": "band"
+     },
+     "column": "value"
+    },
+    "min": 0.1,
+    "max": 3,
+    "step": 0.1,
+    "unit": "°C",
+    "note": "Only counts for switching."
+   },
+   {
+    "id": "gain",
+    "label": "Power per degree for regulating",
+    "cell": {
+     "data": "constants",
+     "row": {
+      "name": "gain"
+     },
+     "column": "value"
+    },
+    "min": 0.5,
+    "max": 10,
+    "step": 0.5,
+    "unit": "kW per °C",
+    "note": "Only counts for regulating."
+   },
+   {
+    "id": "insulation",
+    "label": "Insulation",
+    "cell": {
+     "data": "constants",
+     "row": {
+      "name": "insulation"
+     },
+     "column": "value"
+    },
+    "min": 1.5,
+    "max": 12,
+    "step": 0.5,
+    "unit": "°C per kW",
+    "note": "4 is a draughty house, 12 a well-insulated one."
+   }
+  ],
+  "story": [
+   {
+    "type": "text",
+    "text": "# On, off, on, off\n\n*This example was made with AI. It is for educational purposes only.*\n\nIt is 15 °C in the house and you want 20. The heating comes on, the house warms up, the heating goes off. A little later it comes on again. All day the temperature goes up and down between {{steady.low | decimals 1 | thousands}} and {{steady.top | decimals 1 | thousands}} °C. Can that be done better?\n\n**What you learn here:** how a thermostat steers itself, the difference between switching and regulating, and what insulation does to your bill."
+   },
+   {
+    "type": "chart",
+    "step": "c_t"
+   },
+   {
+    "type": "chart",
+    "step": "c_h"
+   },
+   {
+    "type": "chart",
+    "step": "c_o"
+   },
+   {
+    "type": "text",
+    "text": "Look at the night. It is colder outside, the house loses more heat, and the heating stays on for longer each time."
+   },
+   {
+    "type": "text",
+    "text": "## How the model works\n\nA house is a tank full of heat. The heating fills it and it leaks through the walls. The colder it is outside, the faster it leaks:\n\n**heat lost = (inside − outside) ÷ insulation**\n\nThere are two ways to steer:\n\n- **1. Switching.** Below {{k_row.setpoint | decimals 0 | thousands}} − {{k_row.band | decimals 1 | thousands}} °C full on, above {{k_row.setpoint | decimals 0 | thousands}} + {{k_row.band | decimals 1 | thousands}} °C off. In between nothing changes. That gap keeps the boiler from starting every minute.\n- **2. Regulating.** The further from the setting, the more power: {{k_row.gain | decimals 0 | thousands}} kW for every degree. No sawing, but the temperature settles below the setting. Without an error there would be no heat."
+   },
+   {
+    "type": "text",
+    "text": "## Set the heating\n\nPredict first, then move the sliders.\n\n1. Make the gap larger. What do you gain, and what do you lose?\n2. Choose 2, regulating. How far below 20 °C does it settle? Raise the power per degree. Does the error go away?\n3. Insulate the house, from 4 to 8. How much energy do you save? And how much with one degree less?"
+   },
+   {
+    "type": "sliders",
+    "text": "**Lowest after the first twelve hours:** {{steady.low | decimals 1 | thousands}} °C, with your choices **{{steady.low | choices | decimals 1 | thousands}} °C**\n\n**Highest after the first twelve hours:** {{steady.top | decimals 1 | thousands}} °C, with your choices **{{steady.top | choices | decimals 1 | thousands}} °C**\n\n**Energy used in two days:** {{used.kwh | decimals 0 | thousands}} kWh, with your choices **{{used.kwh | choices | decimals 0 | thousands}} kWh**"
+   },
+   {
+    "type": "chart",
+    "step": "c_t"
+   },
+   {
+    "type": "chart",
+    "step": "c_h"
+   },
+   {
+    "type": "text",
+    "text": "## What you have seen\n\nSwitching is simple and always gets there, but it goes up and down. Regulating is calm, but leaves an error. The example on cruise control shows how a memory of the error does away with that.\n\nFor your bill the way of steering hardly matters. What matters is how warm you want it and how well the house holds its heat."
+   },
+   {
+    "type": "text",
+    "text": "## Questions\n\nThink of your own answer first. Then open the question."
+   },
+   {
+    "type": "questions"
+   },
+   {
+    "type": "text",
+    "text": "## Work it out yourself\n\n1. **By hand:** 20 °C inside, 4 °C outside, insulation 4. How much power is needed? *(4 kW.)*\n2. **By hand:** with regulating at 2 kW per degree: how far below the setting do you then end up? *(2 × error = (16 − error) ÷ 4, so the error is 1.8 °C.)*\n3. **Measure it:** write down for an hour when your fridge starts and stops. Then put in a bottle of warm water. What changes?"
+   },
+   {
+    "type": "calculation",
+    "notes": {}
+   },
+   {
+    "type": "text",
+    "text": "## What this model leaves out\n\nThe sun, the people and the cooking also heat a house, and the radiators react slowly. A heat pump works better on a mild day than on a cold one. None of that is in the model."
+   },
+   {
+    "type": "text",
+    "text": "## Read more\n\n**The source**\n\n- Maxwell, J. C. (1868). On governors. *Proceedings of the Royal Society of London*, 16, 270–283. The first theory of machines that steer themselves.\n\n**The theory**\n\n- Åström, K. J., & Murray, R. M. *Feedback Systems* (2nd ed.), chapter 1. Princeton University Press. [Free to read online](https://www.cds.caltech.edu/~murray/amwiki/Second_Edition.html).\n\n**Going further**\n\n- Franklin, G. F., Powell, J. D., & Emami-Naeini, A. (2019). *Feedback Control of Dynamic Systems* (8th ed.), chapter 4. Pearson."
+   }
+  ],
+  "questions": [
+   {
+    "question": "Does turning the thermostat to 25 warm the house faster?",
+    "answer": "No. The heating is already fully on. You only forget to turn it down and it gets too warm. With a regulating boiler it does make some difference."
+   },
+   {
+    "question": "Is it cheaper to keep the heating on at night?",
+    "answer": "Almost never. The heat lost depends on the difference with outside. A cooler house loses less. Only with a slow heat pump and underfloor heating it can be different."
+   },
+   {
+    "question": "Where else do you find switching with a gap?",
+    "answer": "In a fridge, an iron, a water pump with a float, and in your own body: you start to sweat at another temperature than the one at which you start to shiver."
+   }
+  ],
   "tour": {
    "title": "Thermostat: on-off and proportional control: a short tour",
    "steps": [

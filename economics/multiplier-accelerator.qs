@@ -5,7 +5,7 @@
  "title": "Multiplier and accelerator: Samuelson's business cycle",
  "version": 1,
  "field": "economics",
- "description": "Government spending rises once. Consumers spend part of every extra euro (the multiplier) and firms invest when consumption grows (the accelerator). Together they make the economy overshoot and swing.",
+ "description": "Government spending rises once. Consumers spend part of every extra euro (the multiplier) and firms invest when consumption grows (the accelerator). Together they make the economy overshoot and swing. This example was made with AI. It is for educational purposes only.",
  "assistant": {
   "main_variable": "output"
  },
@@ -250,6 +250,47 @@
     }
    },
    {
+    "id": "k_row",
+    "module": "data.pivot",
+    "version": "1.0.0",
+    "title": "The constants in one row",
+    "inputs": {
+     "data": "k.data"
+    },
+    "params": {
+     "rows": [],
+     "key": "name",
+     "values": "value",
+     "fn": "first"
+    }
+   },
+   {
+    "id": "theory_1",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "By the formula",
+    "inputs": {
+     "data": "k_row.data"
+    },
+    "params": {
+     "name": "multiplier",
+     "expr": "1 / (1 - c)"
+    }
+   },
+   {
+    "id": "theory",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "By the formula",
+    "inputs": {
+     "data": "theory_1.data"
+    },
+    "params": {
+     "name": "power",
+     "expr": "c * v"
+    }
+   },
+   {
     "id": "lk",
     "module": "io.embedded_source",
     "version": "1.0.0",
@@ -271,6 +312,189 @@
      "stop": 40,
      "dt": 1,
      "save_every": 1
+    }
+   },
+   {
+    "id": "c_i",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Investment, € bn",
+    "inputs": {
+     "data": "sim.data",
+     "labels": "sim.structure"
+    },
+    "params": {
+     "x": "time",
+     "primary": [
+      "investment"
+     ],
+     "type": "area",
+     "names": [
+      {
+       "column": "investment",
+       "name": "Investment, € bn"
+      }
+     ],
+     "colours": [
+      {
+       "name": "investment",
+       "colour": "orange"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "What companies invest, billion euros, per year"
+    }
+   },
+   {
+    "id": "c_parts",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Who spends",
+    "inputs": {
+     "data": "sim.data",
+     "labels": "sim.structure"
+    },
+    "params": {
+     "x": "time",
+     "primary": [
+      "consumption",
+      "investment",
+      "government_spending"
+     ],
+     "type": "lines",
+     "names": [
+      {
+       "column": "consumption",
+       "name": "Consumers"
+      },
+      {
+       "column": "investment",
+       "name": "Companies"
+      },
+      {
+       "column": "government_spending",
+       "name": "Government"
+      }
+     ],
+     "colours": [
+      {
+       "name": "consumption",
+       "colour": "blue"
+      },
+      {
+       "name": "investment",
+       "colour": "orange"
+      },
+      {
+       "name": "government_spending",
+       "colour": "green"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Spending, billion euros, per year"
+    }
+   },
+   {
+    "id": "c_y",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "National income, € bn",
+    "inputs": {
+     "data": "sim.data",
+     "labels": "sim.structure"
+    },
+    "params": {
+     "x": "time",
+     "primary": [
+      "output"
+     ],
+     "type": "line",
+     "names": [
+      {
+       "column": "output",
+       "name": "National income, € bn"
+      }
+     ],
+     "colours": [
+      {
+       "name": "output",
+       "colour": "blue"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "National income, billion euros, per year"
+    }
+   },
+   {
+    "id": "after",
+    "module": "data.filter",
+    "version": "1.0.1",
+    "title": "After the extra spending",
+    "inputs": {
+     "data": "sim.data"
+    },
+    "params": {
+     "where": [
+      {
+       "column": "time",
+       "op": ">=",
+       "value": 5
+      },
+      {
+       "column": "time",
+       "op": "<=",
+       "value": 40
+      }
+     ]
+    }
+   },
+   {
+    "id": "range",
+    "module": "stats.aggregate",
+    "version": "1.0.0",
+    "title": "Highest and lowest after the extra spending",
+    "inputs": {
+     "data": "after.data"
+    },
+    "params": {
+     "aggregates": [
+      {
+       "fn": "max",
+       "column": "output",
+       "name": "top"
+      },
+      {
+       "fn": "min",
+       "column": "output",
+       "name": "low"
+      }
+     ]
+    }
+   },
+   {
+    "id": "top",
+    "module": "data.top_n",
+    "version": "1.0.0",
+    "title": "The highest income",
+    "inputs": {
+     "data": "sim.data"
+    },
+    "params": {
+     "order_by": "output",
+     "n": 1
+    }
+   },
+   {
+    "id": "at_end",
+    "module": "data.top_n",
+    "version": "1.0.0",
+    "title": "The last moment",
+    "inputs": {
+     "data": "sim.data"
+    },
+    "params": {
+     "order_by": "time",
+     "n": 1
     }
    },
    {
@@ -311,6 +535,138 @@
  },
  "notebook": {
   "cells": [],
+  "view": {
+   "open": true
+  },
+  "sliders": [
+   {
+    "id": "c",
+    "label": "Share of extra income that people spend",
+    "cell": {
+     "data": "constants",
+     "row": {
+      "name": "c"
+     },
+     "column": "value"
+    },
+    "min": 0.1,
+    "max": 0.9,
+    "step": 0.05,
+    "unit": "",
+    "note": "Start value 0.8. The rest is saved."
+   },
+   {
+    "id": "v",
+    "label": "Investment per euro of growth",
+    "cell": {
+     "data": "constants",
+     "row": {
+      "name": "v"
+     },
+     "column": "value"
+    },
+    "min": 0,
+    "max": 1.4,
+    "step": 0.05,
+    "unit": "euros",
+    "note": "Start value 0.9. Zero: companies do not react."
+   },
+   {
+    "id": "extra",
+    "label": "Extra spending by the government, from year 5",
+    "cell": {
+     "data": "constants",
+     "row": {
+      "name": "extra"
+     },
+     "column": "value"
+    },
+    "min": -10,
+    "max": 20,
+    "step": 1,
+    "unit": "€ bn",
+    "note": "Below zero: cutting back."
+   }
+  ],
+  "story": [
+   {
+    "type": "text",
+    "text": "# One euro that keeps going round\n\n*This example was made with AI. It is for educational purposes only.*\n\nThe government spends {{k_row.extra | decimals 0 | thousands}} billion more every year. Income does not go up by five billion but by {{sim.data.new_equilibrium | time = last | decimals 0 | thousands}} − 100 = 25. And on the way there it first shoots past to {{top.output | decimals 0 | thousands}}. Paul Samuelson was 24 when he worked out why.\n\n**What you learn here:** what the multiplier is, why companies make the ups and downs larger, and when an economy starts swinging."
+   },
+   {
+    "type": "chart",
+    "step": "c_y"
+   },
+   {
+    "type": "chart",
+    "step": "c_parts"
+   },
+   {
+    "type": "text",
+    "text": "The government gives one step up, in year 5. The large swing comes from the companies: they invest when consumption **grows** and stop as soon as it is merely high."
+   },
+   {
+    "type": "text",
+    "text": "## How the model works\n\nOne person's spending is another person's income. Two effects build on that:\n\n- **The multiplier.** Whoever earns an extra euro spends {{k_row.c | decimals 1 | thousands}} of it. That is income for someone else, who again spends {{k_row.c | decimals 1 | thousands}} of it. All together a euro becomes 1 ÷ (1 − {{k_row.c | decimals 1 | thousands}}) = {{theory.multiplier | decimals 0 | thousands}} euros.\n- **The accelerator.** A company that sells more needs a larger factory. So it invests when sales **grow**: {{k_row.v | decimals 1 | thousands}} euro for every euro of growth. If sales stay at a high level, the factory is large enough and the building stops.\n\nSo the investments fall when growth slows down, even if things are going well. That pulls the rest along downwards."
+   },
+   {
+    "type": "text",
+    "text": "## Run the economy\n\nPredict first, then move the sliders.\n\n1. Set the companies to 0. What does the path to the new level look like now?\n2. Raise the companies above 1.25. What happens to the swings, and why just there? Look at the two numbers multiplied.\n3. Cut spending by 5 billion instead. How low does income get before it recovers?"
+   },
+   {
+    "type": "sliders",
+    "text": "**Multiplier:** {{theory.multiplier | decimals 1 | thousands}}, with your choices **{{theory.multiplier | choices | decimals 1 | thousands}}**\n\n**Income in the end, by the formula:** {{sim.data.new_equilibrium | time = last | decimals 0 | thousands}} billion, with your choices **{{sim.data.new_equilibrium | time = last | choices | decimals 0 | thousands}} billion**\n\n**Highest after year 5:** {{range.top | decimals 0 | thousands}} billion, with your choices **{{range.top | choices | decimals 0 | thousands}} billion**\n\n**Lowest after year 5:** {{range.low | decimals 0 | thousands}} billion, with your choices **{{range.low | choices | decimals 0 | thousands}} billion**\n\n**Spending × investing (above 1 it explodes):** {{theory.power | decimals 2 | thousands}}, with your choices **{{theory.power | choices | decimals 2 | thousands}}**"
+   },
+   {
+    "type": "chart",
+    "step": "c_y"
+   },
+   {
+    "type": "chart",
+    "step": "c_i"
+   },
+   {
+    "type": "text",
+    "text": "## What you have seen\n\nConsumers decide **where** income ends up: the more they spend, the higher. Companies decide **how** it gets there: quietly, with a swing or with an explosion. So a business cycle can come from the economy itself. It needs no crisis from outside."
+   },
+   {
+    "type": "text",
+    "text": "## Questions\n\nThink of your own answer first. Then open the question."
+   },
+   {
+    "type": "questions"
+   },
+   {
+    "type": "text",
+    "text": "## Work it out yourself\n\n1. **By hand:** 1 + 0.8 + 0.8² + 0.8³ + … *(1 ÷ 0.2 = 5.)*\n2. **By hand:** income is 100. In year 5 the government spends 25 instead of 20. Work out years 5 and 6. *(105. Then consumption 84, investment 0.9 × 4 = 3.6, together 112.6.)*\n3. **Think:** taxes take 30% of every euro. How large is the multiplier then, if people spend 0.8 of what is left? *(1 ÷ (1 − 0.56) = 2.3.)*"
+   },
+   {
+    "type": "calculation",
+    "notes": {}
+   },
+   {
+    "type": "text",
+    "text": "## What this model leaves out\n\nNo prices, no interest, no foreign countries. Everyone reacts exactly one year later, and in the model a company can invest less than zero."
+   },
+   {
+    "type": "text",
+    "text": "## Read more\n\n**The source**\n\n- Samuelson, P. A. (1939). Interactions between the multiplier analysis and the principle of acceleration. *Review of Economics and Statistics*, 21(2), 75–78. Four pages.\n\n**The theory**\n\n- OpenStax Macroeconomics, [The expenditure-output model](https://openstax.org/books/principles-macroeconomics-2e/pages/b-the-expenditure-output-model). The multiplier step by step.\n\n**Going further**\n\n- QuantEcon, [Samuelson multiplier-accelerator](https://python.quantecon.org/samuelson.html). With the map of all kinds of behaviour, and Python code.\n- CORE Econ, [Unemployment and fiscal policy](https://books.core-econ.org/the-economy/v1/book/text/14.html). Free textbook."
+   }
+  ],
+  "questions": [
+   {
+    "question": "Is the multiplier really five?",
+    "answer": "No, in reality rather between a half and two. Part goes to taxes and imports, and part is saved. In a deep recession it is larger, because then many people and machines are idle."
+   },
+   {
+    "question": "Why doesn't everything explode in real life?",
+    "answer": "There is a ceiling: when everyone works, you cannot make more. And a floor: a company cannot invest less than nothing. John Hicks added those two in 1950."
+   },
+   {
+    "question": "Is saving bad then?",
+    "answer": "In this model saving slows things down. In the long run you need it to build factories. The example on Solow shows that side."
+   }
+  ],
   "tour": {
    "title": "Multiplier and accelerator: Samuelson's business cycle: a short tour",
    "steps": [
