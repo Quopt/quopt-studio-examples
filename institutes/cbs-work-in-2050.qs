@@ -5,7 +5,7 @@
  "title": "CBS: who does the work in 2050?",
  "version": 1,
  "field": "institutes",
- "description": "Think of the Netherlands as a village of one hundred people, with a baker, a bus driver and a nurse. In 2027, 55 of them have paid work; in 2050 it is 51, while the number aged 75 and older goes from 10 to 15. Who bakes the bread then? Try four answers: work longer, more people at work, a little of everything, or more or fewer migrants. A calculation example with CBS figures, not a forecast and not policy advice.",
+ "description": "Think of the Netherlands as a village of one hundred people, with a baker, a bus driver and a nurse. In 2027, 55 of them have paid work; in 2050 it is 51, while the number aged 75 and older goes from 10 to 15. Who bakes the bread then? Try four answers: work longer, more people at work, a little of everything, or more or fewer migrants. A calculation example with CBS figures, not a forecast and not policy advice. This example was made with AI. It is for educational purposes only.",
  "assistant": {
   "main_result": "result.data"
  },
@@ -13289,7 +13289,7 @@
   "story": [
    {
     "type": "text",
-    "text": "# Who does the work in 2050?\n\nSomeone has to bake the bread, drive the bus and dress the wound. Think of the Netherlands as a village of one hundred people. In 2027, {{village.with_paid_work | year = 2027 | decimals 0}} of them have paid work. In 2050 it is {{village.with_paid_work | year = 2050 | decimals 0}}, while the number of people aged 75 and older goes from {{village.aged_75_and_older | year = 2027 | decimals 0}} to {{village.aged_75_and_older | year = 2050 | decimals 0}}."
+    "text": "# Who does the work in 2050?\n\n*This example was made with AI. It is for educational purposes only.*\n\nSomeone has to bake the bread, drive the bus and dress the wound. Think of the Netherlands as a village of one hundred people. In 2027, {{village.with_paid_work | year = 2027 | decimals 0}} of them have paid work. In 2050 it is {{village.with_paid_work | year = 2050 | decimals 0}}, while the number of people aged 75 and older goes from {{village.aged_75_and_older | year = 2027 | decimals 0}} to {{village.aged_75_and_older | year = 2050 | decimals 0}}."
    },
    {
     "type": "text",
