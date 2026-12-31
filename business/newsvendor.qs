@@ -5,7 +5,7 @@
  "title": "Newsvendor: how much to order",
  "version": 1,
  "field": "business",
- "description": "A bakery bakes bread every morning for an uncertain demand. Bread left over is sold off cheaply, bread short is lost profit. The model computes the expected profit for every order quantity and finds the best one.",
+ "description": "A bakery bakes bread every morning for an uncertain demand. Bread left over is sold off cheaply, bread short is lost profit. The model computes the expected profit for every order quantity and finds the best one. This example was made with AI. It is for educational purposes only.",
  "assistant": {
   "main_variable": "expected_profit"
  },
@@ -672,6 +672,21 @@
     }
    },
    {
+    "id": "k_row",
+    "module": "data.pivot",
+    "version": "1.0.0",
+    "title": "The constants in one row",
+    "inputs": {
+     "data": "k.data"
+    },
+    "params": {
+     "rows": [],
+     "key": "name",
+     "values": "value",
+     "fn": "first"
+    }
+   },
+   {
     "id": "lk",
     "module": "io.embedded_source",
     "version": "1.0.0",
@@ -693,6 +708,269 @@
      "stop": 180,
      "dt": 1,
      "save_every": 1
+    }
+   },
+   {
+    "id": "c_left",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Loaves left over",
+    "inputs": {
+     "data": "sim.data",
+     "labels": "sim.structure"
+    },
+    "params": {
+     "x": "time",
+     "primary": [
+      "expected_leftover"
+     ],
+     "type": "line",
+     "names": [
+      {
+       "column": "expected_leftover",
+       "name": "Loaves left over"
+      }
+     ],
+     "colours": [
+      {
+       "name": "expected_leftover",
+       "colour": "grey"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Loaves left over on average, by the number of loaves baked"
+    }
+   },
+   {
+    "id": "c_profit",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Expected profit, €",
+    "inputs": {
+     "data": "sim.data",
+     "labels": "sim.structure"
+    },
+    "params": {
+     "x": "time",
+     "primary": [
+      "expected_profit"
+     ],
+     "type": "line",
+     "names": [
+      {
+       "column": "expected_profit",
+       "name": "Expected profit, €"
+      }
+     ],
+     "colours": [
+      {
+       "name": "expected_profit",
+       "colour": "green"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Expected profit a day, euros, by the number of loaves baked"
+    }
+   },
+   {
+    "id": "pct",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Chance in per cent",
+    "inputs": {
+     "data": "sim.data"
+    },
+    "params": {
+     "name": "out",
+     "expr": "100 * stockout_chance"
+    }
+   },
+   {
+    "id": "c_out",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Chance of being sold out, %",
+    "inputs": {
+     "data": "pct.data"
+    },
+    "params": {
+     "x": "time",
+     "primary": [
+      "out"
+     ],
+     "type": "line",
+     "names": [
+      {
+       "column": "out",
+       "name": "Chance of being sold out, %"
+      }
+     ],
+     "colours": [
+      {
+       "name": "out",
+       "colour": "orange"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Chance of being sold out, %, by the number of loaves baked"
+    }
+   },
+   {
+    "id": "mean_c",
+    "module": "data.join",
+    "version": "1.0.0",
+    "title": "Next to the average",
+    "inputs": {
+     "left": "sim.data",
+     "right": "k_row.data"
+    },
+    "params": {
+     "how": "cross"
+    }
+   },
+   {
+    "id": "mean_d",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Distance to the average",
+    "inputs": {
+     "data": "mean_c.data"
+    },
+    "params": {
+     "name": "apart",
+     "expr": "abs(order_quantity - mean_demand)"
+    }
+   },
+   {
+    "id": "average",
+    "module": "data.top_n",
+    "version": "1.0.0",
+    "title": "If you bake the average",
+    "inputs": {
+     "data": "mean_d.data"
+    },
+    "params": {
+     "order_by": "apart",
+     "n": 1,
+     "largest": false
+    }
+   },
+   {
+    "id": "top",
+    "module": "data.top_n",
+    "version": "1.0.0",
+    "title": "The best number",
+    "inputs": {
+     "data": "sim.data"
+    },
+    "params": {
+     "order_by": "expected_profit",
+     "n": 1
+    }
+   },
+   {
+    "id": "costs",
+    "module": "data.join",
+    "version": "1.0.0",
+    "title": "The best number and the prices",
+    "inputs": {
+     "left": "top.data",
+     "right": "k_row.data"
+    },
+    "params": {
+     "how": "cross"
+    }
+   },
+   {
+    "id": "sides_1",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Too few and too many",
+    "inputs": {
+     "data": "costs.data"
+    },
+    "params": {
+     "name": "few",
+     "expr": "price - cost"
+    }
+   },
+   {
+    "id": "sides_2",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Too few and too many",
+    "inputs": {
+     "data": "sides_1.data"
+    },
+    "params": {
+     "name": "many",
+     "expr": "cost - salvage"
+    }
+   },
+   {
+    "id": "sides_3",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Too few and too many",
+    "inputs": {
+     "data": "sides_2.data"
+    },
+    "params": {
+     "name": "certain",
+     "expr": "(price - cost) * mean_demand"
+    }
+   },
+   {
+    "id": "sides",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Too few and too many",
+    "inputs": {
+     "data": "sides_3.data"
+    },
+    "params": {
+     "name": "spread_cost",
+     "expr": "certain - expected_profit"
+    }
+   },
+   {
+    "id": "two",
+    "module": "data.join",
+    "version": "1.0.0",
+    "title": "The best and the average",
+    "inputs": {
+     "left": "top.data",
+     "right": "average.data"
+    },
+    "params": {
+     "how": "cross",
+     "suffix": "_average"
+    }
+   },
+   {
+    "id": "gain",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "What the right number yields",
+    "inputs": {
+     "data": "two.data"
+    },
+    "params": {
+     "name": "more",
+     "expr": "expected_profit - expected_profit_average"
+    }
+   },
+   {
+    "id": "at_end",
+    "module": "data.top_n",
+    "version": "1.0.0",
+    "title": "The last moment",
+    "inputs": {
+     "data": "sim.data"
+    },
+    "params": {
+     "order_by": "time",
+     "n": 1
     }
    },
    {
@@ -733,6 +1011,154 @@
  },
  "notebook": {
   "cells": [],
+  "view": {
+   "open": true
+  },
+  "sliders": [
+   {
+    "id": "price",
+    "label": "Selling price",
+    "cell": {
+     "data": "constants",
+     "row": {
+      "name": "price"
+     },
+     "column": "value"
+    },
+    "min": 1.1,
+    "max": 6,
+    "step": 0.1,
+    "unit": "euros",
+    "note": "Start value 3."
+   },
+   {
+    "id": "cost",
+    "label": "Cost of baking a loaf",
+    "cell": {
+     "data": "constants",
+     "row": {
+      "name": "cost"
+     },
+     "column": "value"
+    },
+    "min": 0.5,
+    "max": 2.9,
+    "step": 0.1,
+    "unit": "euros",
+    "note": "Start value 1. Keep it below the selling price."
+   },
+   {
+    "id": "salvage",
+    "label": "Yield of a leftover loaf",
+    "cell": {
+     "data": "constants",
+     "row": {
+      "name": "salvage"
+     },
+     "column": "value"
+    },
+    "min": 0,
+    "max": 0.45,
+    "step": 0.05,
+    "unit": "euros",
+    "note": "Start value 0.20, for example as animal feed."
+   },
+   {
+    "id": "sd_demand",
+    "label": "How much the demand varies",
+    "cell": {
+     "data": "constants",
+     "row": {
+      "name": "sd_demand"
+     },
+     "column": "value"
+    },
+    "min": 1,
+    "max": 40,
+    "step": 1,
+    "unit": "loaves",
+    "note": "Start value 20. On two out of three days the demand is within this of the average."
+   }
+  ],
+  "story": [
+   {
+    "type": "text",
+    "text": "# How many loaves will you bake?\n\n*This example was made with AI. It is for educational purposes only.*\n\nIt is four in the morning. The baker has to decide now how many loaves to bake. On average {{k_row.mean_demand | decimals 0 | thousands}} are sold a day, but sometimes 70 and sometimes 130. Baked too many: you give them away. Too few: customers leave without bread. You would say: bake 100. But {{top.order_quantity | decimals 0 | thousands}} gives more profit.\n\n**What you learn here:** why the average is not the best choice, and how you decide when you do not know what will happen."
+   },
+   {
+    "type": "chart",
+    "step": "c_profit"
+   },
+   {
+    "type": "text",
+    "text": "The curve does not fall equally fast on both sides of the top. To the left you miss sales, to the right you throw away bread. And at the top it is quite flat: a few loaves more or less hardly matter."
+   },
+   {
+    "type": "text",
+    "text": "## How the model works\n\nLook at one loaf, the last one. Do you bake it or not?\n\n- If you are one **short**, you miss the profit: {{k_row.price | decimals 2 | thousands}} − {{k_row.cost | decimals 2 | thousands}} = {{sides.few | decimals 2 | thousands}} euros.\n- If you have one **left**, you lose: {{k_row.cost | decimals 2 | thousands}} − {{k_row.salvage | decimals 2 | thousands}} = {{sides.many | decimals 2 | thousands}} euros.\n\nBeing short costs more here than having some left. So you bake more than the average, until the chance that you sell the last loaf is just large enough:\n\n**chance of enough = short ÷ (short + left)** = {{sim.data.critical_fractile | time = last | percent | decimals 0 | thousands}}\n\nSo on {{top.stockout_chance | percent | decimals 0 | thousands}} of the days you **should** be sold out. The model calculates the average profit for every number from 0 to 180."
+   },
+   {
+    "type": "text",
+    "text": "## Run the bakery\n\nPredict first, then move the sliders.\n\n1. Make baking dearer: 2.50 euros. Do you now bake more or less than the average?\n2. Suppose you know the demand almost exactly: 1. What is knowing worth per day?\n3. At which prices is baking exactly the average the best?"
+   },
+   {
+    "type": "sliders",
+    "text": "**Best number:** {{top.order_quantity | decimals 0 | thousands}} loaves, with your choices **{{top.order_quantity | choices | decimals 0 | thousands}} loaves**\n\n**Expected profit:** {{top.expected_profit | decimals 0 | thousands}} euros a day, with your choices **{{top.expected_profit | choices | decimals 0 | thousands}} euros a day**\n\n**Sold out on:** {{top.stockout_chance | percent | decimals 0 | thousands}} of the days, with your choices **{{top.stockout_chance | choices | percent | decimals 0 | thousands}} of the days**\n\n**What not knowing costs you:** {{sides.spread_cost | decimals 0 | thousands}} euros a day, with your choices **{{sides.spread_cost | choices | decimals 0 | thousands}} euros a day**"
+   },
+   {
+    "type": "chart",
+    "step": "c_profit"
+   },
+   {
+    "type": "chart",
+    "step": "c_out"
+   },
+   {
+    "type": "chart",
+    "step": "c_left"
+   },
+   {
+    "type": "text",
+    "text": "## What you have seen\n\nThe best number does not depend on your best guess alone but also on what the mistakes cost. With a large margin you should have some left, with a small one you should often be sold out. A bakery that never throws anything away is baking too little."
+   },
+   {
+    "type": "text",
+    "text": "## Questions\n\nThink of your own answer first. Then open the question."
+   },
+   {
+    "type": "questions"
+   },
+   {
+    "type": "text",
+    "text": "## Work it out yourself\n\n1. **By hand:** price 5, cost 2, leftover 1. What should be the chance of having enough? *(3 ÷ (3 + 1) = 75%.)*\n2. **By hand:** 70, 100 and 130 are equally likely. Work out the profit with 100 loaves, at the starting prices. *(Days: 70 × 3 + 30 × 0.2 − 100 = 116, 200 and 200. Average 172.)*\n3. **Think:** a doctor's practice orders flu jabs. What does it cost to be one short? And to have one left?"
+   },
+   {
+    "type": "calculation",
+    "notes": {}
+   },
+   {
+    "type": "text",
+    "text": "## What this model leaves out\n\nA customer who finds nothing today comes back tomorrow just as easily here. The demand does not depend on the weather or the day, and a full shelf does not attract extra customers."
+   },
+   {
+    "type": "text",
+    "text": "## Read more\n\n**The source**\n\n- Arrow, K. J., Harris, T., & Marschak, J. (1951). Optimal inventory policy. *Econometrica*, 19(3), 250–272.\n\n**The theory**\n\n- MIT OpenCourseWare, [The newsboy problem](https://ocw.mit.edu/courses/15-772j-d-lab-supply-chains-fall-2014/6952be57b43aa185119c6f114908bcc5_MIT15_772JF14_Newsboy.pdf). Slides.\n\n**Going further**\n\n- Schweitzer, M. E., & Cachon, G. P. (2000). Decision bias in the newsvendor problem with a known demand distribution. *Management Science*, 46(3), 404–420. What people really do."
+   }
+  ],
+  "questions": [
+   {
+    "question": "Is it not a waste of food?",
+    "answer": "It is, and that cost is not in the sum. If you give wasted bread a price of its own, for the climate for example, the best number goes down. Put the yield of a leftover loaf at 0 and look."
+   },
+   {
+    "question": "Why is it called the newsvendor problem?",
+    "answer": "A newspaper seller has the same problem: buy in the morning, worthless in the evening. So do airlines with seats, festivals with tickets and governments with vaccines."
+   },
+   {
+    "question": "Do people do this well?",
+    "answer": "No. In experiments people stay too close to the average, even after a hundred rounds. And after a day of being sold out they order more, although that says nothing about tomorrow."
+   }
+  ],
   "tour": {
    "title": "Newsvendor: how much to order: a short tour",
    "steps": [
