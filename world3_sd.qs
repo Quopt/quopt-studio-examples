@@ -4,7 +4,7 @@
  "id": "world3-sd",
  "title": "World3 on the generic stock-and-flow step",
  "version": 1,
- "description": "World3 (Meadows et al., 1974) written as an equations table for sim.system_dynamics. It gives the same numbers as the World3 model with its own solver (models/world3.qs).",
+ "description": "World3 (Meadows et al., 1974) written as an equations table, so that you can change every equation yourself. It gives the same numbers as the example with its own solver. Here you take the measures, from 1975. This example was made with AI. It is for educational purposes only.",
  "assistant": {
   "main_variable": "pop"
  },
@@ -3646,6 +3646,34 @@
      ]
     ]
    }
+  },
+  "choices": {
+   "title": "Your choices",
+   "description": "Four measures that start in 1975.",
+   "embedded": {
+    "columns": [
+     "name",
+     "value"
+    ],
+    "rows": [
+     [
+      "recycle",
+      100
+     ],
+     [
+      "clean",
+      100
+     ],
+     [
+      "harvest",
+      100
+     ],
+     [
+      "wait",
+      125
+     ]
+    ]
+   }
   }
  },
  "pipeline": {
@@ -3653,6 +3681,30 @@
   "id": "world3-sd",
   "title": "World3, 1900-2100",
   "steps": [
+   {
+    "id": "choices",
+    "module": "io.embedded_source",
+    "version": "1.0.0",
+    "title": "Your choices",
+    "params": {
+     "data": "choices"
+    }
+   },
+   {
+    "id": "choice_row",
+    "module": "data.pivot",
+    "version": "1.0.0",
+    "title": "Your choices, in one row",
+    "inputs": {
+     "data": "choices.data"
+    },
+    "params": {
+     "rows": [],
+     "key": "name",
+     "values": "value",
+     "fn": "first"
+    }
+   },
    {
     "id": "eq",
     "module": "io.embedded_source",
@@ -3670,6 +3722,70 @@
     }
    },
    {
+    "id": "k_ready_c",
+    "module": "data.join",
+    "version": "1.0.0",
+    "title": "The constants with your measures: the choices next to it",
+    "inputs": {
+     "left": "k.data",
+     "right": "choice_row.data"
+    },
+    "params": {
+     "how": "cross"
+    }
+   },
+   {
+    "id": "k_ready_n",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "The constants with your measures",
+    "inputs": {
+     "data": "k_ready_c.data"
+    },
+    "params": {
+     "name": "value",
+     "expr": "value * recycle / 100 if name == 'nruf2' else (value * clean / 100 if name == 'ppgf2' else (value * harvest / 100 if name == 'lyf2' else ((1975 + wait if wait < 125 else 4000) if name == 'zpgt' else (value))))"
+    }
+   },
+   {
+    "id": "k_ready",
+    "module": "data.select",
+    "version": "1.0.0",
+    "title": "The constants with your measures",
+    "inputs": {
+     "data": "k_ready_n.data"
+    },
+    "params": {
+     "others": "drop",
+     "columns": [
+      {
+       "column": "name"
+      },
+      {
+       "column": "value"
+      },
+      {
+       "column": "doc"
+      }
+     ]
+    }
+   },
+   {
+    "id": "k_row",
+    "module": "data.pivot",
+    "version": "1.0.0",
+    "title": "The constants in one row",
+    "inputs": {
+     "data": "k.data"
+    },
+    "params": {
+     "rows": [],
+     "key": "name",
+     "values": "value",
+     "fn": "first"
+    }
+   },
+   {
     "id": "lk",
     "module": "io.embedded_source",
     "version": "1.0.0",
@@ -3683,7 +3799,7 @@
     "version": "1.1.0",
     "inputs": {
      "equations": "eq.data",
-     "constants": "k.data",
+     "constants": "k_ready.data",
      "tables": "lk.data"
     },
     "params": {
@@ -3706,6 +3822,316 @@
     }
    },
    {
+    "id": "w_1",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "In readable units",
+    "inputs": {
+     "data": "sim.data"
+    },
+    "params": {
+     "name": "pop_bn",
+     "expr": "pop / 1000000000"
+    }
+   },
+   {
+    "id": "w",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "In readable units",
+    "inputs": {
+     "data": "w_1.data"
+    },
+    "params": {
+     "name": "left",
+     "expr": "100 * nrfr"
+    }
+   },
+   {
+    "id": "c_left",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Resources left, %",
+    "inputs": {
+     "data": "w.data"
+    },
+    "params": {
+     "x": "time",
+     "primary": [
+      "left"
+     ],
+     "type": "line",
+     "names": [
+      {
+       "column": "left",
+       "name": "Resources left, %"
+      }
+     ],
+     "colours": [
+      {
+       "name": "left",
+       "colour": "brown"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Raw materials left, % of 1900"
+    }
+   },
+   {
+    "id": "c_ppolx",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Pollution, 1970 is 1",
+    "inputs": {
+     "data": "w.data"
+    },
+    "params": {
+     "x": "time",
+     "primary": [
+      "ppolx"
+     ],
+     "type": "line",
+     "names": [
+      {
+       "column": "ppolx",
+       "name": "Pollution, 1970 is 1"
+      }
+     ],
+     "colours": [
+      {
+       "name": "ppolx",
+       "colour": "purple"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Lasting pollution, 1970 is 1"
+    }
+   },
+   {
+    "id": "c_fpc",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Food per person, kg",
+    "inputs": {
+     "data": "w.data"
+    },
+    "params": {
+     "x": "time",
+     "primary": [
+      "fpc"
+     ],
+     "type": "line",
+     "names": [
+      {
+       "column": "fpc",
+       "name": "Food per person, kg"
+      }
+     ],
+     "colours": [
+      {
+       "name": "fpc",
+       "colour": "green"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Food per person, kg of grain a year"
+    }
+   },
+   {
+    "id": "c_iopc",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Industrial output per person, dollars",
+    "inputs": {
+     "data": "w.data"
+    },
+    "params": {
+     "x": "time",
+     "primary": [
+      "iopc"
+     ],
+     "type": "line",
+     "names": [
+      {
+       "column": "iopc",
+       "name": "Industrial output per person, dollars"
+      }
+     ],
+     "colours": [
+      {
+       "name": "iopc",
+       "colour": "orange"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Industrial output per person, dollars of 1968"
+    }
+   },
+   {
+    "id": "c_pop_bn",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "People, billions",
+    "inputs": {
+     "data": "w.data"
+    },
+    "params": {
+     "x": "time",
+     "primary": [
+      "pop_bn"
+     ],
+     "type": "line",
+     "names": [
+      {
+       "column": "pop_bn",
+       "name": "People, billions"
+      }
+     ],
+     "colours": [
+      {
+       "name": "pop_bn",
+       "colour": "blue"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "People in the world, billions"
+    }
+   },
+   {
+    "id": "w_end",
+    "module": "data.top_n",
+    "version": "1.0.0",
+    "title": "The year 2100",
+    "inputs": {
+     "data": "w.data"
+    },
+    "params": {
+     "order_by": "time",
+     "n": 1
+    }
+   },
+   {
+    "id": "w_max",
+    "module": "stats.aggregate",
+    "version": "1.0.0",
+    "title": "The highest values",
+    "inputs": {
+     "data": "w.data"
+    },
+    "params": {
+     "aggregates": [
+      {
+       "fn": "max",
+       "column": "pop_bn",
+       "name": "max_pop_bn"
+      },
+      {
+       "fn": "max",
+       "column": "iopc",
+       "name": "max_iopc"
+      },
+      {
+       "fn": "max",
+       "column": "fpc",
+       "name": "max_fpc"
+      },
+      {
+       "fn": "max",
+       "column": "ppolx",
+       "name": "max_ppolx"
+      }
+     ]
+    }
+   },
+   {
+    "id": "w_c",
+    "module": "data.join",
+    "version": "1.0.0",
+    "title": "Next to the highest values",
+    "inputs": {
+     "left": "w.data",
+     "right": "w_max.data"
+    },
+    "params": {
+     "how": "cross"
+    }
+   },
+   {
+    "id": "w_io_mark",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "The year with most industrial output",
+    "inputs": {
+     "data": "w_c.data"
+    },
+    "params": {
+     "name": "at",
+     "expr": "time if iopc == max_iopc else 0 / 0"
+    }
+   },
+   {
+    "id": "w_io",
+    "module": "stats.aggregate",
+    "version": "1.0.0",
+    "title": "The year with most industrial output: the first moment",
+    "inputs": {
+     "data": "w_io_mark.data"
+    },
+    "params": {
+     "aggregates": [
+      {
+       "fn": "min",
+       "column": "at",
+       "name": "at"
+      }
+     ]
+    }
+   },
+   {
+    "id": "w_pop_mark",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "The year with most people",
+    "inputs": {
+     "data": "w_c.data"
+    },
+    "params": {
+     "name": "at",
+     "expr": "time if pop_bn == max_pop_bn else 0 / 0"
+    }
+   },
+   {
+    "id": "w_pop",
+    "module": "stats.aggregate",
+    "version": "1.0.0",
+    "title": "The year with most people: the first moment",
+    "inputs": {
+     "data": "w_pop_mark.data"
+    },
+    "params": {
+     "aggregates": [
+      {
+       "fn": "min",
+       "column": "at",
+       "name": "at"
+      }
+     ]
+    }
+   },
+   {
+    "id": "at_end",
+    "module": "data.top_n",
+    "version": "1.0.0",
+    "title": "The last moment",
+    "inputs": {
+     "data": "sim.data"
+    },
+    "params": {
+     "order_by": "time",
+     "n": 1
+    }
+   },
+   {
     "id": "chart",
     "module": "viz.chart",
     "version": "1.0.0",
@@ -3722,6 +4148,173 @@
      ],
      "title": "World3: output, services and food per person"
     }
+   }
+  ]
+ },
+ "notebook": {
+  "cells": [],
+  "view": {
+   "open": true
+  },
+  "sliders": [
+   {
+    "id": "recycle",
+    "label": "Raw materials per product after 1975",
+    "cell": {
+     "data": "choices",
+     "row": {
+      "name": "recycle"
+     },
+     "column": "value"
+    },
+    "min": 10,
+    "max": 100,
+    "step": 5,
+    "unit": "%",
+    "note": "Start value 100: nothing changes."
+   },
+   {
+    "id": "clean",
+    "label": "Pollution per product after 1975",
+    "cell": {
+     "data": "choices",
+     "row": {
+      "name": "clean"
+     },
+     "column": "value"
+    },
+    "min": 10,
+    "max": 100,
+    "step": 5,
+    "unit": "%",
+    "note": "Start value 100."
+   },
+   {
+    "id": "harvest",
+    "label": "Food per hectare after 1975",
+    "cell": {
+     "data": "choices",
+     "row": {
+      "name": "harvest"
+     },
+     "column": "value"
+    },
+    "min": 100,
+    "max": 200,
+    "step": 5,
+    "unit": "%",
+    "note": "Start value 100."
+   },
+   {
+    "id": "wait",
+    "label": "Years after 1975 until families want two children",
+    "cell": {
+     "data": "choices",
+     "row": {
+      "name": "wait"
+     },
+     "column": "value"
+    },
+    "min": 0,
+    "max": 125,
+    "step": 5,
+    "unit": "years",
+    "note": "Start value 125: never."
+   }
+  ],
+  "story": [
+   {
+    "type": "text",
+    "text": "# Steer the world from 1975\n\n*This example was made with AI. It is for educational purposes only.*\n\nIt is 1975 and you are in charge of the world. The standard run of *The Limits to Growth* says that growth ends early in the next century, with a fall. You may do four things: use fewer raw materials, produce more cleanly, harvest more per hectare, and have smaller families. Which do you choose, and in which order?\n\n**What you learn here:** why one measure is seldom enough, and why it matters when you begin."
+   },
+   {
+    "type": "chart",
+    "step": "c_pop_bn"
+   },
+   {
+    "type": "text",
+    "text": "Without measures: the peak comes around {{w_pop.at | decimals 0}} with {{w_max.max_pop_bn | decimals 1 | thousands}} billion people."
+   },
+   {
+    "type": "chart",
+    "step": "c_ppolx"
+   },
+   {
+    "type": "text",
+    "text": "Pollution comes later than the industry that causes it. It keeps rising when production has long been falling. That delay is what makes steering so difficult."
+   },
+   {
+    "type": "text",
+    "text": "## How the model works\n\nIt is the same model as 'Can growth go on for ever?'. The difference is under the bonnet. There a special program calculates, here you see all 153 equations in a table. Each line is a **stock**, a **flow** or something in between, just like with the bath tub. You can read each one and change it.\n\nFour numbers get a new value in 1975:\n\n| Measure | What it does |\n|---|---|\n| Raw materials | the use per product |\n| Cleaner | the pollution per product |\n| Harvest | the food per hectare |\n| Two children | from which year people want two children |"
+   },
+   {
+    "type": "text",
+    "text": "## Your plan for the world\n\nPredict first, then move the sliders.\n\n1. Take only one measure and do it to the full. Which one helps most? What becomes the new problem?\n2. Take all four to the full. Do you get a world that is still doing well in 2100?\n3. Now begin with smaller families only after 40 years. What does waiting cost?"
+   },
+   {
+    "type": "sliders",
+    "text": "**Most people:** {{w_max.max_pop_bn | decimals 1 | thousands}} billion, with your choices **{{w_max.max_pop_bn | choices | decimals 1 | thousands}} billion**\n\n**In the year:** {{w_pop.at | decimals 0}}, with your choices **{{w_pop.at | choices | decimals 0}}**\n\n**People in 2100:** {{w_end.pop_bn | decimals 1 | thousands}} billion, with your choices **{{w_end.pop_bn | choices | decimals 1 | thousands}} billion**\n\n**Industrial output per person is highest in:** {{w_io.at | decimals 0}}, with your choices **{{w_io.at | choices | decimals 0}}**\n\n**Food per person in 2100:** {{w_end.fpc | decimals 0 | thousands}} kg, with your choices **{{w_end.fpc | choices | decimals 0 | thousands}} kg**"
+   },
+   {
+    "type": "chart",
+    "step": "c_pop_bn"
+   },
+   {
+    "type": "chart",
+    "step": "c_iopc"
+   },
+   {
+    "type": "chart",
+    "step": "c_fpc"
+   },
+   {
+    "type": "chart",
+    "step": "c_ppolx"
+   },
+   {
+    "type": "chart",
+    "step": "c_left"
+   },
+   {
+    "type": "text",
+    "text": "## What you have seen\n\nA single measure moves the problem. Fewer raw materials per product gives longer growth, and with it more pollution. Only together do the measures work, and then the sooner the better. Because everything in this world reacts with a delay of twenty years or more, waiting until you see the damage is too late."
+   },
+   {
+    "type": "text",
+    "text": "## Questions\n\nThink of your own answer first. Then open the question."
+   },
+   {
+    "type": "questions"
+   },
+   {
+    "type": "text",
+    "text": "## Work it out yourself\n\n1. **By hand:** use falls to 25% per product, but there are four times as many products. How much do you use then? *(Exactly as much as before.)*\n2. **Find it:** open the table of equations and look for *pop*. From which four stocks is it added up?\n3. **Together:** each group makes a plan with at most two measures. Which group has the most people with enough food in 2100?"
+   },
+   {
+    "type": "calculation",
+    "notes": {}
+   },
+   {
+    "type": "text",
+    "text": "## What this model leaves out\n\nThe whole world is one country: rich and poor are thrown together. There are no wars, no prices, no oil and no wind, only 'raw materials'. The makers said it themselves: it is about the **pattern** of rise and fall, not about the year in which something happens."
+   },
+   {
+    "type": "text",
+    "text": "## Read more\n\n**The source**\n\n- Meadows, D. L., et al. (1974). *Dynamics of Growth in a Finite World*. Wright-Allen Press. All equations, with the reasons.\n- Meadows, D. H., Meadows, D. L., Randers, J., & Behrens, W. W. (1972). *The Limits to Growth*. Universe Books.\n\n**The theory**\n\n- Meadows, D. H. (2008). *Thinking in Systems: A Primer*. Chelsea Green. Written by one of the makers, for everybody.\n\n**Going further**\n\n- Herrington, G. (2021). [Update to limits to growth: comparing the World3 model with empirical data](https://dash.harvard.edu/handle/1/37364868). *Journal of Industrial Ecology*, 25(3), 614–626. How far reality has followed the model.\n- Meadows, D. H., Randers, J., & Meadows, D. L. (2004). *Limits to Growth: The 30-Year Update*. Chelsea Green."
+   }
+  ],
+  "questions": [
+   {
+    "question": "Can you trust this?",
+    "answer": "Not for the exact year or number. For the pattern, more so: in a system with growth, limits and delay you always see it. The bath tub and the epidemic in this collection do the same on a small scale."
+   },
+   {
+    "question": "Is there a run in which it turns out well?",
+    "answer": "Yes, the makers showed one too: smaller families, a limit on the growth of industry, and all the technology together, from 1975. If they started in 2000 it no longer worked fully."
+   },
+   {
+    "question": "Why put it in a table?",
+    "answer": "A model that nobody can read, nobody can check. In 1972 the program ran on one large computer. Now you can open every line. Look for *le* (life expectancy) in the table of equations and follow what it depends on."
    }
   ]
  }

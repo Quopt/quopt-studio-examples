@@ -206,6 +206,22 @@
      ]
     ]
    }
+  },
+  "choices": {
+   "title": "Your choices",
+   "description": "How strongly people react.",
+   "embedded": {
+    "columns": [
+     "name",
+     "value"
+    ],
+    "rows": [
+     [
+      "reaction",
+      100
+     ]
+    ]
+   }
   }
  },
  "variants": {
@@ -293,6 +309,30 @@
   "title": "Epidemic, 200 days",
   "steps": [
    {
+    "id": "choices",
+    "module": "io.embedded_source",
+    "version": "1.0.0",
+    "title": "Your choices",
+    "params": {
+     "data": "choices"
+    }
+   },
+   {
+    "id": "choice_row",
+    "module": "data.pivot",
+    "version": "1.0.0",
+    "title": "Your choices, in one row",
+    "inputs": {
+     "data": "choices.data"
+    },
+    "params": {
+     "rows": [],
+     "key": "name",
+     "values": "value",
+     "fn": "first"
+    }
+   },
+   {
     "id": "eq",
     "module": "io.embedded_source",
     "version": "1.0.0",
@@ -309,11 +349,101 @@
     }
    },
    {
+    "id": "k_row",
+    "module": "data.pivot",
+    "version": "1.0.0",
+    "title": "The constants in one row",
+    "inputs": {
+     "data": "k.data"
+    },
+    "params": {
+     "rows": [],
+     "key": "name",
+     "values": "value",
+     "fn": "first"
+    }
+   },
+   {
+    "id": "r_1",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "How many people one patient infects",
+    "inputs": {
+     "data": "k_row.data"
+    },
+    "params": {
+     "name": "r0",
+     "expr": "contacts_per_day * infectivity * illness_duration"
+    }
+   },
+   {
+    "id": "r",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "How many people one patient infects",
+    "inputs": {
+     "data": "r_1.data"
+    },
+    "params": {
+     "name": "safe",
+     "expr": "1 - 1 / r0 if r0 > 1 else 0"
+    }
+   },
+   {
     "id": "lk",
     "module": "io.embedded_source",
     "version": "1.0.0",
     "params": {
      "data": "tables"
+    }
+   },
+   {
+    "id": "lk_ready_c",
+    "module": "data.join",
+    "version": "1.0.0",
+    "title": "The reaction as you choose: the choices next to it",
+    "inputs": {
+     "left": "lk.data",
+     "right": "choice_row.data"
+    },
+    "params": {
+     "how": "cross"
+    }
+   },
+   {
+    "id": "lk_ready_n",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "The reaction as you choose",
+    "inputs": {
+     "data": "lk_ready_c.data"
+    },
+    "params": {
+     "name": "y",
+     "expr": "max(0, 1 - reaction / 100 * (1 - y))"
+    }
+   },
+   {
+    "id": "lk_ready",
+    "module": "data.select",
+    "version": "1.0.0",
+    "title": "The reaction as you choose",
+    "inputs": {
+     "data": "lk_ready_n.data"
+    },
+    "params": {
+     "others": "drop",
+     "columns": [
+      {
+       "column": "table"
+      },
+      {
+       "column": "x"
+      },
+      {
+       "column": "y"
+      }
+     ]
     }
    },
    {
@@ -323,7 +453,7 @@
     "inputs": {
      "equations": "eq.data",
      "constants": "k.data",
-     "tables": "lk.data"
+     "tables": "lk_ready.data"
     },
     "params": {
      "start": 0,
@@ -331,6 +461,221 @@
      "dt": 0.25,
      "save_every": 4,
      "dominance": "all"
+    }
+   },
+   {
+    "id": "c_ill",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Ill people",
+    "inputs": {
+     "data": "sim.data",
+     "labels": "sim.structure"
+    },
+    "params": {
+     "x": "time",
+     "primary": [
+      "infected"
+     ],
+     "type": "line",
+     "names": [
+      {
+       "column": "infected",
+       "name": "Ill people"
+      }
+     ],
+     "colours": [
+      {
+       "name": "infected",
+       "colour": "orange"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Ill people, by the day"
+    }
+   },
+   {
+    "id": "percent_1",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "In percentages",
+    "inputs": {
+     "data": "sim.data"
+    },
+    "params": {
+     "name": "contacts",
+     "expr": "100 * contact_effect"
+    }
+   },
+   {
+    "id": "percent",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "In percentages",
+    "inputs": {
+     "data": "percent_1.data"
+    },
+    "params": {
+     "name": "had",
+     "expr": "100 * (1 - susceptible / 10000)"
+    }
+   },
+   {
+    "id": "c_had",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Had it, %",
+    "inputs": {
+     "data": "percent.data"
+    },
+    "params": {
+     "x": "time",
+     "primary": [
+      "had"
+     ],
+     "type": "line",
+     "names": [
+      {
+       "column": "had",
+       "name": "Had it, %"
+      }
+     ],
+     "colours": [
+      {
+       "name": "had",
+       "colour": "purple"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "People who have had it, %"
+    }
+   },
+   {
+    "id": "c_contacts",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Contacts, % of normal",
+    "inputs": {
+     "data": "percent.data"
+    },
+    "params": {
+     "x": "time",
+     "primary": [
+      "contacts"
+     ],
+     "type": "line",
+     "names": [
+      {
+       "column": "contacts",
+       "name": "Contacts, % of normal"
+      }
+     ],
+     "colours": [
+      {
+       "name": "contacts",
+       "colour": "blue"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "How much people still go out, % of normal"
+    }
+   },
+   {
+    "id": "most",
+    "module": "stats.aggregate",
+    "version": "1.0.0",
+    "title": "The highest number",
+    "inputs": {
+     "data": "sim.data"
+    },
+    "params": {
+     "aggregates": [
+      {
+       "fn": "max",
+       "column": "infected",
+       "name": "most"
+      }
+     ]
+    }
+   },
+   {
+    "id": "topped",
+    "module": "data.join",
+    "version": "1.0.0",
+    "title": "Next to the highest number",
+    "inputs": {
+     "left": "sim.data",
+     "right": "most.data"
+    },
+    "params": {
+     "how": "cross"
+    }
+   },
+   {
+    "id": "peak_mark",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "The day of the peak",
+    "inputs": {
+     "data": "topped.data"
+    },
+    "params": {
+     "name": "at",
+     "expr": "time if infected == most else 0 / 0"
+    }
+   },
+   {
+    "id": "peak",
+    "module": "stats.aggregate",
+    "version": "1.0.0",
+    "title": "The day of the peak: the first moment",
+    "inputs": {
+     "data": "peak_mark.data"
+    },
+    "params": {
+     "aggregates": [
+      {
+       "fn": "min",
+       "column": "at",
+       "name": "at"
+      }
+     ]
+    }
+   },
+   {
+    "id": "top",
+    "module": "stats.aggregate",
+    "version": "1.0.0",
+    "title": "The worst day",
+    "inputs": {
+     "data": "sim.data"
+    },
+    "params": {
+     "aggregates": [
+      {
+       "fn": "max",
+       "column": "infected",
+       "name": "infected"
+      },
+      {
+       "fn": "min",
+       "column": "contact_effect",
+       "name": "contacts"
+      }
+     ]
+    }
+   },
+   {
+    "id": "at_end",
+    "module": "data.top_n",
+    "version": "1.0.0",
+    "title": "The last moment",
+    "inputs": {
+     "data": "sim.data"
+    },
+    "params": {
+     "order_by": "time",
+     "n": 1
     }
    },
    {
@@ -357,6 +702,162 @@
  "analyses": [],
  "notebook": {
   "cells": [],
+  "view": {
+   "open": true
+  },
+  "sliders": [
+   {
+    "id": "reaction",
+    "label": "How strongly people react",
+    "cell": {
+     "data": "choices",
+     "row": {
+      "name": "reaction"
+     },
+     "column": "value"
+    },
+    "min": 0,
+    "max": 130,
+    "step": 5,
+    "unit": "%",
+    "note": "Start value 100. At 0 nobody changes anything."
+   },
+   {
+    "id": "perception_delay",
+    "label": "Days before people notice",
+    "cell": {
+     "data": "constants",
+     "row": {
+      "name": "perception_delay"
+     },
+     "column": "value"
+    },
+    "min": 1,
+    "max": 40,
+    "step": 1,
+    "unit": "days",
+    "note": "Start value 5."
+   },
+   {
+    "id": "contacts_per_day",
+    "label": "Contacts per person per day",
+    "cell": {
+     "data": "constants",
+     "row": {
+      "name": "contacts_per_day"
+     },
+     "column": "value"
+    },
+    "min": 1,
+    "max": 15,
+    "step": 0.5,
+    "unit": "",
+    "note": "Start value 6."
+   },
+   {
+    "id": "illness_duration",
+    "label": "Days ill",
+    "cell": {
+     "data": "constants",
+     "row": {
+      "name": "illness_duration"
+     },
+     "column": "value"
+    },
+    "min": 2,
+    "max": 20,
+    "step": 1,
+    "unit": "days",
+    "note": "Start value 7."
+   }
+  ],
+  "story": [
+   {
+    "type": "text",
+    "text": "# An epidemic among people who read the news\n\n*This example was made with AI. It is for educational purposes only.*\n\nIn the simplest model of an epidemic people do nothing. They just carry on until almost everybody has had it. Real people see that others fall ill and stay at home. In this town of 10,000 that keeps the peak at {{top.infected | decimals 0 | thousands}} ill people at the same time. Without a reaction it would be {{top.infected | scenario no_response | decimals 0 | thousands}}.\n\n**What you learn here:** how behaviour slows down an epidemic, and why a late reaction costs you twice."
+   },
+   {
+    "type": "chart",
+    "step": "c_ill"
+   },
+   {
+    "type": "text",
+    "text": "The number of ill people rises, but not to a sharp top. It goes down only slowly."
+   },
+   {
+    "type": "chart",
+    "step": "c_contacts"
+   },
+   {
+    "type": "text",
+    "text": "This is why. As soon as people notice that many are ill, they go out less. When it gets better they come out again, and the virus gets another chance."
+   },
+   {
+    "type": "text",
+    "text": "## How the model works\n\nThree groups: people who can still catch it, people who are ill, and people who have had it. One patient meets {{k_row.contacts_per_day | decimals 0 | thousands}} people a day, infects {{k_row.infectivity | percent | decimals 0 | thousands}} of them and is ill for {{k_row.illness_duration | decimals 0 | thousands}} days. In the beginning that gives 6 × 0.05 × 7 = {{r.r0 | decimals 1 | thousands}} new patients per patient.\n\nWhat is new is the **feedback**:\n\n1. More ill people\n2. After about {{k_row.perception_delay | decimals 0 | thousands}} days people notice\n3. They have fewer contacts: with 5% ill still 60%, with 20% ill still 30%\n4. Fewer new patients\n\nThat is a loop that slows itself down. But in step 2 there is a **delay**. The computer takes small steps in time. In each step it works out the changes and adds them up. This is called **Euler's method**. "
+   },
+   {
+    "type": "text",
+    "text": "## Change the people\n\nPredict first, then move the sliders.\n\n1. Set the reaction to 0. How high is the peak now, and how many people have had it in the end?\n2. Set the reaction back to 100 and let people notice only after 40 days. What do you see in both charts?\n3. How far must the contacts go down to stop the epidemic without any reaction? First work it out: when does one patient infect fewer than one other?"
+   },
+   {
+    "type": "sliders",
+    "text": "**Most ill people at the same time:** {{top.infected | decimals 0 | thousands}}, with your choices **{{top.infected | choices | decimals 0 | thousands}}**\n\n**On day:** {{peak.at | decimals 0 | thousands}}, with your choices **{{peak.at | choices | decimals 0 | thousands}}**\n\n**Had it after 200 days:** {{percent.had | time = last | decimals 0 | thousands}}%, with your choices **{{percent.had | time = last | choices | decimals 0 | thousands}}%**\n\n**New patients per patient, at the start:** {{r.r0 | decimals 1 | thousands}}, with your choices **{{r.r0 | choices | decimals 1 | thousands}}**"
+   },
+   {
+    "type": "chart",
+    "step": "c_ill"
+   },
+   {
+    "type": "chart",
+    "step": "c_contacts"
+   },
+   {
+    "type": "chart",
+    "step": "c_had"
+   },
+   {
+    "type": "text",
+    "text": "## What you have seen\n\nA reaction lowers the peak a lot. That keeps the hospital going. The number of people who have had it in the end also goes down, but less. If people notice it late, it costs them twice. The peak is about twice as high, because everybody still goes out when it is dangerous. And they stay at home when it is hardly needed any more. That is what happens to everybody who steers by old news."
+   },
+   {
+    "type": "text",
+    "text": "## Questions\n\nThink of your own answer first. Then open the question."
+   },
+   {
+    "type": "questions"
+   },
+   {
+    "type": "text",
+    "text": "## Work it out yourself\n\n1. **By hand:** 10 contacts, 3% chance, 5 days ill. How many people does one patient infect? *(1.5.)*\n2. **By hand:** with that number, what share must be immune to stop it? *(1 − 1/1.5 = 33%.)*\n3. **Together:** look for another example in which people react to old news. Think of the price of houses, or a shower that is too hot."
+   },
+   {
+    "type": "calculation",
+    "notes": {}
+   },
+   {
+    "type": "text",
+    "text": "## What this model leaves out\n\nEverybody is the same and meets everybody. There are no families, schools, ages, vaccines or deaths. The numbers are made up and do not belong to a particular disease."
+   },
+   {
+    "type": "text",
+    "text": "## Read more\n\n**The source**\n\n- Kermack, W. O., & McKendrick, A. G. (1927). [Contributions to the mathematical theory of epidemics](https://mathshistory.st-andrews.ac.uk/Extras/Epidemic_theory/). *Proceedings of the Royal Society A*, 115, 700–721.\n\n**The theory**\n\n- Weiss, H. and others, [The SIR model of an epidemic](https://arxiv.org/pdf/2104.12029).\n\n**Going further**\n\n- [Modeling the COVID-19 pandemic: a primer and overview of mathematical epidemiology](https://arxiv.org/pdf/2104.08118).\n- The example 'Why an epidemic ends by itself' in this collection: the same without a reaction."
+   }
+  ],
+  "questions": [
+   {
+    "question": "Is it over when nobody goes out?",
+    "answer": "Only for as long as they stay in. Most people can then still catch it. If they come out again it can start all over. It is really over only when enough people are immune."
+   },
+   {
+    "question": "Why does the peak come earlier or later?",
+    "answer": "With more contacts it goes faster, so earlier and higher. With a strong reaction the top is cut off early, and then a long tail follows."
+   },
+   {
+    "question": "Is this what happened with corona?",
+    "answer": "Roughly. In many countries people went out less before the government asked them to. But there new variants, vaccines, seasons and rules also played a part."
+   }
+  ],
   "tour": {
    "title": "The epidemic in 10 steps",
    "steps": [
@@ -448,5 +949,6 @@
  },
  "provenance": {
   "notes": "A small textbook-style SIR model with a behavioural response, written for Quopt Studio as the first model on the generic system dynamics step (ROADMAP 7i). The numbers are illustrative, not calibrated to any disease."
- }
+ },
+ "description": "An epidemic in a town of 10,000 people who go out less when they notice that many are ill. How much does that help, and what does it cost to react late? This example was made with AI. It is for educational purposes only."
 }

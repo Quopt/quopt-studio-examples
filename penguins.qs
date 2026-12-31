@@ -3467,6 +3467,83 @@
      ]
     ]
    }
+  },
+  "choices": {
+   "title": "Your choices",
+   "description": "Your own line, and a flipper to try.",
+   "embedded": {
+    "columns": [
+     "name",
+     "value"
+    ],
+    "rows": [
+     [
+      "grams",
+      30
+     ],
+     [
+      "at_200",
+      4000
+     ],
+     [
+      "flipper",
+      210
+     ]
+    ]
+   }
+  },
+  "c_flippers_x": {
+   "title": "Penguins by the length of their flippers, mm",
+   "description": "The classes along the axis.",
+   "embedded": {
+    "columns": [
+     "flipper_length_mm"
+    ],
+    "rows": [
+     [
+      170
+     ],
+     [
+      175
+     ],
+     [
+      180
+     ],
+     [
+      185
+     ],
+     [
+      190
+     ],
+     [
+      195
+     ],
+     [
+      200
+     ],
+     [
+      205
+     ],
+     [
+      210
+     ],
+     [
+      215
+     ],
+     [
+      220
+     ],
+     [
+      225
+     ],
+     [
+      230
+     ],
+     [
+      235
+     ]
+    ]
+   }
   }
  },
  "pipeline": {
@@ -3475,11 +3552,260 @@
   "title": "Penguins: groups, tests and a paradox",
   "steps": [
    {
+    "id": "c_flippers_x",
+    "module": "io.embedded_source",
+    "version": "1.0.0",
+    "title": "All classes",
+    "params": {
+     "data": "c_flippers_x"
+    }
+   },
+   {
+    "id": "choices",
+    "module": "io.embedded_source",
+    "version": "1.0.0",
+    "title": "Your choices",
+    "params": {
+     "data": "choices"
+    }
+   },
+   {
+    "id": "choice_row",
+    "module": "data.pivot",
+    "version": "1.0.0",
+    "title": "Your choices, in one row",
+    "inputs": {
+     "data": "choices.data"
+    },
+    "params": {
+     "rows": [],
+     "key": "name",
+     "values": "value",
+     "fn": "first"
+    }
+   },
+   {
     "id": "src",
     "module": "io.embedded_source",
     "version": "1.0.0",
     "params": {
      "data": "penguins"
+    }
+   },
+   {
+    "id": "whole",
+    "module": "data.filter",
+    "version": "1.0.1",
+    "title": "Penguins with a flipper length",
+    "inputs": {
+     "data": "src.data"
+    },
+    "params": {
+     "where": [
+      {
+       "column": "flipper_length_mm",
+       "op": "not_missing"
+      }
+     ]
+    }
+   },
+   {
+    "id": "own_c",
+    "module": "data.join",
+    "version": "1.0.0",
+    "title": "With your choices",
+    "inputs": {
+     "left": "whole.data",
+     "right": "choice_row.data"
+    },
+    "params": {
+     "how": "cross"
+    }
+   },
+   {
+    "id": "c_flippers_v_1",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Rounded, and one column per group",
+    "inputs": {
+     "data": "whole.data"
+    },
+    "params": {
+     "name": "flipper_length_mm",
+     "expr": "round(round(flipper_length_mm / 5) * 5, 4)"
+    }
+   },
+   {
+    "id": "c_flippers_v_2",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Rounded, and one column per group",
+    "inputs": {
+     "data": "c_flippers_v_1.data"
+    },
+    "params": {
+     "name": "adelie",
+     "expr": "1 if species == 'Adelie' else 0"
+    }
+   },
+   {
+    "id": "c_flippers_v_3",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Rounded, and one column per group",
+    "inputs": {
+     "data": "c_flippers_v_2.data"
+    },
+    "params": {
+     "name": "chinstrap",
+     "expr": "1 if species == 'Chinstrap' else 0"
+    }
+   },
+   {
+    "id": "c_flippers_v",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Rounded, and one column per group",
+    "inputs": {
+     "data": "c_flippers_v_3.data"
+    },
+    "params": {
+     "name": "gentoo",
+     "expr": "1 if species == 'Gentoo' else 0"
+    }
+   },
+   {
+    "id": "c_flippers_s",
+    "module": "stats.aggregate",
+    "version": "1.0.0",
+    "title": "Counted per class",
+    "inputs": {
+     "data": "c_flippers_v.data"
+    },
+    "params": {
+     "group_by": [
+      "flipper_length_mm"
+     ],
+     "aggregates": [
+      {
+       "fn": "sum",
+       "column": "adelie",
+       "name": "adelie"
+      },
+      {
+       "fn": "sum",
+       "column": "chinstrap",
+       "name": "chinstrap"
+      },
+      {
+       "fn": "sum",
+       "column": "gentoo",
+       "name": "gentoo"
+      }
+     ]
+    }
+   },
+   {
+    "id": "c_flippers_j",
+    "module": "data.join",
+    "version": "1.0.0",
+    "title": "Every class, also the empty ones",
+    "inputs": {
+     "left": "c_flippers_x.data",
+     "right": "c_flippers_s.data"
+    },
+    "params": {
+     "on": [
+      "flipper_length_mm"
+     ],
+     "how": "left"
+    }
+   },
+   {
+    "id": "c_flippers_h_1",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Zero where there are none",
+    "inputs": {
+     "data": "c_flippers_j.data"
+    },
+    "params": {
+     "name": "adelie",
+     "expr": "coalesce(adelie, 0)"
+    }
+   },
+   {
+    "id": "c_flippers_h_2",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Zero where there are none",
+    "inputs": {
+     "data": "c_flippers_h_1.data"
+    },
+    "params": {
+     "name": "chinstrap",
+     "expr": "coalesce(chinstrap, 0)"
+    }
+   },
+   {
+    "id": "c_flippers_h",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Zero where there are none",
+    "inputs": {
+     "data": "c_flippers_h_2.data"
+    },
+    "params": {
+     "name": "gentoo",
+     "expr": "coalesce(gentoo, 0)"
+    }
+   },
+   {
+    "id": "c_flippers",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Penguins by the length of their flippers, mm",
+    "inputs": {
+     "data": "c_flippers_h.data"
+    },
+    "params": {
+     "x": "flipper_length_mm",
+     "primary": [
+      "adelie",
+      "chinstrap",
+      "gentoo"
+     ],
+     "type": "stacked_bar",
+     "names": [
+      {
+       "column": "adelie",
+       "name": "Adélie"
+      },
+      {
+       "column": "chinstrap",
+       "name": "Chinstrap"
+      },
+      {
+       "column": "gentoo",
+       "name": "Gentoo"
+      }
+     ],
+     "colours": [
+      {
+       "name": "adelie",
+       "colour": "orange"
+      },
+      {
+       "name": "chinstrap",
+       "colour": "purple"
+      },
+      {
+       "name": "gentoo",
+       "colour": "teal"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Penguins by the length of their flippers, mm"
     }
    },
    {
@@ -3519,6 +3845,36 @@
      ]
     },
     "title": "Body mass per species"
+   },
+   {
+    "id": "c_mass",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Average weight, grams",
+    "inputs": {
+     "data": "mass.data"
+    },
+    "params": {
+     "x": "species",
+     "primary": [
+      "mean_mass_g"
+     ],
+     "type": "column",
+     "names": [
+      {
+       "column": "mean_mass_g",
+       "name": "Average weight, grams"
+      }
+     ],
+     "colours": [
+      {
+       "name": "mean_mass_g",
+       "colour": "blue"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Average weight per species, grams"
+    }
    },
    {
     "id": "anova",
@@ -3582,6 +3938,306 @@
      ]
     },
     "title": "Mass from flipper length"
+   },
+   {
+    "id": "line_w",
+    "module": "data.pivot",
+    "version": "1.0.0",
+    "title": "The best line in one row",
+    "inputs": {
+     "data": "flip.coefficients"
+    },
+    "params": {
+     "rows": [],
+     "key": "term",
+     "values": "coefficient",
+     "fn": "first"
+    }
+   },
+   {
+    "id": "line_n",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Start of the best line",
+    "inputs": {
+     "data": "line_w.data"
+    },
+    "params": {
+     "name": "start",
+     "expr": "`(constant)`"
+    }
+   },
+   {
+    "id": "line_s",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Slope of the best line",
+    "inputs": {
+     "data": "line_n.data"
+    },
+    "params": {
+     "name": "slope_best",
+     "expr": "flipper_length_mm"
+    }
+   },
+   {
+    "id": "line_1",
+    "module": "data.select",
+    "version": "1.0.0",
+    "title": "The best line",
+    "inputs": {
+     "data": "line_s.data"
+    },
+    "params": {
+     "others": "drop",
+     "columns": [
+      {
+       "column": "start"
+      },
+      {
+       "column": "slope_best"
+      }
+     ]
+    }
+   },
+   {
+    "id": "one_c",
+    "module": "data.join",
+    "version": "1.0.0",
+    "title": "One penguin",
+    "inputs": {
+     "left": "choice_row.data",
+     "right": "line_1.data"
+    },
+    "params": {
+     "how": "cross"
+    }
+   },
+   {
+    "id": "one_1",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "The weight of one penguin",
+    "inputs": {
+     "data": "one_c.data"
+    },
+    "params": {
+     "name": "yours",
+     "expr": "at_200 + grams * (flipper - 200)"
+    }
+   },
+   {
+    "id": "one",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "The weight of one penguin",
+    "inputs": {
+     "data": "one_1.data"
+    },
+    "params": {
+     "name": "best",
+     "expr": "start + slope_best * flipper"
+    }
+   },
+   {
+    "id": "own_l",
+    "module": "data.join",
+    "version": "1.0.0",
+    "title": "Next to the best line",
+    "inputs": {
+     "left": "own_c.data",
+     "right": "line_1.data"
+    },
+    "params": {
+     "how": "cross"
+    }
+   },
+   {
+    "id": "own_1",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Your line for every penguin",
+    "inputs": {
+     "data": "own_l.data"
+    },
+    "params": {
+     "name": "yours",
+     "expr": "at_200 + grams * (flipper_length_mm - 200)"
+    }
+   },
+   {
+    "id": "own_2",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Your line for every penguin",
+    "inputs": {
+     "data": "own_1.data"
+    },
+    "params": {
+     "name": "best",
+     "expr": "start + slope_best * flipper_length_mm"
+    }
+   },
+   {
+    "id": "own_3",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Your line for every penguin",
+    "inputs": {
+     "data": "own_2.data"
+    },
+    "params": {
+     "name": "miss",
+     "expr": "abs(body_mass_g - yours)"
+    }
+   },
+   {
+    "id": "own_4",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Your line for every penguin",
+    "inputs": {
+     "data": "own_3.data"
+    },
+    "params": {
+     "name": "miss_best",
+     "expr": "abs(body_mass_g - best)"
+    }
+   },
+   {
+    "id": "own",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Your line for every penguin",
+    "inputs": {
+     "data": "own_4.data"
+    },
+    "params": {
+     "name": "group",
+     "expr": "5 * round(flipper_length_mm / 5)"
+    }
+   },
+   {
+    "id": "per_mm",
+    "module": "stats.aggregate",
+    "version": "1.0.0",
+    "title": "Average weight per flipper length",
+    "inputs": {
+     "data": "own.data"
+    },
+    "params": {
+     "group_by": [
+      "group"
+     ],
+     "aggregates": [
+      {
+       "fn": "mean",
+       "column": "body_mass_g",
+       "name": "weight"
+      },
+      {
+       "fn": "mean",
+       "column": "yours",
+       "name": "drawn"
+      }
+     ]
+    }
+   },
+   {
+    "id": "per_s",
+    "module": "data.sort",
+    "version": "1.0.0",
+    "title": "From short to long",
+    "inputs": {
+     "data": "per_mm.data"
+    },
+    "params": {
+     "by": [
+      {
+       "column": "group"
+      }
+     ]
+    }
+   },
+   {
+    "id": "c_line",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Weight and flipper",
+    "inputs": {
+     "data": "per_s.data"
+    },
+    "params": {
+     "x": "group",
+     "primary": [
+      "weight",
+      "drawn"
+     ],
+     "type": "lines",
+     "names": [
+      {
+       "column": "weight",
+       "name": "Measured, average"
+      },
+      {
+       "column": "drawn",
+       "name": "Your line"
+      }
+     ],
+     "colours": [
+      {
+       "name": "weight",
+       "colour": "blue"
+      },
+      {
+       "name": "drawn",
+       "colour": "orange"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Weight in grams, by the length of the flipper in mm"
+    }
+   },
+   {
+    "id": "fit",
+    "module": "stats.aggregate",
+    "version": "1.0.0",
+    "title": "How far off",
+    "inputs": {
+     "data": "own.data"
+    },
+    "params": {
+     "aggregates": [
+      {
+       "fn": "mean",
+       "column": "miss",
+       "name": "yours"
+      },
+      {
+       "fn": "mean",
+       "column": "miss_best",
+       "name": "best"
+      }
+     ]
+    }
+   },
+   {
+    "id": "slope",
+    "module": "data.filter",
+    "version": "1.0.1",
+    "title": "The slope",
+    "inputs": {
+     "data": "flip.coefficients"
+    },
+    "params": {
+     "where": [
+      {
+       "column": "term",
+       "op": "==",
+       "value": "flipper_length_mm"
+      }
+     ]
+    }
    },
    {
     "id": "simpson",
@@ -3649,5 +4305,145 @@
  },
  "provenance": {
   "notes": "Phase 1 example (STEP_CATALOGUE §9.8): frequencies, means per group, ANOVA with Tukey, a t-test, a regression, and Simpson's paradox (bill length and depth correlate negatively over all penguins, positively within a species)."
+ },
+ "description": "344 penguins on three islands near Antarctica. How do the species differ, can you tell the weight from a flipper, and when does a pattern turn around? This example was made with AI. It is for educational purposes only.",
+ "notebook": {
+  "cells": [],
+  "view": {
+   "open": true
+  },
+  "sliders": [
+   {
+    "id": "at_200",
+    "label": "Weight at a flipper of 200 mm",
+    "cell": {
+     "data": "choices",
+     "row": {
+      "name": "at_200"
+     },
+     "column": "value"
+    },
+    "min": 3000,
+    "max": 5500,
+    "step": 50,
+    "unit": "grams",
+    "note": "Start value 4,000."
+   },
+   {
+    "id": "grams",
+    "label": "Extra grams per millimetre",
+    "cell": {
+     "data": "choices",
+     "row": {
+      "name": "grams"
+     },
+     "column": "value"
+    },
+    "min": 0,
+    "max": 100,
+    "step": 1,
+    "unit": "grams",
+    "note": "Start value 30."
+   },
+   {
+    "id": "flipper",
+    "label": "A penguin with a flipper of",
+    "cell": {
+     "data": "choices",
+     "row": {
+      "name": "flipper"
+     },
+     "column": "value"
+    },
+    "min": 170,
+    "max": 235,
+    "step": 1,
+    "unit": "mm",
+    "note": "Start value 210."
+   }
+  ],
+  "story": [
+   {
+    "type": "text",
+    "text": "# Weighing a penguin with a ruler\n\n*This example was made with AI. It is for educational purposes only.*\n\nHow do you weigh a penguin that does not want to stand on the scales? Perhaps with a ruler. Researchers at Palmer Station near Antarctica measured 344 penguins of three species. A flipper that is one millimetre longer goes with about {{slope.coefficient | decimals 0 | thousands}} grams more penguin.\n\n**What you learn here:** how to compare groups, how to predict one thing from another, and how a pattern can turn around when you look inside the groups."
+   },
+   {
+    "type": "chart",
+    "step": "c_mass"
+   },
+   {
+    "type": "text",
+    "text": "Adélie and chinstrap penguins weigh about the same. Gentoos are more than a kilo heavier."
+   },
+   {
+    "type": "chart",
+    "step": "c_flippers"
+   },
+   {
+    "type": "text",
+    "text": "And they have the longest flippers, with hardly any overlap. Look what one simple measurement already tells you."
+   },
+   {
+    "type": "text",
+    "text": "## How the model works\n\nThree questions, three tools.\n\n1. **Do the species differ?** The *analysis of variance* compares the differences between the groups with the differences within a group. The species accounts for {{anova.anova.partial_eta_sq | source = species | percent | decimals 0 | thousands}} of all differences in weight.\n2. **Can you predict weight?** *Linear regression* draws the straight line that fits best through all penguins: {{slope.coefficient | decimals 0 | thousands}} grams per millimetre. That line explains {{flip.fit.value | statistic = R² | percent | decimals 0 | thousands}} of the differences.\n3. **Is a difference chance?** The *t-test* compares two averages. Male gentoos weigh about 800 grams more than females, far too much for chance."
+   },
+   {
+    "type": "text",
+    "text": "## Draw your own line\n\nPredict first, then move the sliders.\n\n1. Move the first two sliders until your line is off as little as possible. Can you come close to the computer?\n2. Predict: what does a penguin with a flipper of 210 mm weigh? How sure are you, looking at the average miss?\n3. What does the line say for a chick with a flipper of 100 mm? Work it out with the best line. What is wrong here?"
+   },
+   {
+    "type": "sliders",
+    "text": "**Your line is off on average by:** {{fit.yours | decimals 0 | thousands}} grams, with your choices **{{fit.yours | choices | decimals 0 | thousands}} grams**\n\n**The best line is off by:** {{fit.best | decimals 0 | thousands}} grams\n\n**Your penguin weighs, by your line:** {{one.yours | decimals 0 | thousands}} grams, with your choices **{{one.yours | choices | decimals 0 | thousands}} grams**\n\n**By the best line:** {{one.best | decimals 0 | thousands}} grams, with your choices **{{one.best | choices | decimals 0 | thousands}} grams**"
+   },
+   {
+    "type": "chart",
+    "step": "c_line"
+   },
+   {
+    "type": "text",
+    "text": "## What you have seen\n\nA ruler gets you to within about 300 grams. That is useful if a scale is not at hand. You may even beat the computer by a gram. It adds up the **squares** of the misses, so for the computer one large miss counts more than several small ones. But the line only holds between 170 and 235 millimetres. Outside that you have no measurements, and at 100 mm it even gives a penguin that weighs less than nothing."
+   },
+   {
+    "type": "text",
+    "text": "**A pattern that turns around.** Take the beak: does a longer beak also mean a deeper beak? Over all penguins the correlation is **{{simpson.pairs.r | decimals 2 | thousands}}**: longer beaks are *less* deep. But within the Adélies it is **{{simpson_adelie.pairs.r | decimals 2 | thousands}}**: longer is deeper. Both are right. The gentoos have long, flat beaks, and that pulls the total the other way. This is **Simpson's paradox**."
+   },
+   {
+    "type": "text",
+    "text": "## Questions\n\nThink of your own answer first. Then open the question."
+   },
+   {
+    "type": "questions"
+   },
+   {
+    "type": "text",
+    "text": "## Work it out yourself\n\n1. **By hand:** 50 grams per mm. How much heavier is a penguin with a flipper that is 12 mm longer? *(600 grams.)*\n2. **By hand:** the best line is −5,781 + 49.7 × flipper. What does it give for 200 mm? *(4,159 grams.)*\n3. **Do it:** measure the length of the forearm and the height of everybody in the class. Draw the line. Can you predict the height of the teacher?"
+   },
+   {
+    "type": "calculation",
+    "notes": {}
+   },
+   {
+    "type": "text",
+    "text": "## What this model leaves out\n\nThree islands, three breeding seasons, only adult birds during nesting. The line puts all species together; one line per species would predict better."
+   },
+   {
+    "type": "text",
+    "text": "## Read more\n\n**The source**\n\n- Gorman, K. B., Williams, T. D., & Fraser, W. R. (2014). Ecological sexual dimorphism and environmental variability within a community of Antarctic penguins (genus *Pygoscelis*). *PLoS ONE*, 9(3), e90081.\n- Horst, A. M., Hill, A. P., & Gorman, K. B. [palmerpenguins](https://cran.r-project.org/web/packages/palmerpenguins/index.html). The data, CC0.\n\n**The theory**\n\n- Diez, D., Çetinkaya-Rundel, M., & Barr, C. [OpenIntro Statistics](https://www.openintro.org/book/os/). A free textbook.\n- Stanford Encyclopedia of Philosophy, [Simpson's paradox](https://plato.stanford.edu/entries/paradox-simpson/).\n\n**Going further**\n\n- Horst, A. M., Hill, A. P., & Gorman, K. B. (2022). [Palmer Archipelago penguins data in the palmerpenguins R package](https://journal.r-project.org/articles/RJ-2022-020/RJ-2022-020.pdf). *The R Journal*, 14(1). Why these penguins are taking the place of the irises."
+   }
+  ],
+  "questions": [
+   {
+    "question": "Why do the species differ so much?",
+    "answer": "They hunt different food at different depths. The heavier gentoos dive deeper and further. Chinstraps eat mainly krill close to the coast."
+   },
+   {
+    "question": "Two penguins have no weight. What do you do with them?",
+    "answer": "Leave them out where the weight is needed, and say so. Never fill in a zero: then you have a penguin of no grams, and all averages are wrong."
+   },
+   {
+    "question": "Does a longer flipper make a penguin heavier?",
+    "answer": "No. Both come from its size, its sex and its species. You can predict with it, but you cannot fatten a penguin by pulling its flippers."
+   }
+  ]
  }
 }
