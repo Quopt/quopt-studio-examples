@@ -2905,6 +2905,225 @@
     ]
    }
   },
+  "c_colour_x": {
+   "title": "Wines by the strength of the colour",
+   "description": "The classes along the axis.",
+   "embedded": {
+    "columns": [
+     "colour_intensity"
+    ],
+    "rows": [
+     [
+      1.0
+     ],
+     [
+      1.5
+     ],
+     [
+      2.0
+     ],
+     [
+      2.5
+     ],
+     [
+      3.0
+     ],
+     [
+      3.5
+     ],
+     [
+      4.0
+     ],
+     [
+      4.5
+     ],
+     [
+      5.0
+     ],
+     [
+      5.5
+     ],
+     [
+      6.0
+     ],
+     [
+      6.5
+     ],
+     [
+      7.0
+     ],
+     [
+      7.5
+     ],
+     [
+      8.0
+     ],
+     [
+      8.5
+     ],
+     [
+      9.0
+     ],
+     [
+      9.5
+     ],
+     [
+      10.0
+     ],
+     [
+      10.5
+     ],
+     [
+      11.0
+     ],
+     [
+      11.5
+     ],
+     [
+      12.0
+     ],
+     [
+      12.5
+     ],
+     [
+      13.0
+     ]
+    ]
+   }
+  },
+  "c_flavan_x": {
+   "title": "Wines by the amount of flavanoids",
+   "description": "The classes along the axis.",
+   "embedded": {
+    "columns": [
+     "flavanoids"
+    ],
+    "rows": [
+     [
+      0.25
+     ],
+     [
+      0.5
+     ],
+     [
+      0.75
+     ],
+     [
+      1.0
+     ],
+     [
+      1.25
+     ],
+     [
+      1.5
+     ],
+     [
+      1.75
+     ],
+     [
+      2.0
+     ],
+     [
+      2.25
+     ],
+     [
+      2.5
+     ],
+     [
+      2.75
+     ],
+     [
+      3.0
+     ],
+     [
+      3.25
+     ],
+     [
+      3.5
+     ],
+     [
+      3.75
+     ],
+     [
+      4.0
+     ],
+     [
+      4.25
+     ],
+     [
+      4.5
+     ],
+     [
+      4.75
+     ],
+     [
+      5.0
+     ],
+     [
+      5.25
+     ]
+    ]
+   }
+  },
+  "c_proline_x": {
+   "title": "Wines by the amount of proline",
+   "description": "The classes along the axis.",
+   "embedded": {
+    "columns": [
+     "proline"
+    ],
+    "rows": [
+     [
+      200
+     ],
+     [
+      300
+     ],
+     [
+      400
+     ],
+     [
+      500
+     ],
+     [
+      600
+     ],
+     [
+      700
+     ],
+     [
+      800
+     ],
+     [
+      900
+     ],
+     [
+      1000
+     ],
+     [
+      1100
+     ],
+     [
+      1200
+     ],
+     [
+      1300
+     ],
+     [
+      1400
+     ],
+     [
+      1500
+     ],
+     [
+      1600
+     ],
+     [
+      1700
+     ]
+    ]
+   }
+  },
   "names": {
    "title": "Short names",
    "description": "Names for the chart.",
@@ -2983,6 +3202,33 @@
     }
    },
    {
+    "id": "c_proline_x",
+    "module": "io.embedded_source",
+    "version": "1.0.0",
+    "title": "All classes",
+    "params": {
+     "data": "c_proline_x"
+    }
+   },
+   {
+    "id": "c_flavan_x",
+    "module": "io.embedded_source",
+    "version": "1.0.0",
+    "title": "All classes",
+    "params": {
+     "data": "c_flavan_x"
+    }
+   },
+   {
+    "id": "c_colour_x",
+    "module": "io.embedded_source",
+    "version": "1.0.0",
+    "title": "All classes",
+    "params": {
+     "data": "c_colour_x"
+    }
+   },
+   {
     "id": "grapes",
     "module": "io.embedded_source",
     "version": "1.0.0",
@@ -3024,177 +3270,561 @@
     }
    },
    {
-    "id": "dots_1",
+    "id": "c_proline_v_1",
     "module": "data.compute",
     "version": "1.0.0",
-    "title": "One column per grape",
+    "title": "Rounded, and one column per group",
     "inputs": {
      "data": "src.data"
     },
     "params": {
-     "name": "g1",
-     "expr": "proline if cultivar == 'cultivar_1' else 0 / 0"
+     "name": "proline",
+     "expr": "round(round(proline / 100) * 100, 4)"
     }
    },
    {
-    "id": "dots_2",
+    "id": "c_proline_v_2",
     "module": "data.compute",
     "version": "1.0.0",
-    "title": "One column per grape",
+    "title": "Rounded, and one column per group",
     "inputs": {
-     "data": "dots_1.data"
+     "data": "c_proline_v_1.data"
     },
     "params": {
-     "name": "g2",
-     "expr": "proline if cultivar == 'cultivar_2' else 0 / 0"
+     "name": "grape_1",
+     "expr": "1 if cultivar == 'cultivar_1' else 0"
     }
    },
    {
-    "id": "dots_3",
+    "id": "c_proline_v_3",
     "module": "data.compute",
     "version": "1.0.0",
-    "title": "One column per grape",
+    "title": "Rounded, and one column per group",
     "inputs": {
-     "data": "dots_2.data"
+     "data": "c_proline_v_2.data"
     },
     "params": {
-     "name": "g3",
-     "expr": "proline if cultivar == 'cultivar_3' else 0 / 0"
+     "name": "grape_2",
+     "expr": "1 if cultivar == 'cultivar_2' else 0"
     }
    },
    {
-    "id": "dots_4",
+    "id": "c_proline_v",
     "module": "data.compute",
     "version": "1.0.0",
-    "title": "One column per grape",
+    "title": "Rounded, and one column per group",
     "inputs": {
-     "data": "dots_3.data"
+     "data": "c_proline_v_3.data"
     },
     "params": {
-     "name": "c1",
-     "expr": "colour_intensity if cultivar == 'cultivar_1' else 0 / 0"
+     "name": "grape_3",
+     "expr": "1 if cultivar == 'cultivar_3' else 0"
     }
    },
    {
-    "id": "dots_5",
+    "id": "c_proline_s",
+    "module": "stats.aggregate",
+    "version": "1.0.0",
+    "title": "Counted per class",
+    "inputs": {
+     "data": "c_proline_v.data"
+    },
+    "params": {
+     "group_by": [
+      "proline"
+     ],
+     "aggregates": [
+      {
+       "fn": "sum",
+       "column": "grape_1",
+       "name": "grape_1"
+      },
+      {
+       "fn": "sum",
+       "column": "grape_2",
+       "name": "grape_2"
+      },
+      {
+       "fn": "sum",
+       "column": "grape_3",
+       "name": "grape_3"
+      }
+     ]
+    }
+   },
+   {
+    "id": "c_proline_j",
+    "module": "data.join",
+    "version": "1.0.0",
+    "title": "Every class, also the empty ones",
+    "inputs": {
+     "left": "c_proline_x.data",
+     "right": "c_proline_s.data"
+    },
+    "params": {
+     "on": [
+      "proline"
+     ],
+     "how": "left"
+    }
+   },
+   {
+    "id": "c_proline_h_1",
     "module": "data.compute",
     "version": "1.0.0",
-    "title": "One column per grape",
+    "title": "Zero where there are none",
     "inputs": {
-     "data": "dots_4.data"
+     "data": "c_proline_j.data"
     },
     "params": {
-     "name": "c2",
-     "expr": "colour_intensity if cultivar == 'cultivar_2' else 0 / 0"
+     "name": "grape_1",
+     "expr": "coalesce(grape_1, 0)"
     }
    },
    {
-    "id": "dots",
+    "id": "c_proline_h_2",
     "module": "data.compute",
     "version": "1.0.0",
-    "title": "One column per grape",
+    "title": "Zero where there are none",
     "inputs": {
-     "data": "dots_5.data"
+     "data": "c_proline_h_1.data"
     },
     "params": {
-     "name": "c3",
-     "expr": "colour_intensity if cultivar == 'cultivar_3' else 0 / 0"
+     "name": "grape_2",
+     "expr": "coalesce(grape_2, 0)"
     }
    },
    {
-    "id": "c_dots2",
+    "id": "c_proline_h",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Zero where there are none",
+    "inputs": {
+     "data": "c_proline_h_2.data"
+    },
+    "params": {
+     "name": "grape_3",
+     "expr": "coalesce(grape_3, 0)"
+    }
+   },
+   {
+    "id": "c_proline",
     "module": "viz.chart",
     "version": "1.0.0",
-    "title": "Flavanoids and colour",
+    "title": "Wines by the amount of proline",
     "inputs": {
-     "data": "dots.data"
+     "data": "c_proline_h.data"
     },
     "params": {
-     "x": "flavanoids",
+     "x": "proline",
      "primary": [
-      "c1",
-      "c2",
-      "c3"
+      "grape_1",
+      "grape_2",
+      "grape_3"
      ],
-     "type": "scatter",
+     "type": "stacked_bar",
      "names": [
       {
-       "column": "c1",
+       "column": "grape_1",
        "name": "Grape 1"
       },
       {
-       "column": "c2",
+       "column": "grape_2",
        "name": "Grape 2"
       },
       {
-       "column": "c3",
+       "column": "grape_3",
        "name": "Grape 3"
       }
      ],
      "colours": [
       {
-       "name": "c1",
+       "name": "grape_1",
        "colour": "blue"
       },
       {
-       "name": "c2",
+       "name": "grape_2",
        "colour": "orange"
       },
       {
-       "name": "c3",
+       "name": "grape_3",
        "colour": "green"
       }
      ],
      "chart_size": "medium",
-     "title": "Strength of the colour, by the flavanoids. Every dot is a wine"
+     "title": "Wines by the amount of proline"
     }
    },
    {
-    "id": "c_dots",
+    "id": "c_flavan_v_1",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Rounded, and one column per group",
+    "inputs": {
+     "data": "src.data"
+    },
+    "params": {
+     "name": "flavanoids",
+     "expr": "round(round(flavanoids / 0.25) * 0.25, 4)"
+    }
+   },
+   {
+    "id": "c_flavan_v_2",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Rounded, and one column per group",
+    "inputs": {
+     "data": "c_flavan_v_1.data"
+    },
+    "params": {
+     "name": "grape_1",
+     "expr": "1 if cultivar == 'cultivar_1' else 0"
+    }
+   },
+   {
+    "id": "c_flavan_v_3",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Rounded, and one column per group",
+    "inputs": {
+     "data": "c_flavan_v_2.data"
+    },
+    "params": {
+     "name": "grape_2",
+     "expr": "1 if cultivar == 'cultivar_2' else 0"
+    }
+   },
+   {
+    "id": "c_flavan_v",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Rounded, and one column per group",
+    "inputs": {
+     "data": "c_flavan_v_3.data"
+    },
+    "params": {
+     "name": "grape_3",
+     "expr": "1 if cultivar == 'cultivar_3' else 0"
+    }
+   },
+   {
+    "id": "c_flavan_s",
+    "module": "stats.aggregate",
+    "version": "1.0.0",
+    "title": "Counted per class",
+    "inputs": {
+     "data": "c_flavan_v.data"
+    },
+    "params": {
+     "group_by": [
+      "flavanoids"
+     ],
+     "aggregates": [
+      {
+       "fn": "sum",
+       "column": "grape_1",
+       "name": "grape_1"
+      },
+      {
+       "fn": "sum",
+       "column": "grape_2",
+       "name": "grape_2"
+      },
+      {
+       "fn": "sum",
+       "column": "grape_3",
+       "name": "grape_3"
+      }
+     ]
+    }
+   },
+   {
+    "id": "c_flavan_j",
+    "module": "data.join",
+    "version": "1.0.0",
+    "title": "Every class, also the empty ones",
+    "inputs": {
+     "left": "c_flavan_x.data",
+     "right": "c_flavan_s.data"
+    },
+    "params": {
+     "on": [
+      "flavanoids"
+     ],
+     "how": "left"
+    }
+   },
+   {
+    "id": "c_flavan_h_1",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Zero where there are none",
+    "inputs": {
+     "data": "c_flavan_j.data"
+    },
+    "params": {
+     "name": "grape_1",
+     "expr": "coalesce(grape_1, 0)"
+    }
+   },
+   {
+    "id": "c_flavan_h_2",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Zero where there are none",
+    "inputs": {
+     "data": "c_flavan_h_1.data"
+    },
+    "params": {
+     "name": "grape_2",
+     "expr": "coalesce(grape_2, 0)"
+    }
+   },
+   {
+    "id": "c_flavan_h",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Zero where there are none",
+    "inputs": {
+     "data": "c_flavan_h_2.data"
+    },
+    "params": {
+     "name": "grape_3",
+     "expr": "coalesce(grape_3, 0)"
+    }
+   },
+   {
+    "id": "c_flavan",
     "module": "viz.chart",
     "version": "1.0.0",
-    "title": "Flavanoids and proline",
+    "title": "Wines by the amount of flavanoids",
     "inputs": {
-     "data": "dots.data"
+     "data": "c_flavan_h.data"
     },
     "params": {
      "x": "flavanoids",
      "primary": [
-      "g1",
-      "g2",
-      "g3"
+      "grape_1",
+      "grape_2",
+      "grape_3"
      ],
-     "type": "scatter",
+     "type": "stacked_bar",
      "names": [
       {
-       "column": "g1",
+       "column": "grape_1",
        "name": "Grape 1"
       },
       {
-       "column": "g2",
+       "column": "grape_2",
        "name": "Grape 2"
       },
       {
-       "column": "g3",
+       "column": "grape_3",
        "name": "Grape 3"
       }
      ],
      "colours": [
       {
-       "name": "g1",
+       "name": "grape_1",
        "colour": "blue"
       },
       {
-       "name": "g2",
+       "name": "grape_2",
        "colour": "orange"
       },
       {
-       "name": "g3",
+       "name": "grape_3",
        "colour": "green"
       }
      ],
      "chart_size": "medium",
-     "title": "Proline, by the flavanoids. Every dot is a wine"
+     "title": "Wines by the amount of flavanoids"
+    }
+   },
+   {
+    "id": "c_colour_v_1",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Rounded, and one column per group",
+    "inputs": {
+     "data": "src.data"
+    },
+    "params": {
+     "name": "colour_intensity",
+     "expr": "round(round(colour_intensity / 0.5) * 0.5, 4)"
+    }
+   },
+   {
+    "id": "c_colour_v_2",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Rounded, and one column per group",
+    "inputs": {
+     "data": "c_colour_v_1.data"
+    },
+    "params": {
+     "name": "grape_1",
+     "expr": "1 if cultivar == 'cultivar_1' else 0"
+    }
+   },
+   {
+    "id": "c_colour_v_3",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Rounded, and one column per group",
+    "inputs": {
+     "data": "c_colour_v_2.data"
+    },
+    "params": {
+     "name": "grape_2",
+     "expr": "1 if cultivar == 'cultivar_2' else 0"
+    }
+   },
+   {
+    "id": "c_colour_v",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Rounded, and one column per group",
+    "inputs": {
+     "data": "c_colour_v_3.data"
+    },
+    "params": {
+     "name": "grape_3",
+     "expr": "1 if cultivar == 'cultivar_3' else 0"
+    }
+   },
+   {
+    "id": "c_colour_s",
+    "module": "stats.aggregate",
+    "version": "1.0.0",
+    "title": "Counted per class",
+    "inputs": {
+     "data": "c_colour_v.data"
+    },
+    "params": {
+     "group_by": [
+      "colour_intensity"
+     ],
+     "aggregates": [
+      {
+       "fn": "sum",
+       "column": "grape_1",
+       "name": "grape_1"
+      },
+      {
+       "fn": "sum",
+       "column": "grape_2",
+       "name": "grape_2"
+      },
+      {
+       "fn": "sum",
+       "column": "grape_3",
+       "name": "grape_3"
+      }
+     ]
+    }
+   },
+   {
+    "id": "c_colour_j",
+    "module": "data.join",
+    "version": "1.0.0",
+    "title": "Every class, also the empty ones",
+    "inputs": {
+     "left": "c_colour_x.data",
+     "right": "c_colour_s.data"
+    },
+    "params": {
+     "on": [
+      "colour_intensity"
+     ],
+     "how": "left"
+    }
+   },
+   {
+    "id": "c_colour_h_1",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Zero where there are none",
+    "inputs": {
+     "data": "c_colour_j.data"
+    },
+    "params": {
+     "name": "grape_1",
+     "expr": "coalesce(grape_1, 0)"
+    }
+   },
+   {
+    "id": "c_colour_h_2",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Zero where there are none",
+    "inputs": {
+     "data": "c_colour_h_1.data"
+    },
+    "params": {
+     "name": "grape_2",
+     "expr": "coalesce(grape_2, 0)"
+    }
+   },
+   {
+    "id": "c_colour_h",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Zero where there are none",
+    "inputs": {
+     "data": "c_colour_h_2.data"
+    },
+    "params": {
+     "name": "grape_3",
+     "expr": "coalesce(grape_3, 0)"
+    }
+   },
+   {
+    "id": "c_colour",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Wines by the strength of the colour",
+    "inputs": {
+     "data": "c_colour_h.data"
+    },
+    "params": {
+     "x": "colour_intensity",
+     "primary": [
+      "grape_1",
+      "grape_2",
+      "grape_3"
+     ],
+     "type": "stacked_bar",
+     "names": [
+      {
+       "column": "grape_1",
+       "name": "Grape 1"
+      },
+      {
+       "column": "grape_2",
+       "name": "Grape 2"
+      },
+      {
+       "column": "grape_3",
+       "name": "Grape 3"
+      }
+     ],
+     "colours": [
+      {
+       "name": "grape_1",
+       "colour": "blue"
+      },
+      {
+       "name": "grape_2",
+       "colour": "orange"
+      },
+      {
+       "name": "grape_3",
+       "colour": "green"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Wines by the strength of the colour"
     }
    },
    {
@@ -3582,19 +4212,27 @@
    },
    {
     "type": "chart",
-    "step": "c_dots"
+    "step": "c_colour"
    },
    {
     "type": "text",
-    "text": "Grape 1 is at the top right: much proline and many flavanoids. Grape 3 is on the left."
+    "text": "Grape 2 gives light wines, on the left."
    },
    {
     "type": "chart",
-    "step": "c_dots2"
+    "step": "c_flavan"
    },
    {
     "type": "text",
-    "text": "Now with the colour. Grape 2 gives light wines, at the bottom. Two pictures together nearly show the answer."
+    "text": "Grape 3 has few flavanoids. So does a part of grape 2, but you already know those by their colour."
+   },
+   {
+    "type": "chart",
+    "step": "c_proline"
+   },
+   {
+    "type": "text",
+    "text": "And grape 1 has a lot of proline. No measurement does it alone, but one after the other they get far."
    },
    {
     "type": "text",

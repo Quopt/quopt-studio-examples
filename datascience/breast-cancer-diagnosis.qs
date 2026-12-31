@@ -7447,6 +7447,80 @@
     ]
    }
   },
+  "c_dents_x": {
+   "title": "Women, by how dented the nuclei are",
+   "description": "The classes along the axis.",
+   "embedded": {
+    "columns": [
+     "concave_points_mean"
+    ],
+    "rows": [
+     [
+      0.0
+     ],
+     [
+      0.01
+     ],
+     [
+      0.02
+     ],
+     [
+      0.03
+     ],
+     [
+      0.04
+     ],
+     [
+      0.05
+     ],
+     [
+      0.06
+     ],
+     [
+      0.07
+     ],
+     [
+      0.08
+     ],
+     [
+      0.09
+     ],
+     [
+      0.1
+     ],
+     [
+      0.11
+     ],
+     [
+      0.12
+     ],
+     [
+      0.13
+     ],
+     [
+      0.14
+     ],
+     [
+      0.15
+     ],
+     [
+      0.16
+     ],
+     [
+      0.17
+     ],
+     [
+      0.18
+     ],
+     [
+      0.19
+     ],
+     [
+      0.2
+     ]
+    ]
+   }
+  },
   "cuts": {
    "title": "Borders",
    "description": "Borders to compare, in %.",
@@ -7542,6 +7616,15 @@
   "title": "Breast cancer diagnosis from cell images",
   "steps": [
    {
+    "id": "c_dents_x",
+    "module": "io.embedded_source",
+    "version": "1.0.0",
+    "title": "All classes",
+    "params": {
+     "data": "c_dents_x"
+    }
+   },
+   {
     "id": "cuts",
     "module": "io.embedded_source",
     "version": "1.0.0",
@@ -7580,6 +7663,152 @@
     "version": "1.0.0",
     "params": {
      "data": "cells"
+    }
+   },
+   {
+    "id": "c_dents_v_1",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Rounded, and one column per group",
+    "inputs": {
+     "data": "src.data"
+    },
+    "params": {
+     "name": "concave_points_mean",
+     "expr": "round(round(concave_points_mean / 0.01) * 0.01, 4)"
+    }
+   },
+   {
+    "id": "c_dents_v_2",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Rounded, and one column per group",
+    "inputs": {
+     "data": "c_dents_v_1.data"
+    },
+    "params": {
+     "name": "healthy",
+     "expr": "1 if diagnosis == 'benign' else 0"
+    }
+   },
+   {
+    "id": "c_dents_v",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Rounded, and one column per group",
+    "inputs": {
+     "data": "c_dents_v_2.data"
+    },
+    "params": {
+     "name": "sick",
+     "expr": "1 if diagnosis == 'malignant' else 0"
+    }
+   },
+   {
+    "id": "c_dents_s",
+    "module": "stats.aggregate",
+    "version": "1.0.0",
+    "title": "Counted per class",
+    "inputs": {
+     "data": "c_dents_v.data"
+    },
+    "params": {
+     "group_by": [
+      "concave_points_mean"
+     ],
+     "aggregates": [
+      {
+       "fn": "sum",
+       "column": "healthy",
+       "name": "healthy"
+      },
+      {
+       "fn": "sum",
+       "column": "sick",
+       "name": "sick"
+      }
+     ]
+    }
+   },
+   {
+    "id": "c_dents_j",
+    "module": "data.join",
+    "version": "1.0.0",
+    "title": "Every class, also the empty ones",
+    "inputs": {
+     "left": "c_dents_x.data",
+     "right": "c_dents_s.data"
+    },
+    "params": {
+     "on": [
+      "concave_points_mean"
+     ],
+     "how": "left"
+    }
+   },
+   {
+    "id": "c_dents_h_1",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Zero where there are none",
+    "inputs": {
+     "data": "c_dents_j.data"
+    },
+    "params": {
+     "name": "healthy",
+     "expr": "coalesce(healthy, 0)"
+    }
+   },
+   {
+    "id": "c_dents_h",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Zero where there are none",
+    "inputs": {
+     "data": "c_dents_h_1.data"
+    },
+    "params": {
+     "name": "sick",
+     "expr": "coalesce(sick, 0)"
+    }
+   },
+   {
+    "id": "c_dents",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Women, by how dented the nuclei are",
+    "inputs": {
+     "data": "c_dents_h.data"
+    },
+    "params": {
+     "x": "concave_points_mean",
+     "primary": [
+      "healthy",
+      "sick"
+     ],
+     "type": "stacked_bar",
+     "names": [
+      {
+       "column": "healthy",
+       "name": "Benign"
+      },
+      {
+       "column": "sick",
+       "name": "Malignant"
+      }
+     ],
+     "colours": [
+      {
+       "name": "healthy",
+       "colour": "blue"
+      },
+      {
+       "name": "sick",
+       "colour": "orange"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Women, by how dented the nuclei are"
     }
    },
    {
@@ -7642,7 +7871,7 @@
     }
    },
    {
-    "id": "risk_2",
+    "id": "risk",
     "module": "data.compute",
     "version": "1.0.0",
     "title": "The chance of cancer according to the model",
@@ -7652,71 +7881,6 @@
     "params": {
      "name": "ill",
      "expr": "1 if diagnosis == 'malignant' else 0"
-    }
-   },
-   {
-    "id": "risk_3",
-    "module": "data.compute",
-    "version": "1.0.0",
-    "title": "The chance of cancer according to the model",
-    "inputs": {
-     "data": "risk_2.data"
-    },
-    "params": {
-     "name": "sick",
-     "expr": "concave_points_mean if ill == 1 else 0 / 0"
-    }
-   },
-   {
-    "id": "risk",
-    "module": "data.compute",
-    "version": "1.0.0",
-    "title": "The chance of cancer according to the model",
-    "inputs": {
-     "data": "risk_3.data"
-    },
-    "params": {
-     "name": "healthy",
-     "expr": "concave_points_mean if ill == 0 else 0 / 0"
-    }
-   },
-   {
-    "id": "c_dots",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "The lumps",
-    "inputs": {
-     "data": "risk.data"
-    },
-    "params": {
-     "x": "radius_mean",
-     "primary": [
-      "healthy",
-      "sick"
-     ],
-     "type": "scatter",
-     "names": [
-      {
-       "column": "healthy",
-       "name": "Benign"
-      },
-      {
-       "column": "sick",
-       "name": "Malignant"
-      }
-     ],
-     "colours": [
-      {
-       "name": "healthy",
-       "colour": "blue"
-      },
-      {
-       "name": "sick",
-       "colour": "orange"
-      }
-     ],
-     "chart_size": "medium",
-     "title": "How dented the nuclei are, by their average radius. Every dot is a woman"
     }
    },
    {
@@ -8291,11 +8455,11 @@
    },
    {
     "type": "chart",
-    "step": "c_dots"
+    "step": "c_dents"
    },
    {
     "type": "text",
-    "text": "Malignant cells have larger nuclei with more dents. Mostly the two groups are apart, but in the middle they overlap. That is where the difficult decisions are."
+    "text": "The nuclei of malignant cells have more dents. Mostly the two groups are apart, but in the middle they overlap. That is where the difficult decisions are."
    },
    {
     "type": "text",

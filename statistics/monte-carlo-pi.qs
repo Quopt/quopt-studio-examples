@@ -287,7 +287,7 @@
     }
    },
    {
-    "id": "throw_3",
+    "id": "throw",
     "module": "data.compute",
     "version": "1.0.0",
     "title": "Inside or outside",
@@ -297,19 +297,6 @@
     "params": {
      "name": "y_in",
      "expr": "y if x * x + y * y <= 1 and run <= 200 else 0 / 0"
-    }
-   },
-   {
-    "id": "throw",
-    "module": "data.compute",
-    "version": "1.0.0",
-    "title": "Inside or outside",
-    "inputs": {
-     "data": "throw_3.data"
-    },
-    "params": {
-     "name": "y_out",
-     "expr": "y if x * x + y * y > 1 and run <= 200 else 0 / 0"
     }
    },
    {
@@ -334,39 +321,30 @@
     "id": "c_board",
     "module": "viz.chart",
     "version": "1.0.0",
-    "title": "The board",
+    "title": "Darts inside",
     "inputs": {
      "data": "first_200.data"
     },
     "params": {
      "x": "x",
      "primary": [
-      "y_in",
-      "y_out"
+      "y_in"
      ],
      "type": "scatter",
      "names": [
       {
        "column": "y_in",
-       "name": "Inside"
-      },
-      {
-       "column": "y_out",
-       "name": "Outside"
+       "name": "Darts inside"
       }
      ],
      "colours": [
       {
        "name": "y_in",
        "colour": "blue"
-      },
-      {
-       "name": "y_out",
-       "colour": "orange"
       }
      ],
      "chart_size": "medium",
-     "title": "The first 200 darts, inside and outside the quarter circle"
+     "title": "The first 200 darts: the ones that land inside the quarter circle"
     }
    },
    {
@@ -514,7 +492,7 @@
     }
    },
    {
-    "id": "way",
+    "id": "way_4",
     "module": "data.compute",
     "version": "1.0.0",
     "title": "The estimate so far",
@@ -527,51 +505,119 @@
     }
    },
    {
-    "id": "c_way",
-    "module": "viz.chart",
+    "id": "way_5",
+    "module": "data.compute",
     "version": "1.0.0",
-    "title": "The estimate",
+    "title": "The estimate so far",
+    "inputs": {
+     "data": "way_4.data"
+    },
+    "params": {
+     "name": "thrown",
+     "expr": "10 * ceil(n / 10)"
+    }
+   },
+   {
+    "id": "way_6",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "The estimate so far",
+    "inputs": {
+     "data": "way_5.data"
+    },
+    "params": {
+     "name": "at_ten",
+     "expr": "estimate if n == thrown else 0 / 0"
+    }
+   },
+   {
+    "id": "way_7",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "The estimate so far",
+    "inputs": {
+     "data": "way_6.data"
+    },
+    "params": {
+     "name": "low_ten",
+     "expr": "low if n == thrown else 0 / 0"
+    }
+   },
+   {
+    "id": "way",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "The estimate so far",
+    "inputs": {
+     "data": "way_7.data"
+    },
+    "params": {
+     "name": "high_ten",
+     "expr": "high if n == thrown else 0 / 0"
+    }
+   },
+   {
+    "id": "tens",
+    "module": "stats.aggregate",
+    "version": "1.0.0",
+    "title": "After every ten darts",
     "inputs": {
      "data": "way.data"
     },
     "params": {
-     "x": "n",
-     "primary": [
-      "estimate",
-      "low",
-      "high"
+     "group_by": [
+      "thrown"
      ],
-     "type": "lines",
+     "aggregates": [
+      {
+       "fn": "max",
+       "column": "at_ten",
+       "name": "estimate"
+      },
+      {
+       "fn": "max",
+       "column": "low_ten",
+       "name": "low"
+      },
+      {
+       "fn": "max",
+       "column": "high_ten",
+       "name": "high"
+      }
+     ]
+    }
+   },
+   {
+    "id": "c_way",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Estimate of π",
+    "inputs": {
+     "data": "tens.data"
+    },
+    "params": {
+     "x": "thrown",
+     "primary": [
+      "estimate"
+     ],
+     "type": "band",
      "names": [
       {
        "column": "estimate",
-       "name": "Estimate"
-      },
-      {
-       "column": "low",
-       "name": "Lower limit"
-      },
-      {
-       "column": "high",
-       "name": "Upper limit"
+       "name": "Estimate of π"
       }
      ],
      "colours": [
       {
        "name": "estimate",
        "colour": "blue"
-      },
-      {
-       "name": "low",
-       "colour": "grey"
-      },
-      {
-       "name": "high",
-       "colour": "grey"
       }
      ],
      "chart_size": "medium",
-     "title": "The estimate of π, by the number of darts thrown. 95% of attempts stay between the grey lines"
+     "title": "The estimate of π, by the number of darts. 95% of all attempts stay inside the band",
+     "low": "low",
+     "high": "high",
+     "axis_start": "data"
     }
    }
   ]
@@ -641,7 +687,7 @@
    },
    {
     "type": "text",
-    "text": "The darts land anywhere. The quarter circle takes up π/4 of the square, so about 79% of the darts end up inside."
+    "text": "The darts land anywhere. These are the ones inside the quarter circle. The empty corner at the top right belongs to the darts that missed. The quarter circle takes up π/4 of the square, so about 79% of the darts end up inside."
    },
    {
     "type": "chart",
@@ -649,7 +695,7 @@
    },
    {
     "type": "text",
-    "text": "The estimate shoots about and then calms down. The grey lines show how far off you usually are. They close quickly at first, and then more and more slowly."
+    "text": "The estimate shoots about and then calms down. The band shows how far off you usually are. It closes quickly at first, and then more and more slowly."
    },
    {
     "type": "text",

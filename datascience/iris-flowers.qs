@@ -1230,6 +1230,36 @@
     }
    },
    {
+    "id": "c_dots",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Width of the petal, cm",
+    "inputs": {
+     "data": "src.data"
+    },
+    "params": {
+     "x": "petal_length",
+     "primary": [
+      "petal_width"
+     ],
+     "type": "scatter",
+     "names": [
+      {
+       "column": "petal_width",
+       "name": "Width of the petal, cm"
+      }
+     ],
+     "colours": [
+      {
+       "name": "petal_width",
+       "colour": "grey"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Width of the petal, by its length, in cm. Every dot is a flower"
+    }
+   },
+   {
     "id": "dots_1",
     "module": "data.compute",
     "version": "1.0.0",
@@ -1279,54 +1309,6 @@
     "params": {
      "name": "width",
      "expr": "round(petal_width, 1)"
-    }
-   },
-   {
-    "id": "c_dots",
-    "module": "viz.chart",
-    "version": "1.0.0",
-    "title": "The flowers",
-    "inputs": {
-     "data": "dots.data"
-    },
-    "params": {
-     "x": "petal_length",
-     "primary": [
-      "setosa",
-      "versicolor",
-      "virginica"
-     ],
-     "type": "scatter",
-     "names": [
-      {
-       "column": "setosa",
-       "name": "Setosa"
-      },
-      {
-       "column": "versicolor",
-       "name": "Versicolor"
-      },
-      {
-       "column": "virginica",
-       "name": "Virginica"
-      }
-     ],
-     "colours": [
-      {
-       "name": "setosa",
-       "colour": "blue"
-      },
-      {
-       "name": "versicolor",
-       "colour": "orange"
-      },
-      {
-       "name": "virginica",
-       "colour": "green"
-      }
-     ],
-     "chart_size": "medium",
-     "title": "Width of the petal, by its length, in cm. Every dot is a flower"
     }
    },
    {
@@ -1807,7 +1789,7 @@
    },
    {
     "type": "text",
-    "text": "Setosa lies apart, at the bottom left: small petals. The two others lie against each other, and in between they mix."
+    "text": "This is what a computer sees that does not know the names. You see at once that there are two clouds. But there are three species."
    },
    {
     "type": "chart",
@@ -1815,7 +1797,7 @@
    },
    {
     "type": "text",
-    "text": "The same flowers, counted by the width of the petal only. Between blue and orange there is a gap. Orange and green overlap."
+    "text": "Now with the names, counted by the width of the petal only. Setosa is the small cloud. Between blue and orange there is a gap. Orange and green overlap: they form the large cloud together."
    },
    {
     "type": "text",
