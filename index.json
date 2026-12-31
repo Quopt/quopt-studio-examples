@@ -133,6 +133,13 @@
    "about": "Chances for the newest strong earthquakes in the world, from live data. Tested on every strong earthquake since 2013. For educational use only."
   },
   {
+   "file": "models/advanced/old-faithful.qs",
+   "title": "When will Old Faithful erupt again?",
+   "field": "advanced",
+   "kind": "live",
+   "about": "Predicts the next eruption of the geyser from live reports of observers, and lets you try to do better. Tested on real eruptions. For educational use only."
+  },
+  {
    "file": "models/anscombe.qs",
    "title": "Anscombe's quartet",
    "field": "statistics",
