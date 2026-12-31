@@ -5,7 +5,7 @@
  "title": "Breast cancer diagnosis from cell images",
  "version": 1,
  "field": "datascience",
- "description": "For 569 breast masses, features of the cell nuclei were measured on digitised images of a fine-needle aspirate. Which features tell malignant from benign? A logistic regression and a classifier compared, with the trade-off between missed cancers and false alarms.",
+ "description": "For 569 breast masses, features of the cell nuclei were measured on digitised images of a fine-needle aspirate. Which features tell malignant from benign? A logistic regression and a classifier compared, with the trade-off between missed cancers and false alarms. This example was made with AI. It is for educational purposes only.",
  "data": {
   "cells": {
    "title": "Cell nuclei features",
@@ -7426,6 +7426,112 @@
      ]
     ]
    }
+  },
+  "choices": {
+   "title": "Your choices",
+   "description": "From which chance you raise the alarm, and how common cancer is.",
+   "embedded": {
+    "columns": [
+     "name",
+     "value"
+    ],
+    "rows": [
+     [
+      "alarm",
+      50
+     ],
+     [
+      "per_100",
+      37
+     ]
+    ]
+   }
+  },
+  "cuts": {
+   "title": "Borders",
+   "description": "Borders to compare, in %.",
+   "embedded": {
+    "columns": [
+     "border"
+    ],
+    "rows": [
+     [
+      1
+     ],
+     [
+      2
+     ],
+     [
+      3
+     ],
+     [
+      5
+     ],
+     [
+      7
+     ],
+     [
+      10
+     ],
+     [
+      15
+     ],
+     [
+      20
+     ],
+     [
+      25
+     ],
+     [
+      30
+     ],
+     [
+      35
+     ],
+     [
+      40
+     ],
+     [
+      45
+     ],
+     [
+      50
+     ],
+     [
+      55
+     ],
+     [
+      60
+     ],
+     [
+      65
+     ],
+     [
+      70
+     ],
+     [
+      75
+     ],
+     [
+      80
+     ],
+     [
+      85
+     ],
+     [
+      90
+     ],
+     [
+      95
+     ],
+     [
+      97
+     ],
+     [
+      99
+     ]
+    ]
+   }
   }
  },
  "variants": {},
@@ -7435,6 +7541,39 @@
   "id": "breast-cancer-diagnosis",
   "title": "Breast cancer diagnosis from cell images",
   "steps": [
+   {
+    "id": "cuts",
+    "module": "io.embedded_source",
+    "version": "1.0.0",
+    "title": "Borders to compare",
+    "params": {
+     "data": "cuts"
+    }
+   },
+   {
+    "id": "choices",
+    "module": "io.embedded_source",
+    "version": "1.0.0",
+    "title": "Your choices",
+    "params": {
+     "data": "choices"
+    }
+   },
+   {
+    "id": "choice_row",
+    "module": "data.pivot",
+    "version": "1.0.0",
+    "title": "Your choices, in one row",
+    "inputs": {
+     "data": "choices.data"
+    },
+    "params": {
+     "rows": [],
+     "key": "name",
+     "values": "value",
+     "fn": "first"
+    }
+   },
    {
     "id": "src",
     "module": "io.embedded_source",
@@ -7459,6 +7598,578 @@
       "texture_mean",
       "concave_points_mean"
      ]
+    }
+   },
+   {
+    "id": "b",
+    "module": "data.pivot",
+    "version": "1.0.0",
+    "title": "The weights in one row",
+    "inputs": {
+     "data": "logit.coefficients"
+    },
+    "params": {
+     "rows": [],
+     "key": "term",
+     "values": "B",
+     "fn": "first"
+    }
+   },
+   {
+    "id": "risk_b",
+    "module": "data.join",
+    "version": "1.0.0",
+    "title": "Every woman with the weights",
+    "inputs": {
+     "left": "src.data",
+     "right": "b.data"
+    },
+    "params": {
+     "how": "cross"
+    }
+   },
+   {
+    "id": "risk_1",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "The chance of cancer according to the model",
+    "inputs": {
+     "data": "risk_b.data"
+    },
+    "params": {
+     "name": "chance",
+     "expr": "100 / (1 + exp(-(`(constant)` + radius_mean * radius_mean_right + texture_mean * texture_mean_right + concave_points_mean * concave_points_mean_right)))"
+    }
+   },
+   {
+    "id": "risk_2",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "The chance of cancer according to the model",
+    "inputs": {
+     "data": "risk_1.data"
+    },
+    "params": {
+     "name": "ill",
+     "expr": "1 if diagnosis == 'malignant' else 0"
+    }
+   },
+   {
+    "id": "risk_3",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "The chance of cancer according to the model",
+    "inputs": {
+     "data": "risk_2.data"
+    },
+    "params": {
+     "name": "sick",
+     "expr": "concave_points_mean if ill == 1 else 0 / 0"
+    }
+   },
+   {
+    "id": "risk",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "The chance of cancer according to the model",
+    "inputs": {
+     "data": "risk_3.data"
+    },
+    "params": {
+     "name": "healthy",
+     "expr": "concave_points_mean if ill == 0 else 0 / 0"
+    }
+   },
+   {
+    "id": "c_dots",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "The lumps",
+    "inputs": {
+     "data": "risk.data"
+    },
+    "params": {
+     "x": "radius_mean",
+     "primary": [
+      "healthy",
+      "sick"
+     ],
+     "type": "scatter",
+     "names": [
+      {
+       "column": "healthy",
+       "name": "Benign"
+      },
+      {
+       "column": "sick",
+       "name": "Malignant"
+      }
+     ],
+     "colours": [
+      {
+       "name": "healthy",
+       "colour": "blue"
+      },
+      {
+       "name": "sick",
+       "colour": "orange"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "How dented the nuclei are, by their average radius. Every dot is a woman"
+    }
+   },
+   {
+    "id": "small",
+    "module": "data.select",
+    "version": "1.0.0",
+    "title": "Only what is needed",
+    "inputs": {
+     "data": "risk.data"
+    },
+    "params": {
+     "others": "drop",
+     "columns": [
+      {
+       "column": "chance"
+      },
+      {
+       "column": "ill"
+      }
+     ]
+    }
+   },
+   {
+    "id": "each_c",
+    "module": "data.join",
+    "version": "1.0.0",
+    "title": "Every woman at every border",
+    "inputs": {
+     "left": "small.data",
+     "right": "cuts.data"
+    },
+    "params": {
+     "how": "cross"
+    }
+   },
+   {
+    "id": "each_1",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Alarm or not",
+    "inputs": {
+     "data": "each_c.data"
+    },
+    "params": {
+     "name": "hit",
+     "expr": "1 if ill == 1 and chance >= border else 0"
+    }
+   },
+   {
+    "id": "each_2",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Alarm or not",
+    "inputs": {
+     "data": "each_1.data"
+    },
+    "params": {
+     "name": "quiet",
+     "expr": "1 if ill == 0 and chance < border else 0"
+    }
+   },
+   {
+    "id": "each",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Alarm or not",
+    "inputs": {
+     "data": "each_2.data"
+    },
+    "params": {
+     "name": "fine",
+     "expr": "1 - ill"
+    }
+   },
+   {
+    "id": "curve_s",
+    "module": "stats.aggregate",
+    "version": "1.0.0",
+    "title": "Per border",
+    "inputs": {
+     "data": "each.data"
+    },
+    "params": {
+     "group_by": [
+      "border"
+     ],
+     "aggregates": [
+      {
+       "fn": "sum",
+       "column": "hit",
+       "name": "hit"
+      },
+      {
+       "fn": "sum",
+       "column": "quiet",
+       "name": "quiet"
+      },
+      {
+       "fn": "sum",
+       "column": "ill",
+       "name": "ill"
+      },
+      {
+       "fn": "sum",
+       "column": "fine",
+       "name": "fine"
+      }
+     ]
+    }
+   },
+   {
+    "id": "curve_1",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "In percentages",
+    "inputs": {
+     "data": "curve_s.data"
+    },
+    "params": {
+     "name": "found_pct",
+     "expr": "100 * hit / ill"
+    }
+   },
+   {
+    "id": "curve",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "In percentages",
+    "inputs": {
+     "data": "curve_1.data"
+    },
+    "params": {
+     "name": "calm_pct",
+     "expr": "100 * quiet / fine"
+    }
+   },
+   {
+    "id": "c_trade",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "The trade-off",
+    "inputs": {
+     "data": "curve.data"
+    },
+    "params": {
+     "x": "border",
+     "primary": [
+      "found_pct",
+      "calm_pct"
+     ],
+     "type": "lines",
+     "names": [
+      {
+       "column": "found_pct",
+       "name": "Cancers found, %"
+      },
+      {
+       "column": "calm_pct",
+       "name": "Healthy women reassured, %"
+      }
+     ],
+     "colours": [
+      {
+       "name": "found_pct",
+       "colour": "orange"
+      },
+      {
+       "name": "calm_pct",
+       "colour": "blue"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "What each border gives, %, by the chance from which you raise the alarm"
+    }
+   },
+   {
+    "id": "own_c",
+    "module": "data.join",
+    "version": "1.0.0",
+    "title": "With your choices",
+    "inputs": {
+     "left": "risk.data",
+     "right": "choice_row.data"
+    },
+    "params": {
+     "how": "cross"
+    }
+   },
+   {
+    "id": "own_1",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "With your border",
+    "inputs": {
+     "data": "own_c.data"
+    },
+    "params": {
+     "name": "found",
+     "expr": "1 if ill == 1 and chance >= alarm else 0"
+    }
+   },
+   {
+    "id": "own_2",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "With your border",
+    "inputs": {
+     "data": "own_1.data"
+    },
+    "params": {
+     "name": "missed",
+     "expr": "1 - found if ill == 1 else 0"
+    }
+   },
+   {
+    "id": "own_3",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "With your border",
+    "inputs": {
+     "data": "own_2.data"
+    },
+    "params": {
+     "name": "scare",
+     "expr": "1 if ill == 0 and chance >= alarm else 0"
+    }
+   },
+   {
+    "id": "own",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "With your border",
+    "inputs": {
+     "data": "own_3.data"
+    },
+    "params": {
+     "name": "calm",
+     "expr": "1 - scare if ill == 0 else 0"
+    }
+   },
+   {
+    "id": "four",
+    "module": "stats.aggregate",
+    "version": "1.0.0",
+    "title": "The four boxes",
+    "inputs": {
+     "data": "own.data"
+    },
+    "params": {
+     "aggregates": [
+      {
+       "fn": "sum",
+       "column": "found",
+       "name": "found"
+      },
+      {
+       "fn": "sum",
+       "column": "missed",
+       "name": "missed"
+      },
+      {
+       "fn": "sum",
+       "column": "scare",
+       "name": "scare"
+      },
+      {
+       "fn": "sum",
+       "column": "calm",
+       "name": "calm"
+      }
+     ]
+    }
+   },
+   {
+    "id": "four_c",
+    "module": "data.join",
+    "version": "1.0.0",
+    "title": "With your choices",
+    "inputs": {
+     "left": "four.data",
+     "right": "choice_row.data"
+    },
+    "params": {
+     "how": "cross"
+    }
+   },
+   {
+    "id": "mine_1",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "What your border does",
+    "inputs": {
+     "data": "four_c.data"
+    },
+    "params": {
+     "name": "sens",
+     "expr": "found / (found + missed)"
+    }
+   },
+   {
+    "id": "mine_2",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "What your border does",
+    "inputs": {
+     "data": "mine_1.data"
+    },
+    "params": {
+     "name": "spec",
+     "expr": "calm / (calm + scare)"
+    }
+   },
+   {
+    "id": "mine_3",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "What your border does",
+    "inputs": {
+     "data": "mine_2.data"
+    },
+    "params": {
+     "name": "ill_1000",
+     "expr": "10 * per_100"
+    }
+   },
+   {
+    "id": "mine_4",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "What your border does",
+    "inputs": {
+     "data": "mine_3.data"
+    },
+    "params": {
+     "name": "found_1000",
+     "expr": "ill_1000 * sens"
+    }
+   },
+   {
+    "id": "mine_5",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "What your border does",
+    "inputs": {
+     "data": "mine_4.data"
+    },
+    "params": {
+     "name": "missed_1000",
+     "expr": "ill_1000 - found_1000"
+    }
+   },
+   {
+    "id": "mine_6",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "What your border does",
+    "inputs": {
+     "data": "mine_5.data"
+    },
+    "params": {
+     "name": "false_1000",
+     "expr": "(1000 - ill_1000) * (1 - spec)"
+    }
+   },
+   {
+    "id": "mine",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "What your border does",
+    "inputs": {
+     "data": "mine_6.data"
+    },
+    "params": {
+     "name": "ppv",
+     "expr": "found_1000 / (found_1000 + false_1000) if found_1000 + false_1000 > 0 else 0 / 0"
+    }
+   },
+   {
+    "id": "boxes_l",
+    "module": "data.unpivot",
+    "version": "1.0.0",
+    "title": "Below each other",
+    "inputs": {
+     "data": "mine.data"
+    },
+    "params": {
+     "keep": [
+      "alarm"
+     ],
+     "columns": [
+      "found_1000",
+      "missed_1000",
+      "false_1000"
+     ],
+     "key_name": "box",
+     "value_name": "women"
+    }
+   },
+   {
+    "id": "boxes",
+    "module": "data.recode",
+    "version": "1.0.0",
+    "title": "With clear names",
+    "inputs": {
+     "data": "boxes_l.data"
+    },
+    "params": {
+     "column": "box",
+     "mapping": [
+      {
+       "from": "found_1000",
+       "to": "Found"
+      },
+      {
+       "from": "missed_1000",
+       "to": "Missed"
+      },
+      {
+       "from": "false_1000",
+       "to": "False"
+      }
+     ],
+     "into": "what"
+    }
+   },
+   {
+    "id": "c_boxes",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Women",
+    "inputs": {
+     "data": "boxes.data"
+    },
+    "params": {
+     "x": "what",
+     "primary": [
+      "women"
+     ],
+     "type": "column",
+     "names": [
+      {
+       "column": "women",
+       "name": "Women"
+      }
+     ],
+     "colours": [
+      {
+       "name": "women",
+       "colour": "purple"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Out of 1,000 women: cancers found, cancers missed, false alarms"
     }
    },
    {
@@ -7536,6 +8247,122 @@
  },
  "notebook": {
   "cells": [],
+  "view": {
+   "open": true
+  },
+  "sliders": [
+   {
+    "id": "alarm",
+    "label": "Raise the alarm from a chance of",
+    "cell": {
+     "data": "choices",
+     "row": {
+      "name": "alarm"
+     },
+     "column": "value"
+    },
+    "min": 1,
+    "max": 99,
+    "step": 1,
+    "unit": "%",
+    "note": "Start value 50."
+   },
+   {
+    "id": "per_100",
+    "label": "Women with cancer among those tested",
+    "cell": {
+     "data": "choices",
+     "row": {
+      "name": "per_100"
+     },
+     "column": "value"
+    },
+    "min": 1,
+    "max": 60,
+    "step": 1,
+    "unit": "%",
+    "note": "Start value 37, as in these data. In a screening of healthy women it is below 1%."
+   }
+  ],
+  "story": [
+   {
+    "type": "text",
+    "text": "# Miss a cancer or raise a false alarm?\n\n*This example was made with AI. It is for educational purposes only.*\n\nA doctor takes a few cells from a lump in the breast with a thin needle and photographs them. A computer measures the nuclei. In 569 women the final answer is known: 212 had cancer. How well can you tell from the cells? And, much harder: from which moment do you sound the alarm?\n\n**What you learn here:** what sensitivity and specificity are, and why the best border is not a sum but a choice."
+   },
+   {
+    "type": "chart",
+    "step": "c_dots"
+   },
+   {
+    "type": "text",
+    "text": "Malignant cells have larger nuclei with more dents. Mostly the two groups are apart, but in the middle they overlap. That is where the difficult decisions are."
+   },
+   {
+    "type": "text",
+    "text": "## How the model works\n\n**Logistic regression** adds up three measurements, each with its own weight: how large the nuclei are, how grainy and how dented. It turns the sum into a chance between 0 and 100%. Then you need a border: from which chance do you call it an alarm?\n\nThen four things can happen:\n\n| | Alarm | No alarm |\n|---|---|---|\n| **Cancer** | Found | Missed |\n| **No cancer** | False alarm | Reassured |\n\n**Sensitivity** is the share of the cancers that you find. **Specificity** is the share of the healthy women that you reassure. A lower border finds more, but also frightens more women for nothing."
+   },
+   {
+    "type": "text",
+    "text": "## You decide\n\nPredict first, then move the sliders.\n\n1. Choose the border that you find right, for a doctor. What do you tell the women with a false alarm? And the women that you miss?\n2. Can you find every cancer? What does it cost?\n3. Keep your border and set the share with cancer to 1%. The test is just as good. What does an alarm still mean?"
+   },
+   {
+    "type": "sliders",
+    "text": "**Cancers found (sensitivity):** {{mine.sens | percent | decimals 0 | thousands}}, with your choices **{{mine.sens | choices | percent | decimals 0 | thousands}}**\n\n**Healthy women reassured (specificity):** {{mine.spec | percent | decimals 0 | thousands}}, with your choices **{{mine.spec | choices | percent | decimals 0 | thousands}}**\n\n**After an alarm it really is cancer in:** {{mine.ppv | percent | decimals 0 | thousands}}, with your choices **{{mine.ppv | choices | percent | decimals 0 | thousands}}** of the cases"
+   },
+   {
+    "type": "chart",
+    "step": "c_boxes"
+   },
+   {
+    "type": "chart",
+    "step": "c_trade"
+   },
+   {
+    "type": "text",
+    "text": "## What you have seen\n\nThere is no border that makes both mistakes disappear. The sum shows what each choice costs, but does not choose. A missed cancer is much worse than an extra examination, so doctors set the border low. And if the illness is rare, even a good test gives mostly false alarms. That is not a fault in the test: there are simply so many healthy people."
+   },
+   {
+    "type": "text",
+    "text": "**A stronger model.** The computer also trained a model with ten measurements on three quarters of the women: *gradient boosting*, hundreds of small trees that each repair the mistakes of the previous ones. On the women it had never seen it was right in **{{train.metrics.value | set = test | metric = accuracy | percent | decimals 0 | thousands}}** of the cases. It found {{train.metrics.value | set = test | metric = recall | percent | decimals 0 | thousands}} of the cancers. The simple formula with three measurements comes very close."
+   },
+   {
+    "type": "text",
+    "text": "## Questions\n\nThink of your own answer first. Then open the question."
+   },
+   {
+    "type": "questions"
+   },
+   {
+    "type": "text",
+    "text": "## Work it out yourself\n\n1. **By hand:** 100 women with cancer, 90 found. 900 without, 45 false alarms. What are sensitivity and specificity? *(90% and 95%.)*\n2. **By hand:** in the same case, how often is an alarm really cancer? *(90 ÷ 135 = 67%.)*\n3. **Debate:** who should choose the border: the doctor, the patient, the insurer or the government?"
+   },
+   {
+    "type": "calculation",
+    "notes": {}
+   },
+   {
+    "type": "text",
+    "text": "## What this model leaves out\n\nThis is teaching material, not a medical instrument. The women already had a lump, so the group is not like a screening. Age, family and the pictures themselves are not in it."
+   },
+   {
+    "type": "text",
+    "text": "## Read more\n\n**The source**\n\n- Street, W. N., Wolberg, W. H., & Mangasarian, O. L. (1993). Nuclear feature extraction for breast tumor diagnosis. *Proceedings of SPIE*, 1905, 861–870.\n- The data: [UCI Machine Learning Repository](https://archive.ics.uci.edu/datasets), Breast Cancer Wisconsin (Diagnostic), CC BY 4.0.\n\n**The theory**\n\n- James, G., Witten, D., Hastie, T., & Tibshirani, R. (2021). [An Introduction to Statistical Learning](https://statlearning.com) (2nd ed.), chapter 4, on classification. Springer. Free to read.\n\n**Going further**\n\n- Hastie, T., Tibshirani, R., & Friedman, J. (2009). *The Elements of Statistical Learning* (2nd ed.), chapter 10. Springer.\n- The second part of the [visual introduction](https://r2d3.us/visual-intro-to-machine-learning-part-2/) by R2D3: why a model must not learn by heart."
+   }
+  ],
+  "questions": [
+   {
+    "question": "Why is 'percentage right' not enough?",
+    "answer": "If 1 in 100 women has cancer, then a test that always says 'healthy' is right 99% of the time. And it finds nobody. So always ask for both figures."
+   },
+   {
+    "question": "Is the score of the formula fair?",
+    "answer": "Not quite. It is measured on the same women with whom the weights were found. The figure of the stronger model is fair: those women were set apart beforehand."
+   },
+   {
+    "question": "May a computer decide this?",
+    "answer": "It can advise. The data come from one hospital around 1990. Whether it works for other women, other cameras and other laboratories must be tested first. And somebody must be responsible."
+   }
+  ],
   "tour": {
    "title": "Breast cancer diagnosis from cell images: a short tour",
    "steps": [

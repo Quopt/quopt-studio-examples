@@ -5,7 +5,7 @@
  "title": "Wines of three cultivars: training a classifier",
  "version": 1,
  "field": "datascience",
- "description": "Chemical analysis of 178 wines from three grape cultivars grown in the same region of Italy. Can a model tell the cultivar from the chemistry? A random forest learns it from 75 % of the wines and is tested on the rest.",
+ "description": "Chemical analysis of 178 wines from three grape cultivars grown in the same region of Italy. Can a model tell the cultivar from the chemistry? A random forest learns it from 75 % of the wines and is tested on the rest. This example was made with AI. It is for educational purposes only.",
  "data": {
   "wine": {
    "title": "Wine chemistry",
@@ -2880,6 +2880,90 @@
      ]
     ]
    }
+  },
+  "choices": {
+   "title": "Your choices",
+   "description": "The three questions of your own tree.",
+   "embedded": {
+    "columns": [
+     "name",
+     "value"
+    ],
+    "rows": [
+     [
+      "colour",
+      3.0
+     ],
+     [
+      "flavan",
+      1.0
+     ],
+     [
+      "proline_from",
+      1000
+     ]
+    ]
+   }
+  },
+  "names": {
+   "title": "Short names",
+   "description": "Names for the chart.",
+   "embedded": {
+    "columns": [
+     "feature",
+     "short"
+    ],
+    "rows": [
+     [
+      "proline",
+      "Proline"
+     ],
+     [
+      "flavanoids",
+      "Flavanoids"
+     ],
+     [
+      "colour_intensity",
+      "Colour"
+     ],
+     [
+      "alcohol",
+      "Alcohol"
+     ],
+     [
+      "od280_od315",
+      "OD280"
+     ],
+     [
+      "hue",
+      "Hue"
+     ]
+    ]
+   }
+  },
+  "grapes": {
+   "title": "The grapes",
+   "description": "Names for the chart.",
+   "embedded": {
+    "columns": [
+     "cultivar",
+     "grape"
+    ],
+    "rows": [
+     [
+      "cultivar_1",
+      "Grape 1"
+     ],
+     [
+      "cultivar_2",
+      "Grape 2"
+     ],
+     [
+      "cultivar_3",
+      "Grape 3"
+     ]
+    ]
+   }
   }
  },
  "variants": {},
@@ -2890,11 +2974,399 @@
   "title": "Wines of three cultivars: training a classifier",
   "steps": [
    {
+    "id": "names",
+    "module": "io.embedded_source",
+    "version": "1.0.0",
+    "title": "Short names",
+    "params": {
+     "data": "names"
+    }
+   },
+   {
+    "id": "grapes",
+    "module": "io.embedded_source",
+    "version": "1.0.0",
+    "title": "Names of the grapes",
+    "params": {
+     "data": "grapes"
+    }
+   },
+   {
+    "id": "choices",
+    "module": "io.embedded_source",
+    "version": "1.0.0",
+    "title": "Your choices",
+    "params": {
+     "data": "choices"
+    }
+   },
+   {
+    "id": "choice_row",
+    "module": "data.pivot",
+    "version": "1.0.0",
+    "title": "Your choices, in one row",
+    "inputs": {
+     "data": "choices.data"
+    },
+    "params": {
+     "rows": [],
+     "key": "name",
+     "values": "value",
+     "fn": "first"
+    }
+   },
+   {
     "id": "src",
     "module": "io.embedded_source",
     "version": "1.0.0",
     "params": {
      "data": "wine"
+    }
+   },
+   {
+    "id": "dots_1",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "One column per grape",
+    "inputs": {
+     "data": "src.data"
+    },
+    "params": {
+     "name": "g1",
+     "expr": "proline if cultivar == 'cultivar_1' else 0 / 0"
+    }
+   },
+   {
+    "id": "dots_2",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "One column per grape",
+    "inputs": {
+     "data": "dots_1.data"
+    },
+    "params": {
+     "name": "g2",
+     "expr": "proline if cultivar == 'cultivar_2' else 0 / 0"
+    }
+   },
+   {
+    "id": "dots_3",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "One column per grape",
+    "inputs": {
+     "data": "dots_2.data"
+    },
+    "params": {
+     "name": "g3",
+     "expr": "proline if cultivar == 'cultivar_3' else 0 / 0"
+    }
+   },
+   {
+    "id": "dots_4",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "One column per grape",
+    "inputs": {
+     "data": "dots_3.data"
+    },
+    "params": {
+     "name": "c1",
+     "expr": "colour_intensity if cultivar == 'cultivar_1' else 0 / 0"
+    }
+   },
+   {
+    "id": "dots_5",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "One column per grape",
+    "inputs": {
+     "data": "dots_4.data"
+    },
+    "params": {
+     "name": "c2",
+     "expr": "colour_intensity if cultivar == 'cultivar_2' else 0 / 0"
+    }
+   },
+   {
+    "id": "dots",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "One column per grape",
+    "inputs": {
+     "data": "dots_5.data"
+    },
+    "params": {
+     "name": "c3",
+     "expr": "colour_intensity if cultivar == 'cultivar_3' else 0 / 0"
+    }
+   },
+   {
+    "id": "c_dots2",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Flavanoids and colour",
+    "inputs": {
+     "data": "dots.data"
+    },
+    "params": {
+     "x": "flavanoids",
+     "primary": [
+      "c1",
+      "c2",
+      "c3"
+     ],
+     "type": "scatter",
+     "names": [
+      {
+       "column": "c1",
+       "name": "Grape 1"
+      },
+      {
+       "column": "c2",
+       "name": "Grape 2"
+      },
+      {
+       "column": "c3",
+       "name": "Grape 3"
+      }
+     ],
+     "colours": [
+      {
+       "name": "c1",
+       "colour": "blue"
+      },
+      {
+       "name": "c2",
+       "colour": "orange"
+      },
+      {
+       "name": "c3",
+       "colour": "green"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Strength of the colour, by the flavanoids. Every dot is a wine"
+    }
+   },
+   {
+    "id": "c_dots",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Flavanoids and proline",
+    "inputs": {
+     "data": "dots.data"
+    },
+    "params": {
+     "x": "flavanoids",
+     "primary": [
+      "g1",
+      "g2",
+      "g3"
+     ],
+     "type": "scatter",
+     "names": [
+      {
+       "column": "g1",
+       "name": "Grape 1"
+      },
+      {
+       "column": "g2",
+       "name": "Grape 2"
+      },
+      {
+       "column": "g3",
+       "name": "Grape 3"
+      }
+     ],
+     "colours": [
+      {
+       "name": "g1",
+       "colour": "blue"
+      },
+      {
+       "name": "g2",
+       "colour": "orange"
+      },
+      {
+       "name": "g3",
+       "colour": "green"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Proline, by the flavanoids. Every dot is a wine"
+    }
+   },
+   {
+    "id": "tree_c",
+    "module": "data.join",
+    "version": "1.0.0",
+    "title": "With your choices",
+    "inputs": {
+     "left": "src.data",
+     "right": "choice_row.data"
+    },
+    "params": {
+     "how": "cross"
+    }
+   },
+   {
+    "id": "tree_1",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Your tree for every wine",
+    "inputs": {
+     "data": "tree_c.data"
+    },
+    "params": {
+     "name": "guess",
+     "expr": "'cultivar_2' if colour_intensity < colour else ('cultivar_3' if flavanoids < flavan else ('cultivar_1' if proline >= proline_from else 'cultivar_2'))"
+    }
+   },
+   {
+    "id": "tree_2",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Your tree for every wine",
+    "inputs": {
+     "data": "tree_1.data"
+    },
+    "params": {
+     "name": "good",
+     "expr": "1 if guess == cultivar else 0"
+    }
+   },
+   {
+    "id": "tree",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Your tree for every wine",
+    "inputs": {
+     "data": "tree_2.data"
+    },
+    "params": {
+     "name": "n",
+     "expr": "1"
+    }
+   },
+   {
+    "id": "per_s",
+    "module": "stats.aggregate",
+    "version": "1.0.0",
+    "title": "Per grape",
+    "inputs": {
+     "data": "tree.data"
+    },
+    "params": {
+     "group_by": [
+      "cultivar"
+     ],
+     "aggregates": [
+      {
+       "fn": "sum",
+       "column": "good",
+       "name": "good"
+      },
+      {
+       "fn": "sum",
+       "column": "n",
+       "name": "n"
+      }
+     ]
+    }
+   },
+   {
+    "id": "per_n",
+    "module": "data.join",
+    "version": "1.0.0",
+    "title": "With a name",
+    "inputs": {
+     "left": "per_s.data",
+     "right": "grapes.data"
+    },
+    "params": {
+     "on": [
+      "cultivar"
+     ]
+    }
+   },
+   {
+    "id": "per",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "Good per grape, %",
+    "inputs": {
+     "data": "per_n.data"
+    },
+    "params": {
+     "name": "share",
+     "expr": "100 * good / n"
+    }
+   },
+   {
+    "id": "c_score",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Good, %",
+    "inputs": {
+     "data": "per.data"
+    },
+    "params": {
+     "x": "grape",
+     "primary": [
+      "share"
+     ],
+     "type": "column",
+     "names": [
+      {
+       "column": "share",
+       "name": "Good, %"
+      }
+     ],
+     "colours": [
+      {
+       "name": "share",
+       "colour": "purple"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Wines that your tree gets right, % per grape"
+    }
+   },
+   {
+    "id": "score",
+    "module": "stats.aggregate",
+    "version": "1.0.0",
+    "title": "Your score",
+    "inputs": {
+     "data": "tree.data"
+    },
+    "params": {
+     "aggregates": [
+      {
+       "fn": "sum",
+       "column": "good",
+       "name": "good"
+      },
+      {
+       "fn": "sum",
+       "column": "n",
+       "name": "n"
+      }
+     ]
+    }
+   },
+   {
+    "id": "score_p",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "As a share",
+    "inputs": {
+     "data": "score.data"
+    },
+    "params": {
+     "name": "share",
+     "expr": "good / n"
     }
    },
    {
@@ -2926,6 +3398,81 @@
      "algorithm": "forest",
      "test_share": 0.25,
      "seed": 1
+    }
+   },
+   {
+    "id": "imp",
+    "module": "data.join",
+    "version": "1.0.0",
+    "title": "The six that matter most",
+    "inputs": {
+     "left": "train.importance",
+     "right": "names.data"
+    },
+    "params": {
+     "on": [
+      "feature"
+     ]
+    }
+   },
+   {
+    "id": "imp_s",
+    "module": "data.sort",
+    "version": "1.0.0",
+    "title": "From high to low",
+    "inputs": {
+     "data": "imp.data"
+    },
+    "params": {
+     "by": [
+      {
+       "column": "importance",
+       "descending": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "imp_p",
+    "module": "data.compute",
+    "version": "1.0.0",
+    "title": "In percentages",
+    "inputs": {
+     "data": "imp_s.data"
+    },
+    "params": {
+     "name": "percent",
+     "expr": "100 * importance"
+    }
+   },
+   {
+    "id": "c_imp",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Importance, %",
+    "inputs": {
+     "data": "imp_p.data"
+    },
+    "params": {
+     "x": "short",
+     "primary": [
+      "percent"
+     ],
+     "type": "column",
+     "names": [
+      {
+       "column": "percent",
+       "name": "Importance, %"
+      }
+     ],
+     "colours": [
+      {
+       "name": "percent",
+       "colour": "teal"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "What the forest looks at most, %"
     }
    },
    {
@@ -2975,6 +3522,146 @@
  },
  "notebook": {
   "cells": [],
+  "view": {
+   "open": true
+  },
+  "sliders": [
+   {
+    "id": "colour",
+    "label": "Weak colour is below",
+    "cell": {
+     "data": "choices",
+     "row": {
+      "name": "colour"
+     },
+     "column": "value"
+    },
+    "min": 1,
+    "max": 8,
+    "step": 0.1,
+    "unit": "",
+    "note": "Start value 3.0. The colours run from 1.3 to 13."
+   },
+   {
+    "id": "flavan",
+    "label": "Few flavanoids is below",
+    "cell": {
+     "data": "choices",
+     "row": {
+      "name": "flavan"
+     },
+     "column": "value"
+    },
+    "min": 0.4,
+    "max": 3,
+    "step": 0.05,
+    "unit": "",
+    "note": "Start value 1.0."
+   },
+   {
+    "id": "proline_from",
+    "label": "Much proline is from",
+    "cell": {
+     "data": "choices",
+     "row": {
+      "name": "proline_from"
+     },
+     "column": "value"
+    },
+    "min": 300,
+    "max": 1500,
+    "step": 5,
+    "unit": "",
+    "note": "Start value 1,000."
+   }
+  ],
+  "story": [
+   {
+    "type": "text",
+    "text": "# Which grape is in the glass?\n\n*This example was made with AI. It is for educational purposes only.*\n\n178 wines from the same region in Italy, made from three kinds of grapes. A laboratory measured thirteen things, such as alcohol, colour and flavanoids. A computer learned from three quarters of the wines which grape gives which chemistry. Then it got wines that it had never seen.\n\n**What you learn here:** how a decision tree works, why a forest does better than one tree, and why you must test on something new."
+   },
+   {
+    "type": "chart",
+    "step": "c_dots"
+   },
+   {
+    "type": "text",
+    "text": "Grape 1 is at the top right: much proline and many flavanoids. Grape 3 is on the left."
+   },
+   {
+    "type": "chart",
+    "step": "c_dots2"
+   },
+   {
+    "type": "text",
+    "text": "Now with the colour. Grape 2 gives light wines, at the bottom. Two pictures together nearly show the answer."
+   },
+   {
+    "type": "text",
+    "text": "## How the model works\n\nA **decision tree** asks questions, one after the other:\n\n1. Is the colour weak? Then it is grape 2.\n2. If not: are there few flavanoids? Then it is grape 3.\n3. If not: is there much proline? Then it is grape 1. Otherwise grape 2.\n\nThe computer looks for the best questions by itself. A **random forest** grows a great many trees, each on a different draw of the wines and with different measurements to choose from. Then they vote. One tree can be silly, but not all in the same way.\n\nBefore learning, a quarter of the wines goes into the cupboard. Only those count as the exam."
+   },
+   {
+    "type": "text",
+    "text": "## Grow your own tree\n\nPredict first, then move the sliders.\n\n1. Move the three borders. How high can you get? With 95% you do very well.\n2. Which of the three grapes is the hardest for your tree?\n3. You looked at all 178 wines while you moved the borders. Why is your score not a fair exam?"
+   },
+   {
+    "type": "sliders",
+    "text": "**Your tree is right for:** {{score.good | decimals 0 | thousands}}, with your choices **{{score.good | choices | decimals 0 | thousands}}** of the 178 wines\n\n**That is:** {{score_p.share | percent | decimals 0 | thousands}}, with your choices **{{score_p.share | choices | percent | decimals 0 | thousands}}**\n\n**The forest, on wines it had never seen:** {{train.metrics.value | set = test | metric = accuracy | percent | decimals 0 | thousands}}"
+   },
+   {
+    "type": "chart",
+    "step": "c_score"
+   },
+   {
+    "type": "text",
+    "text": "## What you have seen\n\nWith three simple questions you get a long way. The forest scored **{{train.metrics.value | set = train | metric = accuracy | percent | decimals 0 | thousands}}** on the wines it learned from and **{{train.metrics.value | set = test | metric = accuracy | percent | decimals 0 | thousands}}** on the {{train.metrics.value | set = test | metric = n | decimals 0 | thousands}} wines from the cupboard. Only the second figure counts. Whoever learns the answers by heart gets full marks for the first one and still understands nothing. That is called **overfitting**."
+   },
+   {
+    "type": "chart",
+    "step": "c_imp"
+   },
+   {
+    "type": "text",
+    "text": "The forest has thirteen measurements but leans on a few. Did you use the same ones?"
+   },
+   {
+    "type": "text",
+    "text": "## Questions\n\nThink of your own answer first. Then open the question."
+   },
+   {
+    "type": "questions"
+   },
+   {
+    "type": "text",
+    "text": "## Work it out yourself\n\n1. **By hand:** a wine has colour 5, flavanoids 0.7 and proline 600. Which grape do the three questions give? *(Grape 3.)*\n2. **By hand:** the exam has 45 wines and one is wrong. What is the score? And with two wrong? *(98% and 96%.)*\n3. **Together:** five trees each have a 70% chance of being right, independently. How likely is it that most are right? *(84%: that is the power of voting.)*"
+   },
+   {
+    "type": "calculation",
+    "notes": {}
+   },
+   {
+    "type": "text",
+    "text": "## What this model leaves out\n\nOnly 178 wines, and 45 for the exam: one wine more or less already makes 2 percentage points. With another draw of the exam the score would be a little different."
+   },
+   {
+    "type": "text",
+    "text": "## Read more\n\n**The source**\n\n- Forina, M., et al. (1988). *PARVUS: an extendable package of programs for data exploration, classification and correlation*. Elsevier.\n- The data: [UCI Machine Learning Repository](https://archive.ics.uci.edu/datasets), Wine, CC BY 4.0.\n\n**The theory**\n\n- Yee, S., & Chu, T. [A visual introduction to machine learning](https://r2d3.us/visual-intro-to-machine-learning-part-1/). A tree that grows while you scroll.\n- James, G., Witten, D., Hastie, T., & Tibshirani, R. (2021). [An Introduction to Statistical Learning](https://statlearning.com) (2nd ed.), chapter 8, on trees and forests. Springer. Free to read.\n\n**Going further**\n\n- Breiman, L. (2001). Random forests. *Machine Learning*, 45(1), 5–32."
+   }
+  ],
+  "questions": [
+   {
+    "question": "How good would it be to always guess the same?",
+    "answer": "Always say 'grape 2' and you are right for 71 of the 178 wines: 40%. Always compare a model with such a silly rule. 'Forty percent right' can mean nothing at all."
+   },
+   {
+    "question": "Can the forest explain why it chooses?",
+    "answer": "Badly. You can follow your own tree with three questions. Nobody can follow hundreds of trees that vote. So you pay for a better score with less insight."
+   },
+   {
+    "question": "Does it recognise every Italian wine now?",
+    "answer": "No. It knows three grapes from one region. Give it a fourth grape and it still names one of the three, and just as confidently."
+   }
+  ],
   "tour": {
    "title": "Wines of three cultivars: training a classifier: a short tour",
    "steps": [
