@@ -307,42 +307,6 @@
     }
    },
    {
-    "id": "half",
-    "module": "data.filter",
-    "version": "1.0.1",
-    "title": "The dark form has the majority",
-    "inputs": {
-     "data": "sim.data"
-    },
-    "params": {
-     "where": [
-      {
-       "column": "dark_share",
-       "op": ">=",
-       "value": 0.5
-      }
-     ]
-    }
-   },
-   {
-    "id": "half_at",
-    "module": "stats.aggregate",
-    "version": "1.0.0",
-    "title": "The first generation with a dark majority",
-    "inputs": {
-     "data": "half.data"
-    },
-    "params": {
-     "aggregates": [
-      {
-       "fn": "min",
-       "column": "time",
-       "name": "generation"
-      }
-     ]
-    }
-   },
-   {
     "id": "at_end",
     "module": "data.top_n",
     "version": "1.0.0",

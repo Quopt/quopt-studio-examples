@@ -5,7 +5,7 @@
  "title": "Radioactive decay: half-life and a decay chain",
  "version": 1,
  "field": "physics",
- "description": "A radioactive parent decays into a daughter that decays in turn. The model shows the half-life, exponential decay and the build-up and fall of the daughter (Bateman's equations).",
+ "description": "A radioactive parent decays into a daughter that decays in turn. The model shows the half-life, exponential decay and the build-up and fall of the daughter (Bateman's equations). This example was made with AI. It is for educational purposes only.",
  "assistant": {
   "main_variable": "parent"
  },
@@ -212,6 +212,21 @@
     }
    },
    {
+    "id": "k_row",
+    "module": "data.pivot",
+    "version": "1.0.0",
+    "title": "The constants in one row",
+    "inputs": {
+     "data": "k.data"
+    },
+    "params": {
+     "rows": [],
+     "key": "name",
+     "values": "value",
+     "fn": "first"
+    }
+   },
+   {
     "id": "lk",
     "module": "io.embedded_source",
     "version": "1.0.0",
@@ -233,6 +248,143 @@
      "stop": 60,
      "dt": 0.02,
      "save_every": 15
+    }
+   },
+   {
+    "id": "c_daughter",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Daughter atoms",
+    "inputs": {
+     "data": "sim.data",
+     "labels": "sim.structure"
+    },
+    "params": {
+     "x": "time",
+     "primary": [
+      "daughter"
+     ],
+     "type": "area",
+     "names": [
+      {
+       "column": "daughter",
+       "name": "Daughter atoms"
+      }
+     ],
+     "colours": [
+      {
+       "name": "daughter",
+       "colour": "orange"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Daughter atoms, per hour"
+    }
+   },
+   {
+    "id": "c_parent",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "Parent atoms",
+    "inputs": {
+     "data": "sim.data",
+     "labels": "sim.structure"
+    },
+    "params": {
+     "x": "time",
+     "primary": [
+      "parent"
+     ],
+     "type": "line",
+     "names": [
+      {
+       "column": "parent",
+       "name": "Parent atoms"
+      }
+     ],
+     "colours": [
+      {
+       "name": "parent",
+       "colour": "blue"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Parent atoms, per hour"
+    }
+   },
+   {
+    "id": "c_all",
+    "module": "viz.chart",
+    "version": "1.0.0",
+    "title": "The three kinds of atoms",
+    "inputs": {
+     "data": "sim.data",
+     "labels": "sim.structure"
+    },
+    "params": {
+     "x": "time",
+     "primary": [
+      "parent",
+      "daughter",
+      "stable"
+     ],
+     "type": "lines",
+     "names": [
+      {
+       "column": "parent",
+       "name": "Parent"
+      },
+      {
+       "column": "daughter",
+       "name": "Daughter"
+      },
+      {
+       "column": "stable",
+       "name": "Stable"
+      }
+     ],
+     "colours": [
+      {
+       "name": "parent",
+       "colour": "blue"
+      },
+      {
+       "name": "daughter",
+       "colour": "orange"
+      },
+      {
+       "name": "stable",
+       "colour": "green"
+      }
+     ],
+     "chart_size": "medium",
+     "title": "Atoms, per hour"
+    }
+   },
+   {
+    "id": "top_daughter",
+    "module": "data.top_n",
+    "version": "1.0.0",
+    "title": "The most daughter atoms",
+    "inputs": {
+     "data": "sim.data"
+    },
+    "params": {
+     "order_by": "daughter",
+     "n": 1
+    }
+   },
+   {
+    "id": "at_end",
+    "module": "data.top_n",
+    "version": "1.0.0",
+    "title": "The last moment",
+    "inputs": {
+     "data": "sim.data"
+    },
+    "params": {
+     "order_by": "time",
+     "n": 1
     }
    },
    {
@@ -274,6 +426,114 @@
  },
  "notebook": {
   "cells": [],
+  "view": {
+   "open": true
+  },
+  "sliders": [
+   {
+    "id": "parent_half_life",
+    "label": "Half-life of the parent",
+    "cell": {
+     "data": "constants",
+     "row": {
+      "name": "parent_half_life"
+     },
+     "column": "value"
+    },
+    "min": 1,
+    "max": 60,
+    "step": 1,
+    "unit": "hours",
+    "note": "The time in which half of the parent atoms decay."
+   },
+   {
+    "id": "daughter_half_life",
+    "label": "Half-life of the daughter",
+    "cell": {
+     "data": "constants",
+     "row": {
+      "name": "daughter_half_life"
+     },
+     "column": "value"
+    },
+    "min": 0.5,
+    "max": 30,
+    "step": 0.5,
+    "unit": "hours",
+    "note": "Hospitals make technetium-99m this way: half-life 6 hours, from molybdenum of 66 hours."
+   }
+  ],
+  "story": [
+   {
+    "type": "text",
+    "text": "# Half, and half again\n\n*This example was made with AI. It is for educational purposes only.*\n\nA sample holds a million atoms of a radioactive substance. After {{k_row.parent_half_life | decimals 0 | thousands}} hours half of them are left. After twenty hours not zero, but a quarter: {{sim.data.parent | time = 20.1 | decimals 0 | thousands}}. What do they turn into, and when is the sample most mixed?\n\n**What you learn here:** what a half-life is, why it does not matter how old an atom is, and how one decay feeds the next."
+   },
+   {
+    "type": "chart",
+    "step": "c_all"
+   },
+   {
+    "type": "text",
+    "text": "## How the model works\n\nAn atom does not age. In every hour it has the same chance to decay, whether it was made yesterday or a million years ago. So the number of decays is a fixed share of the atoms that are left:\n\n**decays an hour = atoms × 0.693 ÷ half-life**\n\nThis sample has a chain. The **parent** (half-life {{k_row.parent_half_life | decimals 0 | thousands}} hours) turns into a **daughter**, and that one (half-life {{k_row.daughter_half_life | decimals 0 | thousands}} hours) into a **stable** atom that stays as it is. The daughter is filled from above and empties below, like a bathtub with the tap on and the drain open."
+   },
+   {
+    "type": "text",
+    "text": "## Choose your atoms\n\nPredict first, then move the sliders.\n\n1. Make the parent slow and the daughter fast. What does the number of daughters do?\n2. Make the daughter slower than the parent. When do most of them exist now?\n3. Does the parent notice anything when you change the daughter?"
+   },
+   {
+    "type": "sliders",
+    "text": "**Parent atoms left after 60 hours:** {{sim.data.parent | time = last | decimals 0 | thousands}}, with your choices **{{sim.data.parent | time = last | choices | decimals 0 | thousands}}**\n\n**Most daughter atoms:** {{top_daughter.daughter | decimals 0 | thousands}}, with your choices **{{top_daughter.daughter | choices | decimals 0 | thousands}}**\n\n**That is after:** {{top_daughter.time | decimals 1 | thousands}} hours, with your choices **{{top_daughter.time | choices | decimals 1 | thousands}} hours**"
+   },
+   {
+    "type": "chart",
+    "step": "c_parent"
+   },
+   {
+    "type": "chart",
+    "step": "c_daughter"
+   },
+   {
+    "type": "text",
+    "text": "## What you have seen\n\nThe number of daughters is highest when as many are made as decay. With a slow parent and a fast daughter that balance lasts: the daughter stays just ahead of nothing, and is refilled all the time. That is called **secular equilibrium**."
+   },
+   {
+    "type": "text",
+    "text": "## Questions\n\nThink of your own answer first. Then open the question."
+   },
+   {
+    "type": "questions"
+   },
+   {
+    "type": "text",
+    "text": "## Work it out yourself\n\n1. **By hand:** which part is left after 30 hours, with a half-life of 10? *(1 ÷ 8.)*\n2. **Do it:** throw a hundred dice and take away the sixes. Repeat, and plot what is left. What is the half-life in throws? *(About 3.8.)*\n3. **By hand:** a bone has a quarter of its carbon-14 left. How old is it? *(11,460 years.)*"
+   },
+   {
+    "type": "calculation",
+    "notes": {}
+   },
+   {
+    "type": "text",
+    "text": "## What this model leaves out\n\nThe model calculates with the average and not with chance. It also says nothing about the kind of radiation, and that matters a great deal for how dangerous a substance is."
+   },
+   {
+    "type": "text",
+    "text": "## Read more\n\n**The source**\n\n- Rutherford, E., & Soddy, F. (1903). Radioactive change. *Philosophical Magazine*, 6(5), 576–591.\n- Bateman, H. (1910). Solution of a system of differential equations occurring in the theory of radioactive transformations. *Proceedings of the Cambridge Philosophical Society*, 15, 423–427.\n\n**The theory**\n\n- OpenStax College Physics, [Half-life and activity](https://openstax.org/books/college-physics-2e/pages/31-5-half-life-and-activity). With carbon dating.\n\n**Going further**\n\n- Krane, K. S. (1988). *Introductory Nuclear Physics*, chapter 6. Wiley."
+   }
+  ],
+  "questions": [
+   {
+    "question": "Can you say when one atom will decay?",
+    "answer": "No. You know only the chance. With a million atoms the chances add up to a smooth curve. With ten atoms you would see jumps."
+   },
+   {
+    "question": "When is it all gone?",
+    "answer": "After ten half-lives about one in a thousand is left. That is a common rule for when a sample is considered harmless, but it depends on how much there was."
+   },
+   {
+    "question": "How do you tell the age of something with this?",
+    "answer": "Living things keep taking in carbon-14 and stop when they die. Its half-life is about 5,730 years. If half is left, it is that old."
+   }
+  ],
   "tour": {
    "title": "Radioactive decay: half-life and a decay chain: a short tour",
    "steps": [

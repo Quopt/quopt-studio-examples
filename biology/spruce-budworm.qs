@@ -343,42 +343,32 @@
     }
    },
    {
-    "id": "many",
-    "module": "data.filter",
-    "version": "1.0.1",
+    "id": "outbreak_mark",
+    "module": "data.compute",
+    "version": "1.0.0",
     "title": "An outbreak: more than ten larvae",
     "inputs": {
      "data": "sim.data"
     },
     "params": {
-     "where": [
-      {
-       "column": "budworm",
-       "op": ">=",
-       "value": 10
-      }
-     ]
+     "name": "year",
+     "expr": "time if budworm >= 10 else 0 / 0"
     }
    },
    {
     "id": "outbreak",
     "module": "stats.aggregate",
     "version": "1.0.0",
-    "title": "The first year of the outbreak",
+    "title": "An outbreak: more than ten larvae: the first moment",
     "inputs": {
-     "data": "many.data"
+     "data": "outbreak_mark.data"
     },
     "params": {
      "aggregates": [
       {
        "fn": "min",
-       "column": "time",
+       "column": "year",
        "name": "year"
-      },
-      {
-       "fn": "min",
-       "column": "capacity",
-       "name": "capacity"
       }
      ]
     }
