@@ -40,7 +40,7 @@ Files that contain a header with `SPDX-License-Identifier: AGPL-3.0-only OR Lice
 
 ## Contributions
 
-Contributions are welcome. To keep dual licensing possible, every contributor signs the [Contributor License Agreement](CLA.md). See [CONTRIBUTING.md](CONTRIBUTING.md).
+Contributions are welcome. To keep dual licensing possible, every contributor signs the [Contributor License Agreement](https://github.com/Quopt/quopt-studio-agent-kit/blob/main/CLA.md). It is one agreement for all projects of Quopt.
 
 ## Trademarks
 
