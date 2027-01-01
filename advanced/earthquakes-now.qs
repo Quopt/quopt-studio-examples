@@ -103,34 +103,26 @@
      "data": "quakes.data"
     },
     "params": {
-     "query": "SELECT longitude, latitude, power(10, magnitude-2.5) AS energy, magnitude, place FROM a ORDER BY magnitude DESC, moment DESC"
+     "query": "SELECT place, latitude, longitude, magnitude FROM a ORDER BY magnitude DESC, moment DESC"
     }
    },
    {
     "id": "c_where",
-    "module": "viz.chart",
+    "module": "viz.map",
     "version": "1.0.0",
-    "title": "Chart: where",
+    "title": "Map: where and how strong",
     "inputs": {
      "data": "dots.data"
     },
     "params": {
-     "x": "longitude",
-     "primary": [
-      "latitude"
-     ],
-     "type": "scatter",
-     "title": "Where: each dot is an earthquake of the last 7 days",
-     "names": [
-      {
-       "column": "longitude",
-       "name": "Longitude (west to east)"
-      },
-      {
-       "column": "latitude",
-       "name": "Latitude (south to north)"
-      }
-     ],
+     "region": "place",
+     "value": "magnitude",
+     "level": "country",
+     "area": "world",
+     "latitude": "latitude",
+     "longitude": "longitude",
+     "sizes": "even",
+     "title": "Where and how strong: a larger circle is a higher magnitude",
      "chart_size": "medium"
     }
    },
@@ -221,7 +213,8 @@
    "open": true,
    "calculate": true,
    "refresh": 5,
-   "dashboard": true
+   "dashboard": true,
+   "ask": true
   },
   "story": [
    {
@@ -258,7 +251,7 @@
    },
    {
     "type": "text",
-    "text": "## What you see\n\nThe dots draw lines: the edges of the plates of the earth's crust. Most earthquakes happen there. One step higher in magnitude means about ten times fewer earthquakes, a rule found by Gutenberg and Richter.\n\nThe list is not equally complete everywhere. Weak earthquakes are found mostly in and around the United States, where the network is dense. So do not compare countries with it. The first and the last day of the chart are not whole days."
+    "text": "## What you see\n\nThe circles draw lines: the edges of the plates of the earth's crust. Most earthquakes happen there. Each circle is an earthquake, and a larger circle is a higher magnitude: the scale that Richter began. One step higher in magnitude means ten times as much movement of the ground, and about ten times fewer earthquakes, a rule found by Gutenberg and Richter.\n\nThe list is not equally complete everywhere. Weak earthquakes are found mostly in and around the United States, where the network is dense. So do not compare countries with it. The first and the last day of the chart are not whole days."
    },
    {
     "type": "text",
