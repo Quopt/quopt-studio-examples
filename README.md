@@ -13,4 +13,6 @@ The three water models (`sea-level-majuro.qs`, `dike-breach-rotterdam.qs`, `flas
 
 The three models that predict (`aurora-forecast.qs`, `aftershocks.qs`, `old-faithful.qs`) read live data: NOAA Space Weather Prediction Center and US Geological Survey (public domain) and GeyserTimes (ODbL 1.0, read live, no copy in the model). They also hold the Kp index of GFZ Potsdam (CC BY 4.0) and strong earthquakes of the USGS (public domain).
 
+`earthquakes-now.qs` is a dashboard that refreshes itself every 5 minutes, from the live list of the US Geological Survey (public domain).
+
 For AI agents that make `.qs` files: see [quopt-studio-agent-kit](https://github.com/Quopt/quopt-studio-agent-kit).
