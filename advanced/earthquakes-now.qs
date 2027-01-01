@@ -39,7 +39,7 @@
      "data": "read_quakes.data"
     },
     "params": {
-     "query": "SELECT replace(substr(CAST(\"time\" AS VARCHAR),1,19),'T',' ') AS moment, mag AS magnitude, depth AS depth_km, latitude, longitude, place FROM a WHERE \"type\"='earthquake' AND mag>=2.5"
+     "query": "SELECT replace(substr(CAST(\"time\" AS VARCHAR),1,19),'T',' ') AS moment, mag AS magnitude, depth AS depth_km, latitude, longitude, place, nst AS stations, dmin*111.2 AS nearest_station_km, \"horizontalError\" AS location_error_km, net AS network, status FROM a WHERE \"type\"='earthquake' AND mag>=2.5"
     }
    },
    {
@@ -103,7 +103,7 @@
      "data": "quakes.data"
     },
     "params": {
-     "query": "SELECT place, latitude, longitude, magnitude FROM a ORDER BY magnitude DESC, moment DESC"
+     "query": "SELECT place, latitude, longitude, magnitude,\n strftime(CAST(moment AS TIMESTAMP),'%-d %B %Y, %H:%M:%S')||' UTC'\n ||'\n'||CAST(round(abs(latitude),2) AS VARCHAR)||'° '||CASE WHEN latitude<0 THEN 'S' ELSE 'N' END||', '||CAST(round(abs(longitude),2) AS VARCHAR)||'° '||CASE WHEN longitude<0 THEN 'W' ELSE 'E' END\n ||coalesce('\n'||'Depth: '||CAST(round(depth_km,1) AS VARCHAR)||' km','')\n ||coalesce('\n'||'Location uncertain by '||CAST(round(location_error_km,1) AS VARCHAR)||' km','')\n ||CASE WHEN stations>0 THEN '\n'||'Measured with '||CAST(CAST(stations AS INTEGER) AS VARCHAR)||' stations' ELSE '' END\n ||CASE WHEN nearest_station_km>0 THEN '\n'||'Nearest station: '||CAST(CAST(round(nearest_station_km) AS INTEGER) AS VARCHAR)||' km away' ELSE '' END\n ||coalesce('\n'||'Reported by: '||CASE network WHEN 'us' THEN 'USGS National Earthquake Information Center' WHEN 'ak' THEN 'Alaska Earthquake Center' WHEN 'av' THEN 'Alaska Volcano Observatory' WHEN 'at' THEN 'National Tsunami Warning Center' WHEN 'ci' THEN 'Southern California Seismic Network' WHEN 'nc' THEN 'Northern California Seismic System' WHEN 'hv' THEN 'Hawaiian Volcano Observatory' WHEN 'mb' THEN 'Montana Bureau of Mines and Geology' WHEN 'nm' THEN 'New Madrid Seismic Network' WHEN 'nn' THEN 'Nevada Seismological Laboratory' WHEN 'pr' THEN 'Puerto Rico Seismic Network' WHEN 'pt' THEN 'Pacific Tsunami Warning Center' WHEN 'se' THEN 'Center for Earthquake Research and Information' WHEN 'uu' THEN 'University of Utah Seismograph Stations' WHEN 'uw' THEN 'Pacific Northwest Seismic Network' ELSE 'network '||network END,'')\n ||CASE status WHEN 'reviewed' THEN '\n'||'Checked by a person' WHEN 'automatic' THEN '\n'||'Calculated by a computer, not checked yet' ELSE '' END AS details\nFROM a ORDER BY magnitude DESC, moment DESC"
     }
    },
    {
@@ -121,6 +121,7 @@
      "area": "world",
      "latitude": "latitude",
      "longitude": "longitude",
+     "hint": "details",
      "sizes": "even",
      "title": "Where and how strong: a larger circle is a higher magnitude",
      "chart_size": "medium"
@@ -251,7 +252,7 @@
    },
    {
     "type": "text",
-    "text": "## What you see\n\nThe circles draw lines: the edges of the plates of the earth's crust. Most earthquakes happen there. Each circle is an earthquake, and a larger circle is a higher magnitude: the scale that Richter began. One step higher in magnitude means ten times as much movement of the ground, and about ten times fewer earthquakes, a rule found by Gutenberg and Richter.\n\nThe list is not equally complete everywhere. Weak earthquakes are found mostly in and around the United States, where the network is dense. So do not compare countries with it. The first and the last day of the chart are not whole days."
+    "text": "## What you see\n\nThe circles draw lines: the edges of the plates of the earth's crust. Most earthquakes happen there. Each circle is an earthquake, and a larger circle is a higher magnitude: the scale that Richter began. Point at a circle, or tap it, to see when it was, where exactly, how deep, and how many stations measured it. One step higher in magnitude means ten times as much movement of the ground, and about ten times fewer earthquakes, a rule found by Gutenberg and Richter.\n\nThe list is not equally complete everywhere. Weak earthquakes are found mostly in and around the United States, where the network is dense. So do not compare countries with it. The first and the last day of the chart are not whole days."
    },
    {
     "type": "text",
